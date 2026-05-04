@@ -3,46 +3,29 @@ project:
 
 website:
   page-navigation: true
-  title: "STA 210 - Spring 2022"
-  description: "Homepage for STA 210 - Regression Analysis at Duke University, Spring 2022."
-  site-url: "https://sta210-s22.github.io/website/"
+  title: "Applied Machine Learning and Data Mining"
+  description: "Course Page for CM1001, CM2007 and CM2011 at KTH Royal Institute of Technology"
+  site-url: "https://kth-ddh.github.io/appliedml/"
 
-  repo-url: https://github.com/sta210-s22/website
+  repo-url: https://github.com/kth-ddh/appliedml/
   repo-actions: [edit, issue]
 
   open-graph: true
 
-  twitter-card:
-    creator: "@minebocek"
-    image: "images/twitter-card.png"
-
   page-footer:
     right: "This page is built with ❤️ and [Quarto](https://quarto.org/)."
-    left: "&copy; Copyright 2022, Mine Çetinkaya-Rundel"
+    left: "&copy; Copyright 2026, Jayanth Raghothama."
     background: "#D9E3E4"
 
   sidebar:
     background: "#D9E3E4"
-    logo: "images/logo.png"
+    logo: "images/KTH_logo_RGB_bla.png"
     pinned: true
     align: center
     tools:
       - icon: github
-        href: https://github.com/sta210-s22
+        href: https://github.com/kth-ddh/appliedml/
         text: "GitHub organization"
-      - icon: code-square
-        href: https://cmgr.oit.duke.edu/containers
-        text: "RStudio Containers"
-      - icon: person-fill
-        text: "Sakai"
-        menu:
-          - text: Discussion forum
-            url: https://sakai.duke.edu/portal/site/779c3ebe-3b88-4bcc-bd01-1813e8396a23/tool/13b6446a-a6c6-4222-8cfb-c36d1f70802b
-          - text: Gradescope
-            url: https://sakai.duke.edu/portal/site/779c3ebe-3b88-4bcc-bd01-1813e8396a23/page/aec742dc-2972-4f02-a35b-1dd3315af889
-          - text: Gradebook
-            url: https://sakai.duke.edu/portal/site/779c3ebe-3b88-4bcc-bd01-1813e8396a23/tool/69078433-67a6-4054-a2e7-9e6c202ecdc3/
-
     style: "docked"
     search: true
     collapse-level: 1
@@ -59,8 +42,8 @@ website:
             text: Teaching team
           - href: index.qmd
             text: Schedule
-          - href: course-links.qmd
-            text: Useful links
+          - href: course-prerequisites.qmd
+            text: Prerequisites
           - href: course-faq.qmd
             text: FAQ
       - section: "Computing"
@@ -68,7 +51,7 @@ website:
           - href: computing-access.qmd
             text: Access
           - href: computing-troubleshooting.qmd
-            text: Troubleshooting
+            text: ML Flow
       - section: "Project"
         contents:
           - href: project-description.qmd
@@ -125,7 +108,7 @@ format:
     theme:
       light: [cosmo, theme.scss]
       dark: [cosmo, theme-dark.scss]
-    mainfont: "Atkinson Hyperlegible"
+    mainfont: "Alegreya Sans"
     code-copy: true
     code-overflow: wrap
     toc: true

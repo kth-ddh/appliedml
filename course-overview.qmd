@@ -1,10 +1,9 @@
 ---
-title: "STA 210: Regression Analysis"
+title: "Applied Machine Learning and Data Mining"
 ---
 
-Learn approaches for analyzing multivariate data sets, emphasizing analysis of variance, linear regression, and logistic regression.
-Learn techniques for checking the appropriateness of proposed models, such as residual analyses and case influence diagnostics, and techniques for selecting models.
-Gain experience dealing with the challenges that arise in practice through assignments that utilize real-world data.
-This class emphasizes data analysis over mathematical theory.
+Learn approaches for analyzing, mining and modeling multivariate and multimodal datasets, emphasizing real world practical applications. Learn techniques for checking the appropriateness of proposed models, such as residual analyses, model metrics, and techniques for selecting models. Gain experience dealing with the challenges that arise in practice through assignments that utilize real-world data. This course emphasizes data analysis and applications over mathematical theory.
+
+The class combines three different courses, CM1001, CM2007 and CM2011. CM1001 is an introduction to data science and machine learning, CM2007 is focuses on applications in sports physiology, and CM2011 on clinical applications. 
 
 ![](images/background-bikeshare.png){fig-alt="A series of six, generic data visualizations: a scatterplot, a density plot, a contour plot, a line plot, a box plot, and another scatterplot." width="700"}

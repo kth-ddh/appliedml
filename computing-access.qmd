@@ -2,9 +2,12 @@
 title: "Computing access"
 ---
 
-To access computing resources for the introductory data science courses offered by the Duke University Department of Statistical Science, go to the [Duke Container Manager](https://cmgr.oit.duke.edu/containers) website, [cmgr.oit.duke.edu/containers](https://cmgr.oit.duke.edu/containers).
+The assignments and labs are designed for you to be able to complete on your personal machines. If you need access to more computing resources, please try one of the following options:
 
-If this is your first time accessing the containers, click on `reserve STA210` on the *Reservations available* menu on the right.
-You only need to do this once, and when you do, you'll see this container moved to the *My reservations* menu on the left.
+- [Google Colab](https://colab.research.google.com/)
 
-Next, click on `STA210` under *My reservations* to access the RStudio instance you'll use for the course.
+- [KTH Cloud](https://cloud.cbh.kth.se/)
+
+Please note that troubleshooting access or other issues for either of these resources is not supported by the course. KTH Cloud is a fairly robust resource with dedicated, in-house support and is the preferred option. 
+
+Google Colab is a free resource that is more likely to have issues, but it can be used if you don't have access to KTH Cloud. If you choose to use Google Colab, please make sure to save your work frequently and keep local copies of your files as well. 
