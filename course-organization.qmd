@@ -1,0 +1,103 @@
+---
+title: "Syllabus"
+---
+
+Click here to get a copy of the Kurs PM.
+
+## Course Organization
+
+This course is organized into three main sections: lectures and labs, assignments, and project. The lectures will introduce you to the concepts and techniques of applied machine learning, and the assignments will give you an opportunity to apply what you've learned in lecture to real-world data analysis problems. The project will allow you to work on a larger, more open-ended data analysis problem in a team setting.
+
+## Course Schedule
+
+Please check TimeEdit for the course schedule. The schedule on this website is aligned to the dates as published on TimeEdit, but if you see any discrepancies, please let us know immediately.
+
+## Course Information
+
+- All the content, i.e., preparatory material, slides, exercises and experimental notebooks are posted on this website, and not on Canvas.
+
+- Assignments, projects, announcements, discussions and grades will be posted, and managed on Canvas. So please read through the assignments and submit on Canvas.
+
+## Learning objectives
+
+By the end of the semester, you will be able to...
+
+- apply methods to import, combine and convert data into the appropriate format for data analysis, 
+
+- explain the benefits of data mining and be able to choose and implement appropriate methods in typical data mining use cases,
+
+- choose, motivate, and apply standard machine learning methods and algorithms to typical use cases and present the results in appropriate ways
+
+- design and perform performance validation of a machine learning system
+
+- give an account on technology design, ethics and regulations when using and processing data
+
+## KTH Code of Conduct
+
+Everyone participating in this course, Teachers, TAs and students agree to uphold and abide by the KTH Code of Conduct.
+
+## Lectures and labs
+
+The goal of both the lectures and the labs is for them to be as interactive as possible. The role of teachers in this course is to introduce you new tools and techniques, balancing theory and application, but it is up to you to take them and make use of them. As students, you have five distinct roles to play in this course:
+
+- **Prepare**: For every lecture or lab, read through all the preparatory material and be prepared to relate to them during the lectures.
+
+- **Observe**: During every lecture or lab, contribute meaningfully to in-class discussions and ask questions if anything is unclear.
+
+- **Experience**: Play with the interactive demonstrations, and relate those to the preparatory material and lecture content. Wherever possible, there will be time during the lectures to facilitate this.
+
+- **Experiment**: Download and complete the experiment notebooks. The exercises in the notebooks are designed to reinforce the intuition developed so far, and allow you to try different parameter settings, configurations and models.
+
+- **Develop**: Address real-world problems, through models developed on real-world data.
+
+A lot of what you do in this course will involve writing code, and coding is a skill that is best learned by doing. As far as possible, you will be working on a variety of coding tasks and activities. You are expected to attend most lecture and lab sessions and meaningfully contribute to in-class exercises and discussion.
+
+## Assessment
+
+Assessment for the course is comprised of one written assignment, one lab submission, one individual programming assignment and a group project.
+
+## Model Playground
+
+Parts of some lectures will be dedicated to experiencing and playing with models. These exercises which give you an opportunity to understand how models change with data and parameter settings, and an oppurtunity to apply the concepts and code introduced in the readings and lectures.
+
+## Labs
+
+In labs, you will get support to setup your development environment, and get started with your first data mining and modeling task. The labs are meant to provide practical support, and include one assessed submission. You are expected to apply the concepts discussed in lecture to various data analysis scenarios, with a focus on the computation.
+
+## Project
+
+The purpose of the [project](/project-description/) is to apply what you've learned throughout the semester to analyze an interesting, data-driven research question. The project will be completed with your team, and each team will present their work in writing during. More information about the project will be provided during the semester.
+
+## Tips for success
+
+Your success on this course depends on the effort you put into it. The course has been structured such that the responsibility of learning is on you. Your TAs and I will help you by providing you with material and answering questions, but to get the most out of this course, it is essential to:
+
+1.  Read all the preparatory material before every lecture.
+2.  Ask questions. If anything at all is unclear, ask.
+3.  Do the playground and exercises. Even though this is not graded or formally assessed, they will help you gain a deeper understanding of how models and mining work far better than just the assignments alone. It's not enough to just mechanically plow through the exercises, ask yourself how these exercises relate to earlier material.
+4.  Don't procrastinate. The material is layered, and built on top of each other. Every week builds on the previous one, and if something is unclear in Week 2, the subsequent weeks will become more confusing.
+
+## Support
+
+### Office hours
+
+The teaching team is here to help you be successful in the course. You are encouraged to attend office hours during the times posted on the home page to ask questions about the course content and assignments. A lot of questions are most effectively answered in-person, so office hours are a valuable resource. You can find a list of everyone's office hours [here](/course-team.html).
+
+### Discussion forum
+
+If you have a question that can't wait for office hours, please write out your question in detail in the online discussion forum on Canvas. There is a chance another student has already asked a similar question. If you know the answer to a question that is posted, I encourage you to respond!
+
+### Email
+
+Please refrain from emailing any course content questions, to any of the teaching team, and only use email for questions about personal matters that may not be appropriate for the public course forum (e.g., illness). For such questions, you are welcome to email Jayanth or Ulrika directly. Please use the course code in the subject line of your email. 
+
+## Course policies
+
+### Academic integrity
+
+It is your responsibility to understand and follow KTH policies regarding [academic integrity](https://www.kth.se/en/student/stod/studier/fusk-1.997287), including doing one's own work, following proper citation of sources, and adhering to guidance around group work projects.
+
+### AI Policy
+
+No use of AI is allowed in the course. A huge volume of code is available on the web to solve any number of problems. You may make use of any online resources (e.g. StackOverflow) but you must explicitly cite any code you directly use. Any generated or recycled code (or writing) that is discovered and is not explicitly cited will be treated as plagiarism.
+

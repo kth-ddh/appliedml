@@ -2,15 +2,15 @@
 title: "Prerequisites"
 ---
 
-While the course is meant to be accessible to most students, you still need a working knowledge of:
+The course is designed to be accessible to most students. We begin with the assumption that all students who take the course have a basic understanding of the following topics, none of which will be covered to any depth in the course. It is incumbent upon you, if you do not understand these topics, to ensure you prepare accordingly before starting the course. 
 
-### Theory
+## Theory
 
 - Basic Statistics
 
 - Probability
 
-- Calculcus
+- Multivariate Calculus
 
 - Linear Algebra
 
@@ -22,13 +22,13 @@ While the course is meant to be accessible to most students, you still need a wo
 
   - Convex Optimization
 
-### Programming
+## Programming
 
 - The ability to code in idiomatic Python
 
 - A basic development environment, preferably using an IDE (PyCharm/VSCode)
 
-- The ability to work with virtual environments, preferable using Conda or Venv
+- The ability to work with virtual environments, preferably using Conda or Venv
 
 - Knowledge of, and experience in working with git
 

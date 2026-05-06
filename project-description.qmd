@@ -28,6 +28,14 @@ Choose the data based on your group's interests or work you all have done in oth
 
 All analyses must be done in RStudio, and all components of the project **must be reproducible** (with the exception of the presentation).
 
+## Teams
+
+You will be assigned to a team at the beginning of the semester. You are encouraged to sit with your teammates in lecture and you will also work with them in the lab sessions. All team members are expected to contribute equally to the completion of the labs and project and you will be asked to evaluate your team members throughout the semester. Failure to adequately contribute to an assignment will result in a penalty to your mark relative to the team's overall mark.
+
+You are expected to make use of the provided GitHub repository as their central collaborative platform. Commits to this repository will be used as a metric (one of several) of each team member's relative contribution for each project.
+
+
+
 ### Logistics
 
 You will work on the project with your lab groups.

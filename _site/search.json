@@ -37,7 +37,7 @@
     "href": "project-description.html#introduction",
     "title": "Project description",
     "section": "Introduction",
-    "text": "Introduction\nTL;DR: Pick a data set and do a regression analysis. That is your final project.\nThe goal of the final project is for you to use regression analysis to analyze a data set of your own choosing. The data set may already exist or you may collect your own data by scraping the web.\nChoose the data based on your group’s interests or work you all have done in other courses or research projects. The goal of this project is for you to demonstrate proficiency in the techniques we have covered in this class (and beyond, if you like!) and apply them to a data set to analyze it in a meaningful way.\nAll analyses must be done in RStudio, and all components of the project must be reproducible (with the exception of the presentation).\n\nLogistics\nYou will work on the project with your lab groups.\nThe four primary deliverables for the final project are\n\nA written, reproducible report detailing your analysis\nA GitHub repository corresponding to your report\nSlides + a video presentation\nFormal peer review on another team’s project",
+    "text": "Introduction\nTL;DR: Pick a data set and do a regression analysis. That is your final project.\nThe goal of the final project is for you to use regression analysis to analyze a data set of your own choosing. The data set may already exist or you may collect your own data by scraping the web.\nChoose the data based on your group’s interests or work you all have done in other courses or research projects. The goal of this project is for you to demonstrate proficiency in the techniques we have covered in this class (and beyond, if you like!) and apply them to a data set to analyze it in a meaningful way.\nAll analyses must be done in RStudio, and all components of the project must be reproducible (with the exception of the presentation).",
     "crumbs": [
       "Project",
       "Description"
@@ -303,7 +303,7 @@
     "href": "course-team.html",
     "title": "Teaching team",
     "section": "",
-    "text": "Dr. Jayanth Raghothama (he/him) is Associate Professor in Healthcare Logistics, and Program Director of the Master’s Program in Data-driven Health. His current research centers around the use and improvement of data in healthcare, from improving data inter-operability through knowledge graphs and large language models, to early detection of diseases in primary care and other uncertain contexts, and developing data-driven methods to understand and improve logistics functions in care delivery. I bring together data science, machine learning, artificial intelligence and semantic technologies to advance biomedical science in the service of improving care.\n\n\n\nOffice hours\nLocation\n\n\n\n\nMondays 10:30 am - 11:30 am\nZoom\n\n\nThursdays 11:00 am - 12:00 pm\nOld Chem 213\n\n\n\nIf these times don’t work for you or you’d like to schedule a one-on-one meeting, you can do so at bit.ly/meet-mine.",
+    "text": "Dr. Jayanth Raghothama (he/him) is Associate Professor in Healthcare Logistics, and Program Director of the Master’s Program in Data-driven Health. His current research centers around the use and improvement of data in healthcare, from improving data inter-operability through knowledge graphs and large language models, to early detection of diseases in primary care and other uncertain contexts, and developing data-driven methods to understand and improve logistics functions in care delivery. I bring together data science, machine learning, artificial intelligence and semantic technologies to advance biomedical science in the service of improving care.",
     "crumbs": [
       "Course information",
       "Teaching team"
@@ -325,7 +325,7 @@
     "href": "course-team.html#teaching-assistants",
     "title": "Teaching team",
     "section": "Teaching assistants",
-    "text": "Teaching assistants\n\n\n\n\nName\nOffice hours\nLocation\n\n\n\n\n\nMartha Aboagye\nThursday 7 - 9 pm\nZoom\n\n\n\nRichard Fremgen\nLead TA for Section 3 (5:15 pm)\nTues 7 - 9 pm\nZoom\n\n\n\nEmily Gentles\nLead TA for Section 1 (1:45pm)\nWednesday 1 - 3 pm\nOld Chem 203B (On Zoom until January 18)\n\n\n\nSara Mehta\nMon 2 - 4 pm\nZoom\n\n\n\nRick Presman\nHead TA\nLead TA for Section 2 (3:30pm)\nThursday 3:30 - 4:30 pm\nFri 9 - 10 am\nZoom\n\n\n\nShari Tian\nTue 8 - 10 am\nZoom\n\n\n\nAaditya Warrier\nMon 12pm - 1pm\nFri 1:30 - 2:30 pm\nZoom",
+    "text": "Teaching assistants\n\n\n\n\n\n\n\n\n\n\nName\nOffice hours\nLocation\n\n\n\n\n\nUlrika Eriksson\n\n\n\n\n\nAndrew Dwi Permana",
     "crumbs": [
       "Course information",
       "Teaching team"
@@ -1234,7 +1234,7 @@
     "href": "course-faq.html",
     "title": "FAQ",
     "section": "",
-    "text": "Go to your Files tab, check the box next to the file you want to download, then click on the blue gear icon on the Files tab to reveal the drop down menu, and select Export… If you have selected multiple files to export, RStudio will zip them up into a single zip file for you. If you’ve selected just a single file, it will only download that. The downloaded file will go to wherever files you download off the internet goes on your computer (usually your Downloads folder).",
+    "text": "Every year, I get some students who have partially completed the requirements the previous year, and want to finish the course this year. While I normally would agree, from this year and iteration of the course, I will not allow this to continue. It generally causes a mess in Canvas, for grading and for ensuring all students are treated fairly due to changing requirements. If you want to finish the course, you have until the re-exam period. After that, you will have to complete all of the requirements again in the next iteration, including those you may have already finished.",
     "crumbs": [
       "Course information",
       "FAQ"
@@ -1348,7 +1348,7 @@
     "href": "course-syllabus.html",
     "title": "Syllabus",
     "section": "",
-    "text": "Click here to download a PDF copy of the syllabus.",
+    "text": "Click here to get a copy of the Kurs PM.",
     "crumbs": [
       "Course information",
       "Syllabus"
@@ -1370,7 +1370,7 @@
     "href": "course-syllabus.html#learning-objectives",
     "title": "Syllabus",
     "section": "Learning objectives",
-    "text": "Learning objectives\nBy the end of the semester, you will be able to…\n\nanalyze real-world data to answer questions about multivariable relationships.\nfit and evaluate linear and logistic regression models.\nassess whether a proposed model is appropriate and describe its limitations.\nuse Quarto to write reproducible reports and GitHub for version control and collaboration.\ncommunicate results from statistical analyses to a general audience.",
+    "text": "Learning objectives\nBy the end of the semester, you will be able to…\n\napply methods to import, combine and convert data into the appropriate format for data analysis, \nexplain the benefits of data mining and be able to choose and implement appropriate methods in typical data mining use cases,\nchoose, motivate, and apply standard machine learning methods and algorithms to typical use cases and present the results in appropriate ways\ndesign and perform performance validation of a machine learning system\ngive an account on technology design, ethics and regulations when using and processing data",
     "crumbs": [
       "Course information",
       "Syllabus"
@@ -1403,7 +1403,7 @@
     "href": "course-syllabus.html#lectures-and-labs",
     "title": "Syllabus",
     "section": "Lectures and labs",
-    "text": "Lectures and labs\nThe goal of both the lectures and the labs is for them to be as interactive as possible. My role as instructor is to introduce you new tools and techniques, but it is up to you to take them and make use of them. A lot of what you do in this course will involve writing code, and coding is a skill that is best learned by doing. Therefore, as much as possible, you will be working on a variety of tasks and activities throughout each lecture and lab. You are expected to attend all lecture and lab sessions and meaningfully contribute to in-class exercises and discussion. Additionally, some lectures will feature application exercises that will be graded. In addition to application exercises will be periodic activities help build a learning community. These will be short, fun activities that will help everyone in the class connect throughout the semester.\nYou are expected to bring a laptop to each class so that you can take part in the in-class exercises. Please make sure your laptop is fully charged before you come to class as the number of outlets in the classroom will not be sufficient to accommodate everyone. More information on loaner laptops can be found here.",
+    "text": "Lectures and labs\nThe goal of both the lectures and the labs is for them to be as interactive as possible. The role of teachers in this course is to introduce you new tools and techniques, balancing theory and application, but it is up to you to take them and make use of them. As students, you have five distinct roles to play in this course:\n\nPrepare: For every lecture or lab, read through all the preparatory material and be prepared to relate to them during the lectures.\nObserve: During every lecture or lab, contribute meaningfully to in-class discussions and ask questions if anything is unclear.\nExperience: Play with the interactive demonstrations, and relate those to the preparatory material and lecture content. Wherever possible, there will be time during the lectures to facilitate this.\nExperiment: Download and complete the experiment notebooks. The exercises in the notebooks are designed to reinforce the intuition developed so far, and allow you to try different parameter settings, configurations and models.\nDevelop: Address real-world problems, through models developed on real-world data.\n\nA lot of what you do in this course will involve writing code, and coding is a skill that is best learned by doing. As far as possible, you will be working on a variety of coding tasks and activities. You are expected to attend most lecture and lab sessions and meaningfully contribute to in-class exercises and discussion.",
     "crumbs": [
       "Course information",
       "Syllabus"
@@ -1425,7 +1425,7 @@
     "href": "course-syllabus.html#assessment",
     "title": "Syllabus",
     "section": "Assessment",
-    "text": "Assessment\nAssessment for the course is comprised of six components: application exercises, homework assignments, labs, exams, projects, and teamwork.\n\nApplication exercises\nParts of some lectures will be dedicated to working on Application Exercises (AEs). These exercises which give you an opportunity to practice apply the statistical concepts and code introduced in the readings and lectures. These AEs are due within three days of the corresponding lecture period. Specifically, AEs from Tuesday lectures are due Friday by 11:59 pm ET, and AEs from Thursday lectures are due Sunday by 11:59 pm ET.\nBecause these AEs are for practice, they will be graded based on completion, i.e., a good-faith effort has been made in attempting all parts. Successful on-time completion of at least 80% of AEs will result in full credit for AEs in the final course grade.\n\n\nLabs\nIn labs, you will apply the concepts discussed in lecture to various data analysis scenarios, with a focus on the computation. Most lab assignments will be completed in teams, and all team members are expected to contribute equally to the completion of each assignment. You are expected to use the team’s GitHub repository on the course’s GitHub organization as the central platform for collaboration. Commits to this repository will be used as a metric of each team member’s relative contribution for each lab, and there will be periodic peer evaluation on the team collaboration. Lab assignments will be completed using Quarto, correspond to an appropriate GitHub repository, and submitted for grading in Gradescope.\nThe lowest lab grade will be dropped at the end of the semester.\n\n\nHomework\nIn homework, you will apply what you’ve learned during lecture and lab to complete data analysis tasks. You may discuss homework assignments with other students; however, homework should be completed and submitted individually. Similar to lab assignments, homework must be typed up using Quarto and GitHub and submitted as a PDF in Gradescope.\nOne homework assignment will be dedicated to a statistics experience. The statistics experience is an opportunity to engage with statistics and data science outside of the classroom through podcasts, books, seminars, data analysis competitions, and other activities. As you complete these experiences, the goal is to consider how the material you’re learning in the course connects with society more broadly.\nThe lowest homework grade will be dropped at the end of the semester.\n\n\nExams\nThere will be three, take-home, open-note exams. Through these exams you have the opportunity to demonstrate what you’ve learned in the course thus far. The exams will focus on the conceptual understanding of the content, and they may also include small analysis and computational tasks. The content of the exam will be related to the content in the prepare, practice, and perform assignments. More detail about the exams will be given during the semester.\n\n\nProject\nThe purpose of the project is to apply what you’ve learned throughout the semester to analyze an interesting, data-driven research question. The project will be completed with your lab teams, and each team will present their work in video and in writing during the final exam period. More information about the project will be provided during the semester.",
+    "text": "Assessment\nAssessment for the course is comprised of one written assignment, one lab submission, one individual programming assignment and a group project.",
     "crumbs": [
       "Course information",
       "Syllabus"
@@ -1458,7 +1458,7 @@
     "href": "course-syllabus.html#course-policies",
     "title": "Syllabus",
     "section": "Course policies",
-    "text": "Course policies\n\nAcademic integrity\nTL;DR: Don’t cheat!\nAll students must adhere to the Duke Community Standard (DCS): Duke University is a community dedicated to scholarship, leadership, and service and to the principles of honesty, fairness, and accountability. Citizens of this community commit to reflect upon these principles in all academic and non-academic endeavors, and to protect and promote a culture of integrity.\nTo uphold the Duke Community Standard:\nStudents affirm their commitment to uphold the values of the Duke University community by signing a pledge that states:\n\nI will not lie, cheat, or steal in my academic endeavors;\nI will conduct myself honorably in all my endeavors;\nI will act if the Standard is compromised\n\nRegardless of course delivery format, it is your responsibility to understand and follow Duke policies regarding academic integrity, including doing one’s own work, following proper citation of sources, and adhering to guidance around group work projects. Ignoring these requirements is a violation of the Duke Community Standard. If you have any questions about how to follow these requirements, please contact Jeanna McCullers (jeanna.mccullers@duke.edu), Director of the Office of Student Conduct.\n\n\nCollaboration policy\nOnly work that is clearly assigned as team work should be completed collaboratively.\n\nThe homework assignments must be completed individually and you are welcomed to discuss the assignment with classmates at a high level (e.g., discuss what’s the best way for approaching a problem, what functions are useful for accomplishing a particular task, etc.). However you may not directly share answers to homework questions (including any code) with anyone other than myself and the teaching assistants.\nFor the projects, collaboration within teams is not only allowed, but expected. Communication between teams at a high level is also allowed however you may not share code or components of the project across teams.\n\n\n\nPolicy on sharing and reusing code\nI am well aware that a huge volume of code is available on the web to solve any number of problems. Unless I explicitly tell you not to use something, the course’s policy is that you may make use of any online resources (e.g. RStudio Community, StackOverflow) but you must explicitly cite where you obtained any code you directly use (or use as inspiration). Any recycled code that is discovered and is not explicitly cited will be treated as plagiarism. On individual assignments you may not directly share code with another student in this class, and on team assignments you may not directly share code with another team in this class.\n\n\nLate work policy\nThe due dates for assignments are there to help you keep up with the course material and to ensure the teaching team can provide feedback within a timely manner. We understand that things come up periodically that could make it difficult to submit an assignment by the deadline. Note that the lowest homework and lab assignment will be dropped to accommodate such circumstances.\n\nHomework and labs may be submitted up to 3 days late. There will be a 5% deduction for each 24-hour period the assignment is late.\nThere is no late work accepted for application exercises, since these are designed to help you prepare for labs and homework.\nThe late work policy for exams will be provided with the exam instructions.\nThe late work policy for the project will be provided with the project instructions.\n\n\n\nWaiver for extenuating circumstances\nIf there are circumstances that prevent you from completing a lab or homework assignment by the stated due date, you may email Dr. Çetinkaya-Rundel and our head TA Rick Presman before the deadline to waive the late penalty. In your email, you only need to request the waiver; you do not need to provide explanation. This waiver may only be used for once in the semester, so only use it for a truly extenuating circumstance.\nIf there are circumstances that are having a longer-term impact on your academic performance, please let your academic dean know, as they can be a resource. Please let Dr. Çetinkaya-Rundel know if you need help contacting your academic dean.\n\n\nRegrade request policy\nRegrade requests must be submitted on Gradescope within a week of when an assignment is returned. Regrade requests will be considered if there was an error in the grade calculation or if you feel a correct answer was mistakenly marked as incorrect. Requests to dispute the number of points deducted for an incorrect response will not be considered. Note that by submitting a regrade request, the entire question will be graded which could potentially result in losing points.\nNo grades will be changed after the final project presentations.\n\n\nAttendance policy\nResponsibility for class attendance rests with individual students. Since regular and punctual class attendance is expected, students must accept the consequences of failure to attend. More details on Trinity attendance policies are available here.\nHowever, there may be many reasons why you cannot be in class on a given day, particularly with possible extra personal and academic stress and health concerns this semester. All course lectures will be recorded and available to enrolled students after class. If you miss a lecture, make sure to watch the recording and review the material before the next class session. Lab time is dedicated to working on your lab assignments and collaborating with your teammates on your project. If you miss a lab session, make sure to communicate with your team about how you can make up your contribution. Given the technologies we use in the course, this is straightforward to do asynchronously. If you know you’re going to miss a lab session and you’re feeling well enough to do so, notify your teammates ahead of time. Overall these policies are put in place to ensure communication between team members, respect for each others’ time, and also to give you a safety net in the case of illness or other reasons that keep you away from attending class.\n\n\nAttendance policy related to COVID symptoms, exposure, or infection\nStudent health, safety, and well-being are the university’s top priorities. To help ensure your well-being and the well-being of those around you, please do not come to class if you have symptoms related to COVID-19, have had a known exposure to COVID-19, or have tested positive for COVID-19. If any of these situations apply to you, you must follow university guidance related to the ongoing COVID-19 pandemic and current health and safety protocols. If you are experiencing any COVID-19 symptoms, contact student health at 919-681-9355. To keep the university community as safe and healthy as possible, you will be expected to follow these guidelines. Please reach out to me and your academic dean as soon as possible if you need to quarantine or isolate so that we can discuss arrangements for your continued participation in class.\n\n\nInclement weather policy\nIn the event of inclement weather or other connectivity-related events that prohibit class attendance, I will notify you how we will make up missed course content and work. This might entail holding the class on Zoom synchronously or watching a recording of the class.\n\n\nPolicy on video recording course content\nAll lectures will be recorded and available on Panopto, so students should not need to create their own recordings of lectures. If you feel that you need record the lectures yourself, you must get permission from me ahead of time and these recordings should be used for personal study only, no for distribution. The full policy on recording of lectures falls under the Duke University Policy on Intellectual Property Rights, available at provost.duke.edu/sites/default/files/FHB_App_P.pdf. Unauthorized distribution is a cause for disciplinary action by the Judicial Board.",
+    "text": "Course policies\n\nAcademic integrity\nIt is your responsibility to understand and follow KTH policies regarding academic integrity, including doing one’s own work, following proper citation of sources, and adhering to guidance around group work projects.\n\n\nAI Policy\nNo use of AI is allowed in the course. Further, a huge volume of code is available on the web to solve any number of problems. The course’s policy is that you may make use of any online resources (e.g. StackOverflow) but you must explicitly cite any code you directly use. Any generated or recycled code (or writing) that is discovered and is not explicitly cited will be treated as plagiarism.",
     "crumbs": [
       "Course information",
       "Syllabus"
@@ -1491,7 +1491,7 @@
     "href": "course-team.html#course-responsible-and-examiner",
     "title": "Teaching team",
     "section": "",
-    "text": "Dr. Jayanth Raghothama (he/him) is Associate Professor in Healthcare Logistics, and Program Director of the Master’s Program in Data-driven Health. His current research centers around the use and improvement of data in healthcare, from improving data inter-operability through knowledge graphs and large language models, to early detection of diseases in primary care and other uncertain contexts, and developing data-driven methods to understand and improve logistics functions in care delivery. I bring together data science, machine learning, artificial intelligence and semantic technologies to advance biomedical science in the service of improving care.\n\n\n\nOffice hours\nLocation\n\n\n\n\nMondays 10:30 am - 11:30 am\nZoom\n\n\nThursdays 11:00 am - 12:00 pm\nOld Chem 213\n\n\n\nIf these times don’t work for you or you’d like to schedule a one-on-one meeting, you can do so at bit.ly/meet-mine.",
+    "text": "Dr. Jayanth Raghothama (he/him) is Associate Professor in Healthcare Logistics, and Program Director of the Master’s Program in Data-driven Health. His current research centers around the use and improvement of data in healthcare, from improving data inter-operability through knowledge graphs and large language models, to early detection of diseases in primary care and other uncertain contexts, and developing data-driven methods to understand and improve logistics functions in care delivery. I bring together data science, machine learning, artificial intelligence and semantic technologies to advance biomedical science in the service of improving care.",
     "crumbs": [
       "Course information",
       "Teaching team"
@@ -1502,7 +1502,7 @@
     "href": "course-syllabus.html#course-organization",
     "title": "Syllabus",
     "section": "Course Organization",
-    "text": "Course Organization\nThis course is organized into three main sections: lectures, assignments, and projects. The lectures will introduce you to the concepts and techniques of applied machine learning, and the assignments will give you an opportunity to apply what you’ve learned in lecture to real-world data analysis problems. The projects will allow you to work on a larger, more open-ended data analysis problem in a team setting.",
+    "text": "Course Organization\nThis course is organized into three main sections: lectures and labs, assignments, and project. The lectures will introduce you to the concepts and techniques of applied machine learning, and the assignments will give you an opportunity to apply what you’ve learned in lecture to real-world data analysis problems. The project will allow you to work on a larger, more open-ended data analysis problem in a team setting.",
     "crumbs": [
       "Course information",
       "Syllabus"
@@ -1513,7 +1513,7 @@
     "href": "course-syllabus.html#course-schedule",
     "title": "Syllabus",
     "section": "Course Schedule",
-    "text": "Course Schedule",
+    "text": "Course Schedule\nPlease check TimeEdit for the course schedule. The schedule on this website is aligned to the dates as published on TimeEdit, but if you see any discrepancies, please let us know immediately.",
     "crumbs": [
       "Course information",
       "Syllabus"
@@ -1557,10 +1557,285 @@
     "href": "course-prerequisites.html",
     "title": "Prerequisites",
     "section": "",
-    "text": "While the course is meant to be accessible to most students, you still need a working knowledge of:\n\nTheory\n\nBasic Statistics\nProbability\nCalculcus\nLinear Algebra\nMathematical Foundations of Computing:\n\nFinite Automata\nO-Notation\nConvex Optimization\n\n\n\n\nProgramming\n\nThe ability to code in idiomatic Python\nA basic development environment, preferably using an IDE (PyCharm/VSCode)\nThe ability to work with virtual environments, preferable using Conda or Venv\nKnowledge of, and experience in working with git\nSQL knowledge will help, but is not required\n\nIf you want to be able to view this website and slides offline, you will need Quarto and Streamlit, apart from Python.",
+    "text": "The course is designed to be accessible to most students. We begin with the assumption that all students who take the course have a basic understanding of the following topics, none of which will be covered to any depth in the course. It is incumbent upon you, if you do not understand these topics, to ensure you prepare accordingly before starting the course.",
     "crumbs": [
       "Course information",
       "Prerequisites"
+    ]
+  },
+  {
+    "objectID": "project-description.html#teams",
+    "href": "project-description.html#teams",
+    "title": "Project description",
+    "section": "Teams",
+    "text": "Teams\nYou will be assigned to a team at the beginning of the semester. You are encouraged to sit with your teammates in lecture and you will also work with them in the lab sessions. All team members are expected to contribute equally to the completion of the labs and project and you will be asked to evaluate your team members throughout the semester. Failure to adequately contribute to an assignment will result in a penalty to your mark relative to the team’s overall mark.\nYou are expected to make use of the provided GitHub repository as their central collaborative platform. Commits to this repository will be used as a metric (one of several) of each team member’s relative contribution for each project.\n\nLogistics\nYou will work on the project with your lab groups.\nThe four primary deliverables for the final project are\n\nA written, reproducible report detailing your analysis\nA GitHub repository corresponding to your report\nSlides + a video presentation\nFormal peer review on another team’s project",
+    "crumbs": [
+      "Project",
+      "Description"
+    ]
+  },
+  {
+    "objectID": "course-syllabus.html#model-playground",
+    "href": "course-syllabus.html#model-playground",
+    "title": "Syllabus",
+    "section": "Model Playground",
+    "text": "Model Playground\nParts of some lectures will be dedicated to experiencing and playing with models. These exercises which give you an opportunity to understand how models change with data and parameter settings, and an oppurtunity to apply the concepts and code introduced in the readings and lectures.",
+    "crumbs": [
+      "Course information",
+      "Syllabus"
+    ]
+  },
+  {
+    "objectID": "course-syllabus.html#labs",
+    "href": "course-syllabus.html#labs",
+    "title": "Syllabus",
+    "section": "Labs",
+    "text": "Labs\nIn labs, you will get support to setup your development environment, and get started with your first data mining and modeling task. The labs are meant to provide practical support, and include one assessed submission. You are expected to apply the concepts discussed in lecture to various data analysis scenarios, with a focus on the computation.",
+    "crumbs": [
+      "Course information",
+      "Syllabus"
+    ]
+  },
+  {
+    "objectID": "course-syllabus.html#project",
+    "href": "course-syllabus.html#project",
+    "title": "Syllabus",
+    "section": "Project",
+    "text": "Project\nThe purpose of the project is to apply what you’ve learned throughout the semester to analyze an interesting, data-driven research question. The project will be completed with your team, and each team will present their work in writing during. More information about the project will be provided during the semester.",
+    "crumbs": [
+      "Course information",
+      "Syllabus"
+    ]
+  },
+  {
+    "objectID": "course-syllabus.html#tips-for-success",
+    "href": "course-syllabus.html#tips-for-success",
+    "title": "Syllabus",
+    "section": "Tips for success",
+    "text": "Tips for success\nYour success on this course depends on the effort you put into it. The course has been structured such that the responsibility of learning is on you. Your TAs and I will help you by providing you with material and answering questions, but to get the most out of this course, it is essential to:\n\nRead all the preparatory material before every lecture.\nAsk questions. If anything at all is unclear, ask.\nDo the playground and exercises. Even though this is not graded or formally assessed, they will help you gain a deeper understanding of how models and mining work far better than just the assignments alone. It’s not enough to just mechanically plow through the exercises, ask yourself how these exercises relate to earlier material.\nDon’t procrastinate. The material is layered, and built on top of each other. Every week builds on the previous one, and if something is unclear in Week 2, the subsequent weeks will become more confusing.",
+    "crumbs": [
+      "Course information",
+      "Syllabus"
+    ]
+  },
+  {
+    "objectID": "course-prerequisites.html#theory",
+    "href": "course-prerequisites.html#theory",
+    "title": "Prerequisites",
+    "section": "Theory",
+    "text": "Theory\n\nBasic Statistics\nProbability\nMultivariate Calculus\nLinear Algebra\nMathematical Foundations of Computing:\n\nFinite Automata\nO-Notation\nConvex Optimization",
+    "crumbs": [
+      "Course information",
+      "Prerequisites"
+    ]
+  },
+  {
+    "objectID": "course-prerequisites.html#programming",
+    "href": "course-prerequisites.html#programming",
+    "title": "Prerequisites",
+    "section": "Programming",
+    "text": "Programming\n\nThe ability to code in idiomatic Python\nA basic development environment, preferably using an IDE (PyCharm/VSCode)\nThe ability to work with virtual environments, preferably using Conda or Venv\nKnowledge of, and experience in working with git\nSQL knowledge will help, but is not required\n\nIf you want to be able to view this website and slides offline, you will need Quarto and Streamlit, apart from Python.",
+    "crumbs": [
+      "Course information",
+      "Prerequisites"
+    ]
+  },
+  {
+    "objectID": "course-faq.html#completing-the-course",
+    "href": "course-faq.html#completing-the-course",
+    "title": "FAQ",
+    "section": "",
+    "text": "Every year, I get some students who have partially completed the requirements the previous year, and want to finish the course this year. While I normally would agree, from this year and iteration of the course, I will not allow this to continue. It generally causes a mess in Canvas, for grading and for ensuring all students are treated fairly due to changing requirements. If you want to finish the course, you have until the re-exam period. After that, you will have to complete all of the requirements again in the next iteration, including those you may have already finished.",
+    "crumbs": [
+      "Course information",
+      "FAQ"
+    ]
+  },
+  {
+    "objectID": "course-faq.html#own-development-setup",
+    "href": "course-faq.html#own-development-setup",
+    "title": "FAQ",
+    "section": "Own Development Setup",
+    "text": "Own Development Setup\nWhile we recommend certain tools mostly for their ease of use, you are welcome to use whatever development environment suits you. The only strict requirement is that you submit reproducible, documented and clearly explained Jupyter notebooks.",
+    "crumbs": [
+      "Course information",
+      "FAQ"
+    ]
+  },
+  {
+    "objectID": "course-organization.html",
+    "href": "course-organization.html",
+    "title": "Syllabus",
+    "section": "",
+    "text": "Click here to get a copy of the Kurs PM.",
+    "crumbs": [
+      "Course information",
+      "Organization"
+    ]
+  },
+  {
+    "objectID": "course-organization.html#course-organization",
+    "href": "course-organization.html#course-organization",
+    "title": "Syllabus",
+    "section": "Course Organization",
+    "text": "Course Organization\nThis course is organized into three main sections: lectures and labs, assignments, and project. The lectures will introduce you to the concepts and techniques of applied machine learning, and the assignments will give you an opportunity to apply what you’ve learned in lecture to real-world data analysis problems. The project will allow you to work on a larger, more open-ended data analysis problem in a team setting.",
+    "crumbs": [
+      "Course information",
+      "Organization"
+    ]
+  },
+  {
+    "objectID": "course-organization.html#course-schedule",
+    "href": "course-organization.html#course-schedule",
+    "title": "Syllabus",
+    "section": "Course Schedule",
+    "text": "Course Schedule\nPlease check TimeEdit for the course schedule. The schedule on this website is aligned to the dates as published on TimeEdit, but if you see any discrepancies, please let us know immediately.",
+    "crumbs": [
+      "Course information",
+      "Organization"
+    ]
+  },
+  {
+    "objectID": "course-organization.html#course-information",
+    "href": "course-organization.html#course-information",
+    "title": "Syllabus",
+    "section": "Course Information",
+    "text": "Course Information\n\nAll the content, i.e., preparatory material, slides, exercises and experimental notebooks are posted on this website, and not on Canvas.\nAssignments, projects, announcements, discussions and grades will be posted, and managed on Canvas. So please read through the assignments and submit on Canvas.",
+    "crumbs": [
+      "Course information",
+      "Organization"
+    ]
+  },
+  {
+    "objectID": "course-organization.html#learning-objectives",
+    "href": "course-organization.html#learning-objectives",
+    "title": "Syllabus",
+    "section": "Learning objectives",
+    "text": "Learning objectives\nBy the end of the semester, you will be able to…\n\napply methods to import, combine and convert data into the appropriate format for data analysis, \nexplain the benefits of data mining and be able to choose and implement appropriate methods in typical data mining use cases,\nchoose, motivate, and apply standard machine learning methods and algorithms to typical use cases and present the results in appropriate ways\ndesign and perform performance validation of a machine learning system\ngive an account on technology design, ethics and regulations when using and processing data",
+    "crumbs": [
+      "Course information",
+      "Organization"
+    ]
+  },
+  {
+    "objectID": "course-organization.html#kth-code-of-conduct",
+    "href": "course-organization.html#kth-code-of-conduct",
+    "title": "Syllabus",
+    "section": "KTH Code of Conduct",
+    "text": "KTH Code of Conduct\nEveryone participating in this course, Teachers, TAs and students agree to uphold and abide by the KTH Code of Conduct.",
+    "crumbs": [
+      "Course information",
+      "Organization"
+    ]
+  },
+  {
+    "objectID": "course-organization.html#lectures-and-labs",
+    "href": "course-organization.html#lectures-and-labs",
+    "title": "Syllabus",
+    "section": "Lectures and labs",
+    "text": "Lectures and labs\nThe goal of both the lectures and the labs is for them to be as interactive as possible. The role of teachers in this course is to introduce you new tools and techniques, balancing theory and application, but it is up to you to take them and make use of them. As students, you have five distinct roles to play in this course:\n\nPrepare: For every lecture or lab, read through all the preparatory material and be prepared to relate to them during the lectures.\nObserve: During every lecture or lab, contribute meaningfully to in-class discussions and ask questions if anything is unclear.\nExperience: Play with the interactive demonstrations, and relate those to the preparatory material and lecture content. Wherever possible, there will be time during the lectures to facilitate this.\nExperiment: Download and complete the experiment notebooks. The exercises in the notebooks are designed to reinforce the intuition developed so far, and allow you to try different parameter settings, configurations and models.\nDevelop: Address real-world problems, through models developed on real-world data.\n\nA lot of what you do in this course will involve writing code, and coding is a skill that is best learned by doing. As far as possible, you will be working on a variety of coding tasks and activities. You are expected to attend most lecture and lab sessions and meaningfully contribute to in-class exercises and discussion.",
+    "crumbs": [
+      "Course information",
+      "Organization"
+    ]
+  },
+  {
+    "objectID": "course-organization.html#assessment",
+    "href": "course-organization.html#assessment",
+    "title": "Syllabus",
+    "section": "Assessment",
+    "text": "Assessment\nAssessment for the course is comprised of one written assignment, one lab submission, one individual programming assignment and a group project.",
+    "crumbs": [
+      "Course information",
+      "Organization"
+    ]
+  },
+  {
+    "objectID": "course-organization.html#model-playground",
+    "href": "course-organization.html#model-playground",
+    "title": "Syllabus",
+    "section": "Model Playground",
+    "text": "Model Playground\nParts of some lectures will be dedicated to experiencing and playing with models. These exercises which give you an opportunity to understand how models change with data and parameter settings, and an oppurtunity to apply the concepts and code introduced in the readings and lectures.",
+    "crumbs": [
+      "Course information",
+      "Organization"
+    ]
+  },
+  {
+    "objectID": "course-organization.html#labs",
+    "href": "course-organization.html#labs",
+    "title": "Syllabus",
+    "section": "Labs",
+    "text": "Labs\nIn labs, you will get support to setup your development environment, and get started with your first data mining and modeling task. The labs are meant to provide practical support, and include one assessed submission. You are expected to apply the concepts discussed in lecture to various data analysis scenarios, with a focus on the computation.",
+    "crumbs": [
+      "Course information",
+      "Organization"
+    ]
+  },
+  {
+    "objectID": "course-organization.html#project",
+    "href": "course-organization.html#project",
+    "title": "Syllabus",
+    "section": "Project",
+    "text": "Project\nThe purpose of the project is to apply what you’ve learned throughout the semester to analyze an interesting, data-driven research question. The project will be completed with your team, and each team will present their work in writing during. More information about the project will be provided during the semester.",
+    "crumbs": [
+      "Course information",
+      "Organization"
+    ]
+  },
+  {
+    "objectID": "course-organization.html#tips-for-success",
+    "href": "course-organization.html#tips-for-success",
+    "title": "Syllabus",
+    "section": "Tips for success",
+    "text": "Tips for success\nYour success on this course depends on the effort you put into it. The course has been structured such that the responsibility of learning is on you. Your TAs and I will help you by providing you with material and answering questions, but to get the most out of this course, it is essential to:\n\nRead all the preparatory material before every lecture.\nAsk questions. If anything at all is unclear, ask.\nDo the playground and exercises. Even though this is not graded or formally assessed, they will help you gain a deeper understanding of how models and mining work far better than just the assignments alone. It’s not enough to just mechanically plow through the exercises, ask yourself how these exercises relate to earlier material.\nDon’t procrastinate. The material is layered, and built on top of each other. Every week builds on the previous one, and if something is unclear in Week 2, the subsequent weeks will become more confusing.",
+    "crumbs": [
+      "Course information",
+      "Organization"
+    ]
+  },
+  {
+    "objectID": "course-organization.html#support",
+    "href": "course-organization.html#support",
+    "title": "Syllabus",
+    "section": "Support",
+    "text": "Support\n\nOffice hours\nThe teaching team is here to help you be successful in the course. You are encouraged to attend office hours during the times posted on the home page to ask questions about the course content and assignments. A lot of questions are most effectively answered in-person, so office hours are a valuable resource. You can find a list of everyone’s office hours here.\n\n\nDiscussion forum\nIf you have a question that can’t wait for office hours, please write out your question in detail in the online discussion forum on Canvas. There is a chance another student has already asked a similar question. If you know the answer to a question that is posted, I encourage you to respond!\n\n\nEmail\nPlease refrain from emailing any course content questions, to any of the teaching team, and only use email for questions about personal matters that may not be appropriate for the public course forum (e.g., illness). For such questions, you are welcome to email Jayanth or Ulrika directly. Please use the course code in the subject line of your email.",
+    "crumbs": [
+      "Course information",
+      "Organization"
+    ]
+  },
+  {
+    "objectID": "course-organization.html#course-policies",
+    "href": "course-organization.html#course-policies",
+    "title": "Syllabus",
+    "section": "Course policies",
+    "text": "Course policies\n\nAcademic integrity\nIt is your responsibility to understand and follow KTH policies regarding academic integrity, including doing one’s own work, following proper citation of sources, and adhering to guidance around group work projects.\n\n\nAI Policy\nNo use of AI is allowed in the course. A huge volume of code is available on the web to solve any number of problems. You may make use of any online resources (e.g. StackOverflow) but you must explicitly cite any code you directly use. Any generated or recycled code (or writing) that is discovered and is not explicitly cited will be treated as plagiarism.",
+    "crumbs": [
+      "Course information",
+      "Organization"
+    ]
+  },
+  {
+    "objectID": "course-faq.html#offline-slides",
+    "href": "course-faq.html#offline-slides",
+    "title": "FAQ",
+    "section": "Offline Slides",
+    "text": "Offline Slides",
+    "crumbs": [
+      "Course information",
+      "FAQ"
+    ]
+  },
+  {
+    "objectID": "course-faq.html#offline-slides-and-website",
+    "href": "course-faq.html#offline-slides-and-website",
+    "title": "FAQ",
+    "section": "Offline Slides and website",
+    "text": "Offline Slides and website\nIf you want to be able to view this website and slides offline, first clone this repository from github using the following command:\ngit clone https://github.com/appliedml/course.git\nYou will need Quarto and Streamlit, apart from Python. You can find instructions for installing these tools in the Computing access page. Once you have those installed, you can run the following command in the terminal to view the website and slides offline:\nquarto preview --watch",
+    "crumbs": [
+      "Course information",
+      "FAQ"
     ]
   }
 ]
