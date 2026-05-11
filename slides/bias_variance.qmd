@@ -1,0 +1,201 @@
+---
+title: "Presentation Title"
+author: "Author"
+format: 
+  revealjs:
+    slide-number: c/t
+    width: 1600
+    height: 900
+    logo: img/logo.png
+    footer: "Organization"
+    incremental: true
+    theme: [simple]
+---
+# Bias Variance Tradeoff
+
+
+---
+
+
+# Bias Vs Variance
+
+__What is bias?__
+
+Bias is the difference between the average prediction of our model and the correct value which we are trying to predict\. Model with high bias pays very little attention to the training data and oversimplifies the model\. It always leads to high error on training and test data\.
+
+__What is variance?__
+
+Variance is the variability of model prediction for a given data point or a value which tells us spread of our data\. Model with high variance pays a lot of attention to training data and does not generalize on the data which it hasn’t seen before\. As a result\, such models perform very well on training data but has high error rates on test data\.
+
+
+---
+
+
+The bias–variance tradeoff describes the relationship between a model's complexity\, the accuracy of its predictions\, and how well it can make predictions on previously unseen data that were not used to train the model\. In general\, as we increase the number of tunable parameters in a model\, it becomes more flexible\, and can better fit a training data set\. It is said to have lower error\, or bias\. However\, for more flexible models\, there will tend to be greater variance to the model fit each time we take a set of samples to create a new training data set\. It is said that there is greater variance in the model's estimated parameters\.
+
+
+---
+
+
+The bias error is an error from erroneous assumptions in the learning algorithm\. High bias can cause an algorithm to miss the relevant relations between features and target outputs \(underfitting\)\.
+
+The variance is an error from sensitivity to small fluctuations in the training set\. High variance may result from an algorithm modeling the random noise in the training data \(overfitting\)\.
+
+
+---
+
+
+# Bias
+
+Variance
+
+Underfit
+
+High error in both training and test set
+
+Consistently and predictably wrong on all datasets
+
+Overfit
+
+Low error in training set\, high error in test sets
+
+High variability in predictions on different datasets: may be good in some\, terribly wrong in others
+
+
+---
+
+
+![](img/BiasVariance_0.png)
+
+# A simple model
+
+Our simple model isn’t the best at modeling the relationship \- clearly there's information in the data that it's failing to capture\.
+
+We'll measure the performance of our model by looking at the mean\-squared error of its output and the true values\. Our model is close to some of the training points\, but overall there's definitely room for improvement\.
+
+The error on the training data is important for model tuning\, but what we really care about is how it performs on data we haven't seen before\, called test data\. So let's check that out as well\.
+
+
+---
+
+
+![](img/BiasVariance_1.png)
+
+# Low complexity and underfitting
+
+In this case\, we say that our model is underfitting the data: our model is so simple that it fails to adequately capture the relationships in the data\. The high test error is a direct result of the lack of complexity of our model\.
+
+An underfit model is one that is too simple to accurately capture the relationships between its features X and label Y\.
+
+
+---
+
+
+![](img/BiasVariance_2.png)
+
+# A complex model
+
+Our previous model performed poorly because it was too simple\. Let's get as complex as we can \- let's train a model that predicts every point in our training data perfectly\.
+
+Great\! Now our training error is zero\.
+
+
+---
+
+
+![](img/BiasVariance_3.png)
+
+# High complexity and overfitting
+
+Unsurprisingly\, our model is too complicated\. We say that it overfits the data\. Instead of learning the true trends underlying our dataset\, it memorized noise and\, as a result\, the model is not generalizable to datasets beyond its training data\.
+
+Overfitting refers to the case when a model is so specific to the data on which it was trained that it is no longer applicable to different datasets\.
+
+
+---
+
+
+![](img/BiasVariance_4.png)
+
+# Test Error Decomposition
+
+In the general case\, mean\-squared error can be decomposed into three components: error due to bias\, error to to variance\, and error due to noise\.Error=Bias2\+Variance\+Noise
+
+We can’t do much about the noise\, but we can tradeoff bias and variance
+
+![](img/BiasVariance_5.png)
+
+
+---
+
+
+![](img/BiasVariance_6.png)
+
+# Bias
+
+Bias represents the difference between the average prediction and the true value
+
+The term  _E_ \[ _f_ ​\( _x_ \)\] is a tricky one\. It refers to the average prediction after the model has been trained over several independent datasets\. We can think of the bias as measuring a  _systematic_  error in prediction\.
+
+For underfit models\, majority of the error comes from bias
+
+![](img/BiasVariance_7.png)
+
+
+---
+
+
+![](img/BiasVariance_8.png)
+
+# Variance
+
+variance measures how much\, on average\, predictions vary for a given data point
+
+As you can see in the bottom plot\, predictions from overfit \(high\-complexity\) models show a lot more error from variance than from bias\. It’s easy to imagine that any unseen data points will be predicted with high error\.
+
+![](img/BiasVariance_9.png)
+
+
+---
+
+
+![](img/BiasVariance_10.png)
+
+# Finding a balance
+
+Work to find a happy medium between a model that is so basic it fails to learn meaningful patterns in our data\, and one that is so complex it fails to generalize to unseen data \.
+
+We don’t want an underfit model\, but we don’t want an overfit model either\. We want something in between \- something with enough complexity to learn learn the generalizable patterns in our data\.
+
+By trading some bias for variance \(i\.e\. increasing the complexity of our model\)\, and without going overboard\, we can find a balanced model for our dataset\.
+
+
+---
+
+
+![](img/BiasVariance_11.png)
+
+# Bias Variance Trade off
+
+Across our range of model complexities\, we can see the relationship between bias and variance in prediction errors manifests itself as a U\-shaped curve detailing the trade off between bias and variance\.
+
+You can experiment with this\, train too deep DTs and you will have high variance\, whereas simple regressions will have high bias
+
+
+---
+
+
+![](img/BiasVariance_12.png)
+
+
+---
+
+
+![](img/BiasVariance_13.png)
+
+
+---
+
+
+![](img/BiasVariance_14.png)
+

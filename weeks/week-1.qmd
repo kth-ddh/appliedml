@@ -14,21 +14,15 @@ Classes are virtual this week. Find Zoom links [here](https://sakai.duke.edu/por
 
 📖 Read the [support](/course-support.html) resources
 
-## Participate
+## Observe
 
 🖥️ [Lab 0 -](/_slides/lab-0.html)[Meet](/slides/lab-0.html)[+ greet](/_slides/lab-0.html)
 
 🖥️ [Lecture 1 - Welcome to STA 210](/slides/lec-1.html)
 
-## Practice
+## Experience
 
-📋 [AE 0 - Movies](/ae/ae-0-movies.html)
-
-## Perform
-
-⌨️ [Lab 0 - Meet + greet](/labs/lab-0.html)
-
-<br><br>
+## Experiment
 
 ::: {style="font-size: 0.875em;"}
 Back to [course schedule](/ "Course schedule") ⏎

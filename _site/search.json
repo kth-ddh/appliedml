@@ -1837,5 +1837,129 @@
       "Course information",
       "FAQ"
     ]
+  },
+  {
+    "objectID": "notebooks/lab_session.html",
+    "href": "notebooks/lab_session.html",
+    "title": "KNN Lab Session",
+    "section": "",
+    "text": "This notebook is part of the KNN lesson. You will learn how the number of neighbors (\\(K\\)) affects the decision boundary.\n\nimport sys\nimport os\nsys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))\n\nfrom core_logic.knn_engine import generate_data, run_knn_and_plot\nimport plotly.express as px\n\nX, y = generate_data()\nprint(\"Data loaded successfully!\")\n\n\n# TASK: Experiment with K. \n# Try to find a value of K that captures the clusters without being too wiggly.\n\nK = 15 # Change this value!\n\nfig, model = run_knn_and_plot(K, X, y)\nfig"
+  },
+  {
+    "objectID": "instructions.html",
+    "href": "instructions.html",
+    "title": "Project Structure Instructions",
+    "section": "",
+    "text": "This project creates an interactive, integrated machine learning course. This file outlines the purpose of each directory in the repository.\nThe secret is to separate the Logic from your Presentation. You should create a small, private Python package (or just a .py folder) that contains all your ML functions.\nThe File Structure looks like this:\n├── core_logic/            &lt;-- THE BRAIN (The only place you write real code)\n│   ├── __init__.py\n│   ├── bias_variance_engine.py\n│   └── ... (other engines)\n├── slides/\n│   ├── lecture.qmd        &lt;-- THE LECTURE (Quarto: Text + Plots)\n│   └── ... (other assets)\n├── demo_app/\n│   └── app.py             &lt;-- THE DEMO (Streamlit: High-level interaction)\n├── notebooks/\n│   └── lab_session.ipynb  &lt;-- THE LAB (Jupyter: Deep dive & Experimentation)\n└── weeks/                 &lt;-- THE COURSE CONTENT (Weekly modules)\n\n\n\n\n\nRole: Explaining theory, math, and showing static/interactive plots.\nHow it works: You use Quarto to render Markdown into a website or Reveal.js slides.\nThe Code: You don’t write the training logic here. You simply import core_logic and call a function to generate a Plotly graph.\nStudent Experience: They read the theory and see beautiful, polished visualizations.\n\n\n\n\n\nRole: High-level “What-if” playground. No code visible; just sliders and buttons.\nHow it works: You build a simple UI that imports core_logic. When a student moves a slider for C (regularization), Streamlit calls the function from your core logic and re-renders the plot.\nStudent Experience: They play with parameters like a professional dashboard to build intuition before they ever touch code.\n\n\n\n\n\nRole: The “Under the Hood” experience.\nHow it works: You provide a .ipynb file. It imports the same core_logic. You use ipywidgets here to create small, cell-level interactions (like clicking a button to run a specific optimization step).\nStudent Experience: They can break things. They can rewrite the functions in core_logic and see how it affects both their notebook and your Streamlit app.\n\n\n\n\n\n\n\n\nFolder: core_logic/\nDescription: Contains the fundamental machine learning algorithms and engines implemented in Python.\nExamples: bias_variance_engine.py, kmeans_engine.py, knn_engine.py, regression_engine.py.\n\n\n\n\n\nFolder: demo_app/\nDescription: Contains the interactive web application for demonstrating the machine learning models. This component is built using the engines found in core_logic/.\nExamples: app.py.\n\n\n\n\n\nFolder: weeks/\nDescription: Weekly instructions and lists of course materials, written in Quarto (.qmd).\nFolder: slides/\nDescription: Lecture slides and related assets. Integrated with images generated from core_logic/.\nFolder: notebooks/\nDescription: Jupyter notebooks used during lab sessions.\n\n\n\n\n\nFolder: documents/\nDescription: Supplementary documentation and resources.\nFolder: images/\nDescription: Images and visual assets used throughout the course materials.\nFolder: _site/\nDescription: The generated HTML output from Quarto. (Note: This is usually ignored by git).\n\n\n\n\n\nTo maintain consistency, follow these steps when adding new machine learning models and their corresponding interactive demonstrations:\n\n\n\nCreate a new engine file: Create a new .py file in the core_logic/ directory (e.g., new_algorithm_engine.py).\nImplement the logic: Follow the pattern established in existing engines (like kmeans_engine.py). Ensure the engine provides a clear interface for parameters and execution.\nEnsure modularity: The engine should be self-contained and rely on minimal external dependencies beyond what is already in requirements.txt.\n\n\n\n\n\nUpdate the Demo App: Modify demo_app/app.py to incorporate the new engine.\nAdd UI Components: Add the necessary Streamlit (or relevant framework) widgets (e.g., st.slider, st.selectbox) to allow users to interact with the new model’s parameters.\nIntegrate Logic: Call the new engine from demo_app/app.py using the parameters provided by the UI widgets and display the resulting visualizations or metrics.\nUpdate Visualizations: If the new model requires specific plots (e.g., decision boundaries, error plots), implement them using libraries like matplotlib or plotly within the app."
+  },
+  {
+    "objectID": "instructions.html#components-and-folders",
+    "href": "instructions.html#components-and-folders",
+    "title": "Project Structure Instructions",
+    "section": "",
+    "text": "Folder: core_logic/\nDescription: Contains the fundamental machine learning algorithms and engines implemented in Python.\nExamples: bias_variance_engine.py, kmeans_engine.py, knn_engine.py, regression_engine.py.\n\n\n\n\n\nFolder: demo_app/\nDescription: Contains the interactive web application for demonstrating the machine learning models. This component is built using the engines found in core_logic/.\nExamples: app.py.\n\n\n\n\n\nFolder: weeks/\nDescription: Weekly instructions and lists of course materials, written in Quarto (.qmd).\nFolder: slides/\nDescription: Lecture slides and related assets. Integrated with images generated from core_logic/.\nFolder: notebooks/\nDescription: Jupyter notebooks used during lab sessions.\n\n\n\n\n\nFolder: documents/\nDescription: Supplementary documentation and resources.\nFolder: images/\nDescription: Images and visual assets used throughout the course materials.\nFolder: _site/\nDescription: The generated HTML output from Quarto. (Note: This is usually ignored by git)."
+  },
+  {
+    "objectID": "instructions.html#how-to-add-new-models-and-demos",
+    "href": "instructions.html#how-to-add-new-models-and-demos",
+    "title": "Project Structure Instructions",
+    "section": "",
+    "text": "To maintain consistency, follow these steps when adding new machine learning models and their corresponding interactive demonstrations:\n\n\n\nCreate a new engine file: Create a new .py file in the core_logic/ directory (e.g., new_algorithm_engine.py).\nImplement the logic: Follow the pattern established in existing engines (like kmeans_engine.py). Ensure the engine provides a clear interface for parameters and execution.\nEnsure modularity: The engine should be self-contained and rely on minimal external dependencies beyond what is already in requirements.txt.\n\n\n\n\n\nUpdate the Demo App: Modify demo_app/app.py to incorporate the new engine.\nAdd UI Components: Add the necessary Streamlit (or relevant framework) widgets (e.g., st.slider, st.selectbox) to allow users to interact with the new model’s parameters.\nIntegrate Logic: Call the new engine from demo_app/app.py using the parameters provided by the UI widgets and display the resulting visualizations or metrics.\nUpdate Visualizations: If the new model requires specific plots (e.g., decision boundaries, error plots), implement them using libraries like matplotlib or plotly within the app."
+  },
+  {
+    "objectID": "weeks/week-17.html",
+    "href": "weeks/week-17.html",
+    "title": "K-Means Clustering",
+    "section": "",
+    "text": "In this lesson, we explore unsupervised learning, specifically the K-Means clustering algorithm. Unlike supervised learning, we don’t have labels; our goal is to find inherent structures in the data."
+  },
+  {
+    "objectID": "weeks/week-17.html#introduction-to-clustering",
+    "href": "weeks/week-17.html#introduction-to-clustering",
+    "title": "K-Means Clustering",
+    "section": "",
+    "text": "In this lesson, we explore unsupervised learning, specifically the K-Means clustering algorithm. Unlike supervised learning, we don’t have labels; our goal is to find inherent structures in the data."
+  },
+  {
+    "objectID": "weeks/week-17.html#interactive-visualization",
+    "href": "weeks/week-17.html#interactive-visualization",
+    "title": "K-Means Clustering",
+    "section": "Interactive Visualization",
+    "text": "Interactive Visualization\nBelow, you can adjust the number of clusters (\\(k\\)) and see how the algorithm partitions the data."
+  },
+  {
+    "objectID": "weeks/week-17.html#exercises",
+    "href": "weeks/week-17.html#exercises",
+    "title": "K-Means Clustering",
+    "section": "Exercises",
+    "text": "Exercises\n\nVarying K: Change the n_clusters parameter in the code above to \\(k=5\\). How does the algorithm split the existing clusters?\nCluster Density: Modify the cluster_std in generate_kmeans_data to a higher value (e.g., \\(2.0\\)). How does overlapping data affect the boundaries?\nCentroid Initialization: Research the “K-means++” initialization method and see if you can implement a comparison in this notebook."
+  },
+  {
+    "objectID": "weeks/week-18.html",
+    "href": "weeks/week-18.html",
+    "title": "The Bias-Variance Tradeoff",
+    "section": "",
+    "text": "One of the fundamental challenges in machine learning is finding the right balance between bias and variance.\n\nHigh Bias (Underfitting): The model is too simple to capture the underlying structure of the data.\nHigh Variance (Overfitting): The model is too complex and captures the noise in the training data rather than the underlying pattern."
+  },
+  {
+    "objectID": "weeks/week-18.html#understanding-model-complexity",
+    "href": "weeks/week-18.html#understanding-model-complexity",
+    "title": "The Bias-Variance Tradeoff",
+    "section": "",
+    "text": "One of the fundamental challenges in machine learning is finding the right balance between bias and variance.\n\nHigh Bias (Underfitting): The model is too simple to capture the underlying structure of the data.\nHigh Variance (Overfitting): The model is too complex and captures the noise in the training data rather than the underlying pattern."
+  },
+  {
+    "objectID": "weeks/week-18.html#interactive-visualization",
+    "href": "weeks/week-18.html#interactive-visualization",
+    "title": "The Bias-Variance Tradeoff",
+    "section": "Interactive Visualization",
+    "text": "Interactive Visualization\nThe plot below shows how the Mean Squared Error (MSE) for both training and testing sets changes as we increase the complexity (polynomial degree) of our model."
+  },
+  {
+    "objectID": "weeks/week-18.html#observations",
+    "href": "weeks/week-18.html#observations",
+    "title": "The Bias-Variance Tradeoff",
+    "section": "Observations",
+    "text": "Observations\n\nLow Complexity (Low Degree): Notice the error is high for both training and testing sets. This is underfitting.\nOptimal Complexity: There is a “sweet spot” where the testing error is at its minimum.\nHigh Complexity (High Degree): The training error continues to drop, but the testing error starts to climb significantly. This is overfitting."
+  },
+  {
+    "objectID": "weeks/week-18.html#exercises",
+    "href": "weeks/week-18.html#exercises",
+    "title": "The Bias-Variance Tradeoff",
+    "section": "Exercises",
+    "text": "Exercises\n\nIncrease Noise: Change the noise parameter in generate_bias_variance_data to 0.5. How does this affect the “sweet spot”?\nChange Sample Size: Reduce n_samples to 20. How does the gap between training and testing error change?"
+  },
+  {
+    "objectID": "weeks/week-1.html#observe",
+    "href": "weeks/week-1.html#observe",
+    "title": "Week 1",
+    "section": "Observe",
+    "text": "Observe\n🖥️ Lab 0 -Meet+ greet\n🖥️ Lecture 1 - Welcome to STA 210",
+    "crumbs": [
+      "Weekly materials",
+      "Week 1"
+    ]
+  },
+  {
+    "objectID": "weeks/week-1.html#experience",
+    "href": "weeks/week-1.html#experience",
+    "title": "Week 1",
+    "section": "Experience",
+    "text": "Experience",
+    "crumbs": [
+      "Weekly materials",
+      "Week 1"
+    ]
+  },
+  {
+    "objectID": "weeks/week-1.html#experiment",
+    "href": "weeks/week-1.html#experiment",
+    "title": "Week 1",
+    "section": "Experiment",
+    "text": "Experiment\n\nBack to course schedule ⏎",
+    "crumbs": [
+      "Weekly materials",
+      "Week 1"
+    ]
   }
 ]

@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.37">
+
+  <meta name="author" content="Author">
+  <title>Applied Machine Learning and Data Mining – Presentation Title</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0427d8d92a431aa6a6430e53ec02a470.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+<meta property="og:title" content="Presentation Title – Applied Machine Learning and Data Mining">
+<meta property="og:site_name" content="Applied Machine Learning and Data Mining">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Presentation Title</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Author 
+</div>
+</div>
+</div>
+
+</section>
+<section id="decision-trees-ensembles" class="title-slide slide level1 center">
+<h1>Decision Trees, Ensembles</h1>
+
+</section>
+
+<section>
+<section id="jayanth-raghothama" class="title-slide slide level1 center">
+<h1>Jayanth Raghothama</h1>
+
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="decision-trees" class="title-slide slide level1 center">
+<h1>Decision Trees</h1>
+
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="trees" class="title-slide slide level1 center">
+<h1>Trees</h1>
+<p>Widely used algorithms for&nbsp;supervised&nbsp;machine learning.</p>
+<p>Popular for their ease of interpretation and large range of applications.</p>
+<p>Work for both regression and classification problems.</p>
+<p>A Decision Tree consists of a series of sequential decisions, or&nbsp;decision nodes, on some data set’s features. The resulting flow-like structure is navigated via conditional control statements, or&nbsp;if-then&nbsp;rules, which split each decision node into two or more subnodes.&nbsp;Leaf nodes, also known as terminal nodes, represent prediction outputs for the model.</p>
+<p>To&nbsp;train&nbsp;a Decision Tree from data means to figure out the order in which the decisions should be assembled from the root to the leaves. New data may then be passed from the top down until reaching a leaf node, representing a prediction for that data point.</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_0.png" class="r-stretch"></section></section>
+<section>
+<section id="lets-build-a-tree" class="title-slide slide level1 center">
+<h1>Lets build a tree</h1>
+<p>Common example</p>
+<p>Columns: ‘Outlook’ (already one-hot encoded to sunny, overcast, rainy), ‘Temperature’ (in Fahrenheit), ‘Humidity’ (in %), ‘Wind’ (yes/no), and ‘Play’ (target feature)</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="algorithm" class="title-slide slide level1 center">
+<h1>Algorithm</h1>
+<p>Start with the entire dataset at the root node.</p>
+<p>Select the best feature to split the data (based on measures like Gini impurity or Entropy).</p>
+<p>Create child nodes for each possible value of the selected feature.</p>
+<p>Repeat steps 2–3 for each child node until a stopping criterion is met (e.g., maximum depth reached, minimum samples per leaf, or pure leaf nodes).</p>
+<p>Assign the majority class to each leaf node.</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_1.png" class="r-stretch"></section></section>
+<section>
+<section id="gini-impurity" class="title-slide slide level1 center">
+<h1>Gini Impurity</h1>
+<p>Gini impurity is the probability of incorrectly classifying random data point in the dataset if it were labeled based on the class distribution of the dataset.</p>
+<p>If dataset S, is pure—i.e. belonging to one class then, its impurity is zero. This is denoted by the following formula:</p>
+<p>C is the number of classes, and p(i) is the probability of randomly picking an element of class I</p>
+<p>A high Gini corresponds to a heterogeneous population (similar sample amounts from each class) while a low Gini indicates a homogeneous population (i.e. it is composed mainly of a single class)</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_2.png" class="r-stretch"></section></section>
+<section>
+<section id="entropy" class="title-slide slide level1 center">
+<h1>Entropy</h1>
+<p>Entropy measures the amount of information of some variable or event. We’ll make use of it to identify regions consisting of a large number of similar (pure) or dissimilar (impure) elements.</p>
+<p>Given a certain set of events that occur with probabilities&nbsp;(p1,p2,…,pn) the total entropy&nbsp; <em>H</em> &nbsp;can be written as the negative sum of weighted probabilities</p>
+<p><em>H</em> =0&nbsp;only if all but one of the&nbsp; <em>pi</em> ​&nbsp;are zero, this one having the value of 1. Thus the entropy vanishes only when there is no uncertainty in the outcome, meaning that the sample is completely unsurprising.</p>
+<p><em>H</em> &nbsp;is maximum when all the&nbsp; <em>pi</em> ​&nbsp;are equal. This is the most uncertain, or ‘impure’, situation.</p>
+<p>Any change towards the equalization of the probabilities&nbsp;(p1,p2,…,pn) &nbsp;increases&nbsp;H <em>H</em> .</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_3.png" class="r-stretch"></section></section>
+<section>
+<section id="information-gain" class="title-slide slide level1 center">
+<h1>Information Gain</h1>
+<p>The idea is to subtract from the entropy of our data before the split the entropy of each possible partition thereafter.</p>
+<p>We then select the split that yields the largest reduction in entropy, or equivalently, the largest increase in information.</p>
+<p>ID3/CART: a recursive procedure that starts from the root node of the tree and iterates top-down on all non-leaf branches in a greedy manner, calculating at each depth the difference in entropy</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="id3cart" class="title-slide slide level1 center">
+<h1>ID3/CART</h1>
+<p>Calculate the entropy associated to every feature of the data set.</p>
+<p>Partition the data set into subsets using different features and cutoff values. For each, compute the information gain&nbsp;Δ <em>IG</em> &nbsp;as the difference in entropy before and after the split using the formula above. For the total entropy of all children nodes after the split, use the weighted average taking into account&nbsp; <em>N</em> child​, i.e. how many of the&nbsp; <em>N</em> &nbsp;samples end up on each child branch.</p>
+<p>Identify the partition that leads to the maximum information gain. Create a decision node on that feature and split value.</p>
+<p>When no further splits can be done on a subset, create a leaf node and label it with the most common class of the data points within it if doing classification or with the average value if doing regression.</p>
+<p>Recurse on all subsets. Recursion stops if after a split all elements in a child node are of the same type. Additional stopping conditions may be imposed, such as requiring a minimum number of samples per leaf to continue splitting, or finishing when the trained tree has reached a given maximum depth.</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_4.png" class="r-stretch"></section></section>
+<section>
+<section id="step-1" class="title-slide slide level1 center">
+<h1>Step 1:</h1>
+<p>Starting with the root node containing all 14 training samples, we will figure out the best way feature and the best point to split the data to start building the tree.</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_5.png" class="r-stretch"></section></section>
+<section>
+<section id="step-2" class="title-slide slide level1 center">
+<h1>Step 2</h1>
+<p>For each feature: a. Sort the feature values.</p>
+<p>b. Consider all possible thresholds between adjacent values as potential split points.</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_6.png" class="r-stretch"></section></section>
+<section>
+<section id="step-3" class="title-slide slide level1 center">
+<h1>Step 3</h1>
+<p>For each potential split point:</p>
+<p>a. Calculate the impurity (e.g, Gini impurity/IG) of the current node.</p>
+<p>b. Calculate the weighted average of impurities.</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_7.png" class="r-stretch"></section></section>
+<section>
+<section id="step-3-for-a-diff-feature" class="title-slide slide level1 center">
+<h1>Step 3: for a diff feature</h1>
+
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_8.png" class="r-stretch"></section></section>
+<section>
+<section id="step-4" class="title-slide slide level1 center">
+<h1>Step 4</h1>
+<p>Choose the lowest Gini impurity</p>
+<p>Or highest IG</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_9.png" class="r-stretch"></section></section>
+<section>
+<section id="step-5" class="title-slide slide level1 center">
+<h1>Step 5</h1>
+<ul>
+<li class="fragment">Create two child nodes based on the chosen feature and split point:
+<ul>
+<li class="fragment">Left child: samples with feature value &lt;= split point</li>
+<li class="fragment">Right child: samples with feature value &gt; split point</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_10.png" class="r-stretch"></section></section>
+<section>
+<section id="step-6" class="title-slide slide level1 center">
+<h1>Step 6</h1>
+<ul>
+<li class="fragment">Recurse steps 2-5 for each child node</li>
+<li class="fragment">Can add topping criterion:
+<ul>
+<li class="fragment">Max depth</li>
+<li class="fragment">Max samples per leaf node</li>
+<li class="fragment">Min impurity decrease</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_11.png" class="r-stretch"></section></section>
+<section>
+<section id="final-tree" class="title-slide slide level1 center">
+<h1>Final tree</h1>
+
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="pros-and-cons" class="title-slide slide level1 center">
+<h1>Pros and Cons</h1>
+<ul>
+<li class="fragment"><strong>Pros:</strong>
+<ul>
+<li class="fragment"><strong>Interpretability</strong> : Easy to understand and visualize the decision-making process.</li>
+<li class="fragment"><strong>No Feature Scaling</strong> : Can handle both numerical and categorical data without normalization.</li>
+<li class="fragment"><strong>Handles Non-linear Relationships</strong> : Can capture complex patterns in the data.</li>
+<li class="fragment"><strong>Feature Importance</strong> : Provides a clear indication of which features are most important for prediction.</li>
+</ul></li>
+<li class="fragment">Cons:
+<ul>
+<li class="fragment"><strong>Overfitting</strong> : Prone to creating overly complex trees that don’t generalize well, especially with small datasets.</li>
+<li class="fragment"><strong>Instability</strong> : Small changes in the data can result in a completely different tree being generated.</li>
+<li class="fragment"><strong>Biased with Imbalanced Datasets</strong> : Can be biased towards dominant classes.</li>
+<li class="fragment"><strong>Inability to Extrapolate</strong> : Cannot make predictions beyond the range of the training data.</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="ensembles" class="title-slide slide level1 center">
+<h1>Ensembles</h1>
+
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="collective-wisdom" class="title-slide slide level1 center">
+<h1>Collective Wisdom</h1>
+<p>Many is better than one</p>
+<p>All comes down to bias-variance tradeoff</p>
+<p>Many different ways to classify ensemble techniques and models</p>
+<p>Research suggests that, in general, the greater diversity among combined models, the more accurate the resulting ensemble model.</p>
+<p>Ensemble learning can thus address regression problems such as&nbsp;overfitting&nbsp;without trading away model bias.</p>
+<p>Condorcet’s Jury Theorem - 1785</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_12.png" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_13.png" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_14.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="majority-voting" class="title-slide slide level1 center">
+<h1>Majority Voting</h1>
+<p>Simplest of ensemble methods</p>
+<p>Assume <em>n </em> independent classifiers with a base error 𝜀</p>
+<p>Independent means errors are uncorrelated</p>
+<p>Assume a simple binary classification task</p>
+<p>Assume 𝜀 is better than random guessing, i.e. &gt; 0.5</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_15.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="voting-schemes" class="title-slide slide level1 center">
+<h1>Voting Schemes</h1>
+<p><strong>Hard Voting&nbsp;(Majority/Plurality Voting):</strong> &nbsp;Each model casts a vote for a class, and the class with the highest number of votes (the majority) is selected as the final prediction.</p>
+<p><strong>Soft Voting&nbsp;(Weighted Probabilities):</strong> &nbsp;Each model provides a probability for each class. The probabilities are averaged, and the class with the highest average probability is chosen. This often outperforms hard voting by favoring models with higher confidence.</p>
+<p><strong>Weighted Voting:</strong> &nbsp;A variation of both hard and soft voting where each classifier is assigned a weight based on its performance (e.g., accuracy). Models with higher expertise have a greater influence on the final result.</p>
+<p><strong>Regression Voting:</strong> &nbsp;For regression tasks, the voting ensemble calculates the average (or weighted average) of the numerical predictions from all base models.</p>
+<p><strong>Veto Voting:</strong> &nbsp;A more specialized, strict voting rule where a single classifier can potentially override the majority if, for example, a specific high-precision model flags a high-confidence error.</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="bagging-bootstrap-aggregating" class="title-slide slide level1 center">
+<h1>Bagging (Bootstrap Aggregating)</h1>
+
+<img data-src="img/Ensembles_16.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="bagging" class="title-slide slide level1 center">
+<h1>Bagging</h1>
+<p>Say a training dataset contains n samples</p>
+<p>Bootstrap resampling copies&nbsp;n&nbsp;data instances from that set into a new subsample dataset with some initial instances appearing more than once and others excluded entirely</p>
+<p>Repeating this process&nbsp;x&nbsp;times produces&nbsp;x&nbsp;iterations of the original dataset, each containing&nbsp;n&nbsp;samples from the initial set</p>
+<p>Each iteration of the initial set is then used to train a separate base learner with the same learning algorithm</p>
+<p>Great opportunity for model parallelism</p>
+<p>Eg: Random Forest</p>
+</section>
+<section class="slide level2">
+
+<ul>
+<li class="fragment">Note that not all bootstrap samples have all examples from the training set</li>
+<li class="fragment">Some have repeated examples</li>
+<li class="fragment">Some are missing</li>
+<li class="fragment">So:
+<ul>
+<li class="fragment">A classifier trained on Bootstrap 1 will be good at classifying X3, X7 and X10</li>
+<li class="fragment">And so on ….</li>
+</ul></li>
+</ul>
+
+<img data-src="img/Ensembles_17.png" class="r-stretch"></section>
+<section class="slide level2">
+
+<p>No dependency between bootstrap rounds</p>
+<p>Parallelise!</p>
+
+<img data-src="img/Ensembles_18.png" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_19.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="why-does-it-work" class="title-slide slide level1 center">
+<h1>Why does it work?</h1>
+<p>Averages over high variance models</p>
+<p>Ask yourself: how much do the predictions vary if we fit models using the same algorithm</p>
+<p>If the predictions differ a lot, we have high variance</p>
+<p>If the predictions don’t, we have low variance</p>
+<p>Ensembles are good at intrinsically trading off bias and variance</p>
+
+<img data-src="img/Ensembles_20.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="bias-variance-tradeoff" class="title-slide slide level1 center">
+<h1>Bias Variance Tradeoff</h1>
+
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="bias-vs-variance" class="title-slide slide level1 center">
+<h1>Bias Vs Variance</h1>
+<p><strong>What is bias?</strong></p>
+<p>Bias is the difference between the average prediction of our model and the correct value which we are trying to predict. Model with high bias pays very little attention to the training data and oversimplifies the model. It always leads to high error on training and test data.</p>
+<p><strong>What is variance?</strong></p>
+<p>Variance is the variability of model prediction for a given data point or a value which tells us spread of our data.&nbsp;Model with high variance pays a lot of attention to training data and does not generalize on the data which it hasn’t seen before.&nbsp;As a result, such models perform very well on training data but has high error rates on test data.</p>
+</section>
+<section class="slide level2">
+
+<p>The&nbsp;bias–variance tradeoff&nbsp;describes the relationship between a model’s complexity, the accuracy of its predictions, and how well it can make predictions on previously unseen data that were not used to train the model. In general, as we increase the number of tunable parameters in a model, it becomes more flexible, and can better fit a training data set. It is said to have lower error, or&nbsp;bias. However, for more flexible models, there will tend to be greater&nbsp;variance&nbsp;to the model fit each time we take a set of&nbsp;samples&nbsp;to create a new training data set. It is said that there is greater&nbsp;variance&nbsp;in the model’s&nbsp;estimated&nbsp;parameters.</p>
+</section>
+<section class="slide level2">
+
+<p>The&nbsp;bias&nbsp;error is an error from erroneous assumptions in the learning&nbsp;algorithm. High bias can cause an algorithm to miss the relevant relations between features and target outputs (underfitting).</p>
+<p>The&nbsp;variance&nbsp;is an error from sensitivity to small fluctuations in the training set. High variance may result from an algorithm modeling the random&nbsp;noise&nbsp;in the training data (overfitting).</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="bias" class="title-slide slide level1 center">
+<h1>Bias</h1>
+<p>Variance</p>
+<p>Underfit</p>
+<p>High error in both training and test set</p>
+<p>Consistently and predictably wrong on all datasets</p>
+<p>Overfit</p>
+<p>Low error in training set, high error in test sets</p>
+<p>High variability in predictions on different datasets: may be good in some, terribly wrong in others</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_21.png" class="r-stretch"></section></section>
+<section>
+<section id="a-simple-model" class="title-slide slide level1 center">
+<h1>A simple model</h1>
+<p>Our simple model isn’t the best at modeling the relationship - clearly there’s information in the data that it’s failing to capture.</p>
+<p>We’ll measure the performance of our model by looking at the&nbsp;mean-squared error&nbsp;of its output and the true values. Our model is close to some of the training points, but overall there’s definitely room for improvement.</p>
+<p>The error on the training data is important for model tuning, but what we really care about is how it performs on data we haven’t seen before, called test data. So let’s check that out as well.</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_22.png" class="r-stretch"></section></section>
+<section>
+<section id="low-complexity-and-underfitting" class="title-slide slide level1 center">
+<h1>Low complexity and underfitting</h1>
+<p>In this case, we say that our model is&nbsp;underfitting&nbsp;the data: our model is so simple that it fails to adequately capture the relationships in the data. The high test error is a direct result of the lack of complexity of our model.</p>
+<p>An underfit model is one that is too simple to accurately capture the relationships between its features X and label Y.</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_23.png" class="r-stretch"></section></section>
+<section>
+<section id="a-complex-model" class="title-slide slide level1 center">
+<h1>A complex model</h1>
+<p>Our previous model performed poorly because it was too simple. Let’s get as complex as we can - let’s train a model that predicts every point in our training data perfectly.</p>
+<p>Great! Now our training error is zero.</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_24.png" class="r-stretch"></section></section>
+<section>
+<section id="high-complexity-and-overfitting" class="title-slide slide level1 center">
+<h1>High complexity and overfitting</h1>
+<p>Unsurprisingly, our model is too complicated. We say that it&nbsp;overfits&nbsp;the data. Instead of learning the true trends underlying our dataset, it memorized noise and, as a result, the model is not generalizable to datasets beyond its training data.</p>
+<p>Overfitting refers to the case when a model is so specific to the data on which it was trained that it is no longer applicable to different datasets.</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_25.png" class="r-stretch"></section></section>
+<section>
+<section id="test-error-decomposition" class="title-slide slide level1 center">
+<h1>Test Error Decomposition</h1>
+<p>In the general case,&nbsp;mean-squared error can be decomposed into three components: error due to bias, error to to variance, and error due to noise.Error=Bias2+Variance+Noise</p>
+<p>We can’t do much about the noise, but we can tradeoff bias and variance</p>
+
+<img data-src="img/Ensembles_26.png" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_27.png" class="r-stretch"></section></section>
+<section>
+<section id="bias-1" class="title-slide slide level1 center">
+<h1>Bias</h1>
+<p>Bias represents the difference between the average prediction and the true value</p>
+<p>The term&nbsp; <em>E</em> [ <em>f</em> ​( <em>x</em> )]&nbsp;is a tricky one. It refers to the average prediction after the model has been trained over several independent datasets. We can think of the bias as measuring a&nbsp; <em>systematic</em> &nbsp;error in prediction.</p>
+<p>For underfit models, majority of the error comes from bias</p>
+
+<img data-src="img/Ensembles_28.png" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_29.png" class="r-stretch"></section></section>
+<section>
+<section id="variance" class="title-slide slide level1 center">
+<h1>Variance</h1>
+<p>variance measures how much, on average, predictions vary for a given data point</p>
+<p>As you can see in the bottom plot, predictions from overfit (high-complexity) models show a lot more error from variance than from bias. It’s easy to imagine that any unseen data points will be predicted with high error.</p>
+
+<img data-src="img/Ensembles_30.png" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_31.png" class="r-stretch"></section></section>
+<section>
+<section id="finding-a-balance" class="title-slide slide level1 center">
+<h1>Finding a balance</h1>
+<p>Work to find a happy medium between a model that is so basic it fails to learn meaningful patterns in our data, and one that is so complex it fails to generalize to unseen data .</p>
+<p>We don’t want an underfit model, but we don’t want an overfit model either. We want something in between - something with enough complexity to learn learn the generalizable patterns in our data.</p>
+<p>By trading some bias for variance (i.e. increasing the complexity of our model), and without going overboard, we can find a balanced model for our dataset.</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_32.png" class="r-stretch"></section></section>
+<section>
+<section id="bias-variance-trade-off" class="title-slide slide level1 center">
+<h1>Bias Variance Trade off</h1>
+<p>Across our range of model complexities, we can see the relationship between bias and variance in prediction errors manifests itself as a U-shaped curve detailing the trade off between bias and variance.</p>
+<p>You can experiment with this, train too deep DTs and you will have high variance, whereas simple regressions will have high bias</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="why-does-bagging-work" class="title-slide slide level1 center">
+<h1>Why does bagging work?</h1>
+<p>Averages over high variance models</p>
+<p>Ask yourself: how much do the predictions vary if we fit models using the same algorithm</p>
+<p>If the predictions differ a lot, we have high variance</p>
+<p>If the predictions don’t, we have low variance</p>
+<p>Ensembles are good at intrinsically trading off bias and variance</p>
+
+<img data-src="img/Ensembles_33.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="boosting" class="title-slide slide level1 center">
+<h1>Boosting</h1>
+<ul>
+<li class="fragment">Sequential, as opposed to bagging and stacking which are parallel</li>
+<li class="fragment">Weak learners, as opposed to base learners</li>
+<li class="fragment">Each weak learner is only slightly better than random</li>
+<li class="fragment">Like bagging:
+<ul>
+<li class="fragment"><span style="color:#161616">Boosting trains a learner on some initial dataset,&nbsp;</span> <span style="color:#161616"> <em>d</em> </span> <span style="color:#161616">. </span></li>
+<li class="fragment"><span style="color:#161616">The resultant learner is typically weak, misclassifying many samples in the dataset. </span></li>
+<li class="fragment"><span style="color:#161616">Much like bagging, boosting then samples instances from the initial dataset to create a new dataset (</span> <span style="color:#161616"> <em>d</em> </span> <span style="color:#161616"> <em>2</em> </span> <span style="color:#161616">). </span></li>
+<li class="fragment"><span style="color:#161616">Unlike bagging, however, boosting prioritizes misclassified data instances from the first model or learner. A new learner is trained on this new dataset&nbsp;</span> <span style="color:#161616"> <em>d</em> </span> <span style="color:#161616"> <em>2</em> </span> <span style="color:#161616">. </span></li>
+<li class="fragment"><span style="color:#161616">Then a third dataset (</span> <span style="color:#161616"> <em>d</em> </span> <span style="color:#161616"> <em>3</em> </span> <span style="color:#161616">) is then compiled from&nbsp;</span> <span style="color:#161616"> <em>d</em> </span> <span style="color:#161616"> <em>1</em> </span> <span style="color:#161616">&nbsp;and&nbsp;</span> <span style="color:#161616"> <em>d</em> </span> <span style="color:#161616"> <em>2</em> </span> <span style="color:#161616">, prioritizes the second learner’s misclassified samples and instances in which&nbsp;</span> <span style="color:#161616"> <em>d</em> </span> <span style="color:#161616"> <em>1</em> </span> <span style="color:#161616">&nbsp;and&nbsp;</span> <span style="color:#161616"> <em>d</em> </span> <span style="color:#161616"> <em>2</em> </span> <span style="color:#161616">&nbsp;disagree. </span></li>
+<li class="fragment"><span style="color:#161616">The process repeats&nbsp;</span> <span style="color:#161616"> <em>n</em> </span> <span style="color:#161616">&nbsp;times to produce&nbsp;</span> <span style="color:#161616"> <em>n</em> </span> <span style="color:#161616">&nbsp;learners. Boosting then combines and weights the all the learners together to produce final predictions</span></li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="boosting-vs-bagging" class="title-slide slide level1 center">
+<h1>Boosting vs Bagging</h1>
+<p>Differs mainly in:</p>
+<p>How weights are updated</p>
+<p>How classifiers are combined</p>
+<p>Bagging reduces variance by creating independent diverse models</p>
+<p>Boosting reduces bias by continually improving on weaknesses</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="general-boosting-algorithm" class="title-slide slide level1 center">
+<h1>General Boosting Algorithm</h1>
+<ul>
+<li class="fragment">Initialize a weight vector with uniform weights
+<ul>
+<li class="fragment">All training samples are given the same weight</li>
+</ul></li>
+<li class="fragment">Loop:
+<ul>
+<li class="fragment">Apply a weak learner (slightly better than random) to weighted training examples</li>
+<li class="fragment">Instead of original training set, draw bootstrap samples with weighted probability</li>
+<li class="fragment">Increase weight for misclassified examples</li>
+</ul></li>
+<li class="fragment">Weighted majority voting on training classifiers</li>
+</ul>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_34.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="two-main-most-popular-algorithms" class="title-slide slide level1 center">
+<h1>Two main, most popular algorithms</h1>
+<p>Adaptive boosting&nbsp;(AdaBoost) weights model errors. That is, when creating a new iteration of a dataset for training the next learner, AdaBoost adds weights to the previous learner’s misclassified samples, causing the next learner to prioritize those misclassified samples.</p>
+<p>Gradient boosting&nbsp;uses residual errors when training new learners. Rather than weight misclassified samples, gradient boosting uses residual errors from a previous model to set target predictions for the next model. In this way, it attempts to close the gap of error left by one model.</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_35.png" class="r-stretch"><p>Alpha is estimator weight</p>
+<p>R is rth round, for example I</p>
+<p>Assumes binary classification</p>
+<p>Weighted majority voting</p>
+<p>If error is large, alpha is small,</p>
+<p>And because of the negative</p>
+<p>exponent, larger the weight</p>
+<p>And vice-versa</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_36.png" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_37.png" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_38.png" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_39.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="one-model-to-rule-them-all---xgboost" class="title-slide slide level1 center">
+<h1>One model to rule them all - XGBoost</h1>
+<p>Extreme Gradient Boosted Decision Trees</p>
+<p>We will cover this after we cover gradient descent in neural networks</p>
+<p>Calculate the residuals/gradient of the error, and train the next tree on this error</p>
+<p>Adds L1 regularization to its objective function, to control tree complexity and overfitting</p>
+<p>Can tune learning rate</p>
+<p>Random feature sampling</p>
+<p>Tree pruning: prunes branches where gain is below a threshold</p>
+<p>Parallelization</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="boosting-is-more-popular" class="title-slide slide level1 center">
+<h1>Boosting is more popular</h1>
+<ul>
+<li class="fragment">Pros:
+<ul>
+<li class="fragment">Works well on heterogeneous datasets</li>
+<li class="fragment">Can handle high-dimensional data, is an alternative to dimensionality reduction (PCA)</li>
+<li class="fragment">Can handle classification and regression, very flexible in applications</li>
+<li class="fragment">XGBoost most popular for most tabular data</li>
+</ul></li>
+<li class="fragment">Cons
+<ul>
+<li class="fragment">Computationally expensive, since it is sequential and not parallel</li>
+<li class="fragment">Prone to overfitting, needs regularization</li>
+<li class="fragment">Less interpretable, due to the complex ensemble structure, hard to understand relationship between predictors and outcomes</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="random-forests" class="title-slide slide level1 center">
+<h1>Random Forests</h1>
+<ul>
+<li class="fragment">Bagging (Bootstrap aggregating) applied to Decision Trees</li>
+<li class="fragment">Produce different bootstraps, as usual</li>
+<li class="fragment">Fit a decision tree on each bootstrap, but:
+<ul>
+<li class="fragment">For every sample:
+<ul>
+<li class="fragment">For every split, use a random subset of the features</li>
+</ul></li>
+</ul></li>
+<li class="fragment">What this does:
+<ul>
+<li class="fragment">Trees are different from each other</li>
+<li class="fragment">Each tree might produce the same prediction for a test example, but with completely different paths</li>
+<li class="fragment">Use majority voting, or another nuanced weighted voting for final result</li>
+<li class="fragment">Trees are different in where they make mistakes</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="pros-and-cons-1" class="title-slide slide level1 center">
+<h1>Pros and Cons</h1>
+<ul>
+<li class="fragment">Pros:
+<ul>
+<li class="fragment">Reduced risk of overfitting, but need a large number of trees in the forest</li>
+<li class="fragment">Provides flexibility:&nbsp;Since random forest can handle both regression and classification tasks with a high degree of accuracy, it is a popular method among data scientists. Feature bagging also makes the random forest classifier an effective tool for estimating missing values as it maintains accuracy when a portion of the data is missing.</li>
+<li class="fragment">Easy to determine feature importance:&nbsp;Random forest makes it easy to evaluate variable importance, or contribution, to the model.</li>
+</ul></li>
+<li class="fragment">Cons:
+<ul>
+<li class="fragment">Time-consuming process: Since random forest algorithms can handle large data sets, they can be provide more accurate predictions, but can be slow to process data as they are computing data for each individual decision tree.</li>
+<li class="fragment">Requires more resources: Since random forests process larger data sets, they’ll require more resources to store that data.</li>
+<li class="fragment">More complex: The prediction of a single decision tree is easier to interpret when compared to a forest of them.</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="stacking" class="title-slide slide level1 center">
+<h1>Stacking</h1>
+<p>A heterogenous parallel method that exemplifies what is known as meta-learning</p>
+<p>Stacking specifically trains several base learners from the same dataset using a different training algorithm for each learner</p>
+<p>Each base learner makes predictions on an unseen dataset</p>
+<p>These first model predictions are then compiled and used to train a final model, being the meta-model</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Ensembles_40.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section id="more-detailed-slides-with-math-on-canvas" class="title-slide slide level1 center">
+<h1>More detailed slides with math on canvas</h1>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="img/logo.png" class="slide-logo"></p>
+<div class="footer footer-default">
+<p>Organization</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1600,
+
+        height: 900,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/kth-ddh\.github\.io\/appliedml\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

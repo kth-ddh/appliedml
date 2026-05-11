@@ -2,7 +2,7 @@
 title: "Prerequisites"
 ---
 
-The course is designed to be accessible to most students. We begin with the assumption that all students who take the course have a basic understanding of the following topics, none of which will be covered to any depth in the course. It is incumbent upon you, if you do not understand these topics, to ensure you prepare accordingly before starting the course. 
+The course is designed to be accessible to most students. We begin with the assumption that all students who take the course have a basic understanding of the following topics, none of which will be covered to any depth in the course. It is incumbent upon you, if you do not understand these topics, to ensure you prepare accordingly before starting the course.
 
 ## Theory
 

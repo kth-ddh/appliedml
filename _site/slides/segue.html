@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.37">
+
+  <meta name="author" content="Author">
+  <title>Applied Machine Learning and Data Mining – Presentation Title</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0427d8d92a431aa6a6430e53ec02a470.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+<meta property="og:title" content="Presentation Title – Applied Machine Learning and Data Mining">
+<meta property="og:site_name" content="Applied Machine Learning and Data Mining">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Presentation Title</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Author 
+</div>
+</div>
+</div>
+
+</section>
+<section class="slide level2">
+
+</section>
+<section id="segue" class="title-slide slide level1 center">
+<h1>Segue</h1>
+
+</section>
+
+<section>
+<section id="jayanth-raghothama" class="title-slide slide level1 center">
+<h1>Jayanth Raghothama</h1>
+
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="today" class="title-slide slide level1 center">
+<h1>Today</h1>
+<p>Recap - GD</p>
+<p>Double Descent</p>
+<p>ANN Design</p>
+<p>Gradient Descent Optimizations</p>
+<p>Information Retrieval and Vector Space Model</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="double-descent" class="title-slide slide level1 center">
+<h1>Double Descent</h1>
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_0.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="whats-going-on" class="title-slide slide level1 center">
+<h1>What’s going on?</h1>
+<p>Bias-Variance tradeoff is an incomplete picture</p>
+<p>Double Descent is a phenomenon which provides a training regime beyond this tradeoff, for <em>some </em> models</p>
+<p>First described in 1989, not seriously documented as a phenomenon until 2019</p>
+<p>Does <strong>NOT </strong> contradict bias-variance tradeoff</p>
+<p>Interpolation&nbsp;is a type of&nbsp;estimation, a method of constructing (finding) new&nbsp;data points&nbsp;based on the range of a&nbsp;discrete set&nbsp;of known data points</p>
+<p>In modeling, interpolation perfectly fits the training data, but after the interpolation point, also generalizes reducing test error</p>
+<p>Core intuition: occurs when number of parameters &gt; number of data points (loosely)</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="linear-equations" class="title-slide slide level1 center">
+<h1>Linear Equations</h1>
+<p>Lets take a look at high school algebra</p>
+<p>number of parameters &lt; number of equations. No solutions. Underparameterized</p>
+<p>number of parameters = number of equations. One solution. Analytical solution.</p>
+<p>number of parameters &gt; number of equations. Many solutions. Overparameterized</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="interpolation" class="title-slide slide level1 center">
+<h1>Interpolation</h1>
+<p>10 = 2x</p>
+<p>Exactly one solution</p>
+<p>X = 5</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="underparameterization" class="title-slide slide level1 center">
+<h1>Underparameterization</h1>
+<ul>
+<li class="fragment">Suppose you have a linear system of equations:
+<ul>
+<li class="fragment">10 = 2x</li>
+<li class="fragment">10 = 5x</li>
+</ul></li>
+<li class="fragment">Obviously, no x can solve both.</li>
+<li class="fragment">You could ask: what value of x would mostly likely capture the “signal” that will generalize well and ignore all the noise?</li>
+<li class="fragment">Use OLS, calculate residual sum of squares</li>
+<li class="fragment">Remember: all these x’s are non-solutions, but can get pretty close</li>
+<li class="fragment">OLS chooses the solution that minimizes RSS</li>
+</ul>
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_1.png" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_2.png" class="r-stretch"></section></section>
+<section>
+<section id="overparameterization" class="title-slide slide level1 center">
+<h1>Overparameterization</h1>
+<p>10 = 2x + 4y</p>
+<p>Infinitely many solutions</p>
+<p>All of them converge to RSS = 0, so you can’t use that as a guide for picking a solution</p>
+<p>Add L2 norm, minimize</p>
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_3.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="what-does-this-have-to-do-with-double-descent" class="title-slide slide level1 center">
+<h1>What does this have to do with double descent?</h1>
+<p>Regularization improved generalization</p>
+<p>Typically, regularization defines a new metric to be minimized that includes&nbsp; <em>both</em> &nbsp;the error term (RSS) and a term that regularizes the parameter space.</p>
+<p>A new set of values that no longer solve the equation, but minimize the ridge terms</p>
+<p>In the overparameterized regime, you have the freedom to explore the parameter space away from RSS = 0.</p>
+<p>More importantly, you have the freedom to explore in a direction that generalizes better, in this case closer to the origin</p>
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_4.png" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_5.png" class="r-stretch"></section></section>
+<section>
+<section id="some-examples" class="title-slide slide level1 center">
+<h1>Some examples</h1>
+<p>Data sampled from a cubic curve that has been occasionally corrupted with noise</p>
+<p>Underfitted</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_6.png" class="r-stretch"></section></section>
+<section>
+<section id="more-complex" class="title-slide slide level1 center">
+<h1>More complex</h1>
+<p>Typical bias-variance traded off model</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_7.png" class="r-stretch"></section></section>
+<section>
+<section id="interpolation-threshold" class="title-slide slide level1 center">
+<h1>Interpolation Threshold</h1>
+<p>A complex model, one where our number of features is equal to the number of dimensions.</p>
+<p>The model passes through each and every point in the training set, is our interpolation threshold.</p>
+<p>At this stage we’re overfitting, which leads to the high test error shown in the plot.</p>
+<p>Typically, we would stop increasing the complexity here and revert to a more simple model that achieves a good tradeoff between bias and variance.</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_8.png" class="r-stretch"></section></section>
+<section>
+<section id="increase-the-complexity" class="title-slide slide level1 center">
+<h1>Increase the complexity</h1>
+<p>More complicated models can achieve smoother interpolations.</p>
+<p>After the interpolation threshold, models <em>can</em> fit the spaces <em>between </em> points better</p>
+<p>Put another way, the average of all models beyond the interpolation threshold generalizes better</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="core-intuition-if-it-still-didnt-make-sense-you-are-not-alone" class="title-slide slide level1 center">
+<h1>Core intuition: If it still didn’t make sense, you are not alone</h1>
+<p>At the interpolation threshold, there can often be a&nbsp; <em>single</em> &nbsp;choice of model that works, and there is no reason to believe that said model will be good.</p>
+<p>In the limit of infinitely large models, there will be a vast number of interpolating models, and we can pick the best amongst them.</p>
+<p>The interpolating functions you find using very large models can be better behaved&nbsp;between&nbsp;the points you are interpolating, and thus can match the ground truth better if you structure your large model in a way to build in an inductive bias towards the correct type of solution</p>
+<p>By building models with many more parameters than data points, deep neural networks are often operating in this interpolating regime.</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="more-reading" class="title-slide slide level1 center">
+<h1>More Reading</h1>
+<p><a href="https://arxiv.org/abs/1812.11118">https://arxiv.org/abs/1812.11118</a></p>
+<p><a href="https://www.cs.ubc.ca/~jf/courses/303.S2020/Handouts/spline_energy.pdf">https://www.cs.ubc.ca/~jf/courses/303.S2020/Handouts/spline_energy.pdf</a></p>
+<p><a href="https://arxiv.org/abs/1912.02292">https://arxiv.org/abs/1912.02292</a></p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="design" class="title-slide slide level1 center">
+<h1>Design</h1>
+
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="design---input" class="title-slide slide level1 center">
+<h1>Design - Input</h1>
+
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="output" class="title-slide slide level1 center">
+<h1>Output</h1>
+<p>Number of predictions you want to make</p>
+<p>Regression: can be one value (housing/stock price), multivariate regression one neuron per predicted value (e.g. bounding box should be 4, one for each co-ordinate)</p>
+<p>Binary classification: one output neuron per positive class (inactive neuron indicates negative class)</p>
+<p>Multiclass: one neuron per class, use softmax on the output layer to ensure probabilities add up to 1 (e.g object classification)</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_9.jpg" class="r-stretch"></section></section>
+<section>
+<section id="hidden-layers" class="title-slide slide level1 center">
+<h1>Hidden Layers</h1>
+<p>1-5, 1-10 layers will do. Fully connected layers will quickly explode</p>
+<p>Try to re-use, finetune, or strip layers of pre-trained models: YOLO, Resnet, Posenet etc.</p>
+<p>Better to add more layers than more neurons (deep &gt; broad)</p>
+<p>Overfit then regularize (<a href="http://karpathy.github.io/2019/04/25/recipe/">http://karpathy.github.io/2019/04/25/recipe/</a>)</p>
+<p>Remember L1 and L2 from the first labs, and lasso regression from the regression lecture? Can be used to regularize.</p>
+<p>Another good way is dropout.</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="dropout-early-stopping" class="title-slide slide level1 center">
+<h1>Dropout + Early Stopping</h1>
+<p>Loss Function</p>
+<p>Dropout is also a form of regularization</p>
+<p>If you start with a small number of layers and neurons, your model will not generalize</p>
+<p>Start with a large number of layers + neurons, and use dropout and early stopping to optimize</p>
+<p>Dropout randomly turns off neurons to determine if they are needed -&gt; monitor error for this. Keras and pytorch do this automatically</p>
+<p>Early stopping is similar to cross-fold validation, use a validation set and stop training when error on validation set starts to increase</p>
+<p>MSE</p>
+<p>MAE</p>
+<p>Huber Loss (if there are a lot of outliers – simple k-means will tell you)</p>
+<p>Cross-Entropy for classification</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_10.jpg" class="r-stretch"></section></section>
+<section>
+<section id="batch-size" class="title-slide slide level1 center">
+<h1>Batch Size</h1>
+<p>Refers to the size of the training set to work through before updating internal parameters – such as the weights</p>
+<p>No consensus here, despite appearances</p>
+<p>Small size generalize better</p>
+<p>Large sizes can compute faster – take advantage of parallelization to process more of the training set at a time</p>
+<p>If you don’t have a large training set, use small batches and a large number of epochs, and use early stopping. Most likely you will be done with training in a few tries</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="normalize" class="title-slide slide level1 center">
+<h1>Normalize</h1>
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_11.png" class="r-stretch"><p>Ensure all input features are on the same scale, e.g salary and age.</p>
+<p>Normalize inputs to weights – BatchNorm will normalize all weights to the same scale on all layers</p>
+<p>Remember the shape of the loss curve, normalization will ensure it is convex, essentially a smooth bowl and not like the alps. GD/SGD/SGD with momentum will ensure faster convergence if you have normalized</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="learning-rate" class="title-slide slide level1 center">
+<h1>Learning Rate</h1>
+<p>Pick a very small value (10^-6) and slowly multiply by a constant</p>
+<p>Measure your model performance vs log of the learning</p>
+<p>Use SGD with momentum – 0.9 for momentum value, move closer to one for large sets</p>
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_12.png" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_13.jpg" class="r-stretch"></section></section>
+<section>
+<section id="activation" class="title-slide slide level1 center">
+<h1>Activation</h1>
+<p>(from lowest→highest performing): logistic → tanh → ReLU → Leaky ReLU → ELU → SELU.</p>
+<p>to combat neural network overfitting: ReLU</p>
+<p>reduce latency at runtime: leaky ReLU</p>
+<p>for massive training sets: PReLU</p>
+<p>for fast inference times: leaky ReLU</p>
+<p>if your network doesn’t self-normalize: ELU</p>
+<p>for an overall robust activation function: SELU</p>
+<p>Output layer: (regression) tanh for -1 to +1 range, logistic for 0 to 1</p>
+<p>Output layer: (classification) sigmoid for binary, softmax for multiclass</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_14.jpg" class="r-stretch"></section></section>
+<section>
+<section id="weight-initialization" class="title-slide slide level1 center">
+<h1>Weight Initialization</h1>
+<p>When using ReLU or leaky RELU, use&nbsp; <em><a href="https://arxiv.org/pdf/1502.01852.pdf">He initialization</a></em></p>
+<p>When using SELU or ELU, use&nbsp; <em><a href="http://yann.lecun.com/exdb/publis/pdf/lecun-98b.pdf">LeCun initialization</a></em></p>
+<p>When using softmax, logistic, or tanh, use&nbsp; <em><a href="http://proceedings.mlr.press/v9/glorot10a/glorot10a.pdf">Glorot initialization</a></em></p>
+<p>Most initialization methods come in uniform and normal distribution flavors.</p>
+<p>BatchNorm simply learns the optimal means and scales of each layer’s inputs. It does so by zero-centering and normalizing its input vectors, then scaling and shifting them. It also acts like a regularizer which means we don’t need dropout or L2 reg.</p>
+<p>Using BatchNorm lets us use larger learning rates (which result in faster convergence) and lead to huge improvements in most neural networks by reducing the vanishing gradients problem. The only downside is that it slightly increases training times because of the extra computations required at each layer.</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="optimizers" class="title-slide slide level1 center">
+<h1>Optimizers</h1>
+
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="gradient-descent-optimization" class="title-slide slide level1 center">
+<h1>Gradient Descent Optimization</h1>
+
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_15.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="gd-is-awesome-so-why-do-we-need-to-improve-it" class="title-slide slide level1 center">
+<h1>GD is awesome, so why do we need to improve it?</h1>
+<p>Computationally expensive, for very large datasets</p>
+<p>Single update step for one pass over the training set</p>
+<p>The larger the training set, the slower GD updates the weights and the longer it may take until it converges to the global cost minimum (assuming cost function is convex)</p>
+<p>If you batch them, it is even more expensive, since you may update the weights for the same example(s) multiple times</p>
+<p>So we need to optimize</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="stochastic-iterative-or-on-line-gd" class="title-slide slide level1 center">
+<h1>Stochastic (iterative or on-line) GD</h1>
+<ul>
+<li class="fragment">SGD computes the gradient for just one training example or a “mini-batch” per iteration.</li>
+<li class="fragment">randomly shuffle samples in the training set
+<ul>
+<li class="fragment">for one or more epochs, or until approx. cost minimum is reached
+<ul>
+<li class="fragment">for training sample&nbsp; <em>i</em>
+<ul>
+<li class="fragment">compute gradients and perform weight updates</li>
+</ul></li>
+</ul></li>
+</ul></li>
+<li class="fragment">for one or more epochs, or until approx. cost minimum is reached
+<ul>
+<li class="fragment">randomly shuffle samples in the training set
+<ul>
+<li class="fragment">for training sample&nbsp; <em>i</em>
+<ul>
+<li class="fragment">compute gradients and perform weight updates</li>
+</ul></li>
+</ul></li>
+</ul></li>
+<li class="fragment">for iterations&nbsp; <em>t</em> , or until approx. cost minimum is reached:
+<ul>
+<li class="fragment">draw random sample from the training set
+<ul>
+<li class="fragment">compute gradients and perform weight updates</li>
+</ul></li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="mini-batch-gd" class="title-slide slide level1 center">
+<h1>Mini-batch GD</h1>
+<p>Instead of all training samples (vanilla or batched GD), and instead of <strong>one </strong> training sample (SGD), in MB-GD we update the model based on smaller groups of training samples</p>
+<p>We compute the gradient from&nbsp;1&lt;k&lt;n&nbsp;training samples (a common mini-batch size is&nbsp;k=50).</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="momentum" class="title-slide slide level1 center">
+<h1>Momentum</h1>
+<p>Momentum is an exponential moving average of past gradients parameterized by&nbsp;β&nbsp;(commonly equal to 0.9)</p>
+<p>Essentially you add a fraction of the update vector of the past time step to the current vector</p>
+<p>The momentum term increases for dimensions whose gradients point in the same directions and reduces updates for dimensions whose gradients change directions</p>
+<p>Reduces oscillations in complex spaces</p>
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_16.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="nesterov-accelerated-gradient" class="title-slide slide level1 center">
+<h1>Nesterov Accelerated Gradient</h1>
+<p>Momentum is like a ball rolling down the hill, blindly following the slope</p>
+<p>While Momentum first computes the current gradient (small blue vector) and then takes a big jump in the direction of the updated accumulated gradient (big blue vector), NAG first makes a big jump in the direction of the previous accumulated gradient (brown vector), measures the gradient and then makes a correction (red vector), which results in the complete NAG update (green vector). This anticipatory update prevents us from going too fast and results in increased responsiveness,</p>
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_17.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="adagrad" class="title-slide slide level1 center">
+<h1>Adagrad</h1>
+<p>Adaptive Learning Rate</p>
+<p>Performs smaller updates (i.e. low learning rates) for parameters associated with frequently occurring features, and larger updates (i.e. high learning rates) for parameters associated with infrequent features.</p>
+<p>Works very well for datasets with sparse features</p>
+<p>Eliminates the need to manually tune the learning rate</p>
+<p>Adagrad accumulates squared gradients (knowledge of previous gradients to adapt learning rate), and learning rate tends to become very small, to the extent that it cannot acquire new knowledge</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="rmsprop" class="title-slide slide level1 center">
+<h1>RMSProp</h1>
+<p>RMSprop divides the learning rate by an exponentially decaying average of squared gradients</p>
+<p>Effectively limiting the window of past updates that are relevant to the current update</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="adam" class="title-slide slide level1 center">
+<h1>Adam</h1>
+<ul>
+<li class="fragment">Combination of
+<ul>
+<li class="fragment"><strong>Adaptive Gradient Algorithm</strong> &nbsp;(AdaGrad) that maintains a per-parameter learning rate that improves performance on problems with sparse gradients (e.g. natural language and computer vision problems).</li>
+<li class="fragment"><strong>Root Mean Square Propagation</strong> &nbsp;(RMSProp) that also maintains per-parameter learning rates that&nbsp;are adapted based on the average of recent magnitudes of the gradients for the weight (e.g. how quickly it is changing). This means the algorithm does well on online and non-stationary problems (e.g. noisy).</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="more-reading-1" class="title-slide slide level1 center">
+<h1>More Reading</h1>
+<p><a href="https://www.ruder.io/optimizing-gradient-descent/">https://www.ruder.io/optimizing-gradient-descent/</a></p>
+<p>Hinton’s Lecture on optimization: <a href="https://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf">https://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf</a></p>
+<p>Momentum: <a href="https://jlmelville.github.io/mize/nesterov.html">https://jlmelville.github.io/mize/nesterov.html</a></p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="ir" class="title-slide slide level1 center">
+<h1>IR</h1>
+
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_18.jpg" class="r-stretch"></section></section>
+<section>
+<section id="why-this-topic-now" class="title-slide slide level1 center">
+<h1>Why this topic now?</h1>
+<p>ML not only about number crunching – About producing information and knowledge</p>
+<p>The web is the biggest producer and source of data out there – and most of it is text</p>
+<p>IR can be applied to numbers too – and a host of other data sources, like audio and video</p>
+<p>IR techniques fundamental to unstructured data – audio, video, text, images</p>
+<p>Language is fundamental</p>
+</section>
+<section class="slide level2">
+
+<p>Information Retrieval – Basic Concepts, and why they matter to NLP</p>
+<p>Vector space model</p>
+<p>TF-IDF</p>
+<p>Evaluation – Precision and Recall</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="what-is-ir" class="title-slide slide level1 center">
+<h1>What is IR?</h1>
+<ul>
+<li class="fragment">Information retrieval (IR) is finding material (usually documents) of an unstructured nature (usually text) that satisfies an information need from within large collections (usually stored on computers).</li>
+<li class="fragment">Document and query indexing
+<ul>
+<li class="fragment">How to best represent their contents?</li>
+</ul></li>
+<li class="fragment">Query evaluation (or retrieval process)
+<ul>
+<li class="fragment">To what extent does a document correspond to a query?</li>
+</ul></li>
+<li class="fragment">System evaluation
+<ul>
+<li class="fragment">How good is a system?</li>
+<li class="fragment">Are the retrieved documents relevant? (precision)</li>
+<li class="fragment">Are all the relevant documents retrieved? (recall)</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="what-is-a-document" class="title-slide slide level1 center">
+<h1>What is a document?</h1>
+<ul>
+<li class="fragment">We return from our query “documents” but there are often interesting questions of unit size:</li>
+<li class="fragment">What is a unit document?
+<ul>
+<li class="fragment">A file?</li>
+<li class="fragment">An email? (Perhaps one of many in a single mbox file)
+<ul>
+<li class="fragment">What about an email with 5 attachments?</li>
+</ul></li>
+<li class="fragment">A group of files (e.g., PPT or LaTeX split over HTML pages)</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_19.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="parsing-a-document" class="title-slide slide level1 center">
+<h1>Parsing a document</h1>
+
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="complications-formatlanguage" class="title-slide slide level1 center">
+<h1>Complications: Format/Language</h1>
+
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="tokenization" class="title-slide slide level1 center">
+<h1>Tokenization</h1>
+<ul>
+<li class="fragment"><span style="color:#a40508"> <em>Input</em> </span> : “ <em>Friends, Romans and Countrymen</em> ”</li>
+<li class="fragment"><span style="color:#a40508"> <em>Output</em> </span> : Tokens
+<ul>
+<li class="fragment"><em>Friends</em></li>
+<li class="fragment"><em>Romans</em></li>
+<li class="fragment"><em>Countrymen</em></li>
+</ul></li>
+<li class="fragment">A <em>token</em> is an instance of a sequence of characters</li>
+<li class="fragment">Each such token is now a candidate for an index entry, after <em>further processing</em></li>
+<li class="fragment">But what are valid tokens to emit?</li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="issues-in-tokenization" class="title-slide slide level1 center">
+<h1>Issues in Tokenization</h1>
+<ul>
+<li class="fragment"><em>Finland’s capital </em></li>
+<li class="fragment"><em>Finland </em> AND _ s_ ? _ _ <em>Finlands</em> ? _ Finland’s_ ?</li>
+<li class="fragment"><em>Hewlett-Packard</em> <em>Hewlett</em> and <em>Packard</em> as two tokens?
+<ul>
+<li class="fragment"><em>state-of-the-art</em> : break up hyphenated sequence.</li>
+<li class="fragment"><em>co-education</em></li>
+<li class="fragment"><em>lowercase</em> , <em>lower-case</em> , <em>lower case</em> ?</li>
+<li class="fragment">It can be effective to get the user to put in possible hyphens</li>
+</ul></li>
+<li class="fragment"><em>San Francisco</em> : one token or two?
+<ul>
+<li class="fragment">How do you decide it is one token?</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="numbers" class="title-slide slide level1 center">
+<h1>Numbers</h1>
+<ul>
+<li class="fragment"><em>3/20/91 Mar. 12, 1991 20/3/91</em></li>
+<li class="fragment"><em>55 B.C.</em></li>
+<li class="fragment"><em>B-52</em></li>
+<li class="fragment"><em>My PGP key is 324a3df234cb23e</em></li>
+<li class="fragment"><em>(800) 234-2333</em>
+<ul>
+<li class="fragment">Often have embedded spaces</li>
+<li class="fragment">Older IR systems may not index numbers
+<ul>
+<li class="fragment">But often very useful: think about things like looking up error codes/stacktraces on the web</li>
+<li class="fragment">(One answer is using n-grams: IIR ch. 3)</li>
+</ul></li>
+<li class="fragment">Will often index “meta-data” separately
+<ul>
+<li class="fragment">Creation date, format, etc.</li>
+</ul></li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="tokenization-language-issues" class="title-slide slide level1 center">
+<h1>Tokenization: language issues</h1>
+<ul>
+<li class="fragment">French
+<ul>
+<li class="fragment"><em>L’ensemble</em>  one token or two?
+<ul>
+<li class="fragment"><em>L </em> ? <em>L</em> <em>’</em> _ _ ? <em>Le </em> ?</li>
+<li class="fragment">Want <em>l</em> <em>’</em> <em>ensemble</em> to match with <em>un ensemble</em>
+<ul>
+<li class="fragment">Until at least 2003, it didn’t on Google
+<ul>
+<li class="fragment"><span style="color:#c0504d">Internationalization!</span></li>
+</ul></li>
+</ul></li>
+</ul></li>
+</ul></li>
+<li class="fragment">German noun compounds are not segmented
+<ul>
+<li class="fragment"><em>Lebensversicherungsgesellschaftsangestellter</em></li>
+<li class="fragment">‘life insurance company employee’</li>
+<li class="fragment">German retrieval systems benefit greatly from a <strong>compound splitter </strong> module
+<ul>
+<li class="fragment">Can give a 15% performance boost for German</li>
+</ul></li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+<ul>
+<li class="fragment">Chinese and Japanese have no spaces between words:
+<ul>
+<li class="fragment">Not always guaranteed a unique tokenization</li>
+</ul></li>
+<li class="fragment">Further complicated in Japanese, with multiple alphabets intermingled
+<ul>
+<li class="fragment">Dates/amounts in multiple formats</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+<p>Arabic, Hebrew, Farsi, Urdu, Aramaic are all basically written right to left, but with certain items like numbers written left to right</p>
+<p>Words are separated, but letter forms within a word form complex ligatures</p>
+<p>← → ← → ← start</p>
+<p>‘Algeria achieved its independence in 1962 after 132 years of French occupation.’</p>
+<p>With Unicode, the surface presentation is complex, but the stored form is straightforward</p>
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_20.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="stop-words" class="title-slide slide level1 center">
+<h1>Stop words</h1>
+<ul>
+<li class="fragment">With a stop list, you exclude from the dictionary entirely the commonest words. Intuition:
+<ul>
+<li class="fragment">They have little semantic content: <em>the, a, and, to, be</em></li>
+<li class="fragment">There are a lot of them: ~30% of postings for top 30 words</li>
+</ul></li>
+<li class="fragment">But the trend is away from doing this:
+<ul>
+<li class="fragment">Good compression techniques (IIR 5) means the space for including stop words in a system is very small</li>
+<li class="fragment">Good query optimization techniques (IIR 7) mean you pay little at query time for including stop words.</li>
+<li class="fragment">You need them for:
+<ul>
+<li class="fragment">Phrase queries: “King of Denmark”</li>
+<li class="fragment">Various song titles, etc.: “Let it be”, “To be or not to be”</li>
+<li class="fragment">“Relational” queries: “flights to London” ::: {.notes}</li>
+</ul></li>
+</ul></li>
+</ul>
+<p>Nevertheless: “Google ignores common words and characters such as where, the, how, and other digits and letters which slow down your search without improving the results.” (Though you can explicitly ask for them to remain.)</p>
+<p>:::</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="normalization-to-terms" class="title-slide slide level1 center">
+<h1>Normalization to terms</h1>
+<ul>
+<li class="fragment">We may need to “normalize” words in indexed text as well as query words into the same form
+<ul>
+<li class="fragment">We want to match <em>U.S.A.</em> and <em>USA</em></li>
+</ul></li>
+<li class="fragment">Result is terms: a <span style="color:#139cb7">term</span> is a (normalized) word type, which is an entry in our IR system dictionary</li>
+<li class="fragment">We most commonly implicitly define equivalence classes of terms by, e.g.,
+<ul>
+<li class="fragment">deleting periods to form a term
+<ul>
+<li class="fragment"><strong>U.S.A.,</strong> <strong>USA </strong> <strong></strong> __ USA__</li>
+</ul></li>
+<li class="fragment">deleting hyphens to form a term
+<ul>
+<li class="fragment"><strong>anti-discriminatory, antidiscriminatory </strong> <strong></strong> __ antidiscriminatory__</li>
+</ul></li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="normalization-other-languages" class="title-slide slide level1 center">
+<h1>Normalization: other languages</h1>
+<ul>
+<li class="fragment">Accents: e.g., French _ résumé_ vs. <em>resume</em> <strong>.</strong></li>
+<li class="fragment">Umlauts: e.g., German: <em>Tuebingen</em> vs. <em>Tübingen</em>
+<ul>
+<li class="fragment">Should be equivalent</li>
+</ul></li>
+<li class="fragment">Most important criterion:
+<ul>
+<li class="fragment">How are your users like to write their queries for these words?</li>
+</ul></li>
+<li class="fragment">Even in languages that standardly have accents, users often may not type them
+<ul>
+<li class="fragment">Often best to normalize to a de-accented term
+<ul>
+<li class="fragment"><em>Tuebingen, Tübingen, Tubingen </em>  _ Tubingen_</li>
+</ul></li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+<p>Is this</p>
+<p>German “mit”?</p>
+<ul>
+<li class="fragment">Normalization of things like date forms
+<ul>
+<li class="fragment"><span style="color:#a40508"> <em>Japanese use of kana vs. Chinese characters</em> </span></li>
+</ul></li>
+<li class="fragment">Tokenization and normalization may depend on the language and so is intertwined with language detection</li>
+<li class="fragment">Crucial: Need to “normalize” indexed text as well as query terms <em>identically</em></li>
+</ul>
+<p><em>Morgen will ich in MIT</em> …</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="case-folding" class="title-slide slide level1 center">
+<h1>Case folding</h1>
+<ul>
+<li class="fragment">Reduce all letters to lower case
+<ul>
+<li class="fragment">exception: upper case in mid-sentence?
+<ul>
+<li class="fragment">e.g., General Motors</li>
+<li class="fragment">Fed vs. fed</li>
+<li class="fragment">SAIL vs. sail</li>
+</ul></li>
+<li class="fragment">Often best to lower case everything, since users will use lowercase regardless of ‘correct’ capitalization…</li>
+</ul></li>
+<li class="fragment">Longstanding Google example: <span style="color:#357e69">[fixed in 2011…]</span>
+<ul>
+<li class="fragment">Query C.A.T.</li>
+<li class="fragment">#1 result is for “cats” (well, Lolcats) not Caterpillar Inc.</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="normalization-to-terms-1" class="title-slide slide level1 center">
+<h1>Normalization to terms</h1>
+<ul>
+<li class="fragment">An alternative to equivalence classing is to do asymmetric expansion</li>
+<li class="fragment">An example of where this may be useful
+<ul>
+<li class="fragment">Enter: <em>window</em> Search: <em>window, windows</em></li>
+<li class="fragment">Enter: <em>windows</em> Search: <em>Windows, windows, window</em></li>
+<li class="fragment">Enter: <em>Windows</em> Search: <em>Windows</em></li>
+</ul></li>
+<li class="fragment">Potentially more powerful, but less efficient ::: {.notes}</li>
+</ul>
+<p>Why not the reverse?</p>
+<p>:::</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="thesauri-and-soundex" class="title-slide slide level1 center">
+<h1>Thesauri and soundex</h1>
+<ul>
+<li class="fragment">Do we handle synonyms and homonyms?
+<ul>
+<li class="fragment">E.g., by hand-constructed equivalence classes
+<ul>
+<li class="fragment"><em>car</em> = <em>automobile color</em> = <em>colour</em></li>
+</ul></li>
+<li class="fragment">We can rewrite to form equivalence-class terms
+<ul>
+<li class="fragment">When the document contains <em>automobile</em> , index it under <em>car-automobile</em> (and vice-versa)</li>
+</ul></li>
+<li class="fragment">Or we can expand a query
+<ul>
+<li class="fragment">When the query contains <em>automobile</em> , look under <em>car</em> as well</li>
+</ul></li>
+</ul></li>
+<li class="fragment">What about spelling mistakes?
+<ul>
+<li class="fragment">One approach is Soundex, which forms equivalence classes of words based on phonetic heuristics</li>
+</ul></li>
+<li class="fragment">More in IIR 3 and IIR 9</li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="lemmatization" class="title-slide slide level1 center">
+<h1>Lemmatization</h1>
+<ul>
+<li class="fragment">Reduce inflectional/variant forms to base form</li>
+<li class="fragment">E.g.,
+<ul>
+<li class="fragment"><em>am, are,</em> <em>is </em>  <em>be</em></li>
+<li class="fragment"><em>car, cars, car’s</em> , <em>cars’</em>  <em>car</em></li>
+</ul></li>
+<li class="fragment"><em>the boy’s cars are different colors</em>  <em>the boy car be different color</em></li>
+<li class="fragment">Lemmatization implies doing “proper” reduction to dictionary headword form</li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="stemming" class="title-slide slide level1 center">
+<h1>Stemming</h1>
+<ul>
+<li class="fragment">Reduce terms to their “roots” before indexing</li>
+<li class="fragment">“Stemming” suggests crude affix chopping
+<ul>
+<li class="fragment">language dependent</li>
+<li class="fragment">e.g., <em>automate(s), automatic, automation</em> all reduced to <em>automat</em> .</li>
+</ul></li>
+</ul>
+<p>for exampl compress and</p>
+<p>compress ar both accept</p>
+<p>as equival to compress</p>
+<p><em>for example compressed </em></p>
+<p><em>and compression are both </em></p>
+<p><em>accepted as equivalent to </em></p>
+<p><em>compress</em> .</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="porters-algorithm" class="title-slide slide level1 center">
+<h1>Porter’s algorithm</h1>
+<ul>
+<li class="fragment">Commonest algorithm for stemming English
+<ul>
+<li class="fragment">Results suggest it’s at least as good as other stemming options</li>
+</ul></li>
+<li class="fragment">Conventions + 5 phases of reductions
+<ul>
+<li class="fragment">phases applied sequentially</li>
+<li class="fragment">each phase consists of a set of commands</li>
+<li class="fragment">sample convention: <em>Of the rules in a compound command, select the one that applies to the longest suffix.</em></li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="typical-rules-in-porter" class="title-slide slide level1 center">
+<h1>Typical rules in Porter</h1>
+<ul>
+<li class="fragment"><em>sses</em>  <em>ss</em></li>
+<li class="fragment"><em>ies</em>  <em>i</em></li>
+<li class="fragment"><em>ational</em>  <em>ate</em></li>
+<li class="fragment"><em>tional</em>  <em>tion</em></li>
+<li class="fragment">Weight of word sensitive rules</li>
+<li class="fragment"><em>(m&gt;1) EMENT </em> →
+<ul>
+<li class="fragment"><em>replacement</em> → <em>replac</em></li>
+<li class="fragment"><em>cement </em> → <em>cement</em> ::: {.notes}</li>
+</ul></li>
+</ul>
+<p>careses parties separational -&gt; separate factional -&gt; faction</p>
+<p>:::</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="other-stemmers" class="title-slide slide level1 center">
+<h1>Other stemmers</h1>
+<ul>
+<li class="fragment">Other stemmers exist:
+<ul>
+<li class="fragment">Lovins stemmer
+<ul>
+<li class="fragment">http://www.comp.lancs.ac.uk/computing/research/stemming/general/lovins.htm</li>
+<li class="fragment">Single-pass, longest suffix removal (about 250 rules)</li>
+</ul></li>
+<li class="fragment">Paice/Husk stemmer</li>
+<li class="fragment">Snowball</li>
+</ul></li>
+<li class="fragment">Full morphological analysis (lemmatization)
+<ul>
+<li class="fragment">At most modest benefits for retrieval</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="language-specificity" class="title-slide slide level1 center">
+<h1>Language-specificity</h1>
+<ul>
+<li class="fragment">The above methods embody transformations that are
+<ul>
+<li class="fragment">Language-specific, and often</li>
+<li class="fragment">Application-specific</li>
+</ul></li>
+<li class="fragment">These are “plug-in” addenda to the indexing process</li>
+<li class="fragment">Both open source and commercial plug-ins are available for handling these</li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="does-stemming-help" class="title-slide slide level1 center">
+<h1>Does stemming help?</h1>
+<ul>
+<li class="fragment">English: very mixed results. Helps recall for some queries but harms precision on others
+<ul>
+<li class="fragment">E.g., operative (dentistry) ⇒ oper</li>
+</ul></li>
+<li class="fragment">Definitely useful for Spanish, German, Finnish, …
+<ul>
+<li class="fragment">30% performance gains for Finnish!</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+<p><strong>tf</strong> <strong>*</strong> <strong>idf</strong> __ weighting schema__</p>
+<ul>
+<li class="fragment">tf = term frequency
+<ul>
+<li class="fragment">frequency of a term/keyword in a document</li>
+</ul></li>
+<li class="fragment">The higher the tf, the higher the importance (weight) for the doc.</li>
+<li class="fragment">df = document frequency
+<ul>
+<li class="fragment">no. of documents containing the term</li>
+<li class="fragment">distribution of the term</li>
+</ul></li>
+<li class="fragment">idf = inverse document frequency
+<ul>
+<li class="fragment">the unevenness of term distribution in the corpus</li>
+<li class="fragment">the specificity of term to a document</li>
+</ul></li>
+<li class="fragment">The more the term is distributed evenly, the less it is specific to a document</li>
+<li class="fragment">weight(t,D) = tf(t,D) * idf(t)</li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="tfidf" class="title-slide slide level1 center">
+<h1>Tf*idf</h1>
+<p>A numerical statistic used in IR to measure a word’s relevance to a document within a large corpora</p>
+<p>high term frequency (TF) within a document</p>
+<p>low inverse document frequency (IDF) across the corpus</p>
+<p>highlighting unique, meaningful words while penalizing common, less informative ones.</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="some-common-tfidf-schemes" class="title-slide slide level1 center">
+<h1>Some common tf*idf schemes</h1>
+<ul>
+<li class="fragment">tf(t, D)=freq(t,D) idf(t) = log(N/n)</li>
+<li class="fragment">tf(t, D)=log[freq(t,D)] n = #docs containing t</li>
+<li class="fragment">tf(t, D)=log[freq(t,D)]+1 N = #docs in corpus</li>
+<li class="fragment">tf(t, D)=freq(t,d)/Max[f(t,d)]</li>
+<li class="fragment">weight(t,D) = tf(t,D) * idf(t)</li>
+<li class="fragment">Normalization: Cosine normalization, /max, …</li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="vector-space-model-how-does-the-index-look" class="title-slide slide level1 center">
+<h1>Vector space model: How does the index look?</h1>
+<p>Vector space = all the keywords encountered</p>
+<p>&lt;t1, t2, t3, …, tn&gt;</p>
+<p>Document</p>
+<p>D = &lt; a1, a2, a3, …, an&gt;</p>
+<p>ai = weight of ti in D</p>
+<p>Query</p>
+<p>Q = &lt; b1, b2, b3, …, bn&gt;</p>
+<p>bi = weight of ti in Q</p>
+<p>R(D,Q) = Sim(D,Q)</p>
+<p>Calculate cosine of the angle between Q and D</p>
+<p>Rank</p>
+<p>Return</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_21.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="precision-and-recall" class="title-slide slide level1 center">
+<h1>Precision and Recall</h1>
+<p><span style="color:#202122">precision is the fraction of retrieved documents that are&nbsp;</span> <span style="color:#0b0080"><a href="https://en.wikipedia.org/wiki/Relevance_(information_retrieval)">relevant</a></span> <span style="color:#202122">&nbsp;to the query: </span></p>
+<p><span style="color:#202122">precision is the number of correct results divided by the number of all returned results.</span></p>
+<p><span style="color:#202122">recall is the fraction of the relevant documents that are successfully retrieved: </span></p>
+<p><span style="color:#202122">recall is the number of correct results divided by the number of results that should have been returned.</span></p>
+<p><img data-src="img/Segue_DD_Design_IR_GDOptimization_22.png"></p>
+<p><img data-src="img/Segue_DD_Design_IR_GDOptimization_23.png"></p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="issues" class="title-slide slide level1 center">
+<h1>Issues</h1>
+<ul>
+<li class="fragment">Tf-idf, VSMs are sparse representations: they are long and sparse, most cells are zeros</li>
+<li class="fragment">Alternatives: Vectors which are short (50-1000) and dense, most elements are non-zero</li>
+<li class="fragment">Short vectors may be easier to use as features in machine learning (less weights to tune)
+<ul>
+<li class="fragment">Dense vectors may generalize better than storing explicit counts</li>
+<li class="fragment">They may do better at capturing synonymy:</li>
+<li class="fragment">car and automobile are synonyms; but are distinct dimensions</li>
+<li class="fragment">a word with car as a neighbor and a word with automobile as a neighbor should be similar, but aren’t</li>
+</ul></li>
+<li class="fragment">In practice, they work better</li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="word-embeddings" class="title-slide slide level1 center">
+<h1>Word Embeddings</h1>
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_24.png" class="r-stretch"><p>word embeddings let us represent words in the form of vectors. But these are not random vectors, the aim is to represent words via vectors such that similar words or words used in a similar context are close to each other while antonyms end up far apart in the vector space.</p>
+<p>Word2Vec</p>
+<p>Glove</p>
+<p>fastText</p>
+<p>Remember dimensionality reduction?</p>
+<p>Essentially a word embedding?</p>
+<p>Embeds context</p>
+<p>Doesn’t work for long sentences</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="word2vec" class="title-slide slide level1 center">
+<h1>Word2vec</h1>
+<p>Instead of counting how often each word w occurs near “apricot”</p>
+<p>Train a classifier on a binary prediction task:</p>
+<p>Is w likely to show up near “apricot”?</p>
+<p>We don’t actually care about this task</p>
+<p>But we’ll take the learned classifier weights as the word embeddings</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="insight-use-running-text-as-implicitly-supervised-training-data" class="title-slide slide level1 center">
+<h1>Insight: Use running text as implicitly supervised training data!</h1>
+<ul>
+<li class="fragment">A word s near apricot</li>
+<li class="fragment">Acts as gold ‘correct answer’ to the question</li>
+<li class="fragment">“Is word w likely to show up near apricot?”</li>
+<li class="fragment">No need for hand-labeled supervision</li>
+<li class="fragment">The idea comes from neural language modeling
+<ul>
+<li class="fragment">Bengio et al. (2003)</li>
+<li class="fragment">Collobert et al. (2011)</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="context-windows" class="title-slide slide level1 center">
+<h1>Context windows</h1>
+
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="example" class="title-slide slide level1 center">
+<h1>Example</h1>
+<p><span style="color:#00b050">eat|apple</span></p>
+<p><span style="color:#00b050">eat|orange</span></p>
+<p><span style="color:#00b050">eat|rice</span></p>
+<p><span style="color:#00b050">drink|juice</span></p>
+<p><span style="color:#00b050">drink|milk</span></p>
+<p><span style="color:#00b050">drink|water</span></p>
+<p><span style="color:#00b050">orange|juice</span></p>
+<p><span style="color:#00b050">apple|juice</span></p>
+<p><span style="color:#00b050">rice|milk</span></p>
+<p><span style="color:#00b050">milk|drink</span></p>
+<p><span style="color:#00b050">water|drink</span></p>
+<p><span style="color:#00b050">juice|drink</span></p>
+<p><em>Concept :</em></p>
+<p><em>Milk and Juice are drinks</em></p>
+<p><em>Apples, Oranges and Rice can be eaten</em></p>
+<p><em>Apples and Orange are also juices</em></p>
+<p><em>Rice milk is a actually a type of milk! </em></p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="visualization" class="title-slide slide level1 center">
+<h1>Visualization</h1>
+<p><a href="http://ronxin.github.io/wevi/">http://ronxin.github.io/wevi/</a></p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="evaluating" class="title-slide slide level1 center">
+<h1>Evaluating</h1>
+<p>Compare to human scores on word similarity-type tasks:</p>
+<p>WordSim-353 (Finkelstein et al., 2002)</p>
+<p>SimLex-999 (Hill et al., 2015)</p>
+<p>Stanford Contextual Word Similarity (SCWS) dataset(Huang et al., 2012)</p>
+<p>TOEFL dataset: Levied is closest in meaning to: imposed, believed, requested, correlated</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="embeddings-reflect-cultural-bias" class="title-slide slide level1 center">
+<h1>Embeddings reflect cultural bias</h1>
+<ul>
+<li class="fragment">Implicit Association test (Greenwald et al 1998): How associated are:
+<ul>
+<li class="fragment">concepts (flowers, insects) &amp; attributes (pleasantness, unpleasantness)?</li>
+<li class="fragment">Studied by measuring timing latencies for categorization.</li>
+</ul></li>
+<li class="fragment">Psychological findings on US participants:
+<ul>
+<li class="fragment">African-American names are associated with unpleasant words (more than European-American names)</li>
+<li class="fragment">Male names associated more with math, female names with arts</li>
+<li class="fragment">Old people’s names with unpleasant words, young people with pleasant words.</li>
+</ul></li>
+<li class="fragment">Caliskan et al. replication with embeddings:
+<ul>
+<li class="fragment">African-American names (Leroy, Shaniqua) had a higher GloVe cosine with unpleasant words (abuse, stink, ugly)</li>
+<li class="fragment">European American names (Brad, Greg, Courtney) had a higher cosine with pleasant words (love, peace, miracle)</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="ner" class="title-slide slide level1 center">
+<h1>NER</h1>
+
+<img data-src="img/Segue_DD_Design_IR_GDOptimization_25.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="tools" class="title-slide slide level1 center">
+<h1>Tools</h1>
+<p>Techniques</p>
+<ul>
+<li class="fragment">SpaCy</li>
+<li class="fragment">Stanford Core NLP</li>
+<li class="fragment">NLTK</li>
+<li class="fragment">Search:
+<ul>
+<li class="fragment">Lucene</li>
+<li class="fragment">Solr</li>
+</ul></li>
+</ul>
+<p>LSA – Latent Semantic Analysis</p>
+<p>LDA – Latent Dirichlet Allocation</p>
+<p>SVD – Singular Value Decomposition</p>
+</section>
+<section class="slide level2">
+
+
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="img/logo.png" class="slide-logo"></p>
+<div class="footer footer-default">
+<p>Organization</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1600,
+
+        height: 900,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/kth-ddh\.github\.io\/appliedml\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

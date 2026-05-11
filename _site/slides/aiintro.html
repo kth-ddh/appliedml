@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.37">
+
+  <meta name="author" content="Author">
+  <title>Applied Machine Learning and Data Mining – Presentation Title</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0427d8d92a431aa6a6430e53ec02a470.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+<meta property="og:title" content="Presentation Title – Applied Machine Learning and Data Mining">
+<meta property="og:site_name" content="Applied Machine Learning and Data Mining">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Presentation Title</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Author 
+</div>
+</div>
+</div>
+
+</section>
+<section>
+<section id="applied-machine-learning-and-data-mining-cm1001-2007-and-2011" class="title-slide slide level1 center">
+<h1>Applied Machine Learning and Data MiningCM1001, 2007 and 2011</h1>
+<p>Jayanth Raghothama</p>
+<p>Associate Professor, Healthcare Logistics</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="do-androids-dream-of-electric-sheep" class="title-slide slide level1 center">
+<h1>Do Androids Dream of Electric Sheep?</h1>
+
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="this-talk" class="title-slide slide level1 center">
+<h1>This talk</h1>
+<ul>
+<li class="fragment">About the course</li>
+<li class="fragment">AI
+<ul>
+<li class="fragment">Defintions</li>
+<li class="fragment">History</li>
+</ul></li>
+<li class="fragment">Paradigms
+<ul>
+<li class="fragment">ML</li>
+<li class="fragment">Supervised</li>
+<li class="fragment">Unsupervised</li>
+<li class="fragment">Self-Supervised</li>
+<li class="fragment">Reinforcement Learning</li>
+</ul></li>
+<li class="fragment">Players: What/who to look for</li>
+<li class="fragment">Future</li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="what-is-this-course-what-are-your-expectations" class="title-slide slide level1 center">
+<h1>What is this course? What are your expectations?</h1>
+<p>Applied – We will talk a lot about applications</p>
+<p>Some theory – you will (hopefully) learn about the philosophy/concepts underpinning these topics. Specifically: How do they work? In theory and practice.</p>
+<p>Some programming</p>
+<p>Mostly: ask the right questions, get the right data, model the correct solution and evaluate using the right experiment. (More on this later)</p>
+<p>Mostly: ask the right STS questions, think critically about your AI/ML solutions in the context of society, politics and culture</p>
+<p>What it isn’t:</p>
+<p>Theory or math heavy – you will learn how to apply ML, not innovate or develop new methods</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="course-staff" class="title-slide slide level1 center">
+<h1>Course Staff</h1>
+<p>Course Responsible and Examiner: Jayanth Raghothama, <a href="mailto:jayanthr@kth.se">jayanthr@kth.se</a></p>
+<p>TA’s and Programming Help: Urika Eriksson, Andrew Di Permana, Fangnan Xu (emails on People Page in Canvas)</p>
+<p>Lecturer - Regression: Adam Darwich, <a href="mailto:Darwich@kth.se">Darwich@kth.se</a></p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="difference-between-the-courses" class="title-slide slide level1 center">
+<h1>Difference between the courses</h1>
+<p>Theory and lectures will be the same</p>
+<p>Labs, projects and grading will be different, tailored to each course</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="course-information" class="title-slide slide level1 center">
+<h1>Course Information</h1>
+<p>You will need to code, ideally in idiomatic Python</p>
+<p>PyTorch (1st preference) and Scikit-Learn (2nd Preference)</p>
+<p>Please form groups, problems with grading last round</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="textbook-or-syllabus" class="title-slide slide level1 center">
+<h1>Textbook or Syllabus</h1>
+<p>Not required, no prescribed syllabus</p>
+<p>Read the papers and material on the course page before every lecture</p>
+<p>If you really want one, see Canvas</p>
+<p>Or literally any webpage or blog when you google …. Be careful here though</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="group-project" class="title-slide slide level1 center">
+<h1>Group Project</h1>
+<p>More details to follow, but broad summary</p>
+<p>Groups of 2</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="labs" class="title-slide slide level1 center">
+<h1>Labs</h1>
+<ul>
+<li class="fragment">No submission</li>
+<li class="fragment">Hands-on practical help</li>
+<li class="fragment">Error Handling, debugging etc.</li>
+<li class="fragment">Split into groups:
+<ul>
+<li class="fragment">CM1001 as one group</li>
+<li class="fragment">CM2007 and CM2011 as another</li>
+<li class="fragment">Rooms will be announced on Canvas</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="grading" class="title-slide slide level1 center">
+<h1>Grading</h1>
+<ul>
+<li class="fragment">First Round:
+<ul>
+<li class="fragment">for those who complete before the due dates, points/comments will be released <strong>two weeks</strong> after every assignment.</li>
+<li class="fragment">All assignments and projects by due date, grades released <strong>two weeks</strong> after</li>
+</ul></li>
+<li class="fragment">Second and Final Round (re-exam):
+<ul>
+<li class="fragment">Due <strong>June (end of term), </strong> grades released two weeks after, i.e. mid June.</li>
+</ul></li>
+<li class="fragment">Grades will be affected by late submissions, please try to complete in time</li>
+<li class="fragment">Grading rubric and kurspm uploaded into Canvas</li>
+<li class="fragment">These are the dates when I will look at the submissions, even if you submit in between</li>
+<li class="fragment">Applies only to the programming assignments, <strong>NO</strong> late submission for the first, written assignment</li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="finally-on-the-use-of-ai-in-the-course" class="title-slide slide level1 center">
+<h1>Finally, on the use of AI in the course</h1>
+<p>I have not used (generative) AI for the development of any lecture, content or assignment in the course.</p>
+<p>If you do use AI, then you undermine your learning objectives in the course</p>
+<p>If you do use AI, then all you accomplish is learning how to <strong>USE </strong> AI, instead of learning how to <strong>BUILD</strong> one</p>
+<p>”What I cannot create, I do not understand” – Richard Feynman</p>
+
+<img data-src="img/AIIntro_0.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="brief-bio" class="title-slide slide level1 center">
+<h1>Brief Bio</h1>
+<ul>
+<li class="fragment">Background in Computer Science:
+<ul>
+<li class="fragment">Studied (now) old-school agentic intelligence and models (happily, these are making a comeback)</li>
+</ul></li>
+<li class="fragment">Worked on policy modelling, including:
+<ul>
+<li class="fragment">Agricultural Supply Chains</li>
+<li class="fragment">Energy Markets</li>
+<li class="fragment">Urban Planning</li>
+<li class="fragment">Defence</li>
+</ul></li>
+<li class="fragment">PhD on large-scale, distributed traffic simulations
+<ul>
+<li class="fragment">Used in control rooms in Rome, Haifa, Venice, Berlin</li>
+</ul></li>
+<li class="fragment">Faculty at KTH, working on data-driven health
+<ul>
+<li class="fragment">Projects with healthcare: Cancer, Improvement, Diagnostics</li>
+<li class="fragment">Teach: Applied ML and AI</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="ai-looks-like-this-in-sci-fi" class="title-slide slide level1 center">
+<h1>AI looks like this, in Sci-Fi</h1>
+<p><img data-src="img/AIIntro_1.jpg"></p>
+<p><img data-src="img/AIIntro_2.jpg"></p>
+<p><img data-src="img/AIIntro_3.jpg"></p>
+<p><img data-src="img/AIIntro_4.jpg"></p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/AIIntro_5.jpg" class="r-stretch"></section></section>
+<section>
+<section id="but-its-already-here-and-looks-more-like-this" class="title-slide slide level1 center">
+<h1>But its already here, and looks more like this</h1>
+<p><img data-src="img/AIIntro_6.jpg"></p>
+<p><img data-src="img/AIIntro_7.jpg"></p>
+<p><img data-src="img/AIIntro_8.jpg"></p>
+<aside class="notes">
+<p>This is to show the contrast, and highlight the tension between competing narratives around AI This also illustrates that AI comes in many forms, even though llms are hogging all the attention now</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="so-what-is-ai" class="title-slide slide level1 center">
+<h1>So, What is AI?</h1>
+<p>The science, and quest, of making machines that:</p>
+
+<img data-src="img/AIIntro_9.png" class="r-stretch"><p><em>Think like people</em></p>
+<p><em>Think rationally</em></p>
+<aside class="notes">
+<p>Top left: Think like people — cognitive science, neuroscience</p>
+<p>Bottom left: act like people — actually very early definition, dating back to Alan Turing — Turing test; problem to do really well you start focusing on things like don’t answer too quickly what the square root of 1412 is, don’t spell too well, and make sure you have a favorite movie etc. So it wasn’t really leading us to build intelligence</p>
+<p>Think rationally – long tradition dating back to Aristotle — but not a winner, because difficult to encode how to think, and in the end it’s not about how you think, it’s about how you end up acting</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="what-is-intelligence-and-where-does-it-come-from" class="title-slide slide level1 center">
+<h1>What is intelligence, and where does it come from?</h1>
+<ul>
+<li class="fragment">Mimic human reasoning and intelligence:
+<ul>
+<li class="fragment">Psychology</li>
+<li class="fragment">Observe implicit behaviors</li>
+<li class="fragment">Explicit rules, e.g. language translation</li>
+<li class="fragment">Expert Systems</li>
+<li class="fragment">Rule based machines (early agent systems)</li>
+<li class="fragment">Can formalize these into theories and algorithms …</li>
+</ul></li>
+<li class="fragment">Data:
+<ul>
+<li class="fragment">Search: Deep blue didn’t use any machine learning, just a really large tree search and statistical ranking</li>
+<li class="fragment">Statistical models</li>
+<li class="fragment">Machine learning models</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="many-intelligences-moravecs-paradox" class="title-slide slide level1 center">
+<h1>Many intelligences (Moravec’s Paradox)</h1>
+<ul>
+<li class="fragment">Perceptual and Manipulation Intelligence
+<ul>
+<li class="fragment">Image recognition, hand-eye coordination</li>
+<li class="fragment">Largely tacit/subconcious</li>
+</ul></li>
+<li class="fragment">Emotional Intelligence
+<ul>
+<li class="fragment">Showing and recognizing emotional responses</li>
+</ul></li>
+<li class="fragment">Social and communicative intelligence
+<ul>
+<li class="fragment">Language</li>
+<li class="fragment">Requires a ‘theory of mind’</li>
+</ul></li>
+<li class="fragment">Cognitive/reasoning (processing) intelligence</li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="many-perspectives" class="title-slide slide level1 center">
+<h1>Many perspectives …</h1>
+
+<img data-src="img/AIIntro_10.png" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="img/AIIntro_11.jpg" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="ai-vs-ml" class="title-slide slide level1 center">
+<h1>AI vs ML</h1>
+<p>AI&nbsp;is&nbsp;the <strong>broader concept&nbsp;</strong> of enabling a machine or system to sense, reason, act, or adapt like a human</p>
+<p>ML&nbsp;is&nbsp;an <strong>application of AI</strong> &nbsp;that allows machines to extract knowledge from data and learn from it autonomously</p>
+<p>ML is <strong>one (right now the most promising) </strong> route to AI</p>
+</section>
+<section class="slide level2">
+
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">Artificial Intelligence</th>
+<th style="text-align: center;">Machine Learning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>What is it?</strong></td>
+<td style="text-align: center;"><strong>AI is broad term for machine-based applications that mimic human intelligence. Not all AI solutions are ML.</strong></td>
+<td style="text-align: center;"><strong>ML is an artificial intelligence methodology. All ML solutions are AI solutions.</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Best suited for</td>
+<td style="text-align: center;">AI is best for completing a complex human task with efficiency.</td>
+<td style="text-align: center;">ML is best for identifying patterns in large sets of data to solve specific problems.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Methods</td>
+<td style="text-align: center;">AI may use a wide range of methods, like rule-based, neural networks, computer vision, and so on.</td>
+<td style="text-align: center;">For ML, people manually select and extract features from raw data and assign weights to train the model.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Tools</td>
+<td style="text-align: center;">Neural Nets, Deep Learning</td>
+<td style="text-align: center;">Statistical, Probabilistic, Neural Nets</td>
+</tr>
+</tbody>
+</table>
+<p>Highly imprecise rule of thumb: nowadays, most deep learning and neural networks are AI,</p>
+<p>statistical and probabilistic methods are ML</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="what-about-the-rational-part-of-this" class="title-slide slide level1 center">
+<h1>What about the rational part of this?</h1>
+<p>AI is science, and quest, of making machines that:</p>
+
+<img data-src="img/AIIntro_12.png" class="r-stretch"><p><em>Think like people</em></p>
+<p><em>Think rationally</em></p>
+<aside class="notes">
+<p>Top left: Think like people — cognitive science, neuroscience</p>
+<p>Bottom left: act like people — actually very early definition, dating back to Alan Turing — Turing test; problem to do really well you start focusing on things like don’t answer too quickly what the square root of 1412 is, don’t spell too well, and make sure you have a favorite movie etc. So it wasn’t really leading us to build intelligence</p>
+<p>Think rationally – long tradition dating back to Aristotle — but not a winner, because difficult to encode how to think, and in the end it’s not about how you think, it’s about how you end up acting</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="rational-decisions" class="title-slide slide level1 center">
+<h1>Rational Decisions</h1>
+<ul>
+<li class="fragment">We’ll use the term <strong>rational</strong> in a very specific, technical way:
+<ul>
+<li class="fragment">Rational: maximally achieving pre-defined goals</li>
+<li class="fragment">Rationality __ __ only concerns what decisions are made</li>
+<li class="fragment">(not the thought process behind them)</li>
+<li class="fragment">Goals are expressed in terms of the <strong>utility</strong> of outcomes</li>
+<li class="fragment"><span style="color:#1212d2"> Being rational means </span> <span style="color:#1212d2"> <strong>maximizing your expected utility</strong> </span> ::: {.notes}</li>
+</ul></li>
+</ul>
+<p>Example of utilities. 10 for A, 1 for each Friday with friends</p>
+<p>:::</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/AIIntro_13.png" class="r-stretch"><p><strong>Maximize Your</strong></p>
+<p><strong>Expected Utility</strong></p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="history-of-ai" class="title-slide slide level1 center">
+<h1>History of AI</h1>
+
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/AIIntro_14.jpg" class="r-stretch"></section></section>
+<section>
+<section id="the-turing-test" class="title-slide slide level1 center">
+<h1>The Turing Test</h1>
+
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/AIIntro_15.png" class="r-stretch"></section></section>
+<section>
+<section id="dartmouth-summer-research-project-on-artificial-intelligence" class="title-slide slide level1 center">
+<h1>Dartmouth Summer Research Project on Artificial Intelligence</h1>
+<p>Claude E. Shannon, Marvin L. Minsky, Nathaniel Rochester and John McCarthy</p>
+<p>Two-month long workshop</p>
+<p>AI is coined by Minsky</p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/AIIntro_16.png" class="r-stretch"><aside class="notes">
+<p>Key flashpoints: First neuron model was way back in 1943 First MLP (or ANN) was in 1957 Expert systems had their day all through the 70s Late 70s and 80s were the AI Winter, when the best work on AI was done, quietly and out of the limelight CNN in 89 DeepBlue brings AI out of the shadows, even though it was rule based and a deep search, not a true AI system as we know it today 2018 BERT is released (first big (then)) LLM Key works: Embeddings, Attention paper, Backprop optimization through Gradient Descent (GD was first proposed in 1870) There were a few flashpoints in ethical debates: The change from NIPS to NeurIPS, and the harassment of Anima Anandkumar that followed. The debate over ethical AI that got Timnit Gebru fired ChatGPT was a milestone, because it represented a step change in models ability</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="paradigms" class="title-slide slide level1 center">
+<h1>Paradigms</h1>
+
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="supervised-learning" class="title-slide slide level1 center">
+<h1>Supervised Learning</h1>
+
+<img data-src="img/AIIntro_17.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="unsupervised-learning" class="title-slide slide level1 center">
+<h1>Unsupervised Learning</h1>
+
+<img data-src="img/AIIntro_18.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="reinforcement-learning" class="title-slide slide level1 center">
+<h1>Reinforcement Learning</h1>
+
+<img data-src="img/AIIntro_19.jpg" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="self-supervised-learning" class="title-slide slide level1 center">
+<h1>Self Supervised Learning</h1>
+
+<img data-src="img/AIIntro_20.png" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="img/AIIntro_21.jpg" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="img/AIIntro_22.png" class="r-stretch"><aside class="notes">
+<p>Every line represents a parameter If you think neural nets are the way to intelligence, then you have to assume two things: The artificial neuron is not that different from a biological neuron, which is not that hard to believe. Essentially, most neurons are simple information processing units, signals in, signals out. Second assumption is that larger brains are more intelligent, which is also not hard to believe. Humans are more intelligent than cats which are more intelligent than flies. The obvious caveat is what about whales and elephants, but we know they have societies, language, the ability to plan and reason, generational memory etc. However, where this starts to break down is that it does not account for emergence. We know that intelligence is not just a function of sending signals through pathways.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/AIIntro_23.png" class="r-stretch"><aside class="notes">
+<p>Every attention block has</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="ml-kind-of-sucks-in-the-path-towards-agi" class="title-slide slide level1 center">
+<h1>ML (kind of) sucks! (in the path towards AGI)</h1>
+<ul>
+<li class="fragment">So, going back to the assumption that ML is the most promising route to AGI, which one do we use?</li>
+<li class="fragment">Supervised learning requires large volumes of labeled samples</li>
+<li class="fragment">Reinforcement learning requires insane amounts of trials</li>
+<li class="fragment">Self-supervised learning works great
+<ul>
+<li class="fragment">But generative prediction (LLMs) works better for text and other discrete modalities</li>
+<li class="fragment">Continuous modalities need diffusion models ::: {.notes}</li>
+</ul></li>
+</ul>
+<p>So, going back to the assumption that ML is the most promising route to AGI, which one do we use?</p>
+<p>:::</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="future-in-the-short-medium-term" class="title-slide slide level1 center">
+<h1>Future (in the short-medium term)</h1>
+<ul>
+<li class="fragment">Interaction through other modalities: voice, video</li>
+<li class="fragment">ML vs AI.
+<ul>
+<li class="fragment">Transition from ML (Statistical, Bayesian models) to Generative models (LLMs)</li>
+<li class="fragment">Trade off between interpretability and stability for general predictive power</li>
+<li class="fragment">However: Simpler models are STILL used AND powerful</li>
+</ul></li>
+<li class="fragment">Bigger context windows: Retrieval Augmented Generation</li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="llm-agentic-os" class="title-slide slide level1 center">
+<h1>LLM (Agentic) OS</h1>
+
+<img data-src="img/AIIntro_24.png" class="r-stretch"><p>LLM Operating Systems – agents running around the web, powered by LLMs, forming critical infrastructure and automating a lot of (simple) tasks</p>
+<p>LLMs as a new computing paradigm, instead of programming software, we program LLMs and Agents (don’t need AGI for this)</p>
+<p>LLM powered agents managing digital and physical infrastructure, collaborating and working together to solve problems (think self-driving cars)</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="more-foundation-models" class="title-slide slide level1 center">
+<h1>More Foundation Models</h1>
+<p>LLMs as foundation models for language and generative text</p>
+<p>Segment Anything Model (SAM by Meta) for image segmentation</p>
+<p>CM3leon (Meta), Midjourney for image generation, text-to-image</p>
+<p>AlphaFold for protein folding</p>
+<p>Speech to text</p>
+<p>Different modalities, enabling different kinds of applications</p>
+<p>Different models hidden behind interfaces</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="future-in-the-quest-for-agi" class="title-slide slide level1 center">
+<h1>Future (in the quest for AGI)</h1>
+<ul>
+<li class="fragment">Auto-regressive LLMs are a dead end(?)
+<ul>
+<li class="fragment">More and more evidence piling up that LLMs cannot reason, correct themselves, plan or remember</li>
+<li class="fragment">They are, and remain, statistical/probabilistic generators</li>
+</ul></li>
+<li class="fragment">Need new techniques/methods
+<ul>
+<li class="fragment">Learn how the world works (from all modalities, not just text)</li>
+<li class="fragment">World models</li>
+<li class="fragment">Common sense</li>
+<li class="fragment">Memory, reasoning, hierarchical planning</li>
+</ul></li>
+<li class="fragment">Need new techniques/methods to:
+<ul>
+<li class="fragment">Make current LLMs safe, consistent and robust to use</li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/AIIntro_25.png" class="r-stretch"></section></section>
+<section>
+<section id="current-trends-models" class="title-slide slide level1 center">
+<h1>Current Trends: Models</h1>
+<p>OpenAI (GPTs)</p>
+<p>Microsoft (Phi)</p>
+<p>Alphabet (Gemini and Palm)</p>
+<p>Mistral AI</p>
+<p>Anthropic (Claude)</p>
+<p>Meta (Llama)</p>
+<p>Baidu (Ernie)</p>
+<p>Source: <a href="https://informationisbeautiful.net/visualizations/the-rise-of-generative-ai-large-language-models-llms-like-chatgpt/">https://informationisbeautiful.net/visualizations/the-rise-of-generative-ai-large-language-models-llms-like-chatgpt/</a></p>
+<aside class="notes">
+<p>Only big companies, universities and countries can afford to develop these now, almost a throwback to the 1950’s and 1960’s</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="however-more-interesting" class="title-slide slide level1 center">
+<h1>However: More Interesting</h1>
+
+<img data-src="img/AIIntro_26.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="data-governance-generation-observability" class="title-slide slide level1 center">
+<h1>Data Governance, Generation, Observability</h1>
+<p><img data-src="img/AIIntro_27.png"></p>
+<p><img data-src="img/AIIntro_28.png"></p>
+<p><img data-src="img/AIIntro_29.png"></p>
+</section>
+<section class="slide level2">
+
+<p><img data-src="img/AIIntro_30.png"></p>
+<p><img data-src="img/AIIntro_31.png"></p>
+</section></section>
+<section>
+<section id="in-finance" class="title-slide slide level1 center">
+<h1>In Finance</h1>
+<p>Process Automation (LLM OS)</p>
+<p>Monitoring of contracts, fraud detection</p>
+<p>Automation of support</p>
+<p>Customer engagement</p>
+<p>Generative Reporting and Dashboards</p>
+
+<img data-src="img/AIIntro_32.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="and-of-course-sdks-and-infra" class="title-slide slide level1 center">
+<h1>And of course, SDKs and Infra</h1>
+<p>A few too many to name, but most interesting:</p>
+<p>Llamaindex</p>
+<p>LangChain</p>
+<p>LangGraph</p>
+<p>Promptchaining etc …</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="dont-underestimate-and-pay-attention-to" class="title-slide slide level1 center">
+<h1>Don’t underestimate, and pay attention to:</h1>
+
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="data" class="title-slide slide level1 center">
+<h1>Data</h1>
+
+<img data-src="img/AIIntro_33.jpg" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="power-of-simple-models" class="title-slide slide level1 center">
+<h1>Power of simple models</h1>
+
+<img data-src="img/AIIntro_34.jpg" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="biases" class="title-slide slide level1 center">
+<h1>Biases</h1>
+
+<img data-src="img/AIIntro_35.png" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="img/AIIntro_36.png" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="img/AIIntro_37.png" class="r-stretch"></section></section>
+<section>
+<section id="more-risks" class="title-slide slide level1 center">
+<h1>More risks:</h1>
+<ul>
+<li class="fragment">Running out of quality data, because everything will be generated by AI (model implosion) <a href="https://www.nature.com/articles/s41586-024-07566-y">https://www.nature.com/articles/s41586-024-07566-y</a></li>
+<li class="fragment">Harming digital public commons</li>
+<li class="fragment">Deep Fakes
+<ul>
+<li class="fragment">Copyright</li>
+<li class="fragment">Watermarking (doesn’t work)</li>
+</ul></li>
+<li class="fragment">Lack of quality tools/methods</li>
+<li class="fragment">in addressing biases</li>
+</ul>
+
+<img data-src="img/AIIntro_38.png" class="r-stretch"></section>
+<section class="slide level2">
+
+<p><img data-src="img/AIIntro_39.jpg"></p>
+<p><img data-src="img/AIIntro_40.jpg"></p>
+<p><img data-src="img/AIIntro_41.jpg"></p>
+<p><img data-src="img/AIIntro_42.jpg"></p>
+</section>
+<section class="slide level2">
+
+
+<img data-src="img/AIIntro_43.png" class="r-stretch"></section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="to-conclude" class="title-slide slide level1 center">
+<h1>To Conclude</h1>
+
+<img data-src="img/AIIntro_44.png" class="r-stretch"><p>AI/ML enabled discovery has ENORMOUS potential</p>
+<p>Not everything is doom and gloom (feel free to ignore the existential risk discourse)</p>
+<p>A lot of the discourse is focused on the best way to reach AGI</p>
+<p>Not very relevant or useful to people who just want to use it</p>
+<p>If you just want to be a user, all you need to know is what to use when (non-trivial, but easier)</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="desiderata" class="title-slide slide level1 center">
+<h1>Desiderata</h1>
+<ul>
+<li class="fragment">Systems that learn world models from sensory inputs</li>
+<li class="fragment">Systems that have persistent memory</li>
+<li class="fragment">Systems that can plan actions</li>
+<li class="fragment"><span style="color:#000061">Systems that are controllable and safe </span>
+<ul>
+<li class="fragment"><span style="color:#000061">By design, not fine-tuning</span></li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="references" class="title-slide slide level1 center">
+<h1>References</h1>
+<p>A Path Towards Autonomous Machine Intelligence, Yann LeCun: <a href="https://openreview.net/pdf?id=BZ5a1r-kVsf">https://openreview.net/pdf?id=BZ5a1r-kVsf</a></p>
+<p>Bert Visualizer: <a href="https://github.com/jessevig/bertviz">https://github.com/jessevig/bertviz</a></p>
+<p>EU AI Watch: <a href="https://web.jrc.ec.europa.eu/dashboard/AI_WATCH_LANDSCAPE/index.html?bookmark=overview">https://web.jrc.ec.europa.eu/dashboard/AI_WATCH_LANDSCAPE/index.html?bookmark=overview</a></p>
+<p>Attention is all you need: <a href="https://arxiv.org/abs/1706.03762">https://arxiv.org/abs/1706.03762</a></p>
+<p>BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding: <a href="https://arxiv.org/abs/1810.04805">https://arxiv.org/abs/1810.04805</a></p>
+<p>The Illustrated Transformer: <a href="https://jalammar.github.io/illustrated-transformer/">https://jalammar.github.io/illustrated-transformer/</a></p>
+<p>Efficient Estimation of Word Representations in Vector Space (Word Embeddings Paper): <a href="https://arxiv.org/abs/1301.3781">https://arxiv.org/abs/1301.3781</a></p>
+<p>Stochastic Parrots paper: <a href="https://dl.acm.org/doi/10.1145/3442188.3445922">https://dl.acm.org/doi/10.1145/3442188.3445922</a></p>
+<p>Stochastic Parrots reading list: <a href="https://docs.google.com/document/d/1bG0yIdawiUvwh7m0AnXV5W6JHkK9xwXemuVjSU5tbhQ/preview#heading=h.uv55ysa2gy4j">https://docs.google.com/document/d/1bG0yIdawiUvwh7m0AnXV5W6JHkK9xwXemuVjSU5tbhQ/preview#heading=h.uv55ysa2gy4j</a></p>
+</section>
+<section class="slide level2">
+
+<p>Neural Network Visualizer: <a href="https://alexlenail.me/NN-SVG/LeNet.html">https://alexlenail.me/NN-SVG/LeNet.html</a></p>
+<p>Transformer Explainer: <a href="https://poloclub.github.io/transformer-explainer/">https://poloclub.github.io/transformer-explainer/</a></p>
+<p>Dive into Deep Learning: <a href="https://d2l.ai/d2l-en.pdf">https://d2l.ai/d2l-en.pdf</a></p>
+<p>Understanding Machine Learning: From Theory to Algorithms: <a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf">https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf</a></p>
+<p>Algorithms of Oppression, Safiya Noble: <a href="https://algorithmsofoppression.com/">https://algorithmsofoppression.com/</a></p>
+<p>Data Feminism, Catherine D’Ignazio and Lauren F. Klein: <a href="https://data-feminism.mitpress.mit.edu/">https://data-feminism.mitpress.mit.edu/</a></p>
+<p>Race after Technology, Ruha Benjamin: <a href="https://www.ruhabenjamin.com/race-after-technology">https://www.ruhabenjamin.com/race-after-technology</a></p>
+<p>Unmasking AI, Joy Buolamwini: <a href="https://www.amazon.com/Unmasking-AI-Mission-Protect-Machines/dp/0593241835">https://www.amazon.com/Unmasking-AI-Mission-Protect-Machines/dp/0593241835</a></p>
+<p>Invisible Women: Data Bias in a World Designed for Men, Caroline Criado Perez: <a href="https://www.amazon.com/Invisible-Women-Data-World-Designed/dp/1419735217">https://www.amazon.com/Invisible-Women-Data-World-Designed/dp/1419735217</a></p>
+</section>
+<section class="slide level2">
+
+
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="img/logo.png" class="slide-logo"></p>
+<div class="footer footer-default">
+<p>Organization</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1600,
+
+        height: 900,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/kth-ddh\.github\.io\/appliedml\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

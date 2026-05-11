@@ -1,0 +1,9 @@
+name: knn_lesson
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - numpy
+  - plotly
+  - scikit-learn
+  - streamlit

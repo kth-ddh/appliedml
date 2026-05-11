@@ -1,0 +1,762 @@
+---
+title: "Presentation Title"
+author: "Author"
+format: 
+  revealjs:
+    slide-number: c/t
+    width: 1600
+    height: 900
+    logo: img/logo.png
+    footer: "Organization"
+    incremental: true
+    theme: [simple]
+---
+# Unsupervised Learning
+
+# Jayanth Raghothama
+2025
+
+
+---
+
+
+# Unsupervised Learning
+
+Mostly for pattern recognition and detection
+
+Identify outliers
+
+No labeling of data
+
+Deep learning is essentially unsupervised learning – now a separate field
+
+Decision making based on insight rather than numbers or data
+
+Unsupervised learning results can then be labeled and used in supervised learning – leading to simpler models and predictive applications
+
+Hard to choose models\, hard to identify which patterns are being recognized
+
+
+---
+
+
+# Applications
+
+Market Segmentation
+
+Social Network Analysis
+
+Fraud Detection – Anomaly Detection
+
+Imaging
+
+Gene Sequence Analysis
+
+Dimensionality and Data Reduction – As input into deep learning
+
+Etc …\.\.
+
+
+---
+
+
+# Clustering
+
+![](img/UnsupervisedLearning_0.png)
+
+
+---
+
+
+# Historic examples
+
+![](img/UnsupervisedLearning_1.png)
+
+![](img/UnsupervisedLearning_2.jpg)
+
+
+---
+
+
+# Clustering Desiderata
+
+
+
+* What is clustering?
+  * Organize data into groups \(clusters\) such that there is:
+    * High intra cluster similarity
+    * Low inter cluster similarity
+  * Informally\, finding natural groupings among objects
+* Scalability \(in terms of both time and space\)
+* Ability to deal with different data types
+* Minimal requirements for domain knowledge to determine input parameters
+* Interpretability and usability
+
+---
+
+
+# Clustering Types
+
+
+
+* Centroid Based
+  * K\-means
+  * K\-medoid
+* Hierarchical
+  * Agglomorative
+  * Divisive
+* Probabilistic
+  * Gaussian
+  * Bayesian
+* Other:
+  * Density
+  * Distance
+  * …\.
+
+---
+
+
+# Similarity
+
+Hard to define
+
+We know it when we see it
+
+![](img/UnsupervisedLearning_3.png)
+
+
+---
+
+
+# Clustering
+
+
+
+* Basic idea: group together similar instances
+* Example: 2D point patterns
+* What could “similar” mean?
+  * One option: small \(squared\) Euclidean distance
+
+
+![](img/UnsupervisedLearning_4.png)
+
+
+---
+
+
+# K-Means
+
+![](img/UnsupervisedLearning_5.png)
+
+
+---
+
+
+
+
+* An iterative clustering algorithm
+  * Pick K random points as cluster centers \(means\)
+  * Alternate:
+    * Assign data instances to closest mean
+    * Assign each mean to the average of its assigned points
+  * Stop when no points’ assignments change
+
+
+![](img/UnsupervisedLearning_6.png)
+
+
+---
+
+
+# K-Means Example
+
+![](img/UnsupervisedLearning_7.png)
+
+![](img/UnsupervisedLearning_8.png)
+
+![](img/UnsupervisedLearning_9.png)
+
+![](img/UnsupervisedLearning_10.png)
+
+![](img/UnsupervisedLearning_11.png)
+
+![](img/UnsupervisedLearning_12.png)
+
+![](img/UnsupervisedLearning_13.png)
+
+![](img/UnsupervisedLearning_14.png)
+
+![](img/UnsupervisedLearning_15.png)
+
+![](img/UnsupervisedLearning_16.png)
+
+
+---
+
+
+# Strengths
+
+
+
+* Strengths:
+  * Simple: easy to understand and to implement
+  * Efficient: Time complexity:  _O_ \( _tkn_ \)\,
+  * where  _n_  is the number of data points\,
+  * _k_  is the number of clusters\, and
+  * _t _ is the number of iterations\.
+  * Since both  _k_  and  _t_  are small\.  _k_ \-means is considered a linear algorithm\.
+* K\-means is the most popular clustering algorithm\.
+* Note that: it terminates at a  <span style="color:#ff0000">local optimum most times</span> \. The  <span style="color:#ff0000">global optimum</span>  is hard to find due to complexity\.
+
+---
+
+
+# Weaknesses
+
+
+
+* The algorithm is only applicable if the  <span style="color:#ff0000">mean</span>  is defined\.
+  * For categorical data\,  _k_ \-mode \- the centroid is represented by most frequent values\.
+* The user needs to specify  <span style="color:#ff0000"> _k_ </span> \. Sensitive to initial assignment
+* The algorithm is sensitive to  <span style="color:#ff0000"> __outliers__ </span>
+  * Outliers are data points that are very far away from other data points\.
+  * Outliers could be errors in the data recording or some special data points with very different values\.
+
+---
+
+
+![](img/UnsupervisedLearning_17.png)
+
+
+---
+
+
+# Weaknesses – Initial Seeds
+
+![](img/UnsupervisedLearning_18.png)
+
+
+---
+
+
+# Better results with different seeds
+
+![](img/UnsupervisedLearning_19.png)
+
+
+---
+
+
+The  _k_ \-means algorithm is not suitable for discovering clusters that are not hyper\-ellipsoids \(or hyper\-spheres\)\.
+
+![](img/UnsupervisedLearning_20.png)
+
+
+---
+
+
+# How do you use it?
+
+It’s a method for unsupervised classification\, not for continuous prediction
+
+Adding new points can change the clusters\, most you can do is to predict which cluster a new point is in by measuring distance to trained centroid
+
+
+---
+
+
+# Agglomerative Clustering
+
+![](img/UnsupervisedLearning_21.png)
+
+
+---
+
+
+
+
+* Agglomerative clustering:
+  * Compute proximity matrix
+  * First merge very similar instances
+  * Incrementally build larger clusters out of smaller clusters
+* Algorithm:
+  * Maintain a set of clusters
+  * Initially\, each instance in its own cluster
+  * Repeat:
+    * Pick the two  <span style="color:#cc0000">closest </span> clusters
+    * Merge them into a new cluster
+    * Stop when there’s only one cluster left
+* Produces not one clustering\, but a family of clusterings represented by a  <span style="color:#cc0000">dendrogram</span>
+
+---
+
+
+![](img/UnsupervisedLearning_22.png)
+
+
+---
+
+
+
+
+* How should we define “closest” for clusters with multiple elements?
+* Many options
+  * <span style="color:#008000">Closest pair</span>  \(single\-link clustering\)
+  * <span style="color:#cc0000">Farthest pair</span>  \(complete\-link clustering\)
+  * Average of all pairs
+  * Ward’s method \(min variance\, like k\-means\)
+* Different choices create different clustering behaviors
+
+---
+
+
+# How to interpret?
+
+
+
+* Height represents distance between clusters
+* Different ways of linking will produce different families
+* Advantages:
+  * No need to specify anything
+  * Hierarchical structure maps nicely onto human intuition for most domains
+* Disadvantages:
+  * Time complexity is  _O\(n_  _2_  _\) _ where n is the total number of objects
+  * Sometimes stops at local maxima
+  * Interpretation is very subjective
+
+
+![](img/UnsupervisedLearning_23.jpg)
+
+
+---
+
+
+# Similarity (Distance) Measures
+
+Cosine
+
+Manhattan
+
+Euclidean
+
+Minkowski
+
+Jaccard
+
+
+---
+
+
+# Cosine
+
+![](img/UnsupervisedLearning_24.png)
+
+
+---
+
+
+# Manhattan
+
+![](img/UnsupervisedLearning_25.png)
+
+
+---
+
+
+# Euclidean
+
+![](img/UnsupervisedLearning_26.png)
+
+
+---
+
+
+# Minkowski
+
+Generalization of Manhattan and Euclidean
+
+![](img/UnsupervisedLearning_27.png)
+
+
+---
+
+
+![](img/UnsupervisedLearning_28.png)
+
+# Jaccard
+
+The Jaccard index\, also known as Intersection over Union and the Jaccard similarity coefficient is a statistic used for gauging the similarity and diversity of sample sets\. The Jaccard coefficient measures similarity between finite sample sets\, and is defined as the size of the intersection divided by the size of the union of the sample sets\.
+
+
+---
+
+
+![](img/UnsupervisedLearning_29.png)
+
+
+---
+
+
+# Or define your own depending on the data
+
+
+---
+
+
+# Evaluation
+
+
+---
+
+
+
+---
+
+
+# KNN
+
+![](img/UnsupervisedLearning_30.png)
+
+
+---
+
+
+
+
+* Weights:
+  * Uniform: All neighbors are weighted equally
+  * Distance: Closer neighbors are weighted more
+* Distance:
+  * Manhattan
+  * Minkowski
+  * Euclidean
+  * Etc …
+
+---
+
+
+# Pros and Cons
+
+
+
+* Pros:
+  * Simplicity: Easy to understand and implement\.
+  * No Assumptions: Doesn’t assume anything about the data distribution\.
+  * Versatility: Can be used for both classification and regression tasks\.
+  * No Training Phase: Can quickly incorporate new data without retraining\.
+* Cons:
+  * Computationally Expensive: Needs to compute distances to all training samples for each prediction\.
+  * Memory Intensive: Requires storing all training data\.
+  * Sensitive to Irrelevant Features: Can be thrown off by features that aren’t important to the classification\.
+  * Curse of Dimensionality: Performance degrades in high\-dimensional spaces\.
+
+---
+
+
+![](img/UnsupervisedLearning_31.png)
+
+As the feature space grows\, the dataset becomes sparser
+
+
+---
+
+
+
+---
+
+
+# How do you find “k”?
+
+Elbow method: train for every step increase of k\, compare against SSE or inertia and stop when SSE is stable
+
+The "elbow" represents the point where adding more clusters does not significantly improve the model\, providing a "knee" in the curve\.
+
+Applies to k\-means\, knn\, PCA etc\.
+
+Intuition: fewer clusters are noisy\, more clusters are overfit
+
+![](img/UnsupervisedLearning_32.png)
+
+
+---
+
+
+# DBSCAN
+
+
+
+* Density Based method
+* Three categories of points:
+  * Core Points: Have at least MinPts neighbors within eps \(epsilon\) distance
+  * Border Points: Don’t have enough neighbors but are close to a core point\.
+  * Noise Points: Neither core nor border—considered outliers\.
+* DBSCAN expands clusters  __starting from a core point__  and  __grows by including nearby points__  until no more points can be added\.
+
+---
+
+
+# How it works
+
+__Initialization:__  Pick a random\, unvisited point\.
+
+__Density Check:__  Check its Epsilon neighborhood\.
+
+__Cluster Expansion:__  If it's a core point \(enough neighbors\)\, start a new cluster and add all reachable core points and their border points\.
+
+__Noise Identification:__  Points not part of any cluster are marked as noise\.
+
+__Repeat:__  Continue until all points are visited\.
+
+
+---
+
+
+# Pros and Cons
+
+
+
+* When to use:
+  * Finds clusters of arbitrary shapes\, or when clusters are not well separated\, for examples satellite image segmentation\, lidar etc\.
+  * Outliers are present\, fraud detection\, anomaly detection etc\.
+  * When no prior knowledge is present\, i\.e you don’t know the number of clusters
+* When not to:
+  * Varying densities in data\, e\.g\.\, customer segmentation where one group buys frequently\. Assumption is that data is dense\, not a mixture of dense and sparse\.
+  * High dimensionality
+  * Large datasets\, computationally expensive
+  * When you need deterministic clustering\. Minor changes in eps and minpoints can have drastic effects on results
+
+---
+
+
+# Tuning Parameters
+
+
+
+* For epsilon\, choose a minpt\, and use
+* __K\-distance graph__ : This is a more systematic approach:
+  * Calculate the distance to the k\-th nearest neighbor for each point \(where k = MinPts\)\.
+  * Plot these k\-distances in ascending order\.
+  * Look for an "elbow" in the graph – a point where the curve starts to level off\.
+  * The ε value at this elbow is often a good choice\.
+* A good starting point is to set MinPts = 2 \* num\_features\, where num\_features is the number of dimensions in your dataset\.
+* If your data has noise or you want to detect smaller clusters\, you might want to decrease MinPts\.
+* For larger datasets\, you might need to increase MinPts to avoid creating too many small clusters\.
+
+---
+
+
+# Anomaly Detection
+
+
+
+* __Outlier__ : A data object that  __deviates significantly__  from the normal objects as if it were  __generated by a different mechanism__
+  * Ex\.:  Unusual credit card purchase\, sports: Michael Jordon\, Wayne Gretzky\, \.\.\.
+* Outliers are different from the noise data
+  * Noise is random error or variance in a measured variable
+  * Noise should be removed before outlier detection
+* Outliers are interesting:  It violates the mechanism that generates the normal data
+* Outlier detection vs\.  _novelty detection_ : early stage\, outlier; but later merged into the model
+* Applications:
+  * Credit card fraud detection
+  * Telecom fraud detection
+  * Customer segmentation
+  * Medical analysis
+
+---
+
+
+# Types?
+
+
+
+* Three kinds:  _global\, contextual_  and  _collective _ outliers
+* __Global outlier__  \(or point anomaly\)
+  * Object is Og if it significantly deviates from the rest of the data set
+  * Ex\. Intrusion detection in computer networks
+  * Issue: Find an appropriate measurement of deviation
+* __Contextual outlier__  \(or  _conditional outlier_ \)
+  * Object is Oc if it deviates significantly based on a selected context
+  * Ex\. 80o F in Urbana: outlier? \(depending on summer or winter?\)
+  * Attributes of data objects should be divided into two groups
+    * Contextual attributes: defines the context\, e\.g\.\, time & location
+    * Behavioral attributes:  characteristics of the object\, used in outlier evaluation\, e\.g\.\, temperature
+  * Can be viewed as a generalization of  _local outliers_ —whose density significantly deviates from its local area
+  * Issue: How to define or formulate meaningful context?
+
+---
+
+
+
+
+* __Collective Outliers__
+  * A subset of data objects  _collectively_  deviate significantly from the whole data set\, even if the individual data objects may not be outliers
+  * Applications: E\.g\.\,  _intrusion detection_ :
+    * When a number of computers keep sending denial\-of\-service packages to each other
+  * Detection of collective outliers
+    * Consider not only behavior of individual objects\, but also that of groups of objects
+    * Need to have the background knowledge on the relationship among data objects\, such as a distance or similarity measure on objects\.
+* A data set may have multiple types of outlier
+* One object may belong to more than one type of outlier
+
+---
+
+
+# Challenges
+
+
+
+* Modeling normal objects and outliers properly
+  * Hard to enumerate all possible normal behaviors in an application
+  * The border between normal and outlier objects is often a gray area
+* Application\-specific outlier detection
+  * Choice of distance measure among objects and the model of relationship among objects are often application\-dependent
+  * E\.g\.\, clinic data: a small deviation could be an outlier; while in marketing analysis\, larger fluctuations
+* Handling noise in outlier detection
+  * Noise may distort the normal objects and blur the distinction between normal objects and outliers\.  It may help hide outliers and reduce the effectiveness of outlier detection
+* Understandability
+  * Understand why these are outliers: Justification of the detection
+  * Specify the degree of an outlier: the unlikelihood of the object being generated by a normal mechanism
+
+---
+
+
+# Methods
+
+
+
+* Two ways to categorize outlier detection methods:
+  * Based on  _whether user\-_  _labeled_  _ examples of outliers can be obtained_ : Classification with high class imbalance
+    * Supervised\, semi\-supervised vs\. unsupervised methods
+  * Based on  _assumptions about normal data and outliers_ :
+    * Statistical\, proximity\-based\, and clustering\-based methods
+
+---
+
+
+# Proximity Based Methods
+
+
+
+* Intuition: Objects that are far away from the others are outliers
+* Assumption of proximity\-based approach: The proximity of an outlier deviates significantly from that of most of the others in the data set
+* Two types of proximity\-based outlier detection methods
+  * Distance\-based outlier detection: An object o is an outlier if its neighborhood does not have enough other points
+  * Density\-based outlier detection: An object o is an outlier if its density is relatively much lower than that of its neighbors
+
+---
+
+
+![](img/UnsupervisedLearning_34.png)
+
+
+---
+
+
+# Distance Based Methods - KNN
+
+For each object o\, examine the \# of other objects in the  _k_ \-neighborhood of o\, where  _k_  is a user\-specified  __distance threshold__
+
+Outlier score is distance to kth nearest neighbor\.
+
+
+---
+
+
+![](img/UnsupervisedLearning_35.png)
+
+
+---
+
+
+![](img/UnsupervisedLearning_36.png)
+
+
+---
+
+
+![](img/UnsupervisedLearning_37.png)
+
+
+---
+
+
+
+
+* Pros –
+  * Easier to define a proximity measure for a dataset than determine its statistical distribution\.
+  * Quantitative measure of degree to which object is an outlier\.
+  * Deals naturally with multiple modes\.
+* Cons
+  * – O \( n 2\) complexity\.
+  * – Score sensitive to choice of k\.
+  * – Does not work well if data has widely variable density\.
+
+---
+
+
+# Density Based Methods
+
+
+
+* Intuition: The density around an outlier object is significantly different from the density
+* around its neighbors
+* Method: Use the relative density of an object against its neighbors as the indicator of the degree of the object being outliers
+* _k\-distance_  of an object o\, distk\(o\): distance between o and its k\-th NN
+* _k\-distance neighborhood_  of o\, Nk\(o\) = \{o’| o’ in D\, dist\(o\, o’\) ≤ distk\(o\)\}
+  * Nk\(o\) could be bigger than k since multiple objects may have identical distance to o
+
+---
+
+
+![](img/UnsupervisedLearning_38.png)
+
+
+---
+
+
+
+
+* Pros
+  * Quantitative measure of degree to which object is an outlier\.
+  * Can work well even if data has variable density\.
+* Cons
+  * O \( n 2\) complexity
+  * – Must choose parameters k for nearest neighbor d for distance threshold
+
+---
+
+
+# Representation Learning
+
+![](img/UnsupervisedLearning_39.png)
+
+
+---
+
+
+![](img/UnsupervisedLearning_40.png)
+
+
+---
+
+
+<span style="color:#292929"> _Why?_ </span>  <span style="color:#292929"> The success of a machine learning model depends on the data used to train or test it\, so it follows that </span>  <span style="color:#292929"> _the way we represent that data also matters\._ </span>
+
+<span style="color:#292929"> _What?_ </span>  <span style="color:#292929"> In simple terms\, </span>  <span style="color:#292929"> __representation learning__ </span>  <span style="color:#292929"> is </span>  <span style="color:#292929"> _trying to figure out the best way to process the input data_ </span>  <span style="color:#292929">\. End\-to\-end representation learning in deep learning is when we are trying to optimize the internal features of a model \(i\.e\. representations of input data\, i\.e\. the characteristics of the transformed inputs\)\, as opposed to optimizing the parameters in general \(e\.g\. to simply achieve good classification performance on a training set\)\.</span>
+
+<span style="color:#292929"> _How?_ </span>  <span style="color:#292929"> Some common representation learning techniques \(that are used to modify the representations of the input data\) are things like </span>  <span style="color:#292929"> __word embeddings__ </span>  <span style="color:#292929"> or performing </span>  <span style="color:#292929"> __feature extraction__ </span>  <span style="color:#292929"> \(e\.g\. </span>  <span style="color:#292929"> __principle component analysis__ </span>  <span style="color:#292929"> for </span>  <span style="color:#292929"> __dimensionality reduction__ </span>  <span style="color:#292929">\)\.</span>
+
+
+---
+
+
+# Dimensions, Meaning and Interpretation
+
+Word Embeddings – Covered in IR lecture
+
+Protein spaces
+
+Genomics
+
+Etc\.
+

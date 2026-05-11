@@ -1,0 +1,1259 @@
+---
+title: "Presentation Title"
+author: "Author"
+format: 
+  revealjs:
+    slide-number: c/t
+    width: 1600
+    height: 900
+    logo: img/logo.png
+    footer: "Organization"
+    incremental: true
+    theme: [simple]
+---
+
+---
+
+
+# Segue
+
+# Jayanth Raghothama
+
+
+---
+
+
+# Today
+
+Recap \- GD
+
+Double Descent
+
+ANN Design
+
+Gradient Descent Optimizations
+
+Information Retrieval and Vector Space Model
+
+
+---
+
+
+# Double Descent
+
+![](img/Segue_DD_Design_IR_GDOptimization_0.png)
+
+
+---
+
+
+# What’s going on?
+
+Bias\-Variance tradeoff is an incomplete picture
+
+Double Descent is a phenomenon which provides a training regime beyond this tradeoff\, for  _some _ models
+
+First described in 1989\, not seriously documented as a phenomenon until 2019
+
+Does  __NOT __ contradict bias\-variance tradeoff
+
+Interpolation is a type of estimation\, a method of constructing \(finding\) new data points based on the range of a discrete set of known data points
+
+In modeling\, interpolation perfectly fits the training data\, but after the interpolation point\, also generalizes reducing test error
+
+Core intuition: occurs when number of parameters > number of data points \(loosely\)
+
+
+---
+
+
+# Linear Equations
+
+Lets take a look at high school algebra
+
+number of parameters < number of equations\. No solutions\. Underparameterized
+
+number of parameters = number of equations\. One solution\. Analytical solution\.
+
+number of parameters > number of equations\. Many solutions\. Overparameterized
+
+
+---
+
+
+# Interpolation
+
+10 = 2x
+
+Exactly one solution
+
+X = 5
+
+
+---
+
+
+# Underparameterization
+
+
+
+* Suppose you have a linear system of equations:
+  * 10 = 2x
+  * 10 = 5x
+* Obviously\, no x can solve both\.
+* You could ask: what value of x would mostly likely capture the “signal” that will generalize well and ignore all the noise?
+* Use OLS\, calculate residual sum of squares
+* Remember: all these x’s are non\-solutions\, but can get pretty close
+* OLS chooses the solution that minimizes RSS
+
+
+![](img/Segue_DD_Design_IR_GDOptimization_1.png)
+
+
+---
+
+
+![](img/Segue_DD_Design_IR_GDOptimization_2.png)
+
+# Overparameterization
+
+10 = 2x \+ 4y
+
+Infinitely many solutions
+
+All of them converge to RSS = 0\, so you can’t use that as a guide for picking a solution
+
+Add L2 norm\, minimize
+
+![](img/Segue_DD_Design_IR_GDOptimization_3.png)
+
+
+---
+
+
+# What does this have to do with double descent?
+
+Regularization improved generalization
+
+Typically\, regularization defines a new metric to be minimized that includes  _both_  the error term \(RSS\) and a term that regularizes the parameter space\.
+
+A new set of values that no longer solve the equation\, but minimize the ridge terms
+
+In the overparameterized regime\, you have the freedom to explore the parameter space away from RSS = 0\.
+
+More importantly\, you have the freedom to explore in a direction that generalizes better\, in this case closer to the origin
+
+![](img/Segue_DD_Design_IR_GDOptimization_4.png)
+
+
+---
+
+
+![](img/Segue_DD_Design_IR_GDOptimization_5.png)
+
+# Some examples
+
+Data sampled from a cubic curve that has been occasionally corrupted with noise
+
+Underfitted
+
+
+---
+
+
+![](img/Segue_DD_Design_IR_GDOptimization_6.png)
+
+# More complex
+
+Typical bias\-variance traded off model
+
+
+---
+
+
+![](img/Segue_DD_Design_IR_GDOptimization_7.png)
+
+# Interpolation Threshold
+
+A complex model\, one where our number of features is equal to the number of dimensions\.
+
+The model passes through each and every point in the training set\, is our interpolation threshold\.
+
+At this stage we're overfitting\, which leads to the high test error shown in the plot\.
+
+Typically\, we would stop increasing the complexity here and revert to a more simple model that achieves a good tradeoff between bias and variance\.
+
+
+---
+
+
+![](img/Segue_DD_Design_IR_GDOptimization_8.png)
+
+# Increase the complexity
+
+More complicated models can achieve smoother interpolations\.
+
+After the interpolation threshold\, models  _can_  fit the spaces  _between _ points better
+
+Put another way\, the average of all models beyond the interpolation threshold generalizes better
+
+
+---
+
+
+# Core intuition: If it still didn’t make sense, you are not alone
+
+At the interpolation threshold\, there can often be a  _single_  choice of model that works\, and there is no reason to believe that said model will be good\.
+
+In the limit of infinitely large models\, there will be a vast number of interpolating models\, and we can pick the best amongst them\.
+
+The interpolating functions you find using very large models can be better behaved between the points you are interpolating\, and thus can match the ground truth better if you structure your large model in a way to build in an inductive bias towards the correct type of solution
+
+By building models with many more parameters than data points\, deep neural networks are often operating in this interpolating regime\.
+
+
+---
+
+
+# More Reading
+
+[https://arxiv\.org/abs/1812\.11118](https://arxiv.org/abs/1812.11118)
+
+[https://www\.cs\.ubc\.ca/~jf/courses/303\.S2020/Handouts/spline\_energy\.pdf](https://www.cs.ubc.ca/~jf/courses/303.S2020/Handouts/spline_energy.pdf)
+
+[https://arxiv\.org/abs/1912\.02292](https://arxiv.org/abs/1912.02292)
+
+
+---
+
+
+# Design
+
+
+---
+
+
+# Design - Input
+
+
+---
+
+
+# Output
+
+Number of predictions you want to make
+
+Regression: can be one value \(housing/stock price\)\, multivariate regression one neuron per predicted value \(e\.g\. bounding box should be 4\, one for each co\-ordinate\)
+
+Binary classification: one output neuron per positive class \(inactive neuron indicates negative class\)
+
+Multiclass: one neuron per class\, use softmax on the output layer to ensure probabilities add up to 1 \(e\.g object classification\)
+
+
+---
+
+
+![](img/Segue_DD_Design_IR_GDOptimization_9.jpg)
+
+# Hidden Layers
+
+1\-5\, 1\-10 layers will do\. Fully connected layers will quickly explode
+
+Try to re\-use\, finetune\, or strip layers of pre\-trained models: YOLO\, Resnet\, Posenet etc\.
+
+Better to add more layers than more neurons \(deep > broad\)
+
+Overfit then regularize \([http://karpathy\.github\.io/2019/04/25/recipe/](http://karpathy.github.io/2019/04/25/recipe/)\)
+
+Remember L1 and L2 from the first labs\, and lasso regression from the regression lecture? Can be used to regularize\.
+
+Another good way is dropout\.
+
+
+---
+
+
+# Dropout + Early Stopping
+
+Loss Function
+
+Dropout is also a form of regularization
+
+If you start with a small number of layers and neurons\, your model will not generalize
+
+Start with a large number of layers \+ neurons\, and use dropout and early stopping to optimize
+
+Dropout randomly turns off neurons to determine if they are needed \-> monitor error for this\. Keras and pytorch do this automatically
+
+Early stopping is similar to cross\-fold validation\, use a validation set and stop training when error on validation set starts to increase
+
+MSE
+
+MAE
+
+Huber Loss \(if there are a lot of outliers – simple k\-means will tell you\)
+
+Cross\-Entropy for classification
+
+
+---
+
+
+![](img/Segue_DD_Design_IR_GDOptimization_10.jpg)
+
+# Batch Size
+
+Refers to the size of the training set to work through before updating internal parameters – such as the weights
+
+No consensus here\, despite appearances
+
+Small size generalize better
+
+Large sizes can compute faster – take advantage of parallelization to process more of the training set at a time
+
+If you don’t have a large training set\, use small batches and a large number of epochs\, and use early stopping\. Most likely you will be done with training in a few tries
+
+
+---
+
+
+# Normalize
+
+![](img/Segue_DD_Design_IR_GDOptimization_11.png)
+
+Ensure all input features are on the same scale\, e\.g salary and age\.
+
+Normalize inputs to weights – BatchNorm will normalize all weights to the same scale on all layers
+
+Remember the shape of the loss curve\, normalization will ensure it is convex\, essentially a smooth bowl and not like the alps\. GD/SGD/SGD with momentum will ensure faster convergence if you have normalized
+
+
+---
+
+
+# Learning Rate
+
+Pick a very small value \(10^\-6\) and slowly multiply by a constant
+
+Measure your model performance vs log of the learning
+
+Use SGD with momentum – 0\.9 for momentum value\, move closer to one for large sets
+
+![](img/Segue_DD_Design_IR_GDOptimization_12.png)
+
+
+---
+
+
+![](img/Segue_DD_Design_IR_GDOptimization_13.jpg)
+
+# Activation
+
+\(from lowest→highest performing\): logistic → tanh → ReLU → Leaky ReLU → ELU → SELU\.
+
+to combat neural network overfitting: ReLU
+
+reduce latency at runtime: leaky ReLU
+
+for massive training sets: PReLU
+
+for fast inference times: leaky ReLU
+
+if your network doesn’t self\-normalize: ELU
+
+for an overall robust activation function: SELU
+
+Output layer: \(regression\) tanh for \-1 to \+1 range\, logistic for 0 to 1
+
+Output layer: \(classification\) sigmoid for binary\, softmax for multiclass
+
+
+---
+
+
+![](img/Segue_DD_Design_IR_GDOptimization_14.jpg)
+
+# Weight Initialization
+
+When using ReLU or leaky RELU\, use  _[He initialization](https://arxiv.org/pdf/1502.01852.pdf)_
+
+When using SELU or ELU\, use  _[LeCun initialization](http://yann.lecun.com/exdb/publis/pdf/lecun-98b.pdf)_
+
+When using softmax\, logistic\, or tanh\, use  _[Glorot initialization](http://proceedings.mlr.press/v9/glorot10a/glorot10a.pdf)_
+
+Most initialization methods come in uniform and normal distribution flavors\.
+
+BatchNorm simply learns the optimal means and scales of each layer’s inputs\. It does so by zero\-centering and normalizing its input vectors\, then scaling and shifting them\. It also acts like a regularizer which means we don’t need dropout or L2 reg\.
+
+Using BatchNorm lets us use larger learning rates \(which result in faster convergence\) and lead to huge improvements in most neural networks by reducing the vanishing gradients problem\. The only downside is that it slightly increases training times because of the extra computations required at each layer\.
+
+
+---
+
+
+# Optimizers
+
+
+---
+
+
+# Gradient Descent Optimization
+
+
+---
+
+
+![](img/Segue_DD_Design_IR_GDOptimization_15.png)
+
+
+---
+
+
+# GD is awesome, so why do we need to improve it?
+
+Computationally expensive\, for very large datasets
+
+Single update step for one pass over the training set
+
+The larger the training set\, the slower GD updates the weights and the longer it may take until it converges to the global cost minimum \(assuming cost function is convex\)
+
+If you batch them\, it is even more expensive\, since you may update the weights for the same example\(s\) multiple times
+
+So we need to optimize
+
+
+---
+
+
+# Stochastic (iterative or on-line) GD
+
+
+
+* SGD computes the gradient for just one training example or a "mini\-batch" per iteration\.
+* randomly shuffle samples in the training set
+  * for one or more epochs\, or until approx\. cost minimum is reached
+    * for training sample  _i_
+      * compute gradients and perform weight updates
+* for one or more epochs\, or until approx\. cost minimum is reached
+  * randomly shuffle samples in the training set
+    * for training sample  _i_
+      * compute gradients and perform weight updates
+* for iterations  _t_ \, or until approx\. cost minimum is reached:
+  * draw random sample from the training set
+    * compute gradients and perform weight updates
+
+---
+
+
+# Mini-batch GD
+
+Instead of all training samples \(vanilla or batched GD\)\, and instead of  __one __ training sample \(SGD\)\, in MB\-GD we update the model based on smaller groups of training samples
+
+We compute the gradient from 1<k<n training samples \(a common mini\-batch size is k=50\)\.
+
+
+---
+
+
+# Momentum
+
+Momentum is an exponential moving average of past gradients parameterized by β \(commonly equal to 0\.9\)
+
+Essentially you add a fraction of the update vector of the past time step to the current vector
+
+The momentum term increases for dimensions whose gradients point in the same directions and reduces updates for dimensions whose gradients change directions
+
+Reduces oscillations in complex spaces
+
+![](img/Segue_DD_Design_IR_GDOptimization_16.png)
+
+
+---
+
+
+# Nesterov Accelerated Gradient
+
+Momentum is like a ball rolling down the hill\, blindly following the slope
+
+While Momentum first computes the current gradient \(small blue vector\) and then takes a big jump in the direction of the updated accumulated gradient \(big blue vector\)\, NAG first makes a big jump in the direction of the previous accumulated gradient \(brown vector\)\, measures the gradient and then makes a correction \(red vector\)\, which results in the complete NAG update \(green vector\)\. This anticipatory update prevents us from going too fast and results in increased responsiveness\,
+
+![](img/Segue_DD_Design_IR_GDOptimization_17.png)
+
+
+---
+
+
+# Adagrad
+
+Adaptive Learning Rate
+
+Performs smaller updates \(i\.e\. low learning rates\) for parameters associated with frequently occurring features\, and larger updates \(i\.e\. high learning rates\) for parameters associated with infrequent features\.
+
+Works very well for datasets with sparse features
+
+Eliminates the need to manually tune the learning rate
+
+Adagrad accumulates squared gradients \(knowledge of previous gradients to adapt learning rate\)\, and learning rate tends to become very small\, to the extent that it cannot acquire new knowledge
+
+
+---
+
+
+# RMSProp
+
+RMSprop divides the learning rate by an exponentially decaying average of squared gradients
+
+Effectively limiting the window of past updates that are relevant to the current update
+
+
+---
+
+
+# Adam
+
+
+
+* Combination of
+  * __Adaptive Gradient Algorithm__  \(AdaGrad\) that maintains a per\-parameter learning rate that improves performance on problems with sparse gradients \(e\.g\. natural language and computer vision problems\)\.
+  * __Root Mean Square Propagation__  \(RMSProp\) that also maintains per\-parameter learning rates that are adapted based on the average of recent magnitudes of the gradients for the weight \(e\.g\. how quickly it is changing\)\. This means the algorithm does well on online and non\-stationary problems \(e\.g\. noisy\)\.
+
+---
+
+
+# More Reading
+
+[https://www\.ruder\.io/optimizing\-gradient\-descent/](https://www.ruder.io/optimizing-gradient-descent/)
+
+Hinton’s Lecture on optimization: [https://www\.cs\.toronto\.edu/~tijmen/csc321/slides/lecture\_slides\_lec6\.pdf](https://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf)
+
+Momentum: [https://jlmelville\.github\.io/mize/nesterov\.html](https://jlmelville.github.io/mize/nesterov.html)
+
+
+---
+
+
+# IR
+
+
+---
+
+
+![](img/Segue_DD_Design_IR_GDOptimization_18.jpg)
+
+# Why this topic now?
+
+ML not only about number crunching – About producing information and knowledge
+
+The web is the biggest producer and source of data out there – and most of it is text
+
+IR can be applied to numbers too – and a host of other data sources\, like audio and video
+
+IR techniques fundamental to unstructured data – audio\, video\, text\, images
+
+Language is fundamental
+
+
+---
+
+
+Information Retrieval – Basic Concepts\, and why they matter to NLP
+
+Vector space model
+
+TF\-IDF
+
+Evaluation – Precision and Recall
+
+
+---
+
+
+# What is IR?
+
+
+
+* Information retrieval \(IR\) is finding material \(usually documents\) of an unstructured nature \(usually text\) that satisfies an information need from within large collections \(usually stored on computers\)\.
+* Document and query indexing
+  * How to best represent their contents?
+* Query evaluation \(or retrieval process\)
+  * To what extent does a document correspond to a query?
+* System evaluation
+  * How good is a system?
+  * Are the retrieved documents relevant? \(precision\)
+  * Are all the relevant documents retrieved? \(recall\)
+
+---
+
+
+# What is a document?
+
+
+
+* We return from our query “documents” but there are often interesting questions of unit size:
+* What is a unit document?
+  * A file?
+  * An email?  \(Perhaps one of many in a single mbox file\)
+    * What about an email with 5 attachments?
+  * A group of files \(e\.g\.\, PPT or LaTeX split over HTML pages\)
+
+---
+
+
+![](img/Segue_DD_Design_IR_GDOptimization_19.png)
+
+
+---
+
+
+# Parsing a document
+
+
+---
+
+
+# Complications: Format/Language
+
+
+---
+
+
+# Tokenization
+
+
+
+* <span style="color:#a40508"> _Input_ </span> : “ _Friends\, Romans and Countrymen_ ”
+* <span style="color:#a40508"> _Output_ </span> : Tokens
+  * _Friends_
+  * _Romans_
+  * _Countrymen_
+* A  _token_  is an instance of a sequence of characters
+* Each such token is now a candidate for an index entry\, after  _further processing_
+* But what are valid tokens to emit?
+
+---
+
+
+# Issues in Tokenization
+
+
+
+* _Finland’s capital  _
+* _Finland _ AND _ s_ ?  _ _  _Finlands_ ? _  Finland’s_ ?
+* _Hewlett\-Packard_    _Hewlett_  and  _Packard_  as two tokens?
+  * _state\-of\-the\-art_ : break up hyphenated sequence\.
+  * _co\-education_
+  * _lowercase_ \,  _lower\-case_ \,  _lower case_  ?
+  * It can be effective to get the user to put in possible hyphens
+* _San Francisco_ : one token or two?
+  * How do you decide it is one token?
+
+---
+
+
+# Numbers
+
+
+
+* _3/20/91			 Mar\. 12\, 1991				20/3/91_
+* _55 B\.C\._
+* _B\-52_
+* _My PGP key is 324a3df234cb23e_
+* _\(800\) 234\-2333_
+  * Often have embedded spaces
+  * Older IR systems may not index numbers
+    * But often very useful: think about things like looking up error codes/stacktraces on the web
+    * \(One answer is using n\-grams: IIR ch\. 3\)
+  * Will often index “meta\-data” separately
+    * Creation date\, format\, etc\.
+
+---
+
+
+# Tokenization: language issues
+
+
+
+* French
+  * _L'ensemble_   one token or two?
+    * _L _ ?  _L_  _’_  _ _ ?  _Le _ ?
+    * Want  _l_  _’_  _ensemble_  to match with  _un ensemble_
+      * Until at least 2003\, it didn’t on Google
+        * <span style="color:#c0504d">Internationalization\!</span>
+* German noun compounds are not segmented
+  * _Lebensversicherungsgesellschaftsangestellter_
+  * ‘life insurance company employee’
+  * German retrieval systems benefit greatly from a  __compound splitter __ module
+      * Can give a 15% performance boost for German
+
+---
+
+
+
+
+* Chinese and Japanese have no spaces between words:
+  * Not always guaranteed a unique tokenization
+* Further complicated in Japanese\, with multiple alphabets intermingled
+  * Dates/amounts in multiple formats
+
+---
+
+
+Arabic\, Hebrew\, Farsi\, Urdu\, Aramaic are all basically written right to left\, but with certain items like numbers written left to right
+
+Words are separated\, but letter forms within a word form complex ligatures
+
+←  →    ← →                         ← start
+
+‘Algeria achieved its independence in 1962 after 132 years of French occupation\.’
+
+With Unicode\, the surface presentation is complex\, but the stored form is  straightforward
+
+![](img/Segue_DD_Design_IR_GDOptimization_20.png)
+
+
+---
+
+
+# Stop words
+
+
+
+* With a stop list\, you exclude from the dictionary entirely the commonest words\. Intuition:
+  * They have little semantic content:  _the\, a\, and\, to\, be_
+  * There are a lot of them: ~30% of postings for top 30 words
+* But the trend is away from doing this:
+  * Good compression techniques \(IIR 5\) means the space for including stop words in a system is very small
+  * Good query optimization techniques \(IIR 7\) mean you pay little at query time for including stop words\.
+  * You need them for:
+    * Phrase queries: “King of Denmark”
+    * Various song titles\, etc\.: “Let it be”\, “To be or not to be”
+    * “Relational” queries: “flights to London”
+::: {.notes}
+
+Nevertheless: “Google ignores common words and characters such as where, the, how, and other digits and letters which slow down your search without improving the results.” (Though you can explicitly ask for them to remain.)
+
+:::
+
+
+---
+
+
+# Normalization to terms
+
+
+
+* We may need to “normalize” words in indexed text as well as query words into the same form
+  * We want to match  _U\.S\.A\._  and  _USA_
+* Result is terms: a  <span style="color:#139cb7">term</span>  is a \(normalized\) word type\, which is an entry in our IR system dictionary
+* We most commonly implicitly define equivalence classes of terms by\, e\.g\.\,
+  * deleting periods to form a term
+    * __U\.S\.A\.\,__   __USA  __  ____  __  USA__
+  * deleting hyphens to form a term
+    * __anti\-discriminatory\, antidiscriminatory  __  ____  __  antidiscriminatory__
+
+---
+
+
+# Normalization: other languages
+
+
+
+* Accents: e\.g\.\, French _ résumé_  vs\.  _resume_  __\.__
+* Umlauts: e\.g\.\, German:  _Tuebingen_  vs\.  _Tübingen_
+  * Should be equivalent
+* Most important criterion:
+  * How are your users like to write their queries for these words?
+* Even in languages that standardly have accents\, users often may not type them
+  * Often best to normalize to a de\-accented term
+    * _Tuebingen\, Tübingen\, Tubingen _  _ Tubingen_
+
+---
+
+
+Is this
+
+German “mit”?
+
+
+
+* Normalization of things like date forms
+  * <span style="color:#a40508"> _Japanese use of kana vs\. Chinese characters_ </span>
+* Tokenization and normalization may depend on the language and so is intertwined with language detection
+* Crucial: Need to “normalize” indexed text as well as query terms  _identically_
+
+
+_Morgen will ich in MIT_  …
+
+
+---
+
+
+# Case folding
+
+
+
+* Reduce all letters to lower case
+  * exception: upper case in mid\-sentence?
+    * e\.g\.\, General Motors
+    * Fed vs\. fed
+    * SAIL vs\. sail
+  * Often best to lower case everything\, since users will use lowercase regardless of ‘correct’ capitalization…
+* Longstanding Google example:          <span style="color:#357e69">\[fixed in 2011…\]</span>
+  * Query C\.A\.T\.
+  * \#1 result is for “cats” \(well\, Lolcats\) not Caterpillar Inc\.
+
+---
+
+
+# Normalization to terms
+
+
+
+* An alternative to equivalence classing is to do asymmetric expansion
+* An example of where this may be useful
+  * Enter:  _window_ 		Search:  _window\, windows_
+  * Enter:  _windows_ 	Search:  _Windows\, windows\, window_
+  * Enter:  _Windows_ 	Search:  _Windows_
+* Potentially more powerful\, but less efficient
+::: {.notes}
+
+Why not the reverse?
+
+:::
+
+
+---
+
+
+# Thesauri and soundex
+
+
+
+* Do we handle synonyms and homonyms?
+  * E\.g\.\, by hand\-constructed equivalence classes
+    * _car_  =  _automobile	 color_  =  _colour_
+  * We can rewrite to form equivalence\-class terms
+    * When the document contains  _automobile_ \, index it under  _car\-automobile_  \(and vice\-versa\)
+  * Or we can expand a query
+    * When the query contains  _automobile_ \, look under  _car_  as well
+* What about spelling mistakes?
+  * One approach is Soundex\, which forms equivalence classes of words based on phonetic heuristics
+* More in IIR 3 and IIR 9
+
+---
+
+
+# Lemmatization
+
+
+
+* Reduce inflectional/variant forms to base form
+* E\.g\.\,
+  * _am\, are\,_   _is _   _be_
+  * _car\, cars\, car's_ \,  _cars'_    _car_
+* _the boy's cars are different colors_    _the boy car be different color_
+* Lemmatization implies doing “proper” reduction to dictionary headword form
+
+---
+
+
+# Stemming
+
+
+
+* Reduce terms to their “roots” before indexing
+* “Stemming” suggests crude affix chopping
+  * language dependent
+  * e\.g\.\,  _automate\(s\)\, automatic\, automation_  all reduced to  _automat_ \.
+
+
+for exampl compress and
+
+compress ar both accept
+
+as equival to compress
+
+_for example compressed _
+
+_and compression are both _
+
+_accepted as equivalent to _
+
+_compress_ \.
+
+
+---
+
+
+# Porter’s algorithm
+
+
+
+* Commonest algorithm for stemming English
+  * Results suggest it’s at least as good as other stemming options
+* Conventions \+ 5 phases of reductions
+  * phases applied sequentially
+  * each phase consists of a set of commands
+  * sample convention:  _Of the rules in a compound command\, select the one that applies to the longest suffix\._
+
+---
+
+
+# Typical rules in Porter
+
+
+
+* _sses_    _ss_
+* _ies_    _i_
+* _ational_    _ate_
+* _tional_    _tion_
+* Weight of word sensitive rules
+* _\(m>1\) EMENT _ →
+    * _replacement_  →  _replac_
+    * _cement _  →  _cement_
+::: {.notes}
+
+careses
+parties
+separational -> separate
+factional -> faction
+
+:::
+
+
+---
+
+
+# Other stemmers
+
+
+
+* Other stemmers exist:
+  * Lovins stemmer
+    * http://www\.comp\.lancs\.ac\.uk/computing/research/stemming/general/lovins\.htm
+    * Single\-pass\, longest suffix removal \(about 250 rules\)
+  * Paice/Husk stemmer
+  * Snowball
+* Full morphological analysis \(lemmatization\)
+  * At most modest benefits for retrieval
+
+---
+
+
+# Language-specificity
+
+
+
+* The above methods embody transformations that are
+  * Language\-specific\, and often
+  * Application\-specific
+* These are “plug\-in” addenda to the indexing process
+* Both open source and commercial plug\-ins are available for handling these
+
+---
+
+
+# Does stemming help?
+
+
+
+* English: very mixed results\. Helps recall for some queries but harms precision on others
+  * E\.g\.\, operative \(dentistry\) ⇒ oper
+* Definitely useful for Spanish\, German\, Finnish\, …
+  * 30% performance gains for Finnish\!
+
+---
+
+
+__tf__  __\*__  __idf__  __ weighting schema__
+
+
+
+* tf = term frequency
+  * frequency of a term/keyword in a document
+* The higher the tf\, the higher the importance \(weight\) for the doc\.
+* df = document frequency
+  * no\. of documents containing the term
+  * distribution of the term
+* idf = inverse document frequency
+  * the unevenness of term distribution in the corpus
+  * the specificity of term to a document
+* The more the term is distributed evenly\, the less it is specific to a document
+* weight\(t\,D\) = tf\(t\,D\) \* idf\(t\)
+
+---
+
+
+# Tf*idf
+
+A numerical statistic used in IR to measure a word’s relevance to a document within a large corpora
+
+high term frequency \(TF\) within a document
+
+low inverse document frequency \(IDF\) across the corpus
+
+highlighting unique\, meaningful words while penalizing common\, less informative ones\.
+
+
+---
+
+
+# Some common tf*idf schemes
+
+
+
+* tf\(t\, D\)=freq\(t\,D\)		    	idf\(t\) = log\(N/n\)
+* tf\(t\, D\)=log\[freq\(t\,D\)\]	    	n = \#docs containing t
+* tf\(t\, D\)=log\[freq\(t\,D\)\]\+1	N = \#docs in corpus
+* tf\(t\, D\)=freq\(t\,d\)/Max\[f\(t\,d\)\]
+* weight\(t\,D\) = tf\(t\,D\) \* idf\(t\)
+* Normalization: Cosine normalization\, /max\, …
+
+---
+
+
+# Vector space model: How does the index look?
+
+Vector space = all the keywords encountered
+
+<t1\,   t2\,   t3\, …\, tn>
+
+Document
+
+D =	< a1\, a2\, a3\, …\, an>
+
+ai = weight of ti in D
+
+Query
+
+Q =	< b1\, b2\, b3\, …\, bn>
+
+bi = weight of ti in Q
+
+R\(D\,Q\) = Sim\(D\,Q\)
+
+Calculate cosine of the angle between Q and D
+
+Rank
+
+Return
+
+
+---
+
+
+![](img/Segue_DD_Design_IR_GDOptimization_21.png)
+
+
+---
+
+
+# Precision and Recall
+
+<span style="color:#202122">precision is the fraction of retrieved documents that are </span>  <span style="color:#0b0080">[relevant](https://en.wikipedia.org/wiki/Relevance_(information_retrieval))</span>  <span style="color:#202122"> to the query: </span>
+
+<span style="color:#202122">precision is the number of correct results divided by the number of all returned results\.</span>
+
+<span style="color:#202122">recall is the fraction of the relevant documents that are successfully retrieved: </span>
+
+<span style="color:#202122">recall is the number of correct results divided by the number of results that should have been returned\.</span>
+
+![](img/Segue_DD_Design_IR_GDOptimization_22.png)
+
+![](img/Segue_DD_Design_IR_GDOptimization_23.png)
+
+
+---
+
+
+# Issues
+
+
+
+* Tf\-idf\, VSMs are sparse representations: they are long and sparse\, most cells are zeros
+* Alternatives: Vectors which are short \(50\-1000\) and dense\, most elements are non\-zero
+* Short vectors may be easier to use as features in machine learning \(less weights to tune\)
+  * Dense vectors may generalize better than storing explicit counts
+  * They may do better at capturing synonymy:
+  * car and automobile are synonyms; but are distinct dimensions
+  * a word with car as a neighbor and a word with automobile as a neighbor should be similar\, but aren't
+* In practice\, they work better
+
+---
+
+
+# Word Embeddings
+
+![](img/Segue_DD_Design_IR_GDOptimization_24.png)
+
+word embeddings let us represent words in the form of vectors\. But these are not random vectors\, the aim is to represent words via vectors such that similar words or words used in a similar context are close to each other while antonyms end up far apart in the vector space\.
+
+Word2Vec
+
+Glove
+
+fastText
+
+Remember dimensionality reduction?
+
+Essentially a word embedding?
+
+Embeds context
+
+Doesn’t work for long sentences
+
+
+---
+
+
+# Word2vec
+
+Instead of counting how often each word w occurs near "apricot"
+
+Train a classifier on a binary prediction task:
+
+Is w likely to show up near "apricot"?
+
+We don’t actually care about this task
+
+But we'll take the learned classifier weights as the word embeddings
+
+
+---
+
+
+# Insight: Use running text as implicitly supervised training data!
+
+
+
+* A word s near apricot
+* Acts as gold ‘correct answer’ to the question
+* “Is word w likely to show up near apricot?”
+* No need for hand\-labeled supervision
+* The idea comes from neural language modeling
+  * Bengio et al\. \(2003\)
+  * Collobert et al\. \(2011\)
+
+---
+
+
+# Context windows
+
+
+---
+
+
+# Example
+
+<span style="color:#00b050">eat|apple</span>
+
+<span style="color:#00b050">eat|orange</span>
+
+<span style="color:#00b050">eat|rice</span>
+
+<span style="color:#00b050">drink|juice</span>
+
+<span style="color:#00b050">drink|milk</span>
+
+<span style="color:#00b050">drink|water</span>
+
+<span style="color:#00b050">orange|juice</span>
+
+<span style="color:#00b050">apple|juice</span>
+
+<span style="color:#00b050">rice|milk</span>
+
+<span style="color:#00b050">milk|drink</span>
+
+<span style="color:#00b050">water|drink</span>
+
+<span style="color:#00b050">juice|drink</span>
+
+_Concept :_
+
+_Milk and Juice are drinks_
+
+_Apples\, Oranges and Rice can be eaten_
+
+_Apples and Orange are also juices_
+
+_Rice milk is a actually a type of milk\! _
+
+
+---
+
+
+# Visualization
+
+[http://ronxin\.github\.io/wevi/](http://ronxin.github.io/wevi/)
+
+
+---
+
+
+# Evaluating
+
+Compare to human scores on word similarity\-type tasks:
+
+WordSim\-353 \(Finkelstein et al\.\, 2002\)
+
+SimLex\-999 \(Hill et al\.\, 2015\)
+
+Stanford Contextual Word Similarity \(SCWS\) dataset\(Huang et al\.\, 2012\)
+
+TOEFL dataset: Levied is closest in meaning to: imposed\, believed\, requested\, correlated
+
+
+---
+
+
+# Embeddings reflect cultural bias
+
+
+
+* Implicit Association test \(Greenwald et al 1998\): How associated are:
+  * concepts \(flowers\, insects\) &  attributes \(pleasantness\, unpleasantness\)?
+  * Studied by measuring timing latencies for categorization\.
+* Psychological findings on US participants:
+  * African\-American names are associated with unpleasant words \(more than European\-American names\)
+  * Male names associated more with math\, female names with arts
+  * Old people's names with unpleasant words\, young people with pleasant words\.
+* Caliskan et al\. replication with embeddings:
+  * African\-American names \(Leroy\, Shaniqua\) had a higher GloVe cosine with unpleasant words  \(abuse\, stink\, ugly\)
+  * European American names \(Brad\, Greg\, Courtney\) had a higher cosine with pleasant words \(love\, peace\, miracle\)
+
+---
+
+
+# NER
+
+![](img/Segue_DD_Design_IR_GDOptimization_25.png)
+
+
+---
+
+
+# Tools
+
+Techniques
+
+
+
+* SpaCy
+* Stanford Core NLP
+* NLTK
+* Search:
+  * Lucene
+  * Solr
+
+
+LSA – Latent Semantic Analysis
+
+LDA – Latent Dirichlet Allocation
+
+SVD – Singular Value Decomposition
+
+
+---
+
+

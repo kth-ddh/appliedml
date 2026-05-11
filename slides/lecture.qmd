@@ -1,0 +1,42 @@
+---
+title: "Understanding K-Nearest Neighbors"
+format: revealjs
+execute:
+  params:
+    k_val: 3
+---
+
+## What is KNN?
+
+KNN is a **non-parametric** supervised learning algorithm. It classifies a point based on how its neighbors are classified.
+
+## The Decision Boundary
+
+```{python}
+#| echo: false
+#| warning: false
+#| message: false
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))
+
+from core_logic.knn_engine import generate_data, run_knn_and_plot
+import plotly.express as px
+
+X, y = generate_data()
+# Robustly access k_val from params or use a default
+try:
+    k_val = params['k_val']
+except NameError:
+    k_val = 3
+    
+fig, model = run_knn_and_plot(k_val, X, y)
+fig
+```
+
+## The Impact of $K$
+
+- **Low** $K$: Sensitive to noise (Overfitting).
+- **High** $K$: Smoother boundaries (Underfitting).
+
+\`\`\`

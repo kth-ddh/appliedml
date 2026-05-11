@@ -1,0 +1,600 @@
+---
+title: "Presentation Title"
+author: "Author"
+format: 
+  revealjs:
+    slide-number: c/t
+    width: 1600
+    height: 900
+    logo: img/logo.png
+    footer: "Organization"
+    incremental: true
+    theme: [simple]
+---
+
+---
+
+
+# Transformers and LLMs
+
+# Jayanth Raghothama
+
+
+---
+
+
+# Recap
+
+
+---
+
+
+# AI/ML before Transformers – One architecture per task
+
+![](img/Transformers_0.png)
+
+
+---
+
+
+# After – one architecture fits all
+
+![](img/Transformers_1.png)
+
+
+---
+
+
+# Today
+
+What’s happening within an LLM: High level overview
+
+Attention Mechanism: as engineered
+
+Transformer Architecture: A deep _ish _ dive
+
+
+---
+
+
+# A NN can be thought of as matrix multiplications
+
+![](img/Transformers_2.png)
+
+
+---
+
+
+# GPTs: High Level Overview
+
+
+---
+
+
+# Generative Pretrained Transformer (GPT)
+
+![](img/Transformers_3.png)
+
+
+---
+
+
+# Next word (token) prediction
+
+Given a piece of text \(sample\)\, predicts probability distribution of next likely words
+
+Add new prediction to sample: word/token with highest probability
+
+Recursively predict new words
+
+Repeat
+
+For images: split into pieces\, or features \(from CNNs\)
+
+For voice: frequency distributions
+
+
+---
+
+
+# First Step: Tokenization
+
+Input is broken down into tokens
+
+__To date\, the cleverest thinker of all time was \.\.\.__
+
+The tokenization of this input would be:
+
+__To| date|\,| the| __  __cle|ve|rest__  __| thinker| of| all| time| was \.\.\.__
+
+
+---
+
+
+# Every token is assigned a vector
+
+![](img/Transformers_4.png)
+
+
+---
+
+
+# Attention Block
+
+![](img/Transformers_5.png)
+
+
+---
+
+
+# Attention
+
+Encoded vectors pass through the attention block\, where they are  _updated_  _ _ based on context
+
+Every word  _attends _ to every other word in the input
+
+The  __Attention Block__  is responsible for figuring out which words in the context are relevant to updating the meanings of other words and how exactly those meanings should be updated\.
+
+
+---
+
+
+# Very similar to word embeddings
+
+
+
+* Issues with word embedding models\, such as GLoVe or Word2vec:
+  * They are static\, embed meaning but not context
+  * _The chicken didn’t cross the road because _  _it _  _was too tired_
+  * What does  __it __ refer to?
+  * Static word embeddings encode meaning\, but not context
+* Intuition:
+  * A representation of the meaning of a word should be different in different contexts
+* Contextual Embeddings:
+  * Each word has a different vector that expresses different meanings depending on its context
+* How to compute contextual embeddings:
+  * Attention Mechanism
+
+---
+
+
+# Multilayer Perceptron – Feed Forward Layer
+
+![](img/Transformers_6.png)
+
+
+---
+
+
+# In this layer
+
+All vectors are processed independently\, in parallel
+
+They don’t talk to\, or attend to each other
+
+Positionwise processing \(more later\)
+
+__Feature Transformation & Processing:__  They follow self\-attention\, processing each token's representation independently using two linear transformations with a non\-linear activation function \(like ReLU or GELU\) in between\.
+
+__Non\-Linearity Introduction:__  They allow the model to learn complex\, non\-linear relationships\, which is essential for capturing intricate patterns\.
+
+__Dimensionality Projection:__  They typically expand the feature dimension \(e\.g\.\, from 512 to 2048\) in the first linear layer and then project it back down in the second\, enabling the model to learn more complex representations\.
+
+__Final Output Generation:__  In the final layer of a Transformer\, a fully connected layer transforms the high\-level features into output scores \(logits\) for tasks like classification or token prediction
+
+
+---
+
+
+# Rinse and Repeat
+
+![](img/Transformers_7.png)
+
+
+---
+
+
+# Produce Output
+
+Desired output is a probability distribution of words
+
+Apply softmax to the final vector
+
+
+---
+
+
+# Attention
+
+
+---
+
+
+# What do we need?
+
+Change the embedding \(vector representation of a token\) to attend to other words in the context
+
+A context window is the maximum number of tokens a model \(LLM\) can process at a time: 2048 – 4096
+
+An attention block will have a number of heads \(8\-16\)\, unidirectional or bidirectional \(forward only or forward and backward looking\)
+
+i\.e\.\, when processing a token\, it can look  _the number of heads _ in either direction
+
+Every attention block has three tunable \(trainable\) matrices: Q\,K\,V
+
+These matrices are what are learnt during training
+
+
+---
+
+
+![](img/Transformers_8.png)
+
+
+---
+
+
+# Q, K, V Matrices
+
+Query: Ask a question\, for example\, are there any adjectives that describe a noun\, in this input sequence
+
+Keys: These words could answer the query
+
+Value: How much should this embedding be adjusted\, to reflect the Keys to the Query
+
+
+---
+
+
+# Attention Pattern
+
+![](img/Transformers_9.png)
+
+
+---
+
+
+# Parallelize – Remember CBoW
+
+Train on every example\, or predict every possible word at the same time
+
+Prevents information leakage
+
+Enables efficient parallel training of decoders by forcing the model to predict the next token based only on past context
+
+We don’t want later tokens to affect previous ones
+
+![](img/Transformers_10.png)
+
+
+---
+
+
+# Masked Self Attention
+
+![](img/Transformers_11.png)
+
+
+---
+
+
+# First Step
+
+![](img/Transformers_12.png)
+
+
+---
+
+
+# First Step Result
+
+![](img/Transformers_13.png)
+
+
+---
+
+
+# Second Step: Softmax
+
+![](img/Transformers_14.png)
+
+
+---
+
+
+# Third Step
+
+![](img/Transformers_15.png)
+
+
+---
+
+
+# Fourth Step
+
+![](img/Transformers_16.png)
+
+
+---
+
+
+# Multi headed attention
+
+![](img/Transformers_17.png)
+
+
+---
+
+
+![](img/Transformers_18.png)
+
+
+---
+
+
+# Everything put together
+
+![](img/Transformers_19.png)
+
+
+---
+
+
+# Deeper Dive
+
+
+---
+
+
+# Transformer
+
+![](img/Transformers_20.png)
+
+
+---
+
+
+# Encoder
+
+![](img/Transformers_21.png)
+
+
+---
+
+
+# Decoder
+
+![](img/Transformers_22.png)
+
+
+---
+
+
+# Input Tokenization
+
+![](img/Transformers_23.png)
+
+
+---
+
+
+# Order Matters: Positional Encoding
+
+![](img/Transformers_24.png)
+
+
+---
+
+
+# Relative Positional Embeddings
+
+![](img/Transformers_25.png)
+
+
+---
+
+
+# Relative Positional Encoding
+
+Create a pair\-wise embedding matrix of size \(T\, 2 \* T — 1\)\, where the row\-index represents the word we are interested in\, and the col\-index represents the positional distance from the word \(indicated by row\-index\) to all the other words \(indicated by col\-index\)  __that can be before and after it__ \.
+
+For example\, if we have a sentence \[‘this’\, ’is’\, ‘awesome’\]\, then the  __relative positional encoding matrix__ \[row\-index= 0\,:\] will tell us\, what is the positional distance from the word at position 1\(‘this’\) is to all the possible words  __that can come before and after it\, i\.e\.:__ \[ __2 words before__  ‘this’\, __1 word before__  ‘this’\, __0 word before__  ‘this’\, __1 word after__  ‘this’ __\,__  __2 word after__  ‘this __’\]__
+
+Link: [https://medium\.com/@\_init\_/how\-self\-attention\-with\-relative\-position\-representations\-works\-28173b8c245a](https://medium.com/@_init_/how-self-attention-with-relative-position-representations-works-28173b8c245a)
+
+
+---
+
+
+# Rotary Positional Embeddings
+
+![](img/Transformers_26.png)
+
+
+---
+
+
+# Multi Headed Self Attention
+
+![](img/Transformers_27.png)
+
+
+---
+
+
+# Feed Forward: Transform to each token
+
+![](img/Transformers_28.png)
+
+
+---
+
+
+# Skip Connections
+
+![](img/Transformers_29.png)
+
+
+---
+
+
+# Decoder
+
+![](img/Transformers_30.png)
+
+
+---
+
+
+![](img/Transformers_31.png)
+
+
+---
+
+
+![](img/Transformers_32.png)
+
+
+---
+
+
+# Decoder – Cross Attention
+
+![](img/Transformers_33.png)
+
+
+---
+
+
+# Cross Attention
+
+__Query \(Question\): __ Decoder creates a "query" for each word it's trying to translate\. This query is like a question asking\,  _"Which part of the English story should I focus on?"_
+
+__Keys and Values \(Answers\): __ Encoder provides "keys" and "values\." The keys are like labels that help identify the important parts of the story and the values are the actual content of those parts\.
+
+__Matching \(Finding the Best Fit\):__  Cross\-attention mechanism compares the query from the decoder with the keys from the encoder\. It calculates how well each query matches each key\. This is like finding the best fit between the question and the answers\.
+
+__Combining Information \(Putting It All Together\): __ Once the best matches are found\, the cross\-attention mechanism combines the relevant information from the encoder \(values\) to help the decoder generate the next word in the translation\.
+
+
+---
+
+
+# Hint
+
+Q\, K\, V matrices need not be multiplied by the same thing\(s\)
+
+Can have different languages
+
+Images with text
+
+Audio with text
+
+Etc\.
+
+
+---
+
+
+# Train with cross entropy loss
+
+![](img/Transformers_34.png)
+
+
+---
+
+
+# Two key hyperparameters
+
+
+
+* Context Window: Max token length
+* Tau \(Temperature\): softmax temperature
+  * Lower temperature means consistent outputs
+  * Higher temperature means varied\, more creative outputs
+
+---
+
+
+# Training
+
+The input sequence is converted into Embeddings \(with Position Encoding\) and fed to the Encoder\.
+
+The stack of Encoders processes this and produces an encoded representation of the input sequence\.
+
+The target sequence is prepended with a start\-of\-sentence token\, converted into Embeddings \(with Position Encoding\)\, and fed to the Decoder\.
+
+The stack of Decoders processes this along with the Encoder stack’s encoded representation to produce an encoded representation of the target sequence\.
+
+The Output layer converts it into word probabilities and the final output sequence\.
+
+The Transformer’s Loss function compares this output sequence with the target sequence from the training data\. This loss is used to generate gradients to train the Transformer during back\-propagation\.
+
+![](img/Transformers_35.png)
+
+
+---
+
+
+# Inference
+
+The input sequence is converted into Embeddings \(with Position Encoding\) and fed to the Encoder\.
+
+The stack of Encoders processes this and produces an encoded representation of the input sequence\.
+
+Instead of the target sequence\, we use an empty sequence with only a start\-of\-sentence token\. This is converted into Embeddings \(with Position Encoding\) and fed to the Decoder\.
+
+The stack of Decoders processes this along with the Encoder stack’s encoded representation to produce an encoded representation of the target sequence\.
+
+The Output layer converts it into word probabilities and produces an output sequence\.
+
+We take the last word of the output sequence as the predicted word\. That word is now filled into the second position of our Decoder input sequence\, which now contains a start\-of\-sentence token and the first word\.
+
+Go back to step \#3\. As before\, feed the new Decoder sequence into the model\. Then take the second word of the output and append it to the Decoder sequence\. Repeat this until it predicts an end\-of\-sentence token\. Note that since the Encoder sequence does not change for each iteration\, we do not have to repeat steps \#1 and \#2 each time \( _Thanks to Michal _  _Kučírka_  _ for pointing this out_ \)\.
+
+
+---
+
+
+# Final Thoughts
+
+Encoder – Decoder architectures predate Transformers\, were first used in RNNs\, Seq2seq models
+
+Pros and cons to using only encoders vs encoder\-decoder models
+
+Come by many names: Variational Auto Encoders etc\.
+
+
+---
+
+
+![](img/Transformers_36.png)
+
+
+---
+
+
+# References
+
+[https://lena\-voita\.github\.io/nlp\_course/language\_modeling\.html](https://lena-voita.github.io/nlp_course/language_modeling.html)
+
+[https://poloclub\.github\.io/transformer\-explainer/](https://poloclub.github.io/transformer-explainer/)
+
+[https://bbycroft\.net/llm](https://bbycroft.net/llm)
+
+[https://jalammar\.github\.io/illustrated\-transformer/](https://jalammar.github.io/illustrated-transformer/)
+
+Attention is all you need: [https://arxiv\.org/abs/1706\.03762](https://arxiv.org/abs/1706.03762)
+
+[https://www\.youtube\.com/watch?v=rBCqOTEfxvg](https://www.youtube.com/watch?v=rBCqOTEfxvg)
+
+One model to learn them all: [https://arxiv\.org/abs/1706\.05137](https://arxiv.org/abs/1706.05137)
+
+nanoGPT: [https://github\.com/karpathy/nanoGPT](https://github.com/karpathy/nanoGPT)
+
+
+---
+
+
+# Thank you!
+

@@ -1,0 +1,37 @@
+---
+title: "K-Means Clustering"
+format: html
+---
+
+## Introduction to Clustering
+
+In this lesson, we explore unsupervised learning, specifically the K-Means clustering algorithm. Unlike supervised learning, we don't have labels; our goal is to find inherent structures in the data.
+
+## Interactive Visualization
+
+Below, you can adjust the number of clusters ($k$) and see how the algorithm partitions the data.
+
+```{python}
+#| echo: false
+#| warning: false
+import sys
+import os
+import numpy as np
+
+# Add core_logic to sys.path so we can import our engine
+sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))
+from core_logic.kmeans_engine import generate_kmeans_data, run_kmeans_and_plot
+
+# Generate data
+X, _ = generate_kmeans_data(n_samples=300, centers=3, cluster_std=1.0)
+
+# Run K-Means for k=3
+fig, kmeans = run_kmeans_and_plot(X, n_clusters=3)
+fig.show()
+```
+
+## Exercises
+
+1.  **Varying K:** Change the `n_clusters` parameter in the code above to $k=5$. How does the algorithm split the existing clusters?
+2.  **Cluster Density:** Modify the `cluster_std` in `generate_kmeans_data` to a higher value (e.g., $2.0$). How does overlapping data affect the boundaries?
+3.  **Centroid Initialization:** Research the "K-means++" initialization method and see if you can implement a comparison in this notebook.

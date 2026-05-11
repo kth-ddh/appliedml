@@ -1,0 +1,928 @@
+---
+title: "Presentation Title"
+author: "Author"
+format: 
+  revealjs:
+    slide-number: c/t
+    width: 1600
+    height: 900
+    logo: img/logo.png
+    footer: "Organization"
+    incremental: true
+    theme: [simple]
+---
+
+---
+
+
+# Architectures for Deep Learning
+
+# Jayanth Raghothama
+
+
+---
+
+
+# Why do we call them architectures?
+
+
+
+* Machine Learning \(so far\) is based on:
+  * Statistical \(think regression\)
+  * Probabilistic \(Bayesian\, not covered in the course\)
+  * Differentiable \(Neural Nets\)
+* Deep learning is built on  __neurons__
+* Sub\-fields of deep learning are different ways of connecting\, computing over neurons
+
+---
+
+
+# Architectures – Simplified
+
+Neuron \(A simple binary classfier\)
+
+Multilayer Perceptron/ANN \(Fully connected feed forward NN\)
+
+Convolutional Neural Network \(Regularized Multilayer Perceptron\)
+
+Recurrent Neural Network \(Multilayer Perceptron with cycles and irregular connections\)
+
+GANs \(Any two of the above working against each other\, going out of fashion\)
+
+Transformers \(Each transformer is a 3\-layer NN with attention\)\. Transformer models are similar to Neural nets\, except instead of layering neurons\, each node in a transformer is a neural net\.
+
+GNNs \(graph neural nets\, neurons connected as irregular graphs\)
+
+
+---
+
+
+# Today
+
+Neuron
+
+ANN – MLP
+
+Gradient Descent
+
+Backpropogation
+
+
+---
+
+
+# Next four lectures
+
+
+
+* Neurons\, Multilayer Perceptrons\, Backpropogation
+  * Basically: What is a neural network\, what does it learn\, and how does it learn
+* CNNs\, RNNs\, Gradient Descent
+  * Applied to Image classification and NLP
+* Information Retrieval
+  * Basis for LLMs
+* Autoencoders and Transformers
+  * Current State\-of\-the\-art\, making nearly everything except RL redundant
+
+---
+
+
+# McCulloch and Pitts Neuron Model
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_0.png)
+
+
+---
+
+
+Given the input  _x_  = \[  _x₁\, x₂\, x₃\,_  … _\, xₙ _ \]ᵀ\, the inhibitory input  _i_  and
+
+the threshold Θ\, the output  _y_  is computed as follows
+
+![](img/ArchitecturesforDeepLearning_2026_1.png)
+
+
+---
+
+
+# An Artificial Neuron – A Mathematical Model
+
+McCulloch & Pitts’ neuron model can be defined by the following rules :
+
+It has a binary output  _y_  ∈ \{0\, 1\}\, where  _y_ =1 indicates that the neuron fires and  _y_ =0 that it is at rest\.
+
+It has a number N of excitatory binary inputs  _xₖ_  ∈ \{0\, 1\}\.
+
+It has a single inhibitory input  _i_ \. If it is on\, the neuron cannot fire\.
+
+It has a threshold value Θ\. If the sum of its inputs is larger than this critical value\, the neuron fires\. Otherwise it stays at rest\.
+
+
+---
+
+
+# Neuron
+
+Need to set weights and threshold by hand\. Not very useful\.
+
+Simple\, linear\, binary classifier
+
+Similar to learning  _k _ in k\-means\, knn etc\.\, need a way to “learn” weights and thresholds and biases
+
+
+---
+
+
+# Frank Rosenblatt’s Perceptron
+
+It is a learning algorithm that can “learn” the weights from the data\.
+
+Also built a machine that can compute these weights\, also very useful
+
+![](img/ArchitecturesforDeepLearning_2026_2.jpg)
+
+![](img/ArchitecturesforDeepLearning_2026_3.png)
+
+
+---
+
+
+# Widrow and Hoffs ADALINE
+
+Nicely differentiable neuron model
+
+If Rosenblatt’s perceptron provides the foundation for neural networks\, ADALINE provides the foundation for gradient descent\, essentially automated learning and optimization
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_4.png)
+
+
+---
+
+
+# Perceptron
+
+<span style="color:#1d2129">A Perceptron is an algorithm used for </span>  <span style="color:#1d2129">[supervised learning](https://deepai.org/machine-learning-glossary-and-terms/supervised-learning)</span>  <span style="color:#1d2129"> of binary </span>  <span style="color:#1d2129">[classifiers](https://deepai.org/machine-learning-glossary-and-terms/classifier)</span>  <span style="color:#1d2129">\. Binary classifiers decide whether an input\, usually represented by a series of </span>  <span style="color:#1d2129">[vectors](https://deepai.org/machine-learning-glossary-and-terms/vector)</span>  <span style="color:#1d2129">\, belongs to a specific class\.</span>
+
+<span style="color:#1d2129">In short\, a perceptron is a single\-layer </span>  <span style="color:#1d2129">[neural network](https://deepai.org/machine-learning-glossary-and-terms/neural-network)</span>  <span style="color:#1d2129">\. They consist of four main parts including input values\, weights and bias\, net sum\, and an </span>  <span style="color:#1d2129">[activation function](https://deepai.org/machine-learning-glossary-and-terms/activation-function)</span>  <span style="color:#1d2129">\.</span>
+
+
+---
+
+
+It overcomes some of the limitations of the M\-P neuron by introducing the concept of numerical weights \(a measure of importance\) for inputs\, and a mechanism for learning those weights\. Inputs are no longer limited to boolean values like in the case of an M\-P neuron\, it supports real inputs as well which makes it more useful and generalized\.
+
+![](img/ArchitecturesforDeepLearning_2026_5.png)
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_6.png)
+
+
+---
+
+
+# Theta is the bias
+
+![](img/ArchitecturesforDeepLearning_2026_7.png)
+
+
+---
+
+
+# Movie choice based on critics rating
+
+![](img/ArchitecturesforDeepLearning_2026_8.png)
+
+![](img/ArchitecturesforDeepLearning_2026_9.png)
+
+What would be the decision for a movie with  _criticsRating_  = 0\.51?  _Yes\!_ What would be the decision for a movie with  _criticsRating_  = 0\.49?  _No\!_
+
+
+---
+
+
+# Need something smoother …
+
+![](img/ArchitecturesforDeepLearning_2026_10.png)
+
+
+---
+
+
+# Remember the AI winter?
+
+Minsky and Pappert \(1969\): Perceptrons cannot solve x\-or problems\.
+
+For those who don’t remember x\-or\, its ok\.
+
+Essentially: even Adaline and MP \(McCulloch and Pitt/Minsky\-Pappert\) could solve linear classification problems\, problems with a simple boundary:
+
+![](img/ArchitecturesforDeepLearning_2026_11.png)
+
+
+---
+
+
+# Multilayer Perceptron
+
+Fully connected\, feed forward neural network
+
+Fully connected: every neuron is connected to every other neuron in the next layer
+
+Feed forward: unidirectional\, information/computation only goes one way
+
+Can solve x\-or problems\, or non\-linear classification boundaries
+
+New Problem: Hard to train
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_12.png)
+
+
+---
+
+
+
+
+* Data is presented to the network in the form of activations in the input layer
+* Random weights at the beginning
+* Examples
+  * Pixel intensity \(for pictures\)
+  * Molecule concentrations \(for artificial nose\)
+  * Share prices \(for stock market prediction\)
+* Data usually requires preprocessing
+  * Analogous to senses in biology
+* How to represent more abstract data\, e\.g\. a name? \(Word embeddings?\) \(more on this in transformers\)
+  * Choose a pattern\, e\.g\.
+    * 0\-0\-1 for “Chris”
+    * 0\-1\-0 for “Becky”
+
+---
+
+
+# Example: Voice Recognition
+
+
+
+* Task: Learn to discriminate between two different voices saying “Hello”
+* Data
+  * Sources
+    * Steve Simpson
+    * David Raubenheimer
+  * Format
+    * Frequency distribution \(60 bins\)
+    * Analogy: cochlea
+
+
+![](img/ArchitecturesforDeepLearning_2026_13.png)
+
+
+---
+
+
+
+
+* Network architecture
+  * Feed forward network
+    * 60 input \(one for each frequency bin\)
+    * 6 hidden
+    * 2 outputs \(0\-1 for “Steve”\, 1\-0 for “David”\)
+
+
+![](img/ArchitecturesforDeepLearning_2026_14.png)
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_15.png)
+
+![](img/ArchitecturesforDeepLearning_2026_16.png)
+
+![](img/ArchitecturesforDeepLearning_2026_17.png)
+
+![](img/ArchitecturesforDeepLearning_2026_18.png)
+
+Presenting the data
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_19.png)
+
+![](img/ArchitecturesforDeepLearning_2026_20.png)
+
+![](img/ArchitecturesforDeepLearning_2026_21.png)
+
+![](img/ArchitecturesforDeepLearning_2026_22.png)
+
+Presenting the data \(untrained network\)
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_23.png)
+
+![](img/ArchitecturesforDeepLearning_2026_24.png)
+
+![](img/ArchitecturesforDeepLearning_2026_25.png)
+
+![](img/ArchitecturesforDeepLearning_2026_26.png)
+
+Calculate error
+
+0\.43 – 0 	= 0\.43
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_27.png)
+
+![](img/ArchitecturesforDeepLearning_2026_28.png)
+
+![](img/ArchitecturesforDeepLearning_2026_29.png)
+
+![](img/ArchitecturesforDeepLearning_2026_30.png)
+
+Backprop error and adjust weights
+
+0\.43 – 0 	= 0\.43
+
+Cost is SSE:
+
+Large when
+
+network is
+
+untrained
+
+
+---
+
+
+
+
+* Repeat process \(sweep\) for all training pairs
+  * Present data
+  * Calculate error
+  * Backpropagate error
+  * Adjust weights
+* Repeat process multiple times
+
+
+![](img/ArchitecturesforDeepLearning_2026_31.png)
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_32.png)
+
+![](img/ArchitecturesforDeepLearning_2026_33.png)
+
+![](img/ArchitecturesforDeepLearning_2026_34.png)
+
+![](img/ArchitecturesforDeepLearning_2026_35.png)
+
+Presenting the data \(trained network\)
+
+Cost is SSE:
+
+Small when
+
+network is
+
+trained
+
+
+---
+
+
+# Break
+
+
+---
+
+
+# Recap – How we do it today
+
+![](img/ArchitecturesforDeepLearning_2026_36.png)
+
+
+---
+
+
+A neuron is a function – a linear combination of weights and functions
+
+With a non\-linear function on top
+
+![](img/ArchitecturesforDeepLearning_2026_37.png)
+
+![](img/ArchitecturesforDeepLearning_2026_38.png)
+
+![](img/ArchitecturesforDeepLearning_2026_39.png)
+
+
+---
+
+
+Fully connected network
+
+![](img/ArchitecturesforDeepLearning_2026_40.png)
+
+![](img/ArchitecturesforDeepLearning_2026_41.png)
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_42.png)
+
+# Training
+
+Why is it hard?
+
+Tweaking the weight in one neuron will …\.
+
+This is the problem we are trying to solve
+
+
+---
+
+
+# Backprop and Gradient Descent– but how do we find the weights?
+
+![](img/ArchitecturesforDeepLearning_2026_43.png)
+
+
+---
+
+
+Curse of dimensionality …
+
+Left: a 2d square sampled to 10% density requires 10² = 100 points\. Right: a 3d cube sampled to 10% density requires 10³ = 1000 points\.
+
+Modern networks have millions of weights …\.
+
+![](img/ArchitecturesforDeepLearning_2026_44.png)
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_45.png)
+
+
+---
+
+
+# Gradient Descent
+
+
+---
+
+
+# Hello World!
+
+![](img/ArchitecturesforDeepLearning_2026_46.png)
+
+Lets take the ”Hello World” example of neural networks\, and use this to illustrate training
+
+MNIST example – hand written digits\, labeled
+
+28 by 28 pixel grid\, grayscale values between 0\.0 and 1\.0
+
+Activation for each neuron is a weighted sum of activations from previous layers\, plus bias\, wrapped around by a non\-linear function …\.
+
+![](img/ArchitecturesforDeepLearning_2026_47.png)
+
+
+---
+
+
+2 hidden layers\, 16 neurons each
+
+13002 weights and biases to adjust
+
+Usual process: train set\, test set
+
+MNIST has tens of thousands of examples
+
+
+---
+
+
+# Training
+
+![](img/ArchitecturesforDeepLearning_2026_48.png)
+
+Minimize a cost function – just like every other model
+
+What input will make the output low?
+
+Find lower and lower points on the function
+
+What does the cost function over 13002 parameters look like?
+
+__The __  __behavior__  __ of the network depends on its weights and biases\!\!\!__
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_49.png)
+
+Initialize with totally random weights and biases
+
+Start training
+
+Measure the cost – SSE of the difference between expected output and computed output
+
+![](img/ArchitecturesforDeepLearning_2026_50.png)
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_51.png)
+
+# Layering Complexity
+
+Neural network is a function over 13002 weights and biases
+
+Cost function takes in the weights and biases and uses the training examples to compute a “cost”\, which is a measure of how badly the network is at classifying those images
+
+Now we need to minimize this cost function to achieve a low test error
+
+![](img/ArchitecturesforDeepLearning_2026_52.png)
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_53.png)
+
+For a complicated cost function\, computing the exact minimum isn’t going to work\.
+
+Computing global minima is an NP\-Hard problem
+
+
+---
+
+
+# Instead …
+
+Start at a random point\, and take a ”step” in the direction that lowers your cost\.
+
+Specifically\, find the slope of the function where you are
+
+If negative\, shift right
+
+If positive\, shift left
+
+By following the slope \(moving downhill\)\, we approach the minimum
+
+
+---
+
+
+# Analogy
+
+Ball rolling downhill …
+
+Depending on where you start\, you will reach different  __local__  minima \.\.
+
+Remember: finding global minima is impossible \(you  _may_  find it by fluke\, but no deterministic method/algo exists\)
+
+
+---
+
+
+# Change step size
+
+Step size should be proportional to the slope
+
+Small steps where slope is shallow
+
+Large where it is not
+
+
+---
+
+
+# Our network is a bit more complex though
+
+Instead of the slope\, ask in which direction you should step in this input space to decrease the output of the function most quickly?
+
+Multivariate Calculus: We use a vector to represent the direction of steepest ascent \( __gradient__ \)\, essentially  _increase the function_
+
+Negative of the vector is the direction which will  _decrease _ the function
+
+Length of the vector is an indicator for the steepness of the slope \(magnitude\)
+
+Keep iterating
+
+This algorithm is called  __gradient descent__
+
+![](img/ArchitecturesforDeepLearning_2026_54.png)
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_55.png)
+
+
+---
+
+
+# Learning Rate
+
+![](img/ArchitecturesforDeepLearning_2026_56.png)
+
+Each step will look like − _η_ ∇ _C _
+
+Where  _η_  _ _ is the learning rate\, a constant
+
+Larger rate\, bigger steps\, you might approach the minimum faster but could also overshoot
+
+
+---
+
+
+# Cute Intuition, but …
+
+NN is a function of 13002 weights
+
+Cost function is a function over those weights
+
+Negative gradient will be a vector of the same dimension
+
+Signs indicate UP or Down
+
+Gradient is  _third_  layer of complexity
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_57.png)
+
+# Some are more important than others
+
+Negative gradient tells us how to adjust weights and biases\, and decrease cost most effectively
+
+Problem is to  _compute _ or  _estimate _ the value of the gradient
+
+![](img/ArchitecturesforDeepLearning_2026_58.png)
+
+
+---
+
+
+# How do we compute the value of the gradient vector?
+
+
+---
+
+
+# Backpropogation
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_59.png)
+
+
+---
+
+
+Core mechanism
+
+Fundamental problem: You know the error/cost \(target – predictedvalue\)
+
+You need to determine\, relative to the error\, how much the weights should be adjusted
+
+Can do it randomly\, incrementally\, perturbation etc\. Quite inefficient
+
+Use the chain rule – a calculus formula to calculate the Error Gradient\!
+
+
+---
+
+
+# Chain Rule (Gradient Descent)
+
+Negative gradient \(slope\) of the cost function
+
+Cost function is the average difference between
+
+\(untrained\) output and desired output
+
+![](img/ArchitecturesforDeepLearning_2026_60.png)
+
+![](img/ArchitecturesforDeepLearning_2026_61.png)
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_62.png)
+
+# In action
+
+How can we adjust the weights and biases to improve the network’s performance on this image?
+
+Nudge weights and biases to improve performance
+
+![](img/ArchitecturesforDeepLearning_2026_63.png)
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_64.png)
+
+We want the digit 2’s neuron to be nudged up\, and the rest nudged down
+
+Nudges should be proportional to how wrong each neuron is
+
+Digit 2’s neuron should be nudged up a lot\, but digit 9’s neuron is already pretty close to its desired value
+
+In gradient descent\, we want the most effective “nudging vector”
+
+![](img/ArchitecturesforDeepLearning_2026_65.png)
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_66.png)
+
+# How do we affect?
+
+Increase the bias
+
+Increase weights
+
+Change activations from the previous layer
+
+![](img/ArchitecturesforDeepLearning_2026_67.png)
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_68.png)
+
+# Activations?
+
+If everything connected to that digit\-2 neuron with a positive weight was brighter\, and if everything connected with a negative weight was dimmer\, that digit\-2 neuron would be more active\.
+
+![](img/ArchitecturesforDeepLearning_2026_69.png)
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_70.png)
+
+# Other images?
+
+So it worked for one
+
+For other images\, you will get competing nudges
+
+The nudge for one neuron \(example\) gets added to the next example and so on\, to find an overall desired change
+
+By adding all these desired changes\, you get a list of changes to the previous layer
+
+Recursively apply this to all neurons\, and you get the negative gradient
+
+![](img/ArchitecturesforDeepLearning_2026_71.png)
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_72.png)
+
+
+---
+
+
+Increase bias
+
+Increase weights
+
+Change the activations from the previous layer
+
+![](img/ArchitecturesforDeepLearning_2026_73.png)
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_74.png)
+
+
+---
+
+
+![](img/ArchitecturesforDeepLearning_2026_75.png)
+
+
+---
+
+
+Images credit: 3blue1brown
+
+You go through this same backpropagation routine for every other training example\, recording how each of them would like to change the weights and biases\. Then you average together all those desired changes\.
+
+Each training example has its own desire for how the weights and biases should be adjusted\, and with what relative strengths\. By averaging together the desires of all training examples\, we get the final result for how a given weight or bias should be changed in a single  __gradient descent__  step\.
+
+The collection of these averaged nudges to each weight and bias is\, loosely speaking\, the negative gradient of the cost function\! Or at least something proportional to it\.
+
+
+---
+
+
+# Basic Process
+
+Design your network
+
+Initialize random weights
+
+Provide activations to the network – Feed input data
+
+Calculate loss function
+
+Calculate gradient
+
+Update weights – Mini Batches
+
+Iterate
+
+Stop when error doesn’t change
+
+
+---
+
+
+# Activation Functions
+
+Binary Step
+
+Linear
+
+Sigmoid
+
+TanH
+
+ReLU
+
+SoftMax
+
+
+---
+
+
+# Design
+
+Input layer: As many nodes as there are features
+
+Output layer: As many nodes as you want predictions or classes
+
+Hidden layers: 5\-10 fully connected hidden layers
+
+Activation: Sigmoid for hidden\, softmax for output
+
+Use SGD\, Momentum
+
+Should work for most problems
+
+More on design in subsequent lectures
+
+
+---
+
+
+# What questions do you have?
+
