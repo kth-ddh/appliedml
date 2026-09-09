@@ -8,10 +8,16 @@ title: "Teaching team"
 
 ## Teaching assistants
 
-+----------+--------------------+--------------+-----------------------------------+
-|          | Name               | Office hours | Location                          |
-+:========:+====================+==============+===================================+
-|          | Ulrika Eriksson    |              |                                   |
-+----------+--------------------+--------------+-----------------------------------+
-|          | Andrew Dwi Permana |              |                                   |
-+----------+--------------------+--------------+-----------------------------------+
+[**Ulrika Eriksson**](https://www.kth.se/profile/uleri) is Adjunct at the Department of Biomedical Engineering and Health Systems. With experience in healthcare, she teaches federated learning and machine learning.
+
+[**Andrew Dwi Permana**](https://www.kth.se/profile/adper) is a PhD student, working on developing models and decision support for healthcare.
+
+[**Fangnan Xu**](https://www.kth.se/profile/fangnan) is a PhD student, working on developing artificial hearts.
+
+## Office Hours
+
+| Name               | Office hours | Location |
+|--------------------|--------------|----------|
+| Ulrika Eriksson    |              |          |
+| Andrew Dwi Permana |              |          |
+| Fangnan Xu         |              |          |

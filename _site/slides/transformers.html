@@ -188,7 +188,7 @@ Author
 <h1>Today</h1>
 <p>What’s happening within an LLM: High level overview</p>
 <p>Attention Mechanism: as engineered</p>
-<p>Transformer Architecture: A deep <em>ish </em> dive</p>
+<p>Transformer Architecture: A deep <em>ish</em> dive</p>
 </section>
 <section class="slide level2">
 
@@ -234,9 +234,9 @@ Author
 <section id="first-step-tokenization" class="title-slide slide level1 center">
 <h1>First Step: Tokenization</h1>
 <p>Input is broken down into tokens</p>
-<p><strong>To date, the cleverest thinker of all time was ...</strong></p>
+<p><strong>To date, the cleverest thinker of all time was …</strong></p>
 <p>The tokenization of this input would be:</p>
-<p><strong>To| date|,| the| </strong> <strong>cle|ve|rest</strong> <strong>| thinker| of| all| time| was ...</strong></p>
+<p><strong>To| date|,| the|</strong> <strong>cle|ve|rest</strong> <strong>| thinker| of| all| time| was …</strong></p>
 </section>
 <section class="slide level2">
 
@@ -261,7 +261,7 @@ Author
 <section id="attention" class="title-slide slide level1 center">
 <h1>Attention</h1>
 <p>Encoded vectors pass through the attention block, where they are <em>updated</em> _ _ based on context</p>
-<p>Every word <em>attends </em> to every other word in the input</p>
+<p>Every word <em>attends</em> to every other word in the input</p>
 <p>The&nbsp; <strong>Attention Block</strong> &nbsp;is responsible for figuring out which words in the context are relevant to updating the meanings of other words and how exactly those meanings should be updated.</p>
 </section>
 <section class="slide level2">
@@ -274,8 +274,8 @@ Author
 <li class="fragment">Issues with word embedding models, such as GLoVe or Word2vec:
 <ul>
 <li class="fragment">They are static, embed meaning but not context</li>
-<li class="fragment"><em>The chicken didn’t cross the road because </em> <em>it </em> <em>was too tired</em></li>
-<li class="fragment">What does <strong>it </strong> refer to?</li>
+<li class="fragment"><em>The chicken didn’t cross the road because</em> <em>it</em> <em>was too tired</em></li>
+<li class="fragment">What does <strong>it</strong> refer to?</li>
 <li class="fragment">Static word embeddings encode meaning, but not context</li>
 </ul></li>
 <li class="fragment">Intuition:
@@ -348,7 +348,7 @@ Author
 <p>Change the embedding (vector representation of a token) to attend to other words in the context</p>
 <p>A context window is the maximum number of tokens a model (LLM) can process at a time: 2048 – 4096</p>
 <p>An attention block will have a number of heads (8-16), unidirectional or bidirectional (forward only or forward and backward looking)</p>
-<p>i.e., when processing a token, it can look <em>the number of heads </em> in either direction</p>
+<p>i.e., when processing a token, it can look <em>the number of heads</em> in either direction</p>
 <p>Every attention block has three tunable (trainable) matrices: Q,K,V</p>
 <p>These matrices are what are learnt during training</p>
 </section>
@@ -582,10 +582,10 @@ Author
 <section>
 <section id="cross-attention" class="title-slide slide level1 center">
 <h1>Cross Attention</h1>
-<p><strong>Query (Question):&nbsp;</strong> Decoder creates a “query” for each word it’s trying to translate. This query is like a question asking,&nbsp; <em>“Which part of the English story should I focus on?”</em></p>
-<p><strong>Keys and Values (Answers):&nbsp;</strong> Encoder provides “keys” and “values.” The keys are like labels that help identify the important parts of the story and the values are the actual content of those parts.</p>
+<p><strong>Query (Question):</strong> Decoder creates a “query” for each word it’s trying to translate. This query is like a question asking,&nbsp; <em>“Which part of the English story should I focus on?”</em></p>
+<p><strong>Keys and Values (Answers):</strong> Encoder provides “keys” and “values.” The keys are like labels that help identify the important parts of the story and the values are the actual content of those parts.</p>
 <p><strong>Matching (Finding the Best Fit):</strong> &nbsp;Cross-attention mechanism compares the query from the decoder with the keys from the encoder. It calculates how well each query matches each key. This is like finding the best fit between the question and the answers.</p>
-<p><strong>Combining Information (Putting It All Together):&nbsp;</strong> Once the best matches are found, the cross-attention mechanism combines the relevant information from the encoder (values) to help the decoder generate the next word in the translation.</p>
+<p><strong>Combining Information (Putting It All Together):</strong> Once the best matches are found, the cross-attention mechanism combines the relevant information from the encoder (values) to help the decoder generate the next word in the translation.</p>
 </section>
 <section class="slide level2">
 
@@ -648,7 +648,7 @@ Author
 <p>The stack of Decoders processes this along with the Encoder stack’s encoded representation to produce an encoded representation of the target sequence.</p>
 <p>The Output layer converts it into word probabilities and produces an output sequence.</p>
 <p>We take the last word of the output sequence as the predicted word. That word is now filled into the second position of our Decoder input sequence, which now contains a start-of-sentence token and the first word.</p>
-<p>Go back to step #3. As before, feed the new Decoder sequence into the model. Then take the second word of the output and append it to the Decoder sequence. Repeat this until it predicts an end-of-sentence token. Note that since the Encoder sequence does not change for each iteration, we do not have to repeat steps #1 and #2 each time ( <em>Thanks to Michal </em> <em>Kučírka</em> _ for pointing this out_ ).</p>
+<p>Go back to step #3. As before, feed the new Decoder sequence into the model. Then take the second word of the output and append it to the Decoder sequence. Repeat this until it predicts an end-of-sentence token. Note that since the Encoder sequence does not change for each iteration, we do not have to repeat steps #1 and #2 each time ( <em>Thanks to Michal</em> <em>Kučírka</em> _ for pointing this out_ ).</p>
 </section>
 <section class="slide level2">
 
@@ -670,14 +670,14 @@ Author
 <section>
 <section id="references" class="title-slide slide level1 center">
 <h1>References</h1>
-<p><a href="https://lena-voita.github.io/nlp_course/language_modeling.html">https://lena-voita.github.io/nlp_course/language_modeling.html</a></p>
-<p><a href="https://poloclub.github.io/transformer-explainer/">https://poloclub.github.io/transformer-explainer/</a></p>
-<p><a href="https://bbycroft.net/llm">https://bbycroft.net/llm</a></p>
-<p><a href="https://jalammar.github.io/illustrated-transformer/">https://jalammar.github.io/illustrated-transformer/</a></p>
-<p>Attention is all you need: <a href="https://arxiv.org/abs/1706.03762">https://arxiv.org/abs/1706.03762</a></p>
-<p><a href="https://www.youtube.com/watch?v=rBCqOTEfxvg">https://www.youtube.com/watch?v=rBCqOTEfxvg</a></p>
-<p>One model to learn them all: <a href="https://arxiv.org/abs/1706.05137">https://arxiv.org/abs/1706.05137</a></p>
-<p>nanoGPT: <a href="https://github.com/karpathy/nanoGPT">https://github.com/karpathy/nanoGPT</a></p>
+<p><a href="https://lena-voita.github.io/nlp_course/language_modeling.html" class="uri">https://lena-voita.github.io/nlp_course/language_modeling.html</a></p>
+<p><a href="https://poloclub.github.io/transformer-explainer/" class="uri">https://poloclub.github.io/transformer-explainer/</a></p>
+<p><a href="https://bbycroft.net/llm" class="uri">https://bbycroft.net/llm</a></p>
+<p><a href="https://jalammar.github.io/illustrated-transformer/" class="uri">https://jalammar.github.io/illustrated-transformer/</a></p>
+<p>Attention is all you need: <a href="https://arxiv.org/abs/1706.03762" class="uri">https://arxiv.org/abs/1706.03762</a></p>
+<p><a href="https://www.youtube.com/watch?v=rBCqOTEfxvg" class="uri">https://www.youtube.com/watch?v=rBCqOTEfxvg</a></p>
+<p>One model to learn them all: <a href="https://arxiv.org/abs/1706.05137" class="uri">https://arxiv.org/abs/1706.05137</a></p>
+<p>nanoGPT: <a href="https://github.com/karpathy/nanoGPT" class="uri">https://github.com/karpathy/nanoGPT</a></p>
 </section>
 <section class="slide level2">
 

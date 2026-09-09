@@ -1,179 +1,131 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://kth-ddh.github.io/appliedml/computing-troubleshooting.html</loc>
-    <lastmod>2026-05-03T18:44:26.399Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/project-description.html</loc>
-    <lastmod>2026-05-04T19:16:00.479Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/exams/exam-3.html</loc>
-    <lastmod>2026-05-03T16:10:05.992Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/course-support.html</loc>
-    <lastmod>2026-05-03T16:19:58.825Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/course-team.html</loc>
-    <lastmod>2026-05-05T07:26:19.491Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/course-overview.html</loc>
-    <lastmod>2026-05-03T18:39:55.029Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/project-tips-resources.html</loc>
-    <lastmod>2026-05-03T16:24:11.069Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/weeks/week-14.html</loc>
-    <lastmod>2026-05-03T16:10:05.989Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/weeks/week-8.html</loc>
-    <lastmod>2026-05-03T16:10:05.989Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/weeks/week-12.html</loc>
-    <lastmod>2026-05-03T16:10:05.989Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/weeks/week-11.html</loc>
-    <lastmod>2026-05-03T16:10:05.988Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/weeks/week-2.html</loc>
-    <lastmod>2026-05-03T16:10:05.988Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/weeks/week-1.html</loc>
-    <lastmod>2026-05-11T09:08:06.222Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/weeks/week-5.html</loc>
-    <lastmod>2026-05-03T16:10:05.987Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/weeks/week-6.html</loc>
-    <lastmod>2026-05-03T16:10:05.987Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/course-links.html</loc>
-    <lastmod>2026-05-04T09:34:48.771Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/LICENSE.html</loc>
-    <lastmod>2023-05-15T16:59:39.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/weeks/week-7.html</loc>
-    <lastmod>2026-05-03T16:10:05.987Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/weeks/week-4.html</loc>
-    <lastmod>2026-05-03T16:10:05.987Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/weeks/week-3.html</loc>
-    <lastmod>2026-05-03T16:10:05.988Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/weeks/week-10.html</loc>
-    <lastmod>2026-05-03T16:10:05.988Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/weeks/week-13.html</loc>
-    <lastmod>2026-05-03T16:10:05.989Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/weeks/week-9.html</loc>
-    <lastmod>2026-05-03T16:10:05.989Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/weeks/week-15.html</loc>
-    <lastmod>2026-05-03T16:10:05.989Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/computing-access.html</loc>
-    <lastmod>2026-05-04T09:37:50.752Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/index.html</loc>
-    <lastmod>2026-05-05T05:24:49.556Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/course-faq.html</loc>
-    <lastmod>2026-05-05T07:17:13.095Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/exams/exam-1.html</loc>
-    <lastmod>2026-05-03T16:10:05.992Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/exams/exam-2.html</loc>
-    <lastmod>2026-05-03T16:10:05.992Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/course-syllabus.html</loc>
-    <lastmod>2026-05-04T20:04:22.575Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/course-prerequisites.html</loc>
-    <lastmod>2026-05-07T08:48:16.097Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kth-ddh.github.io/appliedml/course-organization.html</loc>
-    <lastmod>2026-05-05T07:21:56.985Z</lastmod>
-  </url>
-  <url>
     <loc>https://kth-ddh.github.io/appliedml/notebooks/lab_session.html</loc>
     <lastmod>2026-04-19T19:27:40.835Z</lastmod>
   </url>
   <url>
-    <loc>https://kth-ddh.github.io/appliedml/instructions.html</loc>
-    <lastmod>2026-05-08T12:06:31.227Z</lastmod>
+    <loc>https://kth-ddh.github.io/appliedml/computing-troubleshooting.html</loc>
+    <lastmod>2026-05-03T18:44:26.399Z</lastmod>
   </url>
   <url>
-    <loc>https://kth-ddh.github.io/appliedml/slides/cnn_rnn_embeddings.html</loc>
-    <lastmod>2026-05-11T12:18:14.820Z</lastmod>
+    <loc>https://kth-ddh.github.io/appliedml/course-prerequisites.html</loc>
+    <lastmod>2026-06-06T18:47:22.120Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/slides/supervised_learning.html</loc>
+    <lastmod>2026-08-14T08:16:31.523Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/slides/transformers.html</loc>
+    <lastmod>2026-05-12T12:58:41.643Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/slides/aiintro.html</loc>
-    <lastmod>2026-05-11T12:06:13.061Z</lastmod>
+    <lastmod>2026-08-30T16:21:43.159Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/slides/ensembles.html</loc>
     <lastmod>2026-05-11T12:09:28.252Z</lastmod>
   </url>
   <url>
-    <loc>https://kth-ddh.github.io/appliedml/slides/segue.html</loc>
-    <lastmod>2026-05-11T12:54:41.374Z</lastmod>
+    <loc>https://kth-ddh.github.io/appliedml/slides/bias_variance.html</loc>
+    <lastmod>2026-06-08T06:07:08.423Z</lastmod>
   </url>
   <url>
-    <loc>https://kth-ddh.github.io/appliedml/weeks/week-17.html</loc>
-    <lastmod>2026-05-11T09:08:06.222Z</lastmod>
+    <loc>https://kth-ddh.github.io/appliedml/slides/unsupervised.html</loc>
+    <lastmod>2026-05-12T12:58:41.648Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/index.html</loc>
+    <lastmod>2026-06-15T07:56:06.518Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/computing-access.html</loc>
+    <lastmod>2026-05-30T08:05:46.025Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/course-organization.html</loc>
+    <lastmod>2026-06-06T18:42:23.020Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/weeks/week-16.html</loc>
+    <lastmod>2026-05-06T14:27:49.232Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/weeks/week-0.html</loc>
+    <lastmod>2026-06-08T06:06:10.058Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/LICENSE.html</loc>
+    <lastmod>2023-05-15T16:59:39.000Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/weeks/week-18.html</loc>
     <lastmod>2026-05-11T09:08:06.222Z</lastmod>
   </url>
   <url>
-    <loc>https://kth-ddh.github.io/appliedml/slides/unsupervised.html</loc>
-    <lastmod>2026-05-11T12:55:23.992Z</lastmod>
+    <loc>https://kth-ddh.github.io/appliedml/weeks/week-1.html</loc>
+    <lastmod>2026-06-07T19:23:35.279Z</lastmod>
   </url>
   <url>
-    <loc>https://kth-ddh.github.io/appliedml/slides/bias_variance.html</loc>
-    <lastmod>2026-05-11T12:08:47.968Z</lastmod>
+    <loc>https://kth-ddh.github.io/appliedml/weeks/week-17.html</loc>
+    <lastmod>2026-05-11T09:08:06.222Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/course-overview.html</loc>
+    <lastmod>2026-06-06T19:36:56.546Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/course-team.html</loc>
+    <lastmod>2026-09-08T10:56:26.168Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/slides/segue.html</loc>
+    <lastmod>2026-05-11T12:54:41.374Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/slides/lecture.html</loc>
+    <lastmod>2026-05-07T07:49:56.241Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/slides/architectures.html</loc>
-    <lastmod>2026-05-11T12:53:14.379Z</lastmod>
+    <lastmod>2026-06-07T18:45:33.575Z</lastmod>
   </url>
   <url>
-    <loc>https://kth-ddh.github.io/appliedml/slides/transformers.html</loc>
-    <lastmod>2026-05-11T12:55:02.056Z</lastmod>
+    <loc>https://kth-ddh.github.io/appliedml/slides/model_evaluation.html</loc>
+    <lastmod>2026-06-07T14:06:49.045Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/slides/cnn_rnn_embeddings.html</loc>
+    <lastmod>2026-05-12T12:58:41.637Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/course-faq.html</loc>
+    <lastmod>2026-09-08T10:57:51.802Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/offline-content.html</loc>
+    <lastmod>2026-05-30T11:35:46.859Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/instructions.html</loc>
+    <lastmod>2026-05-08T12:06:31.227Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/weeks/week-2.html</loc>
+    <lastmod>2026-06-07T19:22:42.381Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/slides/lab1.html</loc>
+    <lastmod>2026-06-30T10:09:14.069Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/documents/lesson_plan.html</loc>
+    <lastmod>2026-06-14T09:50:19.653Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/slides/federated_learning.html</loc>
+    <lastmod>2026-08-25T09:50:35.071Z</lastmod>
   </url>
 </urlset>

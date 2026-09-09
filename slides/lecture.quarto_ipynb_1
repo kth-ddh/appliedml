@@ -1,0 +1,76 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"Understanding K-Nearest Neighbors\"\n",
+        "format: revealjs\n",
+        "execute:\n",
+        "  params:\n",
+        "    k_val: 3\n",
+        "---\n",
+        "\n",
+        "## What is KNN?\n",
+        "\n",
+        "KNN is a **non-parametric** supervised learning algorithm. It classifies a point based on how its neighbors are classified.\n",
+        "\n",
+        "## The Decision Boundary"
+      ],
+      "id": "01a10c14"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {
+        "message": false
+      },
+      "source": [
+        "#| echo: false\n",
+        "#| warning: false\n",
+        "import sys\n",
+        "import os\n",
+        "sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))\n",
+        "\n",
+        "from core_logic.knn_engine import generate_data, run_knn_and_plot\n",
+        "import plotly.express as px\n",
+        "\n",
+        "X, y = generate_data()\n",
+        "# Robustly access k_val from params or use a default\n",
+        "try:\n",
+        "    k_val = params['k_val']\n",
+        "except NameError:\n",
+        "    k_val = 3\n",
+        "    \n",
+        "fig, model = run_knn_and_plot(k_val, X, y)\n",
+        "fig"
+      ],
+      "id": "403feafa",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## The Impact of $K$\n",
+        "\n",
+        "- **Low** $K$: Sensitive to noise (Overfitting).\n",
+        "- **High** $K$: Smoother boundaries (Underfitting).\n",
+        "\n",
+        "\\`\\`\\`"
+      ],
+      "id": "2fb2d2f2"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "/Users/jayanth/opt/anaconda3/envs/appliedmlcourse/share/jupyter/kernels/python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}

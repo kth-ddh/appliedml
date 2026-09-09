@@ -1,839 +1,506 @@
 ---
-title: "Presentation Title"
-author: "Author"
+title: "Applied Machine Learning and Data Mining CM1001, 2007 and 2011"
+author: "Jayanth Raghothama"
 format: 
   revealjs:
     slide-number: c/t
     width: 1600
     height: 900
+    margin: 0.1
+    min-scale: 0.2
+    max-scale: 2.0
     logo: img/logo.png
-    footer: "Organization"
-    incremental: true
-    theme: [simple]
+    footer: "Introduction - CM1001 / CM2007 / CM2011"
+    incremental: false
+    theme: [white]
 ---
-# Applied Machine Learning and Data MiningCM1001, 2007 and 2011
-
-Jayanth Raghothama
-
-Associate Professor\, Healthcare Logistics
-
-
----
-
 
 # Do Androids Dream of Electric Sheep?
 
-
----
-
-
 # This talk
 
+- About the course
+- AI
+- Paradigms
 
+# About the Course
 
-* About the course
-* AI
-  * Defintions
-  * History
-* Paradigms
-  * ML
-  * Supervised
-  * Unsupervised
-  * Self\-Supervised
-  * Reinforcement Learning
-* Players: What/who to look for
-* Future
+## What is this course? What are your expectations?
 
----
+- Applied – We will talk a lot about applications
 
+- Some theory – you will (hopefully) learn about the philosophy/concepts underpinning these topics. Specifically: How do they work? In theory and practice.
 
-# What is this course? What are your expectations?
+- Some programming
 
-Applied – We will talk a lot about applications
+- Mostly: ask the right questions, get the right data, model the correct solution and evaluate using the right experiment. (More on this later)
 
-Some theory – you will \(hopefully\) learn about the philosophy/concepts underpinning these topics\. Specifically: How do they work? In theory and practice\.
+- Mostly: ask the right STS questions, think critically about your AI/ML solutions in the context of society, politics and culture
 
-Some programming
+- What it isn’t:
 
-Mostly: ask the right questions\, get the right data\, model the correct solution and evaluate using the right experiment\. \(More on this later\)
+  - Theory or math heavy – you will learn how to apply ML, not innovate or develop new methods
 
-Mostly: ask the right STS questions\, think critically about your AI/ML solutions in the context of society\, politics and culture
+## Course Staff
 
-What it isn’t:
+Course Responsible and Examiner: Jayanth Raghothama, [jayanthr\@kth.se](mailto:jayanthr@kth.se)
 
-Theory or math heavy – you will learn how to apply ML\, not innovate or develop new methods
+TA’s and Programming Help: Urika Eriksson, Andrew Di Permana, Fangnan Xu (emails on People Page in Canvas)
 
+## Difference between the courses
 
----
+- Theory and lectures will be the same
 
+- Labs, projects and grading will be different, tailored to each course
 
-# Course Staff
+## Course Information
 
-Course Responsible and Examiner: Jayanth Raghothama\, [jayanthr@kth\.se](mailto:jayanthr@kth.se)
+- You will need to code, ideally in idiomatic Python
 
-TA’s and Programming Help: Urika Eriksson\, Andrew Di Permana\, Fangnan Xu \(emails on People Page in Canvas\)
+- PyTorch (1st preference) and Scikit-Learn (2nd Preference)
 
-Lecturer \- Regression: Adam Darwich\, [Darwich@kth\.se](mailto:Darwich@kth.se)
+- Please form groups, problems with grading last round
 
+## Group Project
 
----
+- More details to follow, but broad summary
 
+- Groups of 3/4
 
-# Difference between the courses
+## Labs
 
-Theory and lectures will be the same
+- Hands-on practical help
+- Error Handling, debugging etc.
+- Split into groups:
+  - CM1001 as one group
+  - CM2007 and CM2011 as another
+  - Rooms will be announced on Canvas
 
-Labs\, projects and grading will be different\, tailored to each course
+## Grading
 
+- First Round:
+  - for those who complete before the due dates, points/comments will be released **two weeks** after every assignment.
+  - All assignments and projects by due date, grades released **two weeks** after
+- Second and Final Round (re-exam):
+  - Due **June (end of term),** grades released two weeks after, i.e. mid June.
+- Grades will be affected by late submissions, please try to complete in time
+- Grading rubric and kurspm uploaded into Canvas and website
+- These are the dates when I will look at the submissions, even if you submit in between
+- Applies only to the programming assignments, **NO** late submission for the first, written assignment
 
----
+## Finally, on the use of AI in the course
 
+I have not used (generative) AI for the development of any lecture, content or assignment in the course.
 
-# Course Information
+If you do use AI, then you undermine your learning objectives in the course
 
-You will need to code\, ideally in idiomatic Python
+If you do use AI, then all you accomplish is learning how to **USE** AI, instead of learning how to **BUILD** one
 
-PyTorch \(1st preference\) and Scikit\-Learn \(2nd Preference\)
-
-Please form groups\, problems with grading last round
-
-
----
-
-
-# Textbook or Syllabus
-
-Not required\, no prescribed syllabus
-
-Read the papers and material on the course page before every lecture
-
-If you really want one\, see Canvas
-
-Or literally any webpage or blog when you google …\. Be careful here though
-
-
----
-
-
-# Group Project
-
-More details to follow\, but broad summary
-
-Groups of 2
-
-
----
-
-
-# Labs
-
-
-
-* No submission
-* Hands\-on practical help
-* Error Handling\, debugging etc\.
-* Split into groups:
-  * CM1001 as one group
-  * CM2007 and CM2011 as another
-  * Rooms will be announced on Canvas
-
----
-
-
-# Grading
-
-
-
-* First Round:
-  * for those who complete before the due dates\, points/comments will be released  __two weeks__  after every assignment\.
-  * All assignments and projects by due date\, grades released  __two weeks__  after
-* Second and Final Round \(re\-exam\):
-  * Due  __June \(end of term\)\, __ grades released two weeks after\, i\.e\. mid June\.
-* Grades will be affected by late submissions\, please try to complete in time
-* Grading rubric and kurspm uploaded into Canvas
-* These are the dates when I will look at the submissions\, even if you submit in between
-* Applies only to the programming assignments\,  __NO__  late submission for the first\, written assignment
-
----
-
-
-# Finally, on the use of AI in the course
-
-I have not used \(generative\) AI for the development of any lecture\, content or assignment in the course\.
-
-If you do use AI\, then you undermine your learning objectives in the course
-
-If you do use AI\, then all you accomplish is learning how to  __USE __ AI\, instead of learning how to  __BUILD__  one
-
-”What I cannot create\, I do not understand” – Richard Feynman
+”What I cannot create, I do not understand” – Richard Feynman
 
 ![](img/AIIntro_0.png)
 
+## Brief Bio
 
----
+- Background in Computer Science:
+  - Studied (now) old-school agentic intelligence and models (happily, these are making a comeback)
+- Worked on policy modelling, including:
+  - Agricultural Supply Chains
+  - Energy Markets
+  - Urban Planning
+  - Defence
+- PhD on large-scale, distributed traffic simulations
+  - Used in control rooms in Rome, Haifa, Venice, Berlin
+- Faculty at KTH, working on data-driven health
+  - Projects with healthcare: Cancer, Improvement, Diagnostics
+  - Teach: Applied ML and AI
 
+# What is this field?
 
-# Brief Bio
+## Goal
 
+- Address problems through data
 
+  - Basic Statistics
 
-* Background in Computer Science:
-  * Studied \(now\) old\-school agentic intelligence and models \(happily\, these are making a comeback\)
-* Worked on policy modelling\, including:
-  * Agricultural Supply Chains
-  * Energy Markets
-  * Urban Planning
-  * Defence
-* PhD on large\-scale\, distributed traffic simulations
-  * Used in control rooms in Rome\, Haifa\, Venice\, Berlin
-* Faculty at KTH\, working on data\-driven health
-  * Projects with healthcare: Cancer\, Improvement\, Diagnostics
-  * Teach: Applied ML and AI
+  - EDA - Exploratory Data Analysis - Pattern Mining
 
----
+  - Simple Models
 
+  - Complex Models
 
-# AI looks like this, in Sci-Fi
+- AGI
 
-![](img/AIIntro_1.jpg)
+- Example - Waiting Times
 
-![](img/AIIntro_2.jpg)
+## Determinism and Programming?
 
-![](img/AIIntro_3.jpg)
+- You used to write code to solve problems
 
-![](img/AIIntro_4.jpg)
+- A piece of code runs, deterministically:
 
+  - E.g. sorting will always produce the same result, in the same amount of time
 
----
+  - A test will pass or fail
 
+  - Most code/programs/systems are closed systems: you know the input, and you know the desired output
 
-![](img/AIIntro_5.jpg)
+  - Once fixed, code will run in the same manner all the time, consistently
 
-# But its already here, and looks more like this
+- Now, you write code to build models which will solve problems, stochastically:
 
-![](img/AIIntro_6.jpg)
+  - Models will not give you the same result, they are stochastic in nature
 
-![](img/AIIntro_7.jpg)
+  - Models are open in nature: they are meant to be tested against unseen input
 
-![](img/AIIntro_8.jpg)
+  - Output is measured not in terms of the output alone, but in how good the output is
 
-::: {.notes}
+- A level of abstraction above what you may be used to
 
-This is to show the contrast, and highlight the tension between competing narratives around AI
-This also illustrates that AI comes in many forms, even though llms are hogging all the attention now
+## AI looks like this, in Sci-Fi
 
-:::
+|                        |                        |
+|------------------------|------------------------|
+| ![](img/AIIntro_1.jpg) | ![](img/AIIntro_2.jpg) |
+| ![](img/AIIntro_3.jpg) | ![](img/AIIntro_4.jpg) |
 
+------------------------------------------------------------------------
 
----
+## But its already here, and looks more like this
 
++--------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                      |                                                                                                                                                                                                          |
++======================================+==========================================================================================================================================================================================================+
+| ![](img/AIIntro_6.jpg){width="1247"} | ![](img/AIIntro_7.jpg){width="687"}                                                                                                                                                                      |
++--------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| ![](img/AIIntro_8.jpg){width="1314"} | **This is to show the contrast, and highlight the tension between competing narratives around AI This also illustrates that AI comes in many forms, even though llms are hogging all the attention now** |
+|                                      |                                                                                                                                                                                                          |
+|                                      | #                                                                                                                                                                                                        |
++--------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
-# So, What is AI?
+## So, What is AI?
 
-The science\, and quest\, of making machines that:
+The science, and quest, of making machines that:
 
 ![](img/AIIntro_9.png)
 
-_Think like people_
+*Think like people Think rationally*
 
-_Think rationally_
+## What is intelligence, and where does it come from?
 
-::: {.notes}
+- Mimic human reasoning and intelligence:
+  - Psychology
+  - Observe implicit behaviors
+  - Explicit rules, e.g. language translation
+  - Expert Systems
+  - Rule based machines (early agent systems)
+  - Can formalize these into theories and algorithms …
+- Data:
+  - Search: Deep blue didn’t use any machine learning, just a really large tree search and statistical ranking
+  - Statistical models
+  - Machine learning models
 
-Top left: Think like people --- cognitive science, neuroscience
+## Many intelligences (Moravec’s Paradox)
 
-Bottom left: act like people --- actually very early definition, dating back to Alan Turing --- Turing test;  problem to do really well you start focusing on things like don’t answer too quickly what the square root of 1412 is, don’t spell too well,  and make sure you have a favorite movie etc.  So it wasn’t really leading us to build intelligence
+- Perceptual and Manipulation Intelligence
+  - Image recognition, hand-eye coordination
+  - Largely tacit/subconcious
+- Emotional Intelligence
+  - Showing and recognizing emotional responses
+- Social and communicative intelligence
+  - Language
+  - Requires a ‘theory of mind’
+- Cognitive/reasoning (processing) intelligence
 
-Think rationally – long tradition dating back to Aristotle --- but not a winner, because difficult to encode how to think, and in the end it’s not about how you think, it’s about how you end up acting
-
-:::
-
-
----
-
-
-# What is intelligence, and where does it come from?
-
-
-
-* Mimic human reasoning and intelligence:
-  * Psychology
-  * Observe implicit behaviors
-  * Explicit rules\, e\.g\. language translation
-  * Expert Systems
-  * Rule based machines \(early agent systems\)
-  * Can formalize these into theories and algorithms …
-* Data:
-  * Search: Deep blue didn’t use any machine learning\, just a really large tree search and statistical ranking
-  * Statistical models
-  * Machine learning models
-
----
-
-
-# Many intelligences (Moravec’s Paradox)
-
-
-
-* Perceptual and Manipulation Intelligence
-  * Image recognition\, hand\-eye coordination
-  * Largely tacit/subconcious
-* Emotional Intelligence
-  * Showing and recognizing emotional responses
-* Social and communicative intelligence
-  * Language
-  * Requires a ‘theory of mind’
-* Cognitive/reasoning \(processing\) intelligence
-
----
-
-
-# Many perspectives …
+## Many perspectives …
 
 ![](img/AIIntro_10.png)
 
-
----
-
+## 
 
 ![](img/AIIntro_11.jpg)
 
+## AI vs ML
 
----
+- AI is the **broader concept** of enabling a machine or system to sense, reason, act, or adapt like a human
 
+- ML is an **application of AI**  that allows machines to extract knowledge from data and learn from it autonomously
 
-# AI vs ML
+- ML is **one (right now the most promising)** route to AI
 
-AI is the  __broader concept __ of enabling a machine or system to sense\, reason\, act\, or adapt like a human
+------------------------------------------------------------------------
 
-ML is an  __application of AI__  that allows machines to extract knowledge from data and learn from it autonomously
++-----------------+-----------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------+
+|                 | Artificial Intelligence                                                                                         | Machine Learning                                                                                         |
++:===============:+:===============================================================================================================:+:========================================================================================================:+
+| **What is it?** | **AI is broad term for machine-based applications that mimic human intelligence. Not all AI solutions are ML.** | **ML is an artificial intelligence methodology. All ML solutions are AI solutions.**                     |
++-----------------+-----------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------+
+| Best suited for | AI is best for completing a complex human task with efficiency.                                                 | ML is best for identifying patterns in large sets of data to solve specific problems.                    |
++-----------------+-----------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------+
+| Methods         | AI may use a wide range of methods, like rule-based, neural networks, computer vision, and so on.               | For ML, people manually select and extract features from raw data and assign weights to train the model. |
++-----------------+-----------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------+
+| Tools           | Neural Nets, Deep Learning                                                                                      | Statistical, Probabilistic, Neural Nets                                                                  |
++-----------------+-----------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------+
 
-ML is  __one \(right now the most promising\) __ route to AI
+- Highly imprecise rule of thumb: nowadays, most deep learning and neural networks are AI, statistical and probabilistic methods are ML
 
+## What about the rational part of this?
 
----
-
-
-|  | Artificial Intelligence | Machine Learning |
-| :-: | :-: | :-: |
-| __What is it?__ | __AI is broad term for machine\-based applications that mimic human intelligence\. Not all AI solutions are ML\.__ | __ML is an artificial intelligence methodology\. All ML solutions are AI solutions\.__ |
-| Best suited for | AI is best for completing a complex human task with efficiency\. | ML is best for identifying patterns in large sets of data to solve specific problems\. |
-| Methods | AI may use a wide range of methods\, like rule\-based\, neural networks\, computer vision\, and so on\. | For ML\, people manually select and extract features from raw data and assign weights to train the model\. |
-| Tools | Neural Nets\, Deep Learning | Statistical\, Probabilistic\, Neural Nets |
-
-Highly imprecise rule of thumb: nowadays\, most deep learning and neural networks are AI\,
-
-statistical and probabilistic methods are ML
-
-
----
-
-
-# What about the rational part of this?
-
-AI is science\, and quest\, of making machines that:
+AI is science, and quest, of making machines that:
 
 ![](img/AIIntro_12.png)
 
-_Think like people_
+## Rational Decisions
 
-_Think rationally_
-
-::: {.notes}
-
-Top left: Think like people --- cognitive science, neuroscience
-
-Bottom left: act like people --- actually very early definition, dating back to Alan Turing --- Turing test;  problem to do really well you start focusing on things like don’t answer too quickly what the square root of 1412 is, don’t spell too well,  and make sure you have a favorite movie etc.  So it wasn’t really leading us to build intelligence
-
-Think rationally – long tradition dating back to Aristotle --- but not a winner, because difficult to encode how to think, and in the end it’s not about how you think, it’s about how you end up acting
-
-:::
-
-
----
-
-
-# Rational Decisions
-
-
-
-* We’ll use the term  __rational__  in a very specific\, technical way:
-  * Rational: maximally achieving pre\-defined goals
-  * Rationality __ __ only concerns what decisions are made
-  * \(not the thought process behind them\)
-  * Goals are expressed in terms of the  __utility__  of outcomes
-  * <span style="color:#1212d2"> Being rational means </span>  <span style="color:#1212d2"> __maximizing your expected utility__ </span>
-::: {.notes}
-
-Example of utilities.  10 for A, 1 for each Friday with friends
-
-:::
-
-
----
-
+- We’ll use the term **rational** in a very specific, technical way:
+  - Rational: maximally achieving pre-defined goals
+  - Rationality \_\_ \_\_ only concerns what decisions are made
+  - (not the thought process behind them)
+  - Goals are expressed in terms of the **utility** of outcomes
+  - [Being rational means]{style="color:#1212d2"} [**maximizing your expected utility**]{style="color:#1212d2"}
 
 ![](img/AIIntro_13.png)
 
-__Maximize Your__
-
-__Expected Utility__
-
-
----
-
+**Maximize Your Expected Utility**
 
 # History of AI
 
-
----
-
+## The Turing Test
 
 ![](img/AIIntro_14.jpg)
 
-# The Turing Test
+## Dartmouth Summer Research Project on Artificial Intelligence
 
+Claude E. Shannon, Marvin L. Minsky, Nathaniel Rochester and John McCarthy
 
----
-
-
-![](img/AIIntro_15.png)
-
-# Dartmouth Summer Research Project on Artificial Intelligence
-
-Claude E\. Shannon\, Marvin L\. Minsky\, Nathaniel Rochester and John McCarthy
-
-Two\-month long workshop
+Two-month long workshop
 
 AI is coined by Minsky
 
+![](img/AIIntro_15.png)
 
----
-
+## History
 
 ![](img/AIIntro_16.png)
 
-::: {.notes}
+# Nomenclature
 
-Key flashpoints:
-First neuron model was way back in 1943
-First MLP (or ANN) was in 1957
-Expert systems had their day all through the 70s
-Late 70s and 80s were the AI Winter, when the best work on AI was done, quietly and out of the limelight
-CNN in 89
-DeepBlue brings AI out of the shadows, even though it was rule based and a deep search, not a true AI system as we know it today
-2018 BERT is released (first big (then)) LLM
-Key works: Embeddings, Attention paper, Backprop optimization through Gradient Descent (GD was first proposed in 1870)
-There were a few flashpoints in ethical debates: The change from NIPS to NeurIPS, and the harassment of Anima Anandkumar that followed. 
-The debate over ethical AI that got Timnit Gebru fired
-ChatGPT was a milestone, because it represented a step change in models ability
+## Data
 
+- Tabular: Categorical, numerical
 
-:::
+- Images: pixel values, masks (outlines of shapes), bounding boxes, color etc.
 
+- Video: Frames -\> images
 
----
+- Audio: frequency
 
+- Text: words, tokens etc.
 
+## DIKW Pyramind
 
----
+![](images/paste-1.png)
 
+## Learning Task
+
+- One row is called an **example** or **sample**
+
+- One column is called a **feature**
+
+- For images, the mask could be a **feature**
+
+- The "thing" to be predicted is the **target/label**
+
+- If you are predicting a value (e.g stock price, temperature), it is a **prediction** or **regression** task
+
+- If you are classifying your data (e.g splitting images into cats or dogs), it is called a **classification** task. This can also be interpreted as **predicting** the class
+
+- If you are predicting the next value (word/sentence) it is a **generative** task
+
+- The algorithm or "thing" performing this task is the **model**
+
+- Your job is to write code that produces the **model**
+
+- How well the model does its job is measured by **model metrics** or **error scores**
 
 # Paradigms
 
-
----
-
-
-# Supervised Learning
+## Supervised Learning
 
 ![](img/AIIntro_17.png)
 
-
----
-
-
-# Unsupervised Learning
+## Unsupervised Learning
 
 ![](img/AIIntro_18.png)
 
-
----
-
-
-# Reinforcement Learning
+## Reinforcement Learning
 
 ![](img/AIIntro_19.jpg)
 
-
----
-
-
-# Self Supervised Learning
+## Self Supervised Learning
 
 ![](img/AIIntro_20.png)
 
-
----
-
+## Rudimentary Map
 
 ![](img/AIIntro_21.jpg)
 
-
----
-
+## Neural Nets
 
 ![](img/AIIntro_22.png)
 
-::: {.notes}
-
-Every line represents a parameter
-If you think neural nets are the way to intelligence, then you have to assume two things:
-The artificial neuron is not that different from a biological neuron, which is not that hard to believe. Essentially, most neurons are simple information processing units, signals in, signals out. 
-Second assumption is that larger brains are more intelligent, which is also not hard to believe. Humans are more intelligent than cats which are more intelligent than flies. The obvious caveat is what about whales and elephants, but we know they have societies, language, the ability to plan and reason, generational memory etc. 
-However, where this starts to break down is that it does not account for emergence. We know that intelligence is not just a function of sending signals through pathways. 
-
-:::
-
-
----
-
+## Transformer
 
 ![](img/AIIntro_23.png)
 
-::: {.notes}
+# Future
 
-Every attention block has 
+## ML (kind of) sucks! (in the path towards AGI)
 
-:::
-
-
----
-
-
-# ML (kind of) sucks! (in the path towards AGI)
-
-
-
-* So\, going back to the assumption that ML is the most promising route to AGI\, which one do we use?
-* Supervised learning requires large volumes of labeled samples
-* Reinforcement learning requires insane amounts of trials
-* Self\-supervised learning works great
-  * But generative prediction \(LLMs\) works better for text and other discrete modalities
-  * Continuous modalities need diffusion models
-::: {.notes}
+- So, going back to the assumption that ML is the most promising route to AGI, which one do we use?
+- Supervised learning requires large volumes of labeled samples
+- Reinforcement learning requires insane amounts of trials
+- Self-supervised learning works great
+  - But generative prediction (LLMs) works better for text and other discrete modalities
+  - Continuous modalities need diffusion models
 
 So, going back to the assumption that ML is the most promising route to AGI, which one do we use?
 
-:::
+## Future (in the short-medium term)
 
+- Interaction through other modalities: voice, video
+- ML vs AI.
+  - Transition from ML (Statistical, Bayesian models) to Generative models (LLMs)
+  - Trade off between interpretability and stability for general predictive power
+  - However: Simpler models are STILL used AND powerful
+- Bigger context windows: Retrieval Augmented Generation, Agentic ...
 
----
-
-
-# Future (in the short-medium term)
-
-
-
-* Interaction through other modalities: voice\, video
-* ML vs AI\.
-  * Transition from ML \(Statistical\, Bayesian models\) to Generative models \(LLMs\)
-  * Trade off between interpretability and stability for general predictive power
-  * However: Simpler models are STILL used AND powerful
-* Bigger context windows: Retrieval Augmented Generation
-
----
-
-
-# LLM (Agentic) OS
+## LLM (Agentic) OS
 
 ![](img/AIIntro_24.png)
 
-LLM Operating Systems – agents running around the web\, powered by LLMs\, forming critical infrastructure and automating a lot of \(simple\) tasks
+- LLM Operating Systems – agents running around the web, powered by LLMs, forming critical infrastructure and automating a lot of (simple) tasks
 
-LLMs as a new computing paradigm\, instead of programming software\, we program LLMs and Agents \(don’t need AGI for this\)
+- LLMs as a new computing paradigm, instead of programming software, we program LLMs and Agents (don’t need AGI for this)
 
-LLM powered agents managing digital and physical infrastructure\, collaborating and working together to solve problems \(think self\-driving cars\)
+- LLM powered agents managing digital and physical infrastructure, collaborating and working together to solve problems (think self-driving cars)
 
+## More Foundation Models
 
----
+- LLMs as foundation models for language and generative text
 
+- Segment Anything Model (SAM by Meta) for image segmentation
 
-# More Foundation Models
+- CM3leon (Meta), Midjourney for image generation, text-to-image
 
-LLMs as foundation models for language and generative text
+- AlphaFold for protein folding
 
-Segment Anything Model \(SAM by Meta\) for image segmentation
+- Speech to text
 
-CM3leon \(Meta\)\, Midjourney for image generation\, text\-to\-image
+- Different modalities, enabling different kinds of applications
 
-AlphaFold for protein folding
+- Different models hidden behind interfaces
 
-Speech to text
+## Future (in the quest for AGI)
 
-Different modalities\, enabling different kinds of applications
+- Auto-regressive LLMs are a dead end(?)
 
-Different models hidden behind interfaces
+  - More and more evidence piling up that LLMs cannot reason, correct themselves, plan or remember
+  - They are, and remain, statistical/probabilistic generators
 
+- Need new techniques/methods
 
----
+  - Learn how the world works (from all modalities, not just text)
+  - World models
+  - Common sense
+  - Memory, reasoning, hierarchical planning
 
+- Need new techniques/methods to:
 
-# Future (in the quest for AGI)
+  - Make current LLMs safe, consistent and robust to use
 
-
-
-* Auto\-regressive LLMs are a dead end\(?\)
-  * More and more evidence piling up that LLMs cannot reason\, correct themselves\, plan or remember
-  * They are\, and remain\, statistical/probabilistic generators
-* Need new techniques/methods
-  * Learn how the world works \(from all modalities\, not just text\)
-  * World models
-  * Common sense
-  * Memory\, reasoning\, hierarchical planning
-* Need new techniques/methods to:
-  * Make current LLMs safe\, consistent and robust to use
-
----
-
+## Bigger is not always better
 
 ![](img/AIIntro_25.png)
 
-# Current Trends: Models
+## Current Trends: Models
 
-OpenAI \(GPTs\)
+OpenAI (GPTs)
 
-Microsoft \(Phi\)
+Microsoft (Phi)
 
-Alphabet \(Gemini and Palm\)
+Alphabet (Gemini and Palm)
 
 Mistral AI
 
-Anthropic \(Claude\)
+Anthropic (Claude)
 
-Meta \(Llama\)
+Meta (Llama)
 
-Baidu \(Ernie\)
+Baidu (Ernie)
 
-Source: [https://informationisbeautiful\.net/visualizations/the\-rise\-of\-generative\-ai\-large\-language\-models\-llms\-like\-chatgpt/](https://informationisbeautiful.net/visualizations/the-rise-of-generative-ai-large-language-models-llms-like-chatgpt/)
+Source: <https://informationisbeautiful.net/visualizations/the-rise-of-generative-ai-large-language-models-llms-like-chatgpt/>
 
-::: {.notes}
+## And of course, SDKs and Infra
 
-Only big companies, universities and countries can afford to develop these now, almost a throwback to the 1950’s and 1960’s
+A few too many to name, but most interesting:
 
-:::
+- Llamaindex
 
+- LangChain
 
----
+- LangGraph
 
+- MLFlow
 
-# However: More Interesting
-
-![](img/AIIntro_26.png)
-
-
----
-
-
-# Data Governance, Generation, Observability
-
-![](img/AIIntro_27.png)
-
-![](img/AIIntro_28.png)
-
-![](img/AIIntro_29.png)
-
-
----
-
-
-![](img/AIIntro_30.png)
-
-![](img/AIIntro_31.png)
-
-# In Finance
-
-Process Automation \(LLM OS\)
-
-Monitoring of contracts\, fraud detection
-
-Automation of support
-
-Customer engagement
-
-Generative Reporting and Dashboards
-
-![](img/AIIntro_32.png)
-
-
----
-
-
-# And of course, SDKs and Infra
-
-A few too many to name\, but most interesting:
-
-Llamaindex
-
-LangChain
-
-LangGraph
-
-Promptchaining etc …
-
-
----
-
+- Promptchaining etc …
 
 # Don’t underestimate, and pay attention to:
 
-
----
-
-
-# Data
+## Data
 
 ![](img/AIIntro_33.jpg)
 
-
----
-
-
-# Power of simple models
+## Power of simple models
 
 ![](img/AIIntro_34.jpg)
 
-
----
-
-
-# Biases
+## Biases
 
 ![](img/AIIntro_35.png)
 
-
----
-
-
 ![](img/AIIntro_36.png)
 
-
----
-
+## The risks of generative AI
 
 ![](img/AIIntro_37.png)
 
-# More risks:
+## More risks:
 
-
-
-* Running out of quality data\, because everything will be generated by AI \(model implosion\) [https://www\.nature\.com/articles/s41586\-024\-07566\-y](https://www.nature.com/articles/s41586-024-07566-y)
-* Harming digital public commons
-* Deep Fakes
-  * Copyright
-  * Watermarking \(doesn’t work\)
-* Lack of quality tools/methods
-* in addressing biases
-
+- Running out of quality data, because everything will be generated by AI (model implosion) <https://www.nature.com/articles/s41586-024-07566-y>
+- Harming digital public commons
+- Deep Fakes
+  - Copyright
+  - Watermarking (doesn’t work)
+- Lack of quality tools/methods
+- in addressing biases
 
 ![](img/AIIntro_38.png)
 
-
----
-
-
-![](img/AIIntro_39.jpg)
-
-![](img/AIIntro_40.jpg)
-
-![](img/AIIntro_41.jpg)
-
-![](img/AIIntro_42.jpg)
-
-
----
-
+## Labor
 
 ![](img/AIIntro_43.png)
-
-
----
-
 
 # To Conclude
 
 ![](img/AIIntro_44.png)
 
-AI/ML enabled discovery has ENORMOUS potential
+- AI/ML enabled discovery has ENORMOUS potential
 
-Not everything is doom and gloom \(feel free to ignore the existential risk discourse\)
+- Not everything is doom and gloom (feel free to ignore the existential risk discourse)
 
-A lot of the discourse is focused on the best way to reach AGI
+- A lot of the discourse is focused on the best way to reach AGI
 
-Not very relevant or useful to people who just want to use it
+- Not very relevant or useful to people who just want to use it
 
-If you just want to be a user\, all you need to know is what to use when \(non\-trivial\, but easier\)
-
-
----
-
-
-# Desiderata
-
-
-
-* Systems that learn world models from sensory inputs
-* Systems that have persistent memory
-* Systems that can plan actions
-* <span style="color:#000061">Systems that are controllable and safe </span>
-  * <span style="color:#000061">By design\, not fine\-tuning</span>
-
----
-
-
-# References
-
-A Path Towards Autonomous Machine Intelligence\, Yann LeCun: [https://openreview\.net/pdf?id=BZ5a1r\-kVsf](https://openreview.net/pdf?id=BZ5a1r-kVsf)
-
-Bert Visualizer: [https://github\.com/jessevig/bertviz](https://github.com/jessevig/bertviz)
-
-EU AI Watch: [https://web\.jrc\.ec\.europa\.eu/dashboard/AI\_WATCH\_LANDSCAPE/index\.html?bookmark=overview](https://web.jrc.ec.europa.eu/dashboard/AI_WATCH_LANDSCAPE/index.html?bookmark=overview)
-
-Attention is all you need: [https://arxiv\.org/abs/1706\.03762](https://arxiv.org/abs/1706.03762)
-
-BERT: Pre\-training of Deep Bidirectional Transformers for Language Understanding: [https://arxiv\.org/abs/1810\.04805](https://arxiv.org/abs/1810.04805)
-
-The Illustrated Transformer: [https://jalammar\.github\.io/illustrated\-transformer/](https://jalammar.github.io/illustrated-transformer/)
-
-Efficient Estimation of Word Representations in Vector Space \(Word Embeddings Paper\): [https://arxiv\.org/abs/1301\.3781](https://arxiv.org/abs/1301.3781)
-
-Stochastic Parrots paper: [https://dl\.acm\.org/doi/10\.1145/3442188\.3445922](https://dl.acm.org/doi/10.1145/3442188.3445922)
-
-Stochastic Parrots reading list: [https://docs\.google\.com/document/d/1bG0yIdawiUvwh7m0AnXV5W6JHkK9xwXemuVjSU5tbhQ/preview\#heading=h\.uv55ysa2gy4j](https://docs.google.com/document/d/1bG0yIdawiUvwh7m0AnXV5W6JHkK9xwXemuVjSU5tbhQ/preview#heading=h.uv55ysa2gy4j)
-
-
----
-
-
-Neural Network Visualizer: [https://alexlenail\.me/NN\-SVG/LeNet\.html](https://alexlenail.me/NN-SVG/LeNet.html)
-
-Transformer Explainer: [https://poloclub\.github\.io/transformer\-explainer/](https://poloclub.github.io/transformer-explainer/)
-
-Dive into Deep Learning: [https://d2l\.ai/d2l\-en\.pdf](https://d2l.ai/d2l-en.pdf)
-
-Understanding Machine Learning: From Theory to Algorithms: [https://www\.cs\.huji\.ac\.il/~shais/UnderstandingMachineLearning/understanding\-machine\-learning\-theory\-algorithms\.pdf](https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf)
-
-Algorithms of Oppression\, Safiya Noble: [https://algorithmsofoppression\.com/](https://algorithmsofoppression.com/)
-
-Data Feminism\, Catherine D'Ignazio and Lauren F\. Klein: [https://data\-feminism\.mitpress\.mit\.edu/](https://data-feminism.mitpress.mit.edu/)
-
-Race after Technology\, Ruha Benjamin: [https://www\.ruhabenjamin\.com/race\-after\-technology](https://www.ruhabenjamin.com/race-after-technology)
-
-Unmasking AI\, Joy Buolamwini: [https://www\.amazon\.com/Unmasking\-AI\-Mission\-Protect\-Machines/dp/0593241835](https://www.amazon.com/Unmasking-AI-Mission-Protect-Machines/dp/0593241835)
-
-Invisible Women: Data Bias in a World Designed for Men\, Caroline Criado Perez: [https://www\.amazon\.com/Invisible\-Women\-Data\-World\-Designed/dp/1419735217](https://www.amazon.com/Invisible-Women-Data-World-Designed/dp/1419735217)
-
-
----
-
-
+- If you just want to be a user, all you need to know is what to use when (non-trivial, but easier)

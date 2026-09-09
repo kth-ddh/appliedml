@@ -1,0 +1,189 @@
+---
+title: "Model Evaluation: Splits, Metrics, Cross-Validation & ROC-AUC"
+author: "Applied Machine Learning Course"
+format: 
+  revealjs:
+    slide-number: c/t
+    width: 1600
+    height: 900
+    logo: img/logo.png
+    footer: "Model Evaluation & Metrics - CM1001 / CM2007 / 2011"
+    incremental: true
+    theme: [simple]
+---
+
+# Part 1: Train, Validation, and Test Sets
+
+------------------------------------------------------------------------
+
+## Why Partition Data?
+
+- **Crucial Principle**: A model that memorizes training data will score 100% accuracy on it but fail completely on new, unseen data (overfitting).
+- To accurately assess how a model *generalizes*, we must evaluate it on data it was never trained on.
+- **The Traditional Partition**:
+  - **Training Set**: Used to fit model parameters ($\beta$ coefficients, tree splitting boundaries).
+  - **Test Set**: Isolated completely during development. Used *only once* at the end of project lifecycle to compute final, unbiased generalization accuracy.
+
+------------------------------------------------------------------------
+
+## The Role of the Validation Set
+
+- **The Problem**: If we fit models on Train, and tune hyperparameters (e.g. $K$ neighbors, tree depth, regularization strength $\alpha$) by evaluating on the **Test** set, we overfit to the test set!
+- **The Solution**: Split dataset into **three** sets:
+  - **Train Set** (\~60%): Fit model coefficients.
+  - **Validation Set** (\~20%): Evaluate different hyperparameters to select the best model.
+  - **Test Set** (\~20%): Run final evaluation on the selected model.
+- **Data Leakage**: Never train on validation or test sets. Never use the test set for hyperparameter tuning.
+
+------------------------------------------------------------------------
+
+## Visualizing Partition splits
+
+```{python}
+#| echo: false
+#| warning: false
+#| message: false
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))
+
+from core_logic.model_evaluation_engine import generate_split_data, plot_split_partitions
+
+X, y = generate_split_data(n_samples=250, seed=42)
+fig = plot_split_partitions(X, y, train_p=0.6, val_p=0.2, test_p=0.2)
+fig.update_layout(width=1100, height=520)
+fig
+```
+
+------------------------------------------------------------------------
+
+# Part 2: Precision and Recall including F1 Score
+
+------------------------------------------------------------------------
+
+## Classification Outcomes
+
+- Binary classification outcomes are mapped in a **Confusion Matrix**:
+
+|                       | Predicted Negative (0) | Predicted Positive (1) |
+|-----------------------|:----------------------:|:----------------------:|
+| **True Negative (0)** |   True Negative (TN)   |  False Positive (FP)   |
+| **True Positive (1)** |  False Negative (FN)   |   True Positive (TP)   |
+
+- **Type I Error (False Positive)**: Predict Positive, is actually Negative. (e.g., Spam Filter filters a crucial email).
+- **Type II Error (False Negative)**: Predict Negative, is actually Positive. (e.g., Cancer screening misses a tumor).
+
+------------------------------------------------------------------------
+
+## Precision, Recall & F1 Score Math
+
+- **Precision**: What fraction of our positive predictions were correct? $$\text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}}$$
+- **Recall (Sensitivity)**: What fraction of actual positives did we locate? $$\text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}}$$
+- **F1 Score**: The **harmonic mean** of Precision and Recall. Unlike the standard average, it penalizes extreme imbalances (e.g. if Precision is 1.0 and Recall is 0.0, F1 is 0.0): $$F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}$$
+
+------------------------------------------------------------------------
+
+## The Threshold Trade-off
+
+```{python}
+#| echo: false
+#| warning: false
+#| message: false
+from core_logic.model_evaluation_engine import generate_logistic_data, fit_metrics_model, plot_pr_tradeoff_curve
+from sklearn.preprocessing import StandardScaler
+
+X_raw, y_cls = generate_logistic_data(dataset_type="moons", n_samples=300, noise=0.2, seed=42)
+scaler = StandardScaler()
+X_cls = scaler.fit_transform(X_raw)
+
+model, y_probs = fit_metrics_model(X_cls, y_cls)
+fig_pr = plot_pr_tradeoff_curve(y_cls, y_probs, current_threshold=0.50)
+fig_pr.update_layout(width=1100, height=520)
+fig_pr
+```
+
+------------------------------------------------------------------------
+
+# Part 3: Cross-Validation
+
+------------------------------------------------------------------------
+
+## Limitations of Single Splits
+
+- Relying on a single Train/Validation split introduces **sampling bias**:
+  - If the split happens to be "lucky", the validation score is overly optimistic.
+  - If it's "unlucky", it is pessimistic.
+  - For small datasets, splitting leaves too few samples for both training and validation.
+- **The Solution**: **K-Fold Cross-Validation** provides a robust, low-variance evaluation.
+
+------------------------------------------------------------------------
+
+## K-Fold Cross-Validation
+
+- **Step-by-Step Procedure**:
+  1.  Partition the entire dataset into $K$ equally-sized chunks (folds).
+  2.  For $i = 1$ to $K$:
+      - Treat fold $i$ as the Validation Set.
+      - Treat the remaining $K-1$ folds as the Training Set.
+      - Train the model and evaluate validation performance score $S_i$.
+  3.  Average the scores to get the final generalization performance: $$\bar{S} = \frac{1}{K} \sum_{i=1}^{K} S_i$$
+- **Stratified K-Fold**: Ensures that each fold contains roughly the same percentage of class labels as the complete dataset (highly recommended for imbalanced datasets).
+
+------------------------------------------------------------------------
+
+## K-Fold Splits Visual Grid
+
+```{python}
+#| echo: false
+#| warning: false
+#| message: false
+from core_logic.model_evaluation_engine import plot_kfold_folds
+
+fig_cv = plot_kfold_folds(n_splits=5)
+fig_cv.update_layout(width=1100, height=450)
+fig_cv
+```
+
+------------------------------------------------------------------------
+
+# Part 4: ROC-AUC Curves
+
+------------------------------------------------------------------------
+
+## ROC Curve Intuition
+
+- **Receiver Operating Characteristic (ROC)**: Plots the model's classification tradeoff across *all* thresholds:
+  - **Y-Axis**: True Positive Rate (TPR) / Recall / Sensitivity: $$\text{TPR} = \frac{\text{TP}}{\text{TP} + \text{FN}}$$
+  - **X-Axis**: False Positive Rate (FPR) / 1-Specificity: $$\text{FPR} = \frac{\text{FP}}{\text{TN} + \text{FP}}$$
+- Shifting the classification threshold moves the red operating point along the curve from $(0,0)$ to $(1,1)$.
+
+------------------------------------------------------------------------
+
+## ROC-AUC Curve Visualizer
+
+```{python}
+#| echo: false
+#| warning: false
+#| message: false
+from core_logic.model_evaluation_engine import generate_roc_data, fit_metrics_model, plot_roc_curve
+from sklearn.preprocessing import StandardScaler
+
+X_raw, y_roc = generate_roc_data(class_separation=1.5, seed=42)
+scaler = StandardScaler()
+X_cls = scaler.fit_transform(X_raw)
+
+model, y_probs = fit_metrics_model(X_cls, y_roc)
+fig_roc, auc_val = plot_roc_curve(y_roc, y_probs, current_threshold=0.50)
+fig_roc.update_layout(width=1100, height=520)
+fig_roc
+```
+
+------------------------------------------------------------------------
+
+## Area Under the Curve (AUC)
+
+- **AUC Score**: Measures the probability that the classifier will rank a randomly chosen positive instance higher than a randomly chosen negative instance.
+- **Interpretation**:
+  - **AUC = 1.0**: Perfect classifier. Complete separation of class probability distributions.
+  - **AUC = 0.5**: Random guessing. Class distributions overlap perfectly.
+- **Why use ROC-AUC?**: It evaluates classifier ranking capability *independent* of any single classification threshold! Highly robust to class imbalance.

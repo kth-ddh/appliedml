@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.37">
+
+  <meta name="author" content="Applied Machine Learning Course">
+  <title>Applied Machine Learning and Data Mining – Model Evaluation: Splits, Metrics, Cross-Validation &amp; ROC-AUC</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0427d8d92a431aa6a6430e53ec02a470.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+  
+  <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+  <script type="text/javascript">
+  window.PlotlyConfig = {MathJaxConfig: 'local'};
+  if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
+  </script>
+  <script type="module">import "https://cdn.plot.ly/plotly-3.0.1.min"</script>
+
+<meta property="og:title" content="Model Evaluation: Splits, Metrics, Cross-Validation &amp; ROC-AUC – Applied Machine Learning and Data Mining">
+<meta property="og:site_name" content="Applied Machine Learning and Data Mining">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Model Evaluation: Splits, Metrics, Cross-Validation &amp; ROC-AUC</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Applied Machine Learning Course 
+</div>
+</div>
+</div>
+
+</section>
+<section>
+<section id="part-1-train-validation-and-test-sets" class="title-slide slide level1 center">
+<h1>Part 1: Train, Validation, and Test Sets</h1>
+
+</section>
+<section id="why-partition-data" class="slide level2">
+<h2>Why Partition Data?</h2>
+<ul>
+<li class="fragment"><strong>Crucial Principle</strong>: A model that memorizes training data will score 100% accuracy on it but fail completely on new, unseen data (overfitting).</li>
+<li class="fragment">To accurately assess how a model <em>generalizes</em>, we must evaluate it on data it was never trained on.</li>
+<li class="fragment"><strong>The Traditional Partition</strong>:
+<ul>
+<li class="fragment"><strong>Training Set</strong>: Used to fit model parameters (<span class="math inline">\(\beta\)</span> coefficients, tree splitting boundaries).</li>
+<li class="fragment"><strong>Test Set</strong>: Isolated completely during development. Used <em>only once</em> at the end of project lifecycle to compute final, unbiased generalization accuracy.</li>
+</ul></li>
+</ul>
+</section>
+<section id="the-role-of-the-validation-set" class="slide level2">
+<h2>The Role of the Validation Set</h2>
+<ul>
+<li class="fragment"><strong>The Problem</strong>: If we fit models on Train, and tune hyperparameters (e.g.&nbsp;<span class="math inline">\(K\)</span> neighbors, tree depth, regularization strength <span class="math inline">\(\alpha\)</span>) by evaluating on the <strong>Test</strong> set, we overfit to the test set!</li>
+<li class="fragment"><strong>The Solution</strong>: Split dataset into <strong>three</strong> sets:
+<ul>
+<li class="fragment"><strong>Train Set</strong> (~60%): Fit model coefficients.</li>
+<li class="fragment"><strong>Validation Set</strong> (~20%): Evaluate different hyperparameters to select the best model.</li>
+<li class="fragment"><strong>Test Set</strong> (~20%): Run final evaluation on the selected model.</li>
+</ul></li>
+<li class="fragment"><strong>Data Leakage</strong>: Never train on validation or test sets. Never use the test set for hyperparameter tuning.</li>
+</ul>
+</section>
+<section id="visualizing-partition-splits" class="slide level2">
+<h2>Visualizing Partition splits</h2>
+<div id="afd36593" class="cell" data-message="false" data-execution_count="1">
+<div class="cell-output cell-output-display">
+<div>            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script type="text/javascript">if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>                <div id="0001adb0-34eb-45c2-a7ce-71cba8e70650" class="plotly-graph-div" style="height:520px; width:1100px;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("0001adb0-34eb-45c2-a7ce-71cba8e70650")) {                    Plotly.newPlot(                        "0001adb0-34eb-45c2-a7ce-71cba8e70650",                        [{"marker":{"color":"#4F46E5","line":{"color":"black","width":0.5},"size":8},"mode":"markers","name":"Train Split (60%, N=150)","x":{"dtype":"f8","bdata":"7JPsSCaT5D+qX1wIhB4AwHrSbOz0fOy\u002fYMTktl3osD9eMVeYLBfxv5WOTfF67tq\u002fImh6D0qmBkCY4N\u002fMJt\u002fRv6Btrv6Zbb+\u002f4l5GDCDe9r949ZF4tJjYPzbKSESu0fg\u002f0Kfu8\u002fZ927+G28UFOAz7vyuxUJECBeO\u002f6kA3FefY+L+qZuF8L5f8v5BhFciXZrS\u002feuLPVEXp6b9gp6HITtPYP9rGDkcBTOk\u002fC5JdXNKE6T8Dp7GsjlD\u002fP\u002fKOtn+emP8\u002fYzfAhj6xB8CiHUigLqLcP35nxC9FUci\u002f9IgSpk3v5D+mPsAbSZbUPyGjVure\u002f\u002fi\u002fVHV9skJc3j+eD4kf0UnrP97fOQQLlfO\u002fSIBc91i89L\u002fuSN6Xqt\u002fwv+xZH4TTlek\u002fAG1k\u002fo3pvL\u002fmyZ29WsDCv4B4ExPvEcu\u002fcgclty6aAcBAp5wN9zbXP3BUydxZDwBA9NyELqF3wz\u002fXkKteGAvxv9rMkfpEVfA\u002fRLGHy0oq7L9Anr8kABuxvyDeJT5yDK6\u002fZBRuZ\u002fz77D9Cd72MMJEAQCTfxPJOGAdAOI3mpWxuzb\u002fYSG7bxFnPv4Bz1i5Q6ba\u002fHtc2LVV76b\u002f2P38cRIL1v56PxEwI\u002fu+\u002f0LCyr0Kpuj9AlqePmd6\u002fP5oRsm+TfRJAvHvK18RI3j\u002f4hKKWB+f+v2yrFKTAk+C\u002fXPurF1Ga1r+UB8v+DHTHPxesjKG2E9C\u002fivuRmFcu279aruLt+6zIv9NDeA+tG\u002fm\u002fyDbwqyH\u002f4z\u002fsAKpiQ9HSv9Qx22AwTM2\u002f3Daf4L0G9b8M7lw9ci\u002f8P+7sd857sANAJWNJt3Im8z\u002f+s+jxKJ7cv5VJXyuIfui\u002fOqqcanEA5b9Eb8ir4er5P6fyYkRxjfe\u002fJRPnFxa58D9eM2fEHsv7P1zaTLsASQpApW9LyOl22L9cEBO1nEr2P3H2el5edP4\u002f0A5vn9p7379gyRxBMTfDv3jx9IhBjABArR9tyW4N9r\u002fy7viPMVnxvz18Eh+j5gtAEKX0VPC0ur8EjGI9ph3vv7zgeT5lw\u002fW\u002fxRcBHOyi7j\u002fQzEdBV2Cxv3a9EXfk4vU\u002fmv5Bm2ER97\u002foicGyepjHv1QJJH6qqtI\u002fxt2A30h78r\u002fDFtwx8H\u002fkvwQx+PtoC\u002fK\u002faO36qq2VAUAO9HTO1vQDQDyoHfAyOMO\u002fHtXRYQr37D9dPQLbeufyP6jq\u002ftfrB7C\u002fuN52LmLu+b8ovDG0Kpu2P+mxWbc+mvC\u002f+kPIOi8Z\u002fD\u002fU7ONztaXbv8zplJLADd8\u002fdPPg+Rsi4z8bkoxJvrXwPwtD\u002fl3Nefu\u002fDIkBDCVBzD+62RgfFr8CQHTFoAtiNQLAQH\u002f8vJlZ4z\u002fo61\u002frqooCQCwFX0LLj\u002fO\u002fCA5CBuQM6b9byO0yc173P7L01\u002f+aUAZATbWZwO4+97+04HaXqdT6P+fLgnFkRf2\u002fz91j3IIe378cA0FJU+3wv5L98Eq\u002fOPY\u002fiOOxaHe\u002fvT9T4Qr9wXQHwIAOpujKbJE\u002f4v7Ki5JA5r+gCFuNWJerv+RlYBNlx\u002f+\u002fsYWndxQw8D8vvZxTlU3wPzbPeXAncgxAuHs3pwbe+T\u002fyEyVOgALovwOd6k2wrvm\u002ftpw0DVSY2T\u002fa4T68OATfP8A\u002f8oOt5gLA"},"y":{"dtype":"f8","bdata":"QOxHWRytBEDYVOo2\u002fTsHQAjKwMRwRwBA+9Wc1ohy+z\u002f+zsTidOAIQPBvsWlL2bc\u002f2sKrrLBz8b9sJvUrj\u002f\u002fwvze21A5RPPS\u002fG9mjDH5M+D\u002fIWVsCaBEAQBDXz8cR3wFAmCNHLPUIE0DWkVVeCfnxP+zySayqsgFAC7+P2oJp0j9w4GjO+Q0DQOJWy0PbxtS\u002fl7BRm4u19L9QhIFD2kXyP2VFJwyJFP4\u002fT\u002fTf\u002f9MN7D+uR9xwU\u002fLJP+APWJ0qq+M\u002fNt0kj0y16r+ISEYsXcXmP\u002fQZMdSo7QVAWT6LtrNiAkBAwvX2ivLAvzPKKcQXzP8\u002fHJdmUjza1D\u002f5QP7ZIqf4P3ebGIo0GhBAmoxLFzGbBkCO5NY0PJIIQBAxL0IBIOu\u002few5rLL9z9T\u002fk3Fkv0u0AQPDoy4Gbjt+\u002fuGqhgvLE9D86HFkj\u002fInlP6jFYuq3beg\u002f\u002fhcjUjXn7L\u002fGsFuspaEDQJhUClDtceS\u002fGXQCjn61BUBqeCXL7MPRv1wMH0xi\u002fOU\u002fmIaBl2GzqD\u002f72dPFK4IEQLf\u002fv6ICJfW\u002fS2yUMIB88z9EG7GzyrXTP3CAxmDEBNS\u002fyGWTeHq\u002f7D\u002fhMy9s+o32P42J2Fr4cOQ\u002ffr7ueu67BkBPwXECH0YBQIv+Bu9az\u002fs\u002fhusK21hxC0C+gSA5zLkEQA5vqe1IE+E\u002fuzAgk8akzD9mZP+IBFMJQOhOBLVVj+G\u002f7iC9GFhO4D9BxnMtlmr7P0KJ4tRDXeo\u002fcS0n7K6k8b9HMKckNR8CQGz2g4Wv+ApAOGrY2oFLBEBMWZxFSxkAQDL7Y5cVLdS\u002flsH1U0I52j90g73VwVXwPwDrUTbk2QFAeQTDDzS9BEA82r4CjpToP0gyg1hENvM\u002fP1ufdycO4b\u002fcC3NOvvgCQLJG1vf99ts\u002fMnVP1dEt8z+2sJ2XTMoFQNQ1IBssZ\u002fI\u002ffChUHWhrAMCVTKJ6moTvP6rKGnm0DNO\u002fH33aYDiAAEBr4ctT7mr+PwTAkDl7Kv+\u002fVMJcVcDJB0AA+VDQGuGnP2h9tldu8gRAqz20FV3A7z8Mc91OnHXwP4wVHpSNdue\u002fUyCDpYGp9j\u002flKNTFXa\u002fUP4dSHndq0eG\u002f7FmbvLX5\u002fj8YqxKwhBD3P5EoQ698JwBA6vlzviJ0+78MWvh+ot7aP+ubMW6lQu4\u002fpjmcZ2ze6b\u002fAezZl\u002f+G+P2BH7GlZX4I\u002fmPoY8Ck+zr9CHFdtWdjkP5PJQfHvpAZAALfiOYg6tr\u002fEfAZnTZrbP+jO0vw\u002fn9U\u002fn7chvP3wAsBE4sqFvL3xP9nQWLyLcAFALqlfhGKg9j8sUOxaX43FvyHF8V6mDO4\u002fYXjvx0gX9D\u002fRAEfgmYP1P6sgyCPFPvc\u002fkliAWKxZ+D8mnDbj5i\u002f1PyhCPRn4EeE\u002fvHyv9oyk+j8Cnr1M3WDyP9zi9jKig9c\u002fWvRr+nRgDEAWy\u002fAqWefzP9Bl9KTgvtY\u002fMG9YlO5aA0ANgyNSezYAQHATt7RFZ+I\u002fj9pUOj9NAkAbrd8Vdj4HQDh4WQ6P8cs\u002fqA1GiJBXsb9gSGrK27\u002fav+o1muMNaeK\u002f88Ti3ohPAkBx9Urphh\u002fxPzGYANJeTQ1Ay+0ayRKm4T90RCOv51AQQCU8jgGBKf4\u002f"},"type":"scatter"},{"marker":{"color":"#10B981","line":{"color":"black","width":0.5},"size":8},"mode":"markers","name":"Validation Split (20%, N=50)","x":{"dtype":"f8","bdata":"mq\u002fEfcA46r8ar8MEVtPrP8kxarYePvQ\u002f7vk58BRa+T+OodQq9dLiv6AOFsIqNwdA6B4Oy6RbAEAppooNRCjxP24FBcB6ZeS\u002fMQR4DP00C0BwWm3Z6sMAwKICcX0RiOc\u002fqvYSPxOy\u002fj\u002fHzKybxTrxv0Y3H0m5btm\u002fzrn7A3rb8b9gB5n45SD+v6J4C\u002fexSfi\u002fJR\u002fsCjcL9T\u002fdAYEWq1AAQOJEWCIOlgNAw5qlcQ205T9T6mrJVBL1PxUTxufskgTAcGiYid7d5z+UYo4wnFj0P0BFPHBxwL0\u002f5Pmsp8lo9T\u002fEafN0f8LJv2aZD6y9o\u002fo\u002fJXifOISp2L8GxMunmrnfv3wKy0v4bPy\u002f8Dly6hWXAkBOi39xv2HpP6zJ2l65CwZAYG2bS9CeB0DQ5ZyX6+zTP\u002fwdCmP8JfG\u002fAc0E1CcYDEBoFxpmDI3zP\u002fxLKOLh58k\u002f4GjBZejXlD8w\u002fxKx9t3PPyyAJoo\u002fc7G\u002foC4eEWwc9D\u002f8gXtGzKPov2VSqU6RQgVAlPJriuzw+z+EIkVcIkXUvw=="},"y":{"dtype":"f8","bdata":"vlmOb6tEFEDu4qPEM6QFQP6VwpoWkda\u002fWKFhhNN0wz9gI163iA4IQEyP5BW9hbg\u002fqL2LYqNVCEAiYmGI\u002fTDwP+5s\u002fr\u002f+K\u002fM\u002fWcoSziICBEBM9BrKDlAAQCoFzDL3XAdAbCPlsPvu9T+\u002fdf7C80f5P4iYGoDSGvc\u002fnHwP+pH91D+dtw4qkQcCQABCZpUOo46\u002f3RXFeysj479GpVXqynwFQBqRQ1iqF92\u002f+EyOgDg2yb9o3M+E7oXOPwYiSl6\u002fDPI\u002ftKLjCR6c8T+MiJ72GeXyP5OMurxctBlAESE+dxYrBUCxfZfGrr8BQHHf2\u002fW42\u002fQ\u002fBkKTJMu4B0B7OobkdVf4Pxt3xwAn+AJAmQfTYd8K2j\u002fauCeUfJLAPzgXwnBFqfA\u002fgAP\u002fONs99z\u002fueNnBpgvsv+8d6WRCTfA\u002fG3OKBX7W4L\u002fYjUqxc1rLvzaly\u002fbBuRFAVerspj3+9L\u002fs+xUEzsboP87c+FghMA1AuxV1fMSC+D8lyqmt+kYFQIKLygghQfW\u002fsHUVtW\u002fZlj+auq2H8UbFPw=="},"type":"scatter"},{"marker":{"color":"#EF4444","line":{"color":"black","width":0.5},"size":8},"mode":"markers","name":"Test Split (20%, N=50)","x":{"dtype":"f8","bdata":"4i\u002fJiw0qDcBEMhRZ4ofvv0KFS3CG5e0\u002f8j3iz7w0AkCO6ul6Y27sP6zbam2aY+0\u002fSJgbIqHG9j9B3hfd+g4HQCZlq3oJpuy\u002feOfccVFyA8BYSKo6EduwP3lP8z9Kvvq\u002fhxPRD4c9AcDwzCJxjyLkPxzRGRwDj7K\u002fghmbykxk4b+EMjZfKdH0PwzL3ntpM\u002fK\u002f2x8njRVW5T94Fa0Tf8joP0j7GQH+FfW\u002fEOkk78GH6T+mWzpqDBLZvyYkP+pgOvU\u002frj58RFq8xb+Kz1Tjr9gFQJemay5oq\u002fI\u002fXHeJMby+AkCgl2Tbt4L8P65XG8XgpdI\u002fUkV6GLMX4z91JDTxQG\u002fhvzpZRXz6Nu2\u002fKqdL2fLIAEA72alJOxP\u002fv0Zo94\u002fKs\u002fU\u002fuAyZKjVQ0L8Gayv7DXLnv5FIxCzTWgVAkIRLpJT6z79ebSU5ljntP4570xUWMv0\u002fmDV\u002f6FZvBsBsKKT+8gbxP6njwJWndvm\u002f5v4E\u002fyM9+z+Vrk4VFzjtvxLu3Od0JPi\u002fIzgZp4Hk7D\u002fabflGxN7QPw=="},"y":{"dtype":"f8","bdata":"jQrdwChQBkAidWORgsbUv5GkOsVb3dw\u002foBusKuoF3L8Vq0b1Xi3qP4L+QC5SXQFAoNdf4JcJ0r8L\u002flbYDS\u002f0v4RFvmF+3ce\u002fiX0j\u002fQEyAEAqFpUESLrBP+2FcTmX+gVAbmyQpc+t5T9oIEja4vf4PyQKxIZvzgNAwPaHHN6g2T8Q9rO1C1IBQFVYNVuoWQNACy0k6yBp+z94287ngBDovzku\u002f8wJpwBAjFVbVROKCEA0HxRQl6Hiv5P12bEUHeC\u002fEPZSHCNdBkC4HLbwcfLeP9KmRcIP19S\u002fSHT1VyZx3j9mnBIl147uvyrogGZd99K\u002fJycnuTCUAUBxV6sUhXENQHalJC112P4\u002fSKivU9Xsyz9qO1bbXGz2P1CZHnx59du\u002fonmF8NH77z+Ynb2XVVEBQEZfurZtu\u002fg\u002f2uvy0YBf7j+Oh7U1h9Plv3xPaTWDCPI\u002fVyNfpC5W\u002fD8RFDvg7AbzPzC1X\u002fz3q7s\u002fcPkhXMJLAEC86uPHTOLqPx0gVZup6PY\u002f\u002fmCvYDci4T\u002fPcTiJY6\u002fwvw=="},"type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30}}},"title":{"font":{"size":16},"text":"\u003cb\u003eDataset Splitting Partitions\u003c\u002fb\u003e\u003cbr\u003e\u003cspan style='font-size:12px;color:gray'\u003eTotal N: 250 | Splits: Train 150 \u002f Val 50 \u002f Test 50\u003c\u002fspan\u003e"},"xaxis":{"title":{"text":"Feature X\u2081"},"gridcolor":"#E5E7EB"},"yaxis":{"title":{"text":"Feature X\u2082"},"gridcolor":"#E5E7EB"},"legend":{"bgcolor":"rgba(255,255,255,0.8)","yanchor":"top","y":0.99,"xanchor":"left","x":0.01},"plot_bgcolor":"white","paper_bgcolor":"white","hovermode":"closest","width":1100,"height":520},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('0001adb0-34eb-45c2-a7ce-71cba8e70650');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="part-2-precision-and-recall-including-f1-score" class="title-slide slide level1 center">
+<h1>Part 2: Precision and Recall including F1 Score</h1>
+
+</section>
+<section id="classification-outcomes" class="slide level2">
+<h2>Classification Outcomes</h2>
+<ul>
+<li class="fragment">Binary classification outcomes are mapped in a <strong>Confusion Matrix</strong>:</li>
+</ul>
+<table class="caption-top">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: center;">Predicted Negative (0)</th>
+<th style="text-align: center;">Predicted Positive (1)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>True Negative (0)</strong></td>
+<td style="text-align: center;">True Negative (TN)</td>
+<td style="text-align: center;">False Positive (FP)</td>
+</tr>
+<tr class="even">
+<td><strong>True Positive (1)</strong></td>
+<td style="text-align: center;">False Negative (FN)</td>
+<td style="text-align: center;">True Positive (TP)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li class="fragment"><strong>Type I Error (False Positive)</strong>: Predict Positive, is actually Negative. (e.g., Spam Filter filters a crucial email).</li>
+<li class="fragment"><strong>Type II Error (False Negative)</strong>: Predict Negative, is actually Positive. (e.g., Cancer screening misses a tumor).</li>
+</ul>
+</section>
+<section id="precision-recall-f1-score-math" class="slide level2">
+<h2>Precision, Recall &amp; F1 Score Math</h2>
+<ul>
+<li class="fragment"><strong>Precision</strong>: What fraction of our positive predictions were correct? <span class="math display">\[\text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}}\]</span></li>
+<li class="fragment"><strong>Recall (Sensitivity)</strong>: What fraction of actual positives did we locate? <span class="math display">\[\text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}}\]</span></li>
+<li class="fragment"><strong>F1 Score</strong>: The <strong>harmonic mean</strong> of Precision and Recall. Unlike the standard average, it penalizes extreme imbalances (e.g.&nbsp;if Precision is 1.0 and Recall is 0.0, F1 is 0.0): <span class="math display">\[F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}\]</span></li>
+</ul>
+</section>
+<section id="the-threshold-trade-off" class="slide level2">
+<h2>The Threshold Trade-off</h2>
+<div id="ec8487b2" class="cell" data-message="false" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div>            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script type="text/javascript">if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>                <div id="a07f79dd-b261-4836-b4f1-501350d511f8" class="plotly-graph-div" style="height:520px; width:1100px;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("a07f79dd-b261-4836-b4f1-501350d511f8")) {                    Plotly.newPlot(                        "a07f79dd-b261-4836-b4f1-501350d511f8",                        [{"line":{"color":"#10B981","width":3},"name":"Precision","x":{"dtype":"f8","bdata":"NN9XmqQFaj\u002f+A6PFO5BqP3toUGJU0G4\u002f4O9rZUoGcz+lBMlYs854P+TUPWhDUHo\u002fy\u002fkVgfVbez+4tS0aQKd+P2cw2RiEgYA\u002fVxnU2H05gT8qnMfr+7WEP6FRMV03A4U\u002f0+7URe0Chj\u002fUyoFZDe2IPwx+yCiJ9og\u002fbCCcrPHEiT\u002fAt2\u002fT2tmJPy8ztDA5Loo\u002fDqfpDUZ1iz\u002fOBov7OdCLP1TQTqygnY4\u002fjdU\u002fjLqyjj+BEetc3MSOP+m0Docf4o8\u002fz8nGADbijz\u002fAsYcokBqRPx47ThhNPpE\u002f2gUjLZ76kT\u002fvGu8BVwKSP7un6hmREJI\u002fJGgSs3BGkz9WAnKgDo6TP4XyfxM0IpQ\u002frtdert5FlT8Hd6iKtU2VP9\u002f12KntYpU\u002femBM8jBnlT\u002fHApaOQI6VP2soHGlneZc\u002fmgSeLI6Nlz\u002ftCDcPY\u002fCXPzA7gL2SOpg\u002fvi4cOg5CmD8A0NqVZq+YPwsZoA+Japo\u002fdShlvIEInj\u002fnabuc1k+gP68ILNh+iKA\u002ffr8HlkaboD\u002fexFQ3mNqgPxaU4cFbV6E\u002fLfIdid8Joj8041SZlQ6iP6Mtpj4etaI\u002foLqpkOrGoj8BDGGBU2ejP+kyn+KxXqY\u002fdi4b37Xkpj\u002fKiGo+6lenPzAYIXBg3ac\u002fjZ8stOTwpz+MZd60wxWoPyJUMV7hcag\u002fiXkgGkB0qT8YejuFpXaqP4ZJUpKKMqs\u002fAZ3NAOZtrD9N1RpO0J6tPxjcnyJN0a0\u002frgH7HD\u002fArz\u002fRtXMz3FOwPyCMCjj097A\u002fLROQ8T9qsT\u002f4\u002f1yVY\u002f6xP93LA2ufBLI\u002fkEerE\u002fhfsj884FseP2ayP++sjQmtt7I\u002flJzw7Jm9sj+xhUa98QuzP+V0egcFSLQ\u002fT\u002f+straCtD8AfNuH5oO0P7RVtoC4brU\u002fh0FU16PJtT9Wp7\u002fP+Xq2Py8kz7WBmrY\u002fccnLvU0Qtz\u002fGE+cGRKS4P+q2mDWxf7k\u002fdghnkQivuj\u002f8zAZeL8m6P\u002fGagTFxe74\u002f81t8FjMnvz\u002fRFSe59Dy\u002fP\u002fnwcfXvZr8\u002fVCeOOVaIwD+WIGZEIc\u002fBP1Yy+9ANJsI\u002f+b5z4onkwj8CQEA4R5bEP+BwRv8JjcU\u002fWiPzU39Gxj+mtGTOr6fIP27A05rnMck\u002fsLKR2ZSLyT\u002fiYmOlusLJP45Dsh6DBso\u002fHtXWv20Iyj8wx2sRLyzLP1lmT0Zfj8s\u002fCzDTmwaTyz+RQCe4IQTMPyMAW3zcc8w\u002fmfR5qcmOzD801nAD9MbMP1dx5xfki80\u002f9+ygToSRzT+mpPB1ajXPP\u002fN8rlwRgs8\u002fMEqaaAMJ0D\u002fnGfkJCGvQP0AnRy7bhNA\u002fIOJy6SSI0D+LRthIPsXQP9nOiQtrztA\u002fc2wqtuMg0T\u002ffTPLlOzbRP1iQb3kwS9E\u002f+4Df8Js70j8JzBgAy2HSP3h1G+Y86NI\u002fcmKjG74f0z\u002fl0WulxjTTP5IvaymY\u002f9M\u002fJiJgW4g\u002f1D9bgYLcpvTUP9yzyFgEqtY\u002fESFXaDsk2D+zCyToz5XYP\u002fOhBgatKNk\u002fq2ygMbxq2j9TgbYjnbfaP2nGKeackNw\u002fgMFMZl9h3T9WOygEy\u002fDdP3nsXWAIE94\u002fDOPqhV1K3j8XJY0UOZHeP2cnURzD\u002fN4\u002fWIitl\u002fTo3z+GwSNKbVjgP5XZBObPcuA\u002fE4LMC2m74D+0KRUxOpThPzhmZDJe1+E\u002feiD1cvTs4T8ApuB2dS3iPw0FChNHnOI\u002ft\u002fqbQqa74j9yU1KSZSDjP9VCILR9T+M\u002fOO4GcwTS4z8GlpGLTnnkPy5nNK6Pi+Q\u002fi6YU05Uq5T9lt1gpAYDlPzn4lqKA0eU\u002fekglYpcZ5j9Hpj\u002fpxWrmP13H70544OY\u002fVVTcBDjh5j9YyXBwUubmP4BLuWVHAuc\u002fz0+kMeRe5z8F6SdnGLrnP+8LmJXLNug\u002fWM+9uJ1P6D\u002fx8hWSn5boP29vYFXrpOg\u002fMSpKUiyu6D\u002fDjEu4us\u002foP+BHLCZm0+g\u002fZwcsNCbn6D8neZBQZeroP\u002fWj+fufG+k\u002fwiCX4PaT6T+hqJKSkezpPwUbP1nzH+o\u002ff5bH0CEi6j+1JSAHzEPqP45alIggSuo\u002fNlKYL45U6j\u002fUHUrDpH\u002fqP\u002fJEJAD6kuo\u002fdCf2f+uW6j99QprKHgjrP4gqEFbKc+s\u002fMRnw2SSP6z98W08kbJfrP4SILS64r+s\u002fSQkheQi66z9BhI2J69LrP4rStAFP2+s\u002fbZiJPRoJ7D+9o6s8sh3sPyPiXB53K+w\u002fCFy3AsVE7D\u002fh7IWHcmDsP1Kt7108cuw\u002fV934K6Kg7D+TuuLkW6jsP57aAl0Druw\u002fIks9OCfb7D\u002foaQPnMuTsPxuWdhiyE+0\u002fur1\u002fKp487T9zsW74FkTtP2bLWydrW+0\u002f8xMyNMVr7T9UCgr6vXPtP+mZKLuOe+0\u002fopl5s6B87T9E3okGhYntP1PXkqg9j+0\u002fidHd4kao7T\u002fNhFn9fLPtP\u002fL4myYTz+0\u002fYrB9l1Hq7T9puOJuO\u002fDtPzr3KQJK8e0\u002f4AvStaEI7j9REmmyxhLuPzjxlTPvFu4\u002fFYKLKQAa7j9lHTXOixzuP3eYC8uSKO4\u002fv7GbvT8p7j+ME6O4bizuP7o9MMdkLe4\u002fxDH\u002fTfw+7j9TOTnwU2PuPyZZD4ZmZO4\u002fWFPrbZ1t7j+Y898MSXLuP1GRNZ\u002fwpO4\u002f8SFJCJio7j8fVxlQV7nuPzVPqD1juu4\u002fOIsXcVDF7j\u002fEK9Pfo+LuP2jBF+5t5e4\u002fkDuUPAbm7j\u002fhy6qXG+vuP9nQDyPe6+4\u002fJnIvW6707j9lg93yngLvP48ISBJiB+8\u002fWzTFaJAP7z+WhVmKMiDvP\u002f7VLv8qJu8\u002fxHm0pPc87z+VB1CE00bvP5kC0U6RS+8\u002fNgr8O+hM7z+Xc937DlbvPwXVgVSiVu8\u002fkbYkiNJX7z8oH40Ls2PvP4YmhEhPZ+8\u002fL\u002fur3k5o7z+kqOSgBWvvP5\u002fZ75Fobe8\u002fJ8VrzENx7z8+kWbbgXPvP0h3YmJZee8\u002frm8JTYuJ7z\u002fg0ypcaIzvP7rgYnCyjO8\u002f57\u002fjcSGN7z9pRXnsC5vvP+UPN7Iaoe8\u002f54pg1O+l7z8pDZT81qrvP4ghwDF9r+8\u002fAAY8m\u002f+07z8tY9aMGLjvP8Picux9uu8\u002fG12k9kO97z\u002fe5llkl8bvP2Yuwkh1z+8\u002fo8pI8T7Q7z9KYsfW1dTvP9XT1ckO1u8\u002fTiFY+LPW7z9PaEVbH9zvPwBCkkkK3+8\u002f6QWnxzPi7z8PnDv0SuLvP59EQ1GK8e8\u002f"},"y":{"dtype":"f8","bdata":"AAAAAAAA4D9333Hxsg3gPzTaPWx9G+A\u002ff6VArV8p4D92gynyWTfgP5zUfXlsReA\u002fFbycgpdT4D\u002fv1sJN22HgPwQHDhw4cOA\u002f0FGBL65+4D\u002fd0wjLPY3gPxTJfTLnm+A\u002fq6qqqqqq4D8DY095iLngPyuYJeWAyOA\u002feQ3lNZTX4D\u002fYHEi0wubgP15IEKoM9uA\u002fxOQKYnIF4T9h3RUo9BThP0mSJEmSJOE\u002fNNFEE0004T\u002fm6aPVJEThP7vek+AZVOE\u002fFrKQhSxk4T900UUXXXThP9Wek+mrhOE\u002fUhmVURmV4T+mpaWlpaXhP4D3Zj1RtuE\u002fchzHcRzH4T9mqQadB9jhP3YLvxoT6eE\u002fIP3oRz\u002f64T+5IOOCjAviPzXBeCv7HOI\u002fL7rooosu4j9GiOxLPkDiP+6Cv4oTUuI\u002fvEAmxQtk4j9iJ3ZiJ3biP4YonctmiOI\u002fp6wpa8qa4j9TrVKtUq3iPwAAAAAAwOI\u002f09LS0tLS4j+5XC6Xy+XiP0fCQMDq+OI\u002fwzAMwzAM4z\u002f1MHAWnh\u002fjPzMzMzMzM+M\u002fXVYMlPBG4z9ba6211lrjP+42zRbmbuM\u002fg\u002fMxOB+D4z\u002fmFLycgpfjP71PcckQrOM\u002ft+aHRcrA4z95P3Kar9XjP1TB6lPB6uM\u002fAAAAAAAA5D98NCEvbBXkP3QGK3QGK+Q\u002fgqh0ZM9A5D\u002fDSd2Xx1bkP1Lf2ajvbOQ\u002fNUiDNEiD5D+PzqTa0ZnkP9QIyz2NsOQ\u002f7B1TA3vH5D9Ob3rTm97kPyisblnw9eQ\u002fmc5iOovp5D98xnC0IAHlP7qOUZzrGOU\u002f3B9kqOww5T+SJEmSJEnlP+epFNLXPOU\u002fVVVVVVVV5T+VC26VC27lP4e1b1j7huU\u002fAloJaCWg5T+ZW52RirnlP69MV6Yr0+U\u002f0V5Cewnt5T9PcmDpJAfmP13Lwc1+IeY\u002fLnKdCRg85j+fQ2qC8VbmP2u4+CEMcuY\u002f12iN1miN5j9LU\u002fySCKnmP0\u002fsxE7sxOY\u002fw\u002f4uBhXh5j9rY2i6g\u002f3mPxqXo3E5Guc\u002fNzc3Nzc35z90bL4bflTnPwpMOjUPcuc\u002fa0ykBypn5z+F61G4HoXnP7X1twc2euc\u002fQ2LezpCY5z8a\u002fCZ6OrfnP+tDY31orOc\u002fGHqhF3qh5z8okWnYbpbnP8ipgF+4tec\u002fVVVVVVXV5z\u002fK12EJR\u002fXnP1mBMNKOFeg\u002fY4OLDS426D9BTK4gJlfoP03YBsGpTOg\u002fbrjhhhtu6D\u002f\u002fiAXc6Y\u002foPwtZyEIWsug\u002fhmAdbd6n6D+pjMqojMroPzPslf6c7eg\u002fERERERER6T9xCyiM6jTpP5asZCUrWek\u002fWxE0nNR96T+jiy666KLpP+0CYlNpyOk\u002fO\u002fSbrUO\u002f6T\u002f2ArY5XeXpP4O+oC\u002foC+o\u002fLqO5jOYy6j8qKioqKirqP0QbPn\u002fMUeo\u002fnud5nud56j8PGnnnb3HqP7NioIQ3muo\u002fw9o3rH3D6j+7ErUrUbvqP0vwbf4Ks+o\u002fflikDDzd6j\u002f6g41H8wfrPzMzMzMzM+s\u002fEuvSY\u002f5e6z+vFjdhflfrP4YGLOnlT+s\u002fy7d8y7d86z+q26G6HarrP2pg75ga2Os\u002ffCbReybR6z+ivIbyGsrrP94L74X3wus\u002fvLu7u7u76z9ZnNHuYevrP7vBFPmsG+w\u002fBS+n4OUU7D9ixIgRI0bsP\u002fD4wwGPP+w\u002fjuM4juM47D8LZkk5IDLsP2mFzYFEK+w\u002f8ScSTmle7D98xVd8xVfsP9JqEqL4i+w\u002fyEIWspCF7D884EjREH\u002fsP7W0tLS0tOw\u002fss6VByTr7D\u002fObuFXYyLtP87RN0ffHO0\u002fVVVVVVVV7T9KnmVEH1DtP57YiZ3Yie0\u002fYU\u002fYE\u002faE7T8AAAAAAIDtP2+32+12u+0\u002fbtu2bdu27T8ZBFYOLbLtP6211lprre0\u002fqV2J2pWo7T9QcckQrKPtP\u002fyR03ytnu0\u002f3t3d3d3d7T\u002f+Rtn9RtntPx5bETSc1O0\u002f\u002ftzP\u002fdzP7T+NsNzTCMvtP9yvSyofxu0\u002fEtxHcB\u002fB7T9\u002fSODthwTuP5IkSZIkSe4\u002fU+SzbjBF7j9BnhLkKUHuP9Hju3AQPe4\u002fTGgvob2E7j\u002f0Tl3Lwc3uP1f2OaQmGO8\u002fX\u002fEVX\u002fEV7z87sRM7sRPvPxRIJedlEe8\u002fX19fX19f7z8w6dQ8yF3vP65H4XoUru8\u002fA7V+pUCt7z\u002frQ2N9aKzvPyB0VOCLq+8\u002fq6qqqqqq7z+c+j23xKnvP7+zUd\u002fZqO8\u002fqJ9++umn7z9605ve9KbvP2D6pV\u002f6pe8\u002fUPqkT\u002fqk7z\u002f60Y9+9KPvP6OLLrroou8\u002fbR36zdah7z\u002foC\u002fqCvqDvP6Cfn5+fn+8\u002f6Hme53me7z8xUMIbTZ3vP5yPwfkYnO8\u002fWKQMPN2a7z+amZmZmZnvPzG\u002fq8VNmO8\u002fcPmWb\u002fmW7z9xVn5CnJXvP0N5DeU1lO8\u002fk18s+cWS7z8V+awbTJHvP\u002fz48ePHj+8\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002f"},"type":"scatter"},{"line":{"color":"#EF4444","width":3},"name":"Recall","x":{"dtype":"f8","bdata":"NN9XmqQFaj\u002f+A6PFO5BqP3toUGJU0G4\u002f4O9rZUoGcz+lBMlYs854P+TUPWhDUHo\u002fy\u002fkVgfVbez+4tS0aQKd+P2cw2RiEgYA\u002fVxnU2H05gT8qnMfr+7WEP6FRMV03A4U\u002f0+7URe0Chj\u002fUyoFZDe2IPwx+yCiJ9og\u002fbCCcrPHEiT\u002fAt2\u002fT2tmJPy8ztDA5Loo\u002fDqfpDUZ1iz\u002fOBov7OdCLP1TQTqygnY4\u002fjdU\u002fjLqyjj+BEetc3MSOP+m0Docf4o8\u002fz8nGADbijz\u002fAsYcokBqRPx47ThhNPpE\u002f2gUjLZ76kT\u002fvGu8BVwKSP7un6hmREJI\u002fJGgSs3BGkz9WAnKgDo6TP4XyfxM0IpQ\u002frtdert5FlT8Hd6iKtU2VP9\u002f12KntYpU\u002femBM8jBnlT\u002fHApaOQI6VP2soHGlneZc\u002fmgSeLI6Nlz\u002ftCDcPY\u002fCXPzA7gL2SOpg\u002fvi4cOg5CmD8A0NqVZq+YPwsZoA+Japo\u002fdShlvIEInj\u002fnabuc1k+gP68ILNh+iKA\u002ffr8HlkaboD\u002fexFQ3mNqgPxaU4cFbV6E\u002fLfIdid8Joj8041SZlQ6iP6Mtpj4etaI\u002foLqpkOrGoj8BDGGBU2ejP+kyn+KxXqY\u002fdi4b37Xkpj\u002fKiGo+6lenPzAYIXBg3ac\u002fjZ8stOTwpz+MZd60wxWoPyJUMV7hcag\u002fiXkgGkB0qT8YejuFpXaqP4ZJUpKKMqs\u002fAZ3NAOZtrD9N1RpO0J6tPxjcnyJN0a0\u002frgH7HD\u002fArz\u002fRtXMz3FOwPyCMCjj097A\u002fLROQ8T9qsT\u002f4\u002f1yVY\u002f6xP93LA2ufBLI\u002fkEerE\u002fhfsj884FseP2ayP++sjQmtt7I\u002flJzw7Jm9sj+xhUa98QuzP+V0egcFSLQ\u002fT\u002f+straCtD8AfNuH5oO0P7RVtoC4brU\u002fh0FU16PJtT9Wp7\u002fP+Xq2Py8kz7WBmrY\u002fccnLvU0Qtz\u002fGE+cGRKS4P+q2mDWxf7k\u002fdghnkQivuj\u002f8zAZeL8m6P\u002fGagTFxe74\u002f81t8FjMnvz\u002fRFSe59Dy\u002fP\u002fnwcfXvZr8\u002fVCeOOVaIwD+WIGZEIc\u002fBP1Yy+9ANJsI\u002f+b5z4onkwj8CQEA4R5bEP+BwRv8JjcU\u002fWiPzU39Gxj+mtGTOr6fIP27A05rnMck\u002fsLKR2ZSLyT\u002fiYmOlusLJP45Dsh6DBso\u002fHtXWv20Iyj8wx2sRLyzLP1lmT0Zfj8s\u002fCzDTmwaTyz+RQCe4IQTMPyMAW3zcc8w\u002fmfR5qcmOzD801nAD9MbMP1dx5xfki80\u002f9+ygToSRzT+mpPB1ajXPP\u002fN8rlwRgs8\u002fMEqaaAMJ0D\u002fnGfkJCGvQP0AnRy7bhNA\u002fIOJy6SSI0D+LRthIPsXQP9nOiQtrztA\u002fc2wqtuMg0T\u002ffTPLlOzbRP1iQb3kwS9E\u002f+4Df8Js70j8JzBgAy2HSP3h1G+Y86NI\u002fcmKjG74f0z\u002fl0WulxjTTP5IvaymY\u002f9M\u002fJiJgW4g\u002f1D9bgYLcpvTUP9yzyFgEqtY\u002fESFXaDsk2D+zCyToz5XYP\u002fOhBgatKNk\u002fq2ygMbxq2j9TgbYjnbfaP2nGKeackNw\u002fgMFMZl9h3T9WOygEy\u002fDdP3nsXWAIE94\u002fDOPqhV1K3j8XJY0UOZHeP2cnURzD\u002fN4\u002fWIitl\u002fTo3z+GwSNKbVjgP5XZBObPcuA\u002fE4LMC2m74D+0KRUxOpThPzhmZDJe1+E\u002feiD1cvTs4T8ApuB2dS3iPw0FChNHnOI\u002ft\u002fqbQqa74j9yU1KSZSDjP9VCILR9T+M\u002fOO4GcwTS4z8GlpGLTnnkPy5nNK6Pi+Q\u002fi6YU05Uq5T9lt1gpAYDlPzn4lqKA0eU\u002fekglYpcZ5j9Hpj\u002fpxWrmP13H70544OY\u002fVVTcBDjh5j9YyXBwUubmP4BLuWVHAuc\u002fz0+kMeRe5z8F6SdnGLrnP+8LmJXLNug\u002fWM+9uJ1P6D\u002fx8hWSn5boP29vYFXrpOg\u002fMSpKUiyu6D\u002fDjEu4us\u002foP+BHLCZm0+g\u002fZwcsNCbn6D8neZBQZeroP\u002fWj+fufG+k\u002fwiCX4PaT6T+hqJKSkezpPwUbP1nzH+o\u002ff5bH0CEi6j+1JSAHzEPqP45alIggSuo\u002fNlKYL45U6j\u002fUHUrDpH\u002fqP\u002fJEJAD6kuo\u002fdCf2f+uW6j99QprKHgjrP4gqEFbKc+s\u002fMRnw2SSP6z98W08kbJfrP4SILS64r+s\u002fSQkheQi66z9BhI2J69LrP4rStAFP2+s\u002fbZiJPRoJ7D+9o6s8sh3sPyPiXB53K+w\u002fCFy3AsVE7D\u002fh7IWHcmDsP1Kt7108cuw\u002fV934K6Kg7D+TuuLkW6jsP57aAl0Druw\u002fIks9OCfb7D\u002foaQPnMuTsPxuWdhiyE+0\u002fur1\u002fKp487T9zsW74FkTtP2bLWydrW+0\u002f8xMyNMVr7T9UCgr6vXPtP+mZKLuOe+0\u002fopl5s6B87T9E3okGhYntP1PXkqg9j+0\u002fidHd4kao7T\u002fNhFn9fLPtP\u002fL4myYTz+0\u002fYrB9l1Hq7T9puOJuO\u002fDtPzr3KQJK8e0\u002f4AvStaEI7j9REmmyxhLuPzjxlTPvFu4\u002fFYKLKQAa7j9lHTXOixzuP3eYC8uSKO4\u002fv7GbvT8p7j+ME6O4bizuP7o9MMdkLe4\u002fxDH\u002fTfw+7j9TOTnwU2PuPyZZD4ZmZO4\u002fWFPrbZ1t7j+Y898MSXLuP1GRNZ\u002fwpO4\u002f8SFJCJio7j8fVxlQV7nuPzVPqD1juu4\u002fOIsXcVDF7j\u002fEK9Pfo+LuP2jBF+5t5e4\u002fkDuUPAbm7j\u002fhy6qXG+vuP9nQDyPe6+4\u002fJnIvW6707j9lg93yngLvP48ISBJiB+8\u002fWzTFaJAP7z+WhVmKMiDvP\u002f7VLv8qJu8\u002fxHm0pPc87z+VB1CE00bvP5kC0U6RS+8\u002fNgr8O+hM7z+Xc937DlbvPwXVgVSiVu8\u002fkbYkiNJX7z8oH40Ls2PvP4YmhEhPZ+8\u002fL\u002fur3k5o7z+kqOSgBWvvP5\u002fZ75Fobe8\u002fJ8VrzENx7z8+kWbbgXPvP0h3YmJZee8\u002frm8JTYuJ7z\u002fg0ypcaIzvP7rgYnCyjO8\u002f57\u002fjcSGN7z9pRXnsC5vvP+UPN7Iaoe8\u002f54pg1O+l7z8pDZT81qrvP4ghwDF9r+8\u002fAAY8m\u002f+07z8tY9aMGLjvP8Picux9uu8\u002fG12k9kO97z\u002fe5llkl8bvP2Yuwkh1z+8\u002fo8pI8T7Q7z9KYsfW1dTvP9XT1ckO1u8\u002fTiFY+LPW7z9PaEVbH9zvPwBCkkkK3+8\u002f6QWnxzPi7z8PnDv0SuLvP59EQ1GK8e8\u002f"},"y":{"dtype":"f8","bdata":"AAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fAAAAAAAA8D8AAAAAAADwPwAAAAAAAPA\u002fyS+W\u002fGLJ7z\u002fJL5b8YsnvP8kvlvxiye8\u002fyS+W\u002fGLJ7z\u002fJL5b8YsnvP5NfLPnFku8\u002fk18s+cWS7z+TXyz5xZLvP5NfLPnFku8\u002fk18s+cWS7z+TXyz5xZLvP5NfLPnFku8\u002fk18s+cWS7z+TXyz5xZLvP5NfLPnFku8\u002fk18s+cWS7z+TXyz5xZLvP5NfLPnFku8\u002fk18s+cWS7z+TXyz5xZLvP5NfLPnFku8\u002fk18s+cWS7z+TXyz5xZLvP5NfLPnFku8\u002fk18s+cWS7z+TXyz5xZLvP5NfLPnFku8\u002fXI\u002fC9Shc7z9cj8L1KFzvPya\u002fWPKLJe8\u002fJr9Y8osl7z8mv1jyiyXvP+\u002fu7u7u7u4\u002fuB6F61G47j+CThvotIHuP4JOG+i0ge4\u002fgk4b6LSB7j+CThvotIHuP4JOG+i0ge4\u002fgk4b6LSB7j+CThvotIHuP0t+seQXS+4\u002fS36x5BdL7j9LfrHkF0vuP0t+seQXS+4\u002fFK5H4XoU7j8UrkfhehTuPxSuR+F6FO4\u002fFK5H4XoU7j8UrkfhehTuPxSuR+F6FO4\u002fFK5H4XoU7j8UrkfhehTuPxSuR+F6FO4\u002f3t3d3d3d7T\u002fe3d3d3d3tP97d3d3d3e0\u002f3t3d3d3d7T+nDXTaQKftP6cNdNpAp+0\u002fpw102kCn7T9xPQrXo3DtP3E9CtejcO0\u002fcT0K16Nw7T86baDTBjrtPwOdNtBpA+0\u002fA5020GkD7T8DnTbQaQPtPwOdNtBpA+0\u002fA5020GkD7T\u002fNzMzMzMzsP5b8Yskvluw\u002flvxiyS+W7D+W\u002fGLJL5bsP5b8Yskvluw\u002fYCz5xZJf7D8pXI\u002fC9SjsP\u002fKLJb9Y8us\u002fvLu7u7u76z+8u7u7u7vrP7y7u7u7u+s\u002fhetRuB6F6z+F61G4HoXrP08b6LSBTus\u002fGEt+seQX6z\u002fhehSuR+HqP6uqqqqqquo\u002fq6qqqqqq6j902kCnDXTqP3TaQKcNdOo\u002fPQrXo3A96j8HOm2g0wbqPwc6baDTBuo\u002fBzptoNMG6j8HOm2g0wbqP9BpA5020Ok\u002f0GkDnTbQ6T+amZmZmZnpP5qZmZmZmek\u002fY8kvlvxi6T8s+cWSXyzpPyz5xZJfLOk\u002f9ihcj8L16D+\u002fWPKLJb\u002foP4mIiIiIiOg\u002fUrgehetR6D8b6LSBThvoP+UXS36x5Oc\u002f5RdLfrHk5z+uR+F6FK7nP3d3d3d3d+c\u002fQacNdNpA5z8K16NwPQrnP9QGOm2g0+Y\u002fnTbQaQOd5j+dNtBpA53mP5020GkDneY\u002fZmZmZmZm5j8wlvxiyS\u002fmP\u002fnFkl8s+eU\u002f+cWSXyz55T\u002f5xZJfLPnlP\u002fnFkl8s+eU\u002fw\u002fUoXI\u002fC5T+MJb9Y8ovlP1VVVVVVVeU\u002fVVVVVVVV5T8fhetRuB7lPx+F61G4HuU\u002f6LSBThvo5D+x5BdLfrHkP3sUrkfheuQ\u002fRERERERE5D8OdNpApw3kP9ejcD0K1+M\u002foNMGOm2g4z9qA5020GnjPzMzMzMzM+M\u002f\u002fWLJL5b84j\u002fGkl8s+cXiP4\u002fC9Shcj+I\u002fWfKLJb9Y4j8iIiIiIiLiP+xRuB6F6+E\u002ftYFOG+i04T9+seQXS37hP0jhehSuR+E\u002fERERERER4T\u002faQKcNdNrgP6RwPQrXo+A\u002fbaDTBjpt4D830GkDnTbgPwAAAAAAAOA\u002fk18s+cWS3z8mv1jyiyXfP7gehetRuN4\u002fuB6F61G43j9LfrHkF0veP97d3d3d3d0\u002fcT0K16Nw3T8DnTbQaQPdP5b8Yskvltw\u002fKVyPwvUo3D+8u7u7u7vbP08b6LSBTts\u002f4XoUrkfh2j902kCnDXTaPwc6baDTBto\u002fmpmZmZmZ2T8s+cWSXyzZP79Y8oslv9g\u002fUrgehetR2D\u002flF0t+seTXP3d3d3d3d9c\u002fCtejcD0K1z+dNtBpA53WPzCW\u002fGLJL9Y\u002fw\u002fUoXI\u002fC1T9VVVVVVVXVP+i0gU4b6NQ\u002fexSuR+F61D8OdNpApw3UP6DTBjptoNM\u002fMzMzMzMz0z\u002fGkl8s+cXSP1nyiyW\u002fWNI\u002f7FG4HoXr0T9+seQXS37RPxEREREREdE\u002fpHA9Ctej0D830GkDnTbQP5NfLPnFks8\u002fuB6F61G4zj\u002fe3d3d3d3NPwOdNtBpA80\u002fKVyPwvUozD9PG+i0gU7LP3TaQKcNdMo\u002fmpmZmZmZyT+\u002fWPKLJb\u002fIP+UXS36x5Mc\u002fCtejcD0Kxz8wlvxiyS\u002fGP1VVVVVVVcU\u002fexSuR+F6xD+g0wY6baDDP8aSXyz5xcI\u002f7FG4HoXrwT8RERERERHBPzfQaQOdNsA\u002fuB6F61G4vj8DnTbQaQO9P08b6LSBTrs\u002fmpmZmZmZuT\u002flF0t+seS3PzCW\u002fGLJL7Y\u002fexSuR+F6tD\u002fGkl8s+cWyPxEREREREbE\u002fuB6F61G4rj9PG+i0gU6rP+UXS36x5Kc\u002fexSuR+F6pD8RERERERGhP08b6LSBTps\u002fexSuR+F6lD9PG+i0gU6LP08b6LSBTns\u002f"},"type":"scatter"},{"marker":{"color":"#047857","size":12,"symbol":"circle"},"mode":"markers","name":"Current Precision","x":[0.5],"y":[0.8666666666666667],"type":"scatter"},{"marker":{"color":"#B91C1C","size":12,"symbol":"circle"},"mode":"markers","name":"Current Recall","x":[0.5],"y":[0.8666666666666667],"type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30}}},"title":{"font":{"size":15},"text":"\u003cb\u003ePrecision-Recall Trade-off\u003c\u002fb\u003e\u003cbr\u003e\u003cspan style='font-size:12px;color:gray'\u003eThreshold: 0.50 | Precision: 0.867 | Recall: 0.867\u003c\u002fspan\u003e"},"xaxis":{"title":{"text":"Classification Probability Threshold"},"gridcolor":"#E5E7EB"},"yaxis":{"title":{"text":"Metric Value"},"gridcolor":"#E5E7EB","range":[-0.05,1.05]},"legend":{"orientation":"h","yanchor":"bottom","y":1.02,"xanchor":"right","x":1.0},"plot_bgcolor":"white","paper_bgcolor":"white","width":1100,"height":520},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('a07f79dd-b261-4836-b4f1-501350d511f8');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="part-3-cross-validation" class="title-slide slide level1 center">
+<h1>Part 3: Cross-Validation</h1>
+
+</section>
+<section id="limitations-of-single-splits" class="slide level2">
+<h2>Limitations of Single Splits</h2>
+<ul>
+<li class="fragment">Relying on a single Train/Validation split introduces <strong>sampling bias</strong>:
+<ul>
+<li class="fragment">If the split happens to be “lucky”, the validation score is overly optimistic.</li>
+<li class="fragment">If it’s “unlucky”, it is pessimistic.</li>
+<li class="fragment">For small datasets, splitting leaves too few samples for both training and validation.</li>
+</ul></li>
+<li class="fragment"><strong>The Solution</strong>: <strong>K-Fold Cross-Validation</strong> provides a robust, low-variance evaluation.</li>
+</ul>
+</section>
+<section id="k-fold-cross-validation" class="slide level2">
+<h2>K-Fold Cross-Validation</h2>
+<ul>
+<li class="fragment"><strong>Step-by-Step Procedure</strong>:
+<ol type="1">
+<li class="fragment">Partition the entire dataset into <span class="math inline">\(K\)</span> equally-sized chunks (folds).</li>
+<li class="fragment">For <span class="math inline">\(i = 1\)</span> to <span class="math inline">\(K\)</span>:
+<ul>
+<li class="fragment">Treat fold <span class="math inline">\(i\)</span> as the Validation Set.</li>
+<li class="fragment">Treat the remaining <span class="math inline">\(K-1\)</span> folds as the Training Set.</li>
+<li class="fragment">Train the model and evaluate validation performance score <span class="math inline">\(S_i\)</span>.</li>
+</ul></li>
+<li class="fragment">Average the scores to get the final generalization performance: <span class="math display">\[\bar{S} = \frac{1}{K} \sum_{i=1}^{K} S_i\]</span></li>
+</ol></li>
+<li class="fragment"><strong>Stratified K-Fold</strong>: Ensures that each fold contains roughly the same percentage of class labels as the complete dataset (highly recommended for imbalanced datasets).</li>
+</ul>
+</section>
+<section id="k-fold-splits-visual-grid" class="slide level2">
+<h2>K-Fold Splits Visual Grid</h2>
+<div id="cc3844ae" class="cell" data-message="false" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div>            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script type="text/javascript">if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>                <div id="00be466a-4acf-489a-9372-f47c8e762851" class="plotly-graph-div" style="height:450px; width:1100px;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("00be466a-4acf-489a-9372-f47c8e762851")) {                    Plotly.newPlot(                        "00be466a-4acf-489a-9372-f47c8e762851",                        [{"hoverinfo":"text","hovertext":"Validation block: 0% to 20%","marker":{"color":"#10B981","line":{"color":"white","width":1}},"name":"Validation Fold Block","orientation":"h","showlegend":true,"x":[20.0],"y":["Fold 1"],"type":"bar"},{"hoverinfo":"text","hovertext":"Train block: 20% to 100%","marker":{"color":"#4F46E5","line":{"color":"white","width":1}},"orientation":"h","showlegend":false,"x":[80.0],"y":["Fold 1"],"type":"bar"},{"hoverinfo":"text","hovertext":"Train block: 0% to 20%","marker":{"color":"#4F46E5","line":{"color":"white","width":1}},"name":"Train Fold Blocks","orientation":"h","showlegend":false,"x":[20.0],"y":["Fold 2"],"type":"bar"},{"hoverinfo":"text","hovertext":"Validation block: 20% to 40%","marker":{"color":"#10B981","line":{"color":"white","width":1}},"name":"Validation Fold Block","orientation":"h","showlegend":false,"x":[20.0],"y":["Fold 2"],"type":"bar"},{"hoverinfo":"text","hovertext":"Train block: 40% to 100%","marker":{"color":"#4F46E5","line":{"color":"white","width":1}},"orientation":"h","showlegend":false,"x":[60.0],"y":["Fold 2"],"type":"bar"},{"hoverinfo":"text","hovertext":"Train block: 0% to 40%","marker":{"color":"#4F46E5","line":{"color":"white","width":1}},"name":"Train Fold Blocks","orientation":"h","showlegend":false,"x":[40.0],"y":["Fold 3"],"type":"bar"},{"hoverinfo":"text","hovertext":"Validation block: 40% to 60%","marker":{"color":"#10B981","line":{"color":"white","width":1}},"name":"Validation Fold Block","orientation":"h","showlegend":false,"x":[20.0],"y":["Fold 3"],"type":"bar"},{"hoverinfo":"text","hovertext":"Train block: 60% to 100%","marker":{"color":"#4F46E5","line":{"color":"white","width":1}},"orientation":"h","showlegend":false,"x":[40.0],"y":["Fold 3"],"type":"bar"},{"hoverinfo":"text","hovertext":"Train block: 0% to 60%","marker":{"color":"#4F46E5","line":{"color":"white","width":1}},"name":"Train Fold Blocks","orientation":"h","showlegend":false,"x":[60.0],"y":["Fold 4"],"type":"bar"},{"hoverinfo":"text","hovertext":"Validation block: 60% to 80%","marker":{"color":"#10B981","line":{"color":"white","width":1}},"name":"Validation Fold Block","orientation":"h","showlegend":false,"x":[20.0],"y":["Fold 4"],"type":"bar"},{"hoverinfo":"text","hovertext":"Train block: 80% to 100%","marker":{"color":"#4F46E5","line":{"color":"white","width":1}},"orientation":"h","showlegend":false,"x":[20.0],"y":["Fold 4"],"type":"bar"},{"hoverinfo":"text","hovertext":"Train block: 0% to 80%","marker":{"color":"#4F46E5","line":{"color":"white","width":1}},"name":"Train Fold Blocks","orientation":"h","showlegend":false,"x":[80.0],"y":["Fold 5"],"type":"bar"},{"hoverinfo":"text","hovertext":"Validation block: 80% to 100%","marker":{"color":"#10B981","line":{"color":"white","width":1}},"name":"Validation Fold Block","orientation":"h","showlegend":false,"x":[20.0],"y":["Fold 5"],"type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30}}},"title":{"font":{"size":16},"text":"\u003cb\u003eK-Fold Cross-Validation splits grid\u003c\u002fb\u003e\u003cbr\u003e\u003cspan style='font-size:12px;color:gray'\u003eSplits: 5 | Alternating Training & Validation folds\u003c\u002fspan\u003e"},"xaxis":{"title":{"text":"Dataset Partition Percentage (%)"},"range":[0,100],"gridcolor":"#E5E7EB"},"yaxis":{"autorange":"reversed"},"margin":{"t":80,"b":40,"l":80,"r":40},"legend":{"orientation":"h","yanchor":"bottom","y":1.02,"xanchor":"right","x":1.0},"barmode":"stack","plot_bgcolor":"white","paper_bgcolor":"white","height":450,"width":1100},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('00be466a-4acf-489a-9372-f47c8e762851');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="part-4-roc-auc-curves" class="title-slide slide level1 center">
+<h1>Part 4: ROC-AUC Curves</h1>
+
+</section>
+<section id="roc-curve-intuition" class="slide level2">
+<h2>ROC Curve Intuition</h2>
+<ul>
+<li class="fragment"><strong>Receiver Operating Characteristic (ROC)</strong>: Plots the model’s classification tradeoff across <em>all</em> thresholds:
+<ul>
+<li class="fragment"><strong>Y-Axis</strong>: True Positive Rate (TPR) / Recall / Sensitivity: <span class="math display">\[\text{TPR} = \frac{\text{TP}}{\text{TP} + \text{FN}}\]</span></li>
+<li class="fragment"><strong>X-Axis</strong>: False Positive Rate (FPR) / 1-Specificity: <span class="math display">\[\text{FPR} = \frac{\text{FP}}{\text{TN} + \text{FP}}\]</span></li>
+</ul></li>
+<li class="fragment">Shifting the classification threshold moves the red operating point along the curve from <span class="math inline">\((0,0)\)</span> to <span class="math inline">\((1,1)\)</span>.</li>
+</ul>
+</section>
+<section id="roc-auc-curve-visualizer" class="slide level2">
+<h2>ROC-AUC Curve Visualizer</h2>
+<div id="21261775" class="cell" data-message="false" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script type="text/javascript">if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>                <div id="82a4de17-1c52-4bc5-9617-babe7ed0acd6" class="plotly-graph-div" style="height:520px; width:1100px;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("82a4de17-1c52-4bc5-9617-babe7ed0acd6")) {                    Plotly.newPlot(                        "82a4de17-1c52-4bc5-9617-babe7ed0acd6",                        [{"fill":"tozeroy","fillcolor":"rgba(99, 102, 241, 0.1)","line":{"color":"#4F46E5","width":3},"mode":"lines","name":"ROC Curve (AUC = 0.866)","x":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATxvotIFOez9PG+i0gU57P08b6LSBTos\u002fTxvotIFOiz97FK5H4XqUP3sUrkfhepQ\u002fTxvotIFOmz9PG+i0gU6bPxEREREREaE\u002fERERERERoT97FK5H4XqkP3sUrkfheqQ\u002f5RdLfrHkpz\u002flF0t+seSnP08b6LSBTqs\u002fTxvotIFOqz+4HoXrUbiuP7gehetRuK4\u002fERERERERsT8RERERERGxP3sUrkfherQ\u002fexSuR+F6tD\u002flF0t+seS3P+UXS36x5Lc\u002fmpmZmZmZuT+amZmZmZm5P7gehetRuL4\u002fuB6F61G4vj830GkDnTbAPzfQaQOdNsA\u002fERERERERwT8RERERERHBP+xRuB6F68E\u002f7FG4HoXrwT+g0wY6baDDP6DTBjptoMM\u002fVVVVVVVVxT9VVVVVVVXFPzCW\u002fGLJL8Y\u002fMJb8Yskvxj8K16NwPQrHPwrXo3A9Csc\u002fdNpApw10yj902kCnDXTKP08b6LSBTss\u002fTxvotIFOyz8pXI\u002fC9SjMPylcj8L1KMw\u002fA5020GkDzT8DnTbQaQPNP7gehetRuM4\u002fuB6F61G4zj+kcD0K16PQP6RwPQrXo9A\u002ffrHkF0t+0T9+seQXS37RP1nyiyW\u002fWNI\u002fWfKLJb9Y0j902kCnDXTaP3TaQKcNdNo\u002fKVyPwvUo3D8pXI\u002fC9SjcP0t+seQXS94\u002fS36x5BdL3j830GkDnTbgPzfQaQOdNuA\u002fpHA9Ctej4D+kcD0K16PgP36x5BdLfuE\u002ffrHkF0t+4T8iIiIiIiLiPyIiIiIiIuI\u002fagOdNtBp4z9qA5020GnjPw502kCnDeQ\u002fDnTaQKcN5D\u002fD9Shcj8LlP8P1KFyPwuU\u002fnTbQaQOd5j+dNtBpA53mP9QGOm2g0+Y\u002f1AY6baDT5j+rqqqqqqrqP6uqqqqqquo\u002fAAAAAAAA8D8="},"y":{"dtype":"f8","bdata":"AAAAAAAAAABPG+i0gU57P1VVVVVVVcU\u002fVVVVVVVVxT8DnTbQaQPNPwOdNtBpA80\u002fk18s+cWSzz+TXyz5xZLPP36x5BdLftE\u002ffrHkF0t+0T+dNtBpA53WP5020GkDndY\u002fUrgehetR2D9SuB6F61HYP08b6LSBTts\u002fTxvotIFO2z+W\u002fGLJL5bcP5b8Yskvltw\u002fA5020GkD3T8DnTbQaQPdP22g0wY6beA\u002fbaDTBjpt4D9I4XoUrkfhP0jhehSuR+E\u002f7FG4HoXr4T\u002fsUbgehevhPw502kCnDeQ\u002fDnTaQKcN5D\u002fotIFOG+jkP+i0gU4b6OQ\u002fH4XrUbge5T8fhetRuB7lP2ZmZmZmZuY\u002fZmZmZmZm5j\u002fUBjptoNPmP9QGOm2g0+Y\u002fCtejcD0K5z8K16NwPQrnP3d3d3d3d+c\u002fd3d3d3d35z+uR+F6FK7nP65H4XoUruc\u002f5RdLfrHk5z\u002flF0t+seTnP\u002fYoXI\u002fC9eg\u002f9ihcj8L16D8s+cWSXyzpPyz5xZJfLOk\u002fPQrXo3A96j89CtejcD3qP6uqqqqqquo\u002fq6qqqqqq6j8YS36x5BfrPxhLfrHkF+s\u002fTxvotIFO6z9PG+i0gU7rP4XrUbgehes\u002fhetRuB6F6z\u002fyiyW\u002fWPLrP\u002fKLJb9Y8us\u002fKVyPwvUo7D8pXI\u002fC9SjsP2As+cWSX+w\u002fYCz5xZJf7D\u002fNzMzMzMzsP83MzMzMzOw\u002fA5020GkD7T8DnTbQaQPtPzptoNMGOu0\u002fOm2g0wY67T\u002fe3d3d3d3tP97d3d3d3e0\u002fS36x5BdL7j9LfrHkF0vuP7gehetRuO4\u002fuB6F61G47j\u002fv7u7u7u7uP+\u002fu7u7u7u4\u002fJr9Y8osl7z8mv1jyiyXvP1yPwvUoXO8\u002fXI\u002fC9Shc7z+TXyz5xZLvP5NfLPnFku8\u002fyS+W\u002fGLJ7z\u002fJL5b8YsnvPwAAAAAAAPA\u002fAAAAAAAA8D8="},"type":"scatter"},{"line":{"color":"gray","dash":"dash","width":2},"mode":"lines","name":"Random Guessing (AUC = 0.500)","x":[0,1],"y":[0,1],"type":"scatter"},{"marker":{"color":"#EF4444","line":{"color":"white","width":1.5},"size":12,"symbol":"circle"},"mode":"markers","name":"Operating Point (Threshold: 0.50)","x":[0.21333333333333335],"y":[0.7866666666666666],"type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30}}},"title":{"font":{"size":16},"text":"\u003cb\u003eReceiver Operating Characteristic (ROC) Curve\u003c\u002fb\u003e\u003cbr\u003e\u003cspan style='font-size:12px;color:gray'\u003eFPR (False Positive Rate) vs TPR (True Positive Rate) | AUC: 0.866\u003c\u002fspan\u003e"},"xaxis":{"title":{"text":"False Positive Rate (FPR) \u002f (1 - Specificity)"},"gridcolor":"#E5E7EB","range":[-0.02,1.02]},"yaxis":{"title":{"text":"True Positive Rate (TPR) \u002f Sensitivity \u002f Recall"},"gridcolor":"#E5E7EB","range":[-0.02,1.02]},"legend":{"bgcolor":"rgba(255,255,255,0.8)","yanchor":"bottom","y":0.01,"xanchor":"right","x":0.99},"plot_bgcolor":"white","paper_bgcolor":"white","width":1100,"height":520},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('82a4de17-1c52-4bc5-9617-babe7ed0acd6');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+</div>
+</section>
+<section id="area-under-the-curve-auc" class="slide level2">
+<h2>Area Under the Curve (AUC)</h2>
+<ul>
+<li class="fragment"><strong>AUC Score</strong>: Measures the probability that the classifier will rank a randomly chosen positive instance higher than a randomly chosen negative instance.</li>
+<li class="fragment"><strong>Interpretation</strong>:
+<ul>
+<li class="fragment"><strong>AUC = 1.0</strong>: Perfect classifier. Complete separation of class probability distributions.</li>
+<li class="fragment"><strong>AUC = 0.5</strong>: Random guessing. Class distributions overlap perfectly.</li>
+</ul></li>
+<li class="fragment"><strong>Why use ROC-AUC?</strong>: It evaluates classifier ranking capability <em>independent</em> of any single classification threshold! Highly robust to class imbalance.</li>
+</ul>
+
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="img/logo.png" class="slide-logo"></p>
+<div class="footer footer-default">
+<p>Model Evaluation &amp; Metrics - CM1001 / CM2007 / 2011</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1600,
+
+        height: 900,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/kth-ddh\.github\.io\/appliedml\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

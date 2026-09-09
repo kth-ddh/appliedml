@@ -1,0 +1,190 @@
+---
+title: "Setup your dev environment"
+author: "Jayanth Raghothama"
+format: 
+  revealjs:
+    slide-number: c/t
+    width: 1600
+    height: 900
+    logo: img/logo.png
+    footer: "CM1001/CM2007/CM2011"
+    incremental: false
+    theme: [white]
+---
+
+# CM1001/CM2007/CM2011
+
+Computer Lab 1
+
+# Agenda
+
+- 10:15-11:00
+  - Setting up python and virtual environments
+- 11.00-11.15
+  - Break
+- 11:15-12:00
+  - Introduction to common ML libraries (lab1.ipynb)
+  - Optional task (see end of lab1.ipynb)
+  - Assignment submission structure (last 10 minutes)
+
+# Working with python environments
+
+- Don’t mess with system Python.
+- Get comfortable with the terminal to manage your Python environments.
+- In this course you will be working with .ipynb files. This is a shareable document that combines computer code, plain text (markdown), data, visualizations, graphs and figures, and interactive controls.
+- Recommended options for environment management:
+  - **Conda (easiest!)**
+  - Python built venv (faster)
+- IDE:
+  - [Visual Studio Code (VSC)](https://code.visualstudio.com/) or Pycharm
+  - Jupyter lab or jupyter notebook (this is an extension you add to VSC to work with your .ipynb files)
+
+## Why?
+
+![](img/lab1_agenda_0.jpg)
+
+Risk of not starting with proper environment management: imminent & unavoidable factory reset
+
+Source: [activestate](https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.activestate.com%2Fblog%2Fhow-to-manage-python-environments-global-vs-virtual%2F&psig=AOvVaw293wLcxy1r5xoqKl98dkYb&ust=1705669486527000&source=images&cd=vfe&opi=89978449&ved=0CBUQjhxqFwoTCPDMrpaA54MDFQAAAAAdAAAAABAe)
+
+## What is a virtual environment?
+
+[“A Python virtual environment consists of two essential components: the Python interpreter that the virtual environment runs on and a folder containing third-party libraries installed in the virtual environment. These virtual environments are isolated from the other virtual environments, which means any changes on dependencies installed in a virtual environment don’t affect the dependencies of the other virtual environments or the system-wide libraries. Thus, we can create multiple virtual environments with different Python versions, plus different libraries or the same libraries in different versions.”]{style="color:#212529"}
+
+[Source:]{style="color:#212529"} dataquest
+
+![](img/lab1_agenda_1.png)
+
+## Options
+
+- Conda:
+  - Pro: Easy to set up and use; allows multiple python versions. Comes with a nice user interface Anaconda. Venv:
+  - Pro: Easy to set up and use; built-in;
+  - Pro: Handles more than python, so good to learn
+  - Con: Limited in python version
+- Pyenv + Virtualenv (or virtualenvwrapper)
+  - Pro: allows multiple python versions;
+  - Con: Less easy to install;
+
+![](img/lab1_agenda_2.png)
+
+# Lets Start!
+
+Install the latest version of Python. Open a terminal and:
+
+Windows **(Remember to agree to add to PATH variables)**:
+
+``` bash
+winget install Python.Python.3.14
+```
+
+Ubuntu:
+
+``` bash
+sudo apt-get install python3.14
+```
+
+Macos:
+
+``` bash
+brew install python@3.14
+```
+
+Test (any OS):
+
+``` bash
+python -version
+```
+
+## Install and Test Conda
+
+Windows:
+
+``` bash
+winget install -e --id Anaconda.Anaconda3
+```
+
+Ubuntu (replace wget link with latest version):
+
+``` bash
+apt update && apt upgrade -y
+apt install curl wget -y
+cd /tmp
+wget https://repo.anaconda.com/archive/Anaconda3-2024.10-1-Linux-x86_64.sh
+sha256sum Anaconda3-2024.10-1-Linux-x86_64.sh
+bash Anaconda3-2024.10-1-Linux-x86_64.sh
+source ~/.bashrc
+```
+
+Macos:
+
+``` bash
+brew install --cask anaconda
+```
+
+Test:
+
+``` bash
+conda info
+```
+
+## Install VSCode
+
+Windows:
+
+``` bash
+winget install -e --id Microsoft.VisualStudioCode
+```
+
+Ubuntu:
+
+[Download VSCode](https://code.visualstudio.com/Download)
+
+``` bash
+sudo dpkg -i ~/path/to/code_1.XXX.deb
+```
+
+Macos:
+
+``` bash
+brew install --cask visual-studio-code
+```
+
+## VSCode Extensions and Demo
+
+## Hello World!
+
+- Create a folder and a jupyter notebook: any filename with `.ipynb` extension
+- Create a virtual environment with:
+
+``` bash
+conda create –name environmentname
+```
+
+- Activate virtual environment:
+
+``` bash
+conda activate environmentname
+```
+
+- Choose the environment as the Python interpreter in VSCode
+- Run a simple hello world:
+
+``` python
+print("Hello, World!")
+```
+
+- Deactivate the virtual environment
+
+``` bash
+conda deactivate
+```
+
+## Git
+
+![](images/paste-3.png)
+
+## Advanced Test
+
+1.  Navigate to computing/offline_slides
+2.  Complete the steps in a NEW folder

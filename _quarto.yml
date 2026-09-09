@@ -13,7 +13,7 @@ website:
   open-graph: true
 
   page-footer:
-    right: "This page is built with ❤️ and [Quarto](https://quarto.org/)."
+    right: "This page is built with [Quarto](https://quarto.org/)."
     left: "&copy; Copyright 2026, Jayanth Raghothama."
     background: "#D9E3E4"
 
@@ -48,16 +48,14 @@ website:
         contents:
           - href: computing-access.qmd
             text: Access
+          - href: offline-content.qmd
+            text: Offline Slides
           - href: computing-troubleshooting.qmd
             text: ML Flow
-      - section: "Project"
-        contents:
-          - href: project-description.qmd
-            text: Description
-          - href: project-tips-resources.qmd
-            text: Tips + resources
       - section: "Weekly materials"
         contents:
+          - href: weeks/week-0.qmd
+            text: "Week 0"
           - href: weeks/week-1.qmd
             text: "Week 1"
           - href: weeks/week-2.qmd

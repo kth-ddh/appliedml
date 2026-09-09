@@ -1,9 +1,14 @@
-name: knn_lesson
+name: appliedmlcourse
 channels:
   - conda-forge
   - defaults
 dependencies:
+  - python=3.11
+  - jupyter
+  - ipykernel
+  - pandas
   - numpy
-  - plotly
   - scikit-learn
+  - matplotlib
+  - plotly
   - streamlit

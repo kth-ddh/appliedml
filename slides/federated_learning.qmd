@@ -1,0 +1,367 @@
+---
+title: "Introduction to Federated Learning"
+author: "Jayanth Raghothama"
+format: 
+  revealjs:
+    theme: [default]
+    transition: slide
+    slide-number: true
+    chalkboard: true
+    width: 1600
+    height: 900
+    margin: 0.1
+    min-scale: 0.2
+    max-scale: 2.0
+    footer: "CM2028"
+---
+
+### **CM2028 Federated Computing Privacy and Security for Health Data**
+
+- Introduction to privacy, security and cryptography
+
+- Authentication, access control, security models
+
+- Model adversarial attacks
+
+- Introduction to federated learning
+
+## ILOs
+
+After completing the course, students should be able to:
+
+-      explain and articulate the privacy and security risks associated with health data and health data applications
+
+-      discuss the ethical, legal and technical risks associated with data breaches and leaks
+
+-      design technical strategies to prevent and mitigate potential data leaks
+
+-      implement machine learning algorithms in a federated setup
+
+## Teachers
+
+Sebastiaan Meijer - Examiner
+
+Ulrika Eriksson
+
+Harsha Krishna
+
+Jayanth Raghothama
+
+Martin Jacobsson
+
+Tobias Oechtering
+
+Paris Carbone
+
+## Individual Assignment
+
+Focus on Federated Learning and Optimization
+
+## Group Project
+
+- Groups of 3-4
+
+- Propose a project
+
+- Develop the project
+
+- Present
+
+- Oppose
+
+## From Centralized to Decentralized
+
+Traditional Machine Learning requires **centralizing data** in a single location (e.g., a cloud server).
+
+![](images/paste-4.png)
+
+## From Centralized to Decentralized
+
+But data lives on the edge
+
+![](images/paste-5.png)
+
+## Why don't/can't we centralize data?
+
+1.  Sending the data might be too expensive
+
+    1.  LIDAR data from cars
+
+    2.  Satellite constellations doing Earth Observation who don't have Line of Sight
+
+    3.  Wireless devices might not have enough bandwidth or power
+
+2.  Data might be too sensitive to send
+
+    1.  Data Privacy: Legal restrictions on sharing
+
+    2.  Business advantage
+
+## Why can't every device learn on its own
+
+1.  Local dataset might be too small
+    1.  Rare diseases
+    2.  Small device coverage: think traffic cameras or sensors covering an entire city
+    3.  Leading to overfit, underperforming models
+2.  Local dataset might be biased
+    1.  Unrepresentative of the target population: think wealthy neighborhood clinics vs poorer neighborhoods
+    2.  Transient: Satellite passes over cloud cover
+
+## What is Federated Learning?
+
+**The Problem:**
+
+- Data privacy concerns (GDPR, HIPAA).
+
+- High cost of data transfer.
+
+- Data sovereignty and ownership.
+
+**The Solution:** Federated Learning (FL) brings the **model to the data**, rather than the data to the model.
+
+FL aims to collaboratively train models over a network while keeping the data decentralized.\
+
+## Why is Federated Learning Necessary?
+
+::: incremental
+- **Data Privacy & Regulation:** Regulations like GDPR/CCPA make moving sensitive user data (health, finance) legally difficult.
+- **Data Silos:** Organizations (hospitals, banks) cannot share raw data due to competition or privacy but can share model updates.
+- **Reduced Latency:** Processing data at the edge (mobile devices) provides faster local inference.
+- **Bandwidth Efficiency:** Only model parameters/gradients are transmitted, not massive datasets.
+:::
+
+## Core Concept: The FL Workflow
+
+```{mermaid}
+graph TD
+    subgraph "Central Server"
+        Server[Global Model]
+    end
+    subgraph "Client A (Smartphone)"
+        DataA[Local Data A] --> TrainA[Local Training]
+        TrainA --> UpdateA[Model Update A]
+    end
+    subgraph "Client B (IoT Device)"
+        DataB[Local Data B] --> TrainB[Local Training]
+        TrainB --> UpdateB[Model Update B]
+    end
+    Server -- "Sends Global Model" --> TrainA
+    Server -- "Sends Global Model" --> TrainB
+    UpdateA -- "Sends Gradients/Weights" --> Server
+    UpdateB -- "Sends Gradients/Weights" --> Server
+```
+
+## Types of Federated Learning (I)
+
+#### Horizontal Federated Learning (HFL)
+
+**Feature Homogeneity, Sample Heterogeneity.**
+
+- Clients share the same feature space but have different samples.
+- *Example:* Two banks in different regions with different customers but same KYC data structure.
+
+#### Vertical Federated Learning (VFL)
+
+**Sample Homogeneity, Feature Heterogeneity.**
+
+- Clients share the same sample space but have different features.
+- *Example:* A bank and an e-commerce company sharing information about the same user (one has transaction history, the other has browsing behavior).
+
+## Types of Federated Learning (I)
+
+![](images/paste-6.png)
+
+```         
+```
+
+## Types of FL (II): Silos vs. Devices
+
+### Cross-Silo Learning
+
+- A small number of participating clients (e.g., different hospitals).
+- Clients are typically large organizations with high compute power and stable connections.
+
+### Cross-Device Learning
+
+- Millions of edge devices (e.g., smartphones, IoT sensors).
+- Highly dynamic: devices join/leave frequently; heterogeneous connectivity and battery life.
+- Clients cannot be indexed directly (i.e. no use of device identifiers)
+- Most clients participate only once
+
+## Types of FL (II): Silos vs. Devices
+
+![](images/paste-9.png)
+
+## Types of FL (II): Silos vs. Devices
+
+![](images/paste-10.png)
+
+## Types of FL (II): Silos vs. Devices
+
+![](images/paste-11.png)
+
+## Types of FL (II): Silos vs. Devices
+
+![](images/paste-12.png)
+
+## Types of FL (II): Silos vs. Devices
+
+![](images/paste-13.png)
+
+## Types of FL (II): Silos vs. Devices
+
+![](images/paste-7.png)
+
+## Types of FL (III): Orchestrated vs. Decentralized
+
+![](images/paste-8.png)
+
+## FL is not the same as Distributed Learning
+
+- Distributed learning (think map-reduce):
+
+  - Data is centrally stored (e.g., in a data center)
+
+  - The goal is to train faster → distribute data uniformly at random across workers
+
+- Federated Learning:
+
+  - Data is naturally distributed → local datasets are heterogeneous (not i.i.d, imbalance)
+
+  - Data may be sensitive → need to enforce robust privacy constraints
+
+  - Participants may be unreliable, unavailable (with possible time/space correlations)
+
+  - Participants may be malicious
+
+## The Challenge: Non-IID Data
+
+In centralized ML, we assume **IID** (Independent and Identically Distributed) data. In FL, data is **Non-I/D**.
+
+**Implications:** -
+
+- **Statistical Heterogeneity:** Local datasets represent only a subset of the global distribution.
+
+- **Weight Divergence:** If local updates are too large or biased, the global model may fail to converge (diverge).
+
+- **Accuracy Drop:** The global model might perform poorly on certain client populations.
+
+## Federated Learning Models
+
+- **FedAvg (Federated Averaging)**: Combines local weights using a weighted average based on client dataset sizes.
+- **FedProx**: Adds regularization terms to manage uneven or non-identical local data distributions.
+- **FedAdam / FedYogi**: Adapts standard adaptive optimizers (like Adam) for secure server-side aggregation
+- <https://www.sciencedirect.com/science/article/pii/S2405844024141680>
+
+# Privacy
+
+## ![](images/paste-43.png)
+
+## 
+
+## ![](images/paste-16.png)
+
+## ![](images/paste-44.png)
+
+## 
+
+![](images/paste-18.png)
+
+## 
+
+![](images/paste-20.png)
+
+## 
+
+![](images/paste-24.png)
+
+## 
+
+![](images/paste-26.png)
+
+## 
+
+![](images/paste-28.png)
+
+## 
+
+![](images/paste-30.png)
+
+## 
+
+![](images/paste-32.png)
+
+## Server aggregates, but cannot inspect
+
+![](images/paste-33.png)
+
+## 
+
+![](images/paste-35.png)
+
+## 
+
+![](images/paste-36.png)
+
+## 
+
+![](images/paste-37.png)
+
+## 
+
+![](images/paste-38.png)
+
+## Fairness and Personalization
+
+![](images/paste-39.png)
+
+## 
+
+![](images/paste-40.png)
+
+## 
+
+![](images/paste-41.png)
+
+## 
+
+![](images/paste-42.png)
+
+# System Design
+
+## Cross-Device FL
+
+- Massively parallel
+
+- Only a fraction available at any time - highly unreliable
+
+  - Challenge: Improve reliability
+
+- Ensuring compatibility of deployed code (e.g. TensorFlow graphs) with multiple versions of the deployed runtime.
+
+- Ensuring stability of user devices in all circumstances: no impact on performance, battery, or network usage.
+
+- Providing a multi-tenant service used by multiple teams, each training many models.
+
+- Supporting enabling workflows: analytics, model debugging
+
+## Cross-Silo
+
+- Many things are easier: reliable clients etc
+
+- Faster compute
+
+- Heterogeneous data schemas - different features, different labels, different formats
+
+- Joins for vertical (feature) partitioned data
+
+- Software deployment challenges (more complex than each client is running the same app)
+
+## Summary & Future Directions
+
+- **Summary:** FL enables decentralized learning while respecting privacy and reducing bandwidth.
+- **Key Challenges:** Non-IID data, communication overhead, and security vulnerabilities.
+- **Future Research:**
+  - Personalized Federated Learning (adapting global models to local needs).
+  - Federated Transfer Learning.
+  - Improving efficiency in extremely constrained IoT environments.

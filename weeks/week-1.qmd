@@ -1,24 +1,24 @@
 ---
-title: "Week 1"
-subtitle: "Welcome to STA 210"
+title: "Do Androids dream of electric sheep?"
+subtitle: "An introduction to the field"
 editor: visual
 ---
 
-::: callout-important
-Classes are virtual this week. Find Zoom links [here](https://sakai.duke.edu/portal/site/779c3ebe-3b88-4bcc-bd01-1813e8396a23/page/d5eef508-07a4-4c6d-b7bd-4614a9631562 "Sakai - Zoom meetings").
-:::
-
 ## Prepare
 
-📖 Read the [syllabus](/course-syllabus.html)
+📖 Read the following:
 
-📖 Read the [support](/course-support.html) resources
+1.  A. Halevy, P. Norvig and F. Pereira, "[The Unreasonable Effectiveness of Data,](https://dl.acm.org/doi/10.1109/MIS.2009.36)" in *IEEE Intelligent Systems*, vol. 24, no. 2, pp. 8-12, March-April 2009, doi: 10.1109/MIS.2009.36.
+
+2.  [Exploratory Data Analysis](https://r4ds.had.co.nz/exploratory-data-analysis.html) and [EDA with Python](https://jakevdp.github.io/PythonDataScienceHandbook/03.00-introduction-to-pandas.html)
+
+3.  [Chapter 1](https://hastie.su.domains/ISLP/ISLP_website.pdf.download.html) of [An Introduction to Statistical Learning](https://www.statlearning.com/)
+
+4.  [Chapter 1](https://d2l.ai/chapter_introduction/index.html) of [Dive Into Deep Learning](https://d2l.ai/index.html)
 
 ## Observe
 
-🖥️ [Lab 0 -](/_slides/lab-0.html)[Meet](/slides/lab-0.html)[+ greet](/_slides/lab-0.html)
-
-🖥️ [Lecture 1 - Welcome to STA 210](/slides/lec-1.html)
+🖥️ [Lecture 1 - An Introduction](/slides/aiintro.html)
 
 ## Experience
 

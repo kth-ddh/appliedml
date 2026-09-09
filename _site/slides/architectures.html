@@ -237,7 +237,7 @@ Author
 <img data-src="img/ArchitecturesforDeepLearning_2026_0.png" class="r-stretch"></section>
 <section class="slide level2">
 
-<p>Given the input <em>x</em> = [ <em>x₁, x₂, x₃,</em> … <em>, xₙ </em> ]ᵀ, the inhibitory input <em>i</em> and</p>
+<p>Given the input <em>x</em> = [ <em>x₁, x₂, x₃,</em> … <em>, xₙ</em> ]ᵀ, the inhibitory input <em>i</em> and</p>
 <p>the threshold Θ, the output <em>y</em> is computed as follows</p>
 
 <img data-src="img/ArchitecturesforDeepLearning_2026_1.png" class="r-stretch"></section>
@@ -261,7 +261,7 @@ Author
 <h1>Neuron</h1>
 <p>Need to set weights and threshold by hand. Not very useful.</p>
 <p>Simple, linear, binary classifier</p>
-<p>Similar to learning <em>k </em> in k-means, knn etc., need a way to “learn” weights and thresholds and biases</p>
+<p>Similar to learning <em>k</em> in k-means, knn etc., need a way to “learn” weights and thresholds and biases</p>
 </section>
 <section class="slide level2">
 
@@ -373,7 +373,7 @@ Author
 <ul>
 <li class="fragment">Analogous to senses in biology</li>
 </ul></li>
-<li class="fragment">How to represent more abstract data, e.g. a name? (Word embeddings?) (more on this in transformers)
+<li class="fragment">How to represent more abstract data, e.g.&nbsp;a name? (Word embeddings?) (more on this in transformers)
 <ul>
 <li class="fragment">Choose a pattern, e.g.
 <ul>
@@ -585,7 +585,7 @@ Author
 <p>What input will make the output low?</p>
 <p>Find lower and lower points on the function</p>
 <p>What does the cost function over 13002 parameters look like?</p>
-<p><strong>The </strong> <strong>behavior</strong> __ of the network depends on its weights and biases!!!__</p>
+<p><strong>The</strong> <strong>behavior</strong> __ of the network depends on its weights and biases!!!__</p>
 </section>
 <section class="slide level2">
 
@@ -653,7 +653,7 @@ Author
 <h1>Our network is a bit more complex though</h1>
 <p>Instead of the slope, ask in which direction you should step in this input space to decrease the output of the function most quickly?</p>
 <p>Multivariate Calculus: We use a vector to represent the direction of steepest ascent ( <strong>gradient</strong> ), essentially <em>increase the function</em></p>
-<p>Negative of the vector is the direction which will <em>decrease </em> the function</p>
+<p>Negative of the vector is the direction which will <em>decrease</em> the function</p>
 <p>Length of the vector is an indicator for the steepness of the slope (magnitude)</p>
 <p>Keep iterating</p>
 <p>This algorithm is called <strong>gradient descent</strong></p>
@@ -670,7 +670,7 @@ Author
 <section id="learning-rate" class="title-slide slide level1 center">
 <h1>Learning Rate</h1>
 
-<img data-src="img/ArchitecturesforDeepLearning_2026_56.png" class="r-stretch"><p>Each step will look like − <em>η</em> ∇ <em>C </em></p>
+<img data-src="img/ArchitecturesforDeepLearning_2026_56.png" class="r-stretch"><p>Each step will look like − <em>η</em> ∇ <em>C</em></p>
 <p>Where <em>η</em> _ _ is the learning rate, a constant</p>
 <p>Larger rate, bigger steps, you might approach the minimum faster but could also overshoot</p>
 </section>
@@ -694,7 +694,7 @@ Author
 <section id="some-are-more-important-than-others" class="title-slide slide level1 center">
 <h1>Some are more important than others</h1>
 <p>Negative gradient tells us how to adjust weights and biases, and decrease cost most effectively</p>
-<p>Problem is to <em>compute </em> or <em>estimate </em> the value of the gradient</p>
+<p>Problem is to <em>compute</em> or <em>estimate</em> the value of the gradient</p>
 
 <img data-src="img/ArchitecturesforDeepLearning_2026_58.png" class="r-stretch"></section>
 <section class="slide level2">

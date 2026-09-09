@@ -1,5 +1,5 @@
 ---
-title: "Syllabus"
+title: "Course Information"
 ---
 
 Click here to get a copy of the Kurs PM.
@@ -56,6 +56,14 @@ A lot of what you do in this course will involve writing code, and coding is a s
 
 Assessment for the course is comprised of one written assignment, one lab submission, one individual programming assignment and a group project.
 
+## Grading
+
+Every assignment has its own due date. You can look at the grading rubric to understand the requirements for every grade. Feedback on your assignments will be posted no later than two weeks after the due date. Note that the written feedback and grading rubric is more important for you to improve your assignment than the actual grade, which might come later than two weeks.
+
+## Late Submissions
+
+You are expected to submit within the due date (+/- few hours). The TAs will start posting feedback in a linear fashion (reading assignment after another) after this due date. If you are unable to submit in a reasonable time frame around the due date, you can submit your assignments/project during the re-exam period. This late submission will obviously impact your grade. If you submit at anytime in between the due date and the re-exam period (and the TAs have not already provided feedback), your assignment/project will not get feedback.
+
 ## Model Playground
 
 Parts of some lectures will be dedicated to experiencing and playing with models. These exercises which give you an opportunity to understand how models change with data and parameter settings, and an oppurtunity to apply the concepts and code introduced in the readings and lectures.
@@ -66,7 +74,7 @@ In labs, you will get support to setup your development environment, and get sta
 
 ## Project
 
-The purpose of the [project](/project-description/) is to apply what you've learned throughout the semester to analyze an interesting, data-driven research question. The project will be completed with your team, and each team will present their work in writing during. More information about the project will be provided during the semester.
+The purpose of the project is to apply what you've learned throughout the semester to analyze an interesting, data-driven research question. The project will be completed with your team, and each team will present their work in writing. The documentation in the project should indicate every team member's contribution.
 
 ## Tips for success
 
@@ -74,7 +82,7 @@ Your success on this course depends on the effort you put into it. The course ha
 
 1.  Read all the preparatory material before every lecture.
 2.  Ask questions. If anything at all is unclear, ask.
-3.  Do the playground and exercises. Even though this is not graded or formally assessed, they will help you gain a deeper understanding of how models and mining work far better than just the assignments alone. It's not enough to just mechanically plow through the exercises, ask yourself how these exercises relate to earlier material.
+3.  Do the playground and exercises. Even though these are not graded or formally assessed, they will help you gain a deeper understanding of how models and mining work far better than just the assignments alone. It's not enough to just mechanically plow through the exercises, ask yourself how these exercises relate to earlier material.
 4.  Don't procrastinate. The material is layered, and built on top of each other. Every week builds on the previous one, and if something is unclear in Week 2, the subsequent weeks will become more confusing.
 
 ## Support
@@ -89,7 +97,7 @@ If you have a question that can't wait for office hours, please write out your q
 
 ### Email
 
-Please refrain from emailing any course content questions, to any of the teaching team, and only use email for questions about personal matters that may not be appropriate for the public course forum (e.g., illness). For such questions, you are welcome to email Jayanth or Ulrika directly. Please use the course code in the subject line of your email. 
+Please refrain from emailing any course content questions, to any of the teaching team, and only use email for questions about matters that may not be appropriate for the public course forum (e.g., illness). For such questions, you are welcome to email Jayanth or Ulrika directly. Please use the course code in the subject line of your email.
 
 ## Course policies
 
@@ -100,4 +108,3 @@ It is your responsibility to understand and follow KTH policies regarding [acade
 ### AI Policy
 
 No use of AI is allowed in the course. A huge volume of code is available on the web to solve any number of problems. You may make use of any online resources (e.g. StackOverflow) but you must explicitly cite any code you directly use. Any generated or recycled code (or writing) that is discovered and is not explicitly cited will be treated as plagiarism.
-

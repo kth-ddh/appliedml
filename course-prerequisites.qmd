@@ -24,7 +24,13 @@ The course is designed to be accessible to most students. We begin with the assu
 
 ## Programming
 
-- The ability to code in idiomatic Python
+- The ability to code in idiomatic [Python](https://jakevdp.github.io/PythonDataScienceHandbook/), and a familiarity with the following libraries:
+
+  - Pandas
+
+  - Numpy
+
+  - Plotly
 
 - A basic development environment, preferably using an IDE (PyCharm/VSCode)
 
