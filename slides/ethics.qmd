@@ -1,0 +1,457 @@
+---
+title: "Pandora's Box"
+subtitle: "Ethics in Applied Machine Learning"
+author: "Jayanth Raghothama"
+format:
+  revealjs:
+    slide-number: c/t
+    width: 1600
+    height: 900
+    margin: 0.1
+    min-scale: 0.2
+    max-scale: 2.0
+    logo: img/logo.png
+    footer: "Introduction - CM1001 / CM2007 / CM2011"
+    incremental: false
+    theme: [white]
+---
+
+# Introduction
+
+## A Thought Experiment
+
+::::: columns
+::: {.column width="50%"}
+![](img/ethics_0.png)
+:::
+
+::: {.column width="50%"}
+![](img/ethics_1.png)
+:::
+:::::
+
+Many people would throw the switch, but not push the person. The outcomes are identical, yet benefit and harm do not weigh equally.
+
+## 
+
+::::: columns
+::: {.column width="50%"}
+![](img/ethics_4.jpg)
+:::
+
+::: {.column width="50%"}
+![](img/ethics_5.jpg)
+:::
+:::::
+
+## What is Ethics?
+
+- Ethics asks questions like *what is good or bad*, *what is right or wrong*, and *what is justice, well-being or equality*.
+- As a discipline, it systematizes, defends and recommends concepts of right and wrong conduct using [conceptual analysis](https://en.wikipedia.org/wiki/Philosophical_analysis), [thought experiments](https://plato.stanford.edu/entries/thought-experiment/) and [argumentation](https://iep.utm.edu/argument/).
+- **AI ethics** asks how developers, manufacturers, authorities and operators should behave to minimize the ethical risks of AI in society — from design, inappropriate application, or intentional misuse.
+
+## Three Time Frames
+
+- **Immediate:** security, privacy and transparency in AI systems
+- **Medium-term:** the impact of AI on the military, medical care, justice and education
+- **Long-term:** the fundamental ethical goals of developing and implementing AI in society
+
+## A Framework: Five Principles
+
+AI ethics has converged quite rapidly on five principles, each answering a different question:
+
+| Principle | Question |
+|:-------------------------------------|:---------------------------------|
+| Beneficence / non-maleficence | Should we use AI for good and not to cause harm? |
+| Accountability | Who should be blamed when AI causes harm? |
+| Transparency & explainability | Should we understand what AI does, and why? |
+| Justice & fairness | Should AI be fair and non-discriminatory? |
+| Human rights | Should AI respect and promote rights such as privacy and security? |
+
+## From Principles to Practice: FAT
+
+::: smaller
+- **Fairness:** algorithmic decisions should not create discriminatory or unjust impacts across demographics (e.g. race, sex).
+- **Auditability:** third parties can probe, understand and review the algorithm's behaviour — through documentation, suitable APIs and permissive terms of use.
+- **Accuracy:** identify, log and articulate sources of error and uncertainty, so expected and worst-case implications can inform mitigation.
+- **Explainability:** decisions, and the data driving them, can be explained to end-users and stakeholders in non-technical terms.
+- **Responsibility:** visible avenues of redress for adverse effects, and a designated internal role responsible for timely remedy.
+- **Interpretability:** the degree to which a human can understand the cause of a decision — or consistently predict the model's result.
+:::
+
+Each of these returns below, with guiding questions and technical methods.
+
+# Benefits and Harms
+
+## Weighing Benefits
+
+- Calculating benefits means assigning values to harms and benefits and comparing them.
+
+- Some benefits cannot be calculated — e.g. public CCTV, police surveillance, AI in courts.
+
+- The **common good** approach: everyone should have access to the benefits of AI.
+
+  - Benefits should not accumulate unequally, and should reach as many people as possible.
+  - AI should align with values, goals and norms, respecting cultural and individual diversity.
+
+# Accountability and Responsibility
+
+## Accountability
+
+- **Legal:** who is liable, when a legal system can penalize an actor
+- **Moral:** who can be blamed
+- Three dimensions:
+  - *Responsibility:* which individuals or groups are accountable for the impact of an algorithm? Who is responsible for what within the socio-technical system?
+  - A feature of the **societal system** that develops, produces and uses AI
+  - A feature of the **AI system itself**
+
+## Who Should Be Blamed, and for What?
+
+- Agency covers both actions *and* omissions.
+- Moral responsibility requires:
+  1.  **Moral autonomy** — the capacity to rule oneself without manipulation, and to act without external or internal constraints; authentic desires, values and emotions that move one to act
+  2.  **Evaluating consequences** — sufficient cognitive skill to predict and compare the consequences of actions, and to judge motives by ethically meaningful criteria
+- Decision support systems complicate this: suggestiveness, persuasion.
+- Individuating responsibility is very difficult.
+
+## In Practice: Responsibility
+
+::: smaller
+**Guiding questions**
+
+- Who is responsible if users are harmed by this product?
+- What will the reporting process and process for recourse be?
+- Who has the power to decide on changes to the system during design, pre-launch and post-launch?
+
+**Initial steps**
+
+- Designate a person responsible for the social impact of the algorithm.
+- Publish contact information so users know how to proceed if there are issues.
+- Plan for unintended consequences, including post-launch monitoring.
+- Develop a sunset plan to manage algorithm and data risks once the product is no longer actively developed.
+:::
+
+## In Practice: Auditability
+
+::: smaller
+**Guiding questions**
+
+- Can you allow public auditing, or does sensitive information require a designated third party?
+- How will you facilitate auditing without opening the system to manipulation?
+
+**Initial steps**
+
+- Document and publish an API that lets third parties query the system and assess its responses.
+- If auditing needs data (e.g. training data for an ML model), make samples available.
+- Make sure your terms of service allow automated public audits by researchers.
+- Plan how to communicate with outside parties interested in auditing your algorithm.
+:::
+
+## Technical Methods: Accountability
+
+- **Auditing:** systematic evaluation of algorithms and their impacts (e.g. algorithmic impact assessments)
+- **Logging and tracing:** detailed records of data provenance and model decisions
+- **Auditable interfaces:** mechanisms for external parties to verify system properties
+
+# Transparency and Explainability
+
+## Transparency
+
+- **The justification of decisions.**
+- **A right to know.**
+- **A moral obligation to understand the consequences of our actions.**
+- Transparency is a property of an AI system:
+  - *Simulatability* — understanding how the model functions
+  - *Decomposability* — understanding its individual components
+  - *Algorithmic transparency* — visibility of the algorithms
+
+## Opacity of AI Systems
+
+- "Significant concerns about lack of due process, accountability, community engagement, and auditing."
+- The affected person cannot know how the system reached its output — it is **opaque** to them.
+- Learning systems extract patterns from data, with or without "correct" answers (supervised, semi-supervised, unsupervised).
+- The programmer does not really know *which* patterns the system uses. As new data and feedback arrive, the patterns change — so the system remains opaque even to its programmer.
+
+## Explainability
+
+- A mechanism for elucidating the power structures, biases and influences that computational artefacts exercise in society
+- "Algorithmic accountability reporting"
+- Can we expect an AI to "explain its reasoning"? (Problems with this, later.)
+- A possible double standard: we demand explanations from machines that humans often don't meet themselves.
+
+## How?
+
+- Use simpler models
+- Combine simple and sophisticated models
+- Modify inputs to track dependencies between inputs and outputs
+- Design the models for the user
+
+## In Practice: Explainability
+
+::: smaller
+**Guiding questions**
+
+- Who are your end-users and stakeholders?
+- How much of your system can you explain to them?
+- How much of the data sources can you disclose?
+
+**Initial steps**
+
+- Plan how decisions will be explained to users and subjects — possibly an automated explanation per decision.
+- Give data subjects visibility into the data you store about them, and a process to change it.
+- If you use a machine-learning model:
+  - consider whether a directly interpretable model can be used
+  - describe the training data: how, when and why it was collected and sampled
+  - describe how and when data about an individual used for a decision is collected or inferred
+- Disclose data sources and attributes, and explain how data was cleaned or transformed.
+:::
+
+## In Practice: Accuracy
+
+::: smaller
+**Guiding questions**
+
+- What sources of error do you have, and how will you mitigate them?
+- How confident are the decisions your system outputs?
+- What are realistic worst-case scenarios for how errors affect society, individuals and stakeholders?
+- Have you evaluated the provenance and veracity of your data, and considered alternatives?
+
+**Initial steps**
+
+- Assess the potential for errors and the resulting potential for harm.
+- Run a sensitivity analysis: how does output uncertainty relate to input uncertainty?
+- Provide a process for correcting errors in input data, training data and output decisions.
+- Validate early: manually check a random sample of your data and publicly report its error rate.
+- Decide how to communicate the uncertainty / margin of error for each decision.
+:::
+
+## Technical Methods: Transparency
+
+- **Explainable AI (XAI):**
+  - *Local explanations:* why was this specific prediction made? (e.g. LIME, SHAP)
+  - *Global explanations:* how does the model work in general? (e.g. feature importance, surrogate models)
+- **Model and data documentation:** standardized formats such as **Model Cards** and **Datasheets for Datasets** to communicate limitations and training data characteristics
+
+# Fairness and Bias
+
+## Bias
+
+::::: columns
+::: {.column width="50%"}
+![](img/ethics_14.png)
+:::
+
+::: {.column width="50%"}
+![](img/ethics_15.png)
+:::
+:::::
+
+## 
+
+::::: columns
+::: {.column width="50%"}
+![](img/ethics_16.png)
+:::
+
+::: {.column width="50%"}
+![](img/ethics_17.png)
+:::
+:::::
+
+## 
+
+::::: columns
+::: {.column width="50%"}
+![](img/ethics_18.png)
+:::
+
+::: {.column width="50%"}
+![](img/ethics_19.png)
+:::
+:::::
+
+## More Biases
+
+- **Social bias:** discriminatory policing, predictive analytics, …
+- **Confirmation bias:** humans interpret information as confirming what they already believe. Should AI act like humans and exhibit the same biases?
+- **Statistical bias:** a dataset is only unbiased for a single kind of issue; used for another, it may turn out biased.
+- Technological fixes need a mathematical notion of fairness, which is hard to come by — try defining race mathematically.
+- AI/ML systems perpetuate the biases of the systems they were developed in.
+
+## Systemic Problems
+
+- As developers, you need critical engagement with society, politics and law.
+- Systemic problems need systemic solutions, not technical ones.
+
+## Kinds of Justice
+
+- **Distributive justice:** whether society's institutions distribute benefits and burdens fairly. Think about COVID vaccines.
+- **Retributive justice:** whether punishments are fair and just. Think about race.
+- **Compensatory justice:** whether people are fairly compensated by those who injured them, in proportion to the loss inflicted.
+
+## Harms from Discrimination and Bias
+
+- **Allocative harms**
+- **Representational harms:** denigration, stereotyping, misrecognition, and exnomination
+  - *Exnomination* (from media studies): framing a category as the norm by not naming it — e.g. "athlete" vs "female athlete"
+- Where do they come from?
+  - Non-representative samples
+  - Label bias: predicting crime from past arrests — arrests are not a proxy for crime
+  - Cultural unawareness: sanitizing signals you don't understand
+
+## In Practice: Fairness
+
+::: smaller
+**Guiding questions**
+
+- Which groups may be advantaged or disadvantaged by the system, in the context where you deploy it?
+- What is the potential damage of uncertainty and errors for different groups?
+
+**Initial steps**
+
+- Talk to people familiar with the social context of deployment. Consider whether these aspects of identity affect equitable access and outcomes:
+  - race, sex, gender identity, ability status, socio-economic status, education level, religion, country of origin
+- For automated decision-making tools, use a fairness-aware data mining algorithm.
+- Compute error rates and types (false positives vs false negatives) per sub-population and assess differential impacts.
+:::
+
+## Technical Methods: Fairness
+
+- **Pre-processing:** transform the data to remove bias before training (e.g. reweighing, suppression)
+- **In-processing:** build fairness constraints into the learning algorithm (e.g. adversarial debiasing, regularized loss)
+- **Post-processing:** adjust predictions to meet fairness criteria (e.g. threshold moving)
+
+# AI in Society: Main Debates
+
+## Main Debates
+
+::::: columns
+::: {.column width="50%"}
+- Privacy and surveillance
+- Manipulation of behaviour
+- Opacity of AI systems
+- Bias in decision systems
+- Human–robot interaction
+:::
+
+::: {.column width="50%"}
+- Automation and employment
+- Autonomous systems
+- Machine ethics
+- Artificial moral agents
+- Singularity
+:::
+:::::
+
+## Privacy and Human Rights
+
+::::: columns
+::: {.column width="50%"}
+![](img/ethics_7.png)
+:::
+
+::: {.column width="50%"}
+![](img/ethics_10.png)
+
+<https://www.whichfaceisreal.com/index.php>
+:::
+:::::
+
+## Manipulation of Behaviour
+
+- Netflix's *The Social Dilemma*?
+- *"The best minds of my generation are thinking about how to make people click ads. That sucks."*
+- Nudging
+- **Algorithmic curation** — the "filter bubble": engagement-optimized algorithms build ever-more refined rabbit holes, reinforcing users toward ever-more extreme versions of their beliefs.
+
+## Manipulation: Tools of Influence
+
+- **Bots:** increasingly convincing simulations of human participants let propagandists run large-scale influence campaigns with armies of hard-to-detect automated accounts.
+- **Fake reports and videos:** automated news and manipulated audio/video can produce seemingly authentic footage of political actors — irreparably harming reputations and spreading false reporting.
+- **Targeted behavioural marketing:** vast amounts of individually identifiable data let algorithms refine each person's content stream to manipulate political opinions and behaviour.
+
+## 
+
+![](img/ethics_11.png){fig-align="center"}
+
+## 
+
+::::: columns
+::: {.column width="50%"}
+![](img/ethics_12.png)
+:::
+
+::: {.column width="50%"}
+![](img/ethics_13.png)
+:::
+:::::
+
+## Automation and Employment
+
+![](img/ethics_20.png){fig-align="center"}
+
+## 
+
+![](img/ethics_21.png){fig-align="center"}
+
+## Not Just Job Loss
+
+- **Monopoly power:** Google, eBay, Mozilla … AI will exacerbate monopoly power — see the latest Google antitrust lawsuit.
+- **Underemployment**
+- **Training and learning:** implications for how people are educated and reskilled
+- **Environment:** tech superpowers create wealth while society bears the environmental costs
+- **Commons governance:** where would Uber and Google Maps be without free, taxpayer-funded GPS? Should they pay for such services?
+
+## Autonomous Systems
+
+- Autonomy is the basis for responsibility and personhood.
+- Responsibility implies autonomy, but not the reverse — there are degrees of autonomy, and most raise no concerns.
+- Like bias and opacity, autonomy concerns a power relation: who is in control, and who is responsible?
+- You will never solve the trolley problem in real life — but speeding and risk-taking *can* be solved by strict adherence to rules, serving the common good over personal interest.
+- Accountability shifts from the motorist to manufacturers, operators, and the bodies making infrastructure, policy and legal decisions.
+- **Autonomous weapons:** the responsibility gap, removing the human cost from warfare, distributing risk and blurring authority.
+
+## Machine Ethics and Moral Agents
+
+- AI reasoning should account for societal values and moral considerations; weigh the priorities of different stakeholders across multicultural contexts; explain its reasoning; and guarantee transparency.
+- Responsibility and rights for robots?
+
+![](img/ethics_22.png){fig-align="center"}
+
+# Ethics in Practice
+
+## The Limits of Ethics Guidelines
+
+- *"\[Ethics\] plays the role of a bicycle brake on an intercontinental airplane."*
+- Most ethical discussion of AI has focused on defining principles to prevent risks.
+- **Ethics washing:**
+  - Technical fixes — the most common response, usually mathematical notions of fairness — are not enough, and obscure larger socio-technical problems.
+  - Guidelines as calls for deregulation
+  - Guidelines as assurances
+  - Guidelines as expertise
+- Can Facebook really be trusted to regulate itself?
+
+## Ask
+
+::::: columns
+::: {.column width="50%"}
+- Is this *really* a problem?
+- Can *technology* address this problem?
+- Is the problem phrased *correctly*?
+- Am *I* the right person to solve this?
+:::
+
+::: {.column width="50%"}
+- Is *this* the right group to solve this?
+- *Who* should be included in the group?
+- Is *this* a solution?
+- Is this the *right* solution?
+:::
+:::::
+
+## It's Your Turn Now
+
+- AI systems raise ethical issues including their impact on decision-making, equality, polarization and well-being.
+- They affect sectors such as employment and labour, social interaction, healthcare, education, weaponization, transport and media.
+- They touch on freedom of expression, access to information, privacy, democracy and discrimination.
+- They can change human experience, challenge human agency, raise concerns about the reliability of information, and question the ideal of fundamental dignity.

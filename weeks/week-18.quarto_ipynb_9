@@ -1,0 +1,85 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"The Bias-Variance Tradeoff\"\n",
+        "format: html\n",
+        "---\n",
+        "\n",
+        "## Understanding Model Complexity\n",
+        "\n",
+        "One of the fundamental challenges in machine learning is finding the right balance between **bias** and **variance**.\n",
+        "\n",
+        "- **High Bias (Underfitting):** The model is too simple to capture the underlying structure of the data.\n",
+        "- **High Variance (Overfitting):** The model is too complex and captures the noise in the training data rather than the underlying pattern.\n",
+        "\n",
+        "## Interactive Visualization\n",
+        "\n",
+        "The plot below shows how the Mean Squared Error (MSE) for both training and testing sets changes as we increase the complexity (polynomial degree) of our model."
+      ],
+      "id": "d234b39e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "#| warning: false\n",
+        "import sys\n",
+        "import os\n",
+        "import numpy as np\n",
+        "\n",
+        "# Add core_logic to sys.path so we can import our engine\n",
+        "sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))\n",
+        "from core_logic.bias_variance_engine import generate_bias_variance_data, compute_bias_variance_errors, plot_bias_variance_tradeoff\n",
+        "\n",
+        "# Generate data\n",
+        "X, y = generate_bias_variance_data(n_samples=100, noise=0.15)\n",
+        "\n",
+        "# Split into train and test\n",
+        "from sklearn.model_selection import train_test_split\n",
+        "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\n",
+        "\n",
+        "# Compute errors\n",
+        "degrees, train_err, test_err = compute_bias_variance_errors(X_train, y_train, X_test, y_test, max_degree=12)\n",
+        "\n",
+        "# Plot\n",
+        "fig = plot_bias_variance_tradeoff(degrees, train_err, test_err)\n",
+        "fig.show()"
+      ],
+      "id": "92bc7795",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Observations\n",
+        "\n",
+        "1.  **Low Complexity (Low Degree):** Notice the error is high for both training and testing sets. This is **underfitting**.\n",
+        "2.  **Optimal Complexity:** There is a \"sweet spot\" where the testing error is at its minimum.\n",
+        "3.  **High Complexity (High Degree):** The training error continues to drop, but the testing error starts to climb significantly. This is **overfitting**.\n",
+        "\n",
+        "## Exercises\n",
+        "\n",
+        "1.  **Increase Noise:** Change the `noise` parameter in `generate_bias_variance_data` to `0.5`. How does this affect the \"sweet spot\"?\n",
+        "2.  **Change Sample Size:** Reduce `n_samples` to `20`. How does the gap between training and testing error change?"
+      ],
+      "id": "71b66318"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "/Users/jayanth/opt/anaconda3/envs/appliedmlcourse/share/jupyter/kernels/python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}

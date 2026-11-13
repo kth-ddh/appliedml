@@ -6,7 +6,13 @@ Click here to get a copy of the Kurs PM.
 
 ## Course Organization
 
-This course is organized into three main sections: lectures and labs, assignments, and project. The lectures will introduce you to the concepts and techniques of applied machine learning, and the assignments will give you an opportunity to apply what you've learned in lecture to real-world data analysis problems. The project will allow you to work on a larger, more open-ended data analysis problem in a team setting.
+This course is organized into two main sections:
+
+1.  Lectures and Labs
+
+2.  Assignments and Project.
+
+The lectures will introduce you to the concepts and techniques of applied machine learning, and the assignments will give you an opportunity to apply what you've learned in lecture to real-world data analysis problems. The project will allow you to work on a larger, more open-ended data analysis problem in a team setting.
 
 ## Course Schedule
 
@@ -16,7 +22,7 @@ Please check TimeEdit for the course schedule. The schedule on this website is a
 
 - All the content, i.e., preparatory material, slides, exercises and experimental notebooks are posted on this website, and not on Canvas.
 
-- Assignments, projects, announcements, discussions and grades will be posted, and managed on Canvas. So please read through the assignments and submit on Canvas.
+- Assignments, projects, announcements, discussions and grades will be posted and managed on Canvas. So please read through the assignments and submit on Canvas.
 
 ## Learning objectives
 
@@ -62,7 +68,7 @@ Every assignment has its own due date. You can look at the grading rubric to und
 
 ## Late Submissions
 
-You are expected to submit within the due date (+/- few hours). The TAs will start posting feedback in a linear fashion (reading assignment after another) after this due date. If you are unable to submit in a reasonable time frame around the due date, you can submit your assignments/project during the re-exam period. This late submission will obviously impact your grade. If you submit at anytime in between the due date and the re-exam period (and the TAs have not already provided feedback), your assignment/project will not get feedback.
+You are expected to submit within the due date (+/- few hours). The assignment will be closed for submission after this. The TAs will start posting feedback in a linear fashion (reading one student's assignment after another) after this due date. If you are unable to submit within the due date, you can submit your pending assignments/project during the re-exam period. This late submission will obviously impact your grade. The assignments/project will be opened again for submission a few days before the re-exam perdiod ends, and the same feedback schedule will be followed.
 
 ## Model Playground
 
@@ -70,7 +76,7 @@ Parts of some lectures will be dedicated to experiencing and playing with models
 
 ## Labs
 
-In labs, you will get support to setup your development environment, and get started with your first data mining and modeling task. The labs are meant to provide practical support, and include one assessed submission. You are expected to apply the concepts discussed in lecture to various data analysis scenarios, with a focus on the computation.
+In labs, you will get support to setup your development environment, and get started with your first data mining and modeling task. The labs are meant to provide practical support. For CM1001, labs will include one assessed submission. You are expected to apply the concepts discussed in lecture to various data analysis scenarios, with a focus on the computation.
 
 ## Project
 

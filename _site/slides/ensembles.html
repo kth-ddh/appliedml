@@ -203,9 +203,9 @@ Author
 <section id="gini-impurity" class="title-slide slide level1 center">
 <h1>Gini Impurity</h1>
 <p>Gini impurity is the probability of incorrectly classifying random data point in the dataset if it were labeled based on the class distribution of the dataset.</p>
-<p>If dataset S, is pure—i.e. belonging to one class then, its impurity is zero. This is denoted by the following formula:</p>
+<p>If dataset S, is pure—i.e.&nbsp;belonging to one class then, its impurity is zero. This is denoted by the following formula:</p>
 <p>C is the number of classes, and p(i) is the probability of randomly picking an element of class I</p>
-<p>A high Gini corresponds to a heterogeneous population (similar sample amounts from each class) while a low Gini indicates a homogeneous population (i.e. it is composed mainly of a single class)</p>
+<p>A high Gini corresponds to a heterogeneous population (similar sample amounts from each class) while a low Gini indicates a homogeneous population (i.e.&nbsp;it is composed mainly of a single class)</p>
 </section>
 <section class="slide level2">
 
@@ -238,7 +238,7 @@ Author
 <section id="id3cart" class="title-slide slide level1 center">
 <h1>ID3/CART</h1>
 <p>Calculate the entropy associated to every feature of the data set.</p>
-<p>Partition the data set into subsets using different features and cutoff values. For each, compute the information gain&nbsp;Δ <em>IG</em> &nbsp;as the difference in entropy before and after the split using the formula above. For the total entropy of all children nodes after the split, use the weighted average taking into account&nbsp; <em>N</em> child​, i.e. how many of the&nbsp; <em>N</em> &nbsp;samples end up on each child branch.</p>
+<p>Partition the data set into subsets using different features and cutoff values. For each, compute the information gain&nbsp;Δ <em>IG</em> &nbsp;as the difference in entropy before and after the split using the formula above. For the total entropy of all children nodes after the split, use the weighted average taking into account&nbsp; <em>N</em> child​, i.e.&nbsp;how many of the&nbsp; <em>N</em> &nbsp;samples end up on each child branch.</p>
 <p>Identify the partition that leads to the maximum information gain. Create a decision node on that feature and split value.</p>
 <p>When no further splits can be done on a subset, create a leaf node and label it with the most common class of the data points within it if doing classification or with the average value if doing regression.</p>
 <p>Recurse on all subsets. Recursion stops if after a split all elements in a child node are of the same type. Additional stopping conditions may be imposed, such as requiring a minimum number of samples per leaf to continue splitting, or finishing when the trained tree has reached a given maximum depth.</p>
@@ -396,10 +396,10 @@ Author
 <section id="majority-voting" class="title-slide slide level1 center">
 <h1>Majority Voting</h1>
 <p>Simplest of ensemble methods</p>
-<p>Assume <em>n </em> independent classifiers with a base error 𝜀</p>
+<p>Assume <em>n</em> independent classifiers with a base error 𝜀</p>
 <p>Independent means errors are uncorrelated</p>
 <p>Assume a simple binary classification task</p>
-<p>Assume 𝜀 is better than random guessing, i.e. &gt; 0.5</p>
+<p>Assume 𝜀 is better than random guessing, i.e.&nbsp;&gt; 0.5</p>
 </section>
 <section class="slide level2">
 
@@ -601,7 +601,7 @@ Author
 <h1>Finding a balance</h1>
 <p>Work to find a happy medium between a model that is so basic it fails to learn meaningful patterns in our data, and one that is so complex it fails to generalize to unseen data .</p>
 <p>We don’t want an underfit model, but we don’t want an overfit model either. We want something in between - something with enough complexity to learn learn the generalizable patterns in our data.</p>
-<p>By trading some bias for variance (i.e. increasing the complexity of our model), and without going overboard, we can find a balanced model for our dataset.</p>
+<p>By trading some bias for variance (i.e.&nbsp;increasing the complexity of our model), and without going overboard, we can find a balanced model for our dataset.</p>
 </section>
 <section class="slide level2">
 
@@ -638,12 +638,12 @@ Author
 <li class="fragment">Each weak learner is only slightly better than random</li>
 <li class="fragment">Like bagging:
 <ul>
-<li class="fragment"><span style="color:#161616">Boosting trains a learner on some initial dataset,&nbsp;</span> <span style="color:#161616"> <em>d</em> </span> <span style="color:#161616">. </span></li>
-<li class="fragment"><span style="color:#161616">The resultant learner is typically weak, misclassifying many samples in the dataset. </span></li>
-<li class="fragment"><span style="color:#161616">Much like bagging, boosting then samples instances from the initial dataset to create a new dataset (</span> <span style="color:#161616"> <em>d</em> </span> <span style="color:#161616"> <em>2</em> </span> <span style="color:#161616">). </span></li>
-<li class="fragment"><span style="color:#161616">Unlike bagging, however, boosting prioritizes misclassified data instances from the first model or learner. A new learner is trained on this new dataset&nbsp;</span> <span style="color:#161616"> <em>d</em> </span> <span style="color:#161616"> <em>2</em> </span> <span style="color:#161616">. </span></li>
-<li class="fragment"><span style="color:#161616">Then a third dataset (</span> <span style="color:#161616"> <em>d</em> </span> <span style="color:#161616"> <em>3</em> </span> <span style="color:#161616">) is then compiled from&nbsp;</span> <span style="color:#161616"> <em>d</em> </span> <span style="color:#161616"> <em>1</em> </span> <span style="color:#161616">&nbsp;and&nbsp;</span> <span style="color:#161616"> <em>d</em> </span> <span style="color:#161616"> <em>2</em> </span> <span style="color:#161616">, prioritizes the second learner’s misclassified samples and instances in which&nbsp;</span> <span style="color:#161616"> <em>d</em> </span> <span style="color:#161616"> <em>1</em> </span> <span style="color:#161616">&nbsp;and&nbsp;</span> <span style="color:#161616"> <em>d</em> </span> <span style="color:#161616"> <em>2</em> </span> <span style="color:#161616">&nbsp;disagree. </span></li>
-<li class="fragment"><span style="color:#161616">The process repeats&nbsp;</span> <span style="color:#161616"> <em>n</em> </span> <span style="color:#161616">&nbsp;times to produce&nbsp;</span> <span style="color:#161616"> <em>n</em> </span> <span style="color:#161616">&nbsp;learners. Boosting then combines and weights the all the learners together to produce final predictions</span></li>
+<li class="fragment"><span style="color:#161616">Boosting trains a learner on some initial dataset,&nbsp;</span> <span style="color:#161616"><em>d</em></span> <span style="color:#161616">.</span></li>
+<li class="fragment"><span style="color:#161616">The resultant learner is typically weak, misclassifying many samples in the dataset.</span></li>
+<li class="fragment"><span style="color:#161616">Much like bagging, boosting then samples instances from the initial dataset to create a new dataset (</span> <span style="color:#161616"><em>d</em></span> <span style="color:#161616"><em>2</em></span> <span style="color:#161616">).</span></li>
+<li class="fragment"><span style="color:#161616">Unlike bagging, however, boosting prioritizes misclassified data instances from the first model or learner. A new learner is trained on this new dataset&nbsp;</span> <span style="color:#161616"><em>d</em></span> <span style="color:#161616"><em>2</em></span> <span style="color:#161616">.</span></li>
+<li class="fragment"><span style="color:#161616">Then a third dataset (</span> <span style="color:#161616"><em>d</em></span> <span style="color:#161616"><em>3</em></span> <span style="color:#161616">) is then compiled from&nbsp;</span> <span style="color:#161616"><em>d</em></span> <span style="color:#161616"><em>1</em></span> <span style="color:#161616">&nbsp;and&nbsp;</span> <span style="color:#161616"><em>d</em></span> <span style="color:#161616"><em>2</em></span> <span style="color:#161616">, prioritizes the second learner’s misclassified samples and instances in which&nbsp;</span> <span style="color:#161616"><em>d</em></span> <span style="color:#161616"><em>1</em></span> <span style="color:#161616">&nbsp;and&nbsp;</span> <span style="color:#161616"><em>d</em></span> <span style="color:#161616"><em>2</em></span> <span style="color:#161616">&nbsp;disagree.</span></li>
+<li class="fragment"><span style="color:#161616">The process repeats&nbsp;</span> <span style="color:#161616"><em>n</em></span> <span style="color:#161616">&nbsp;times to produce&nbsp;</span> <span style="color:#161616"><em>n</em></span> <span style="color:#161616">&nbsp;learners. Boosting then combines and weights the all the learners together to produce final predictions</span></li>
 </ul></li>
 </ul>
 </section>

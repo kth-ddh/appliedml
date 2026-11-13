@@ -4,7 +4,7 @@ title: "FAQ"
 
 ## Completing the course
 
-Every year, I get some students who have partially completed the requirements the previous year, and want to finish the course this year. While I normally would agree, from this year and iteration of the course, this will no longer be possible. It generally causes a mess in Canvas, for grading and for ensuring all students are treated fairly due to changing requirements. If you want to finish the course, you have until the re-exam period of the same term/iteration (typically the beginning of June since the course is given in Period 3). After that, if you still want to complete the course, you will have to retake the course next year and complete all of the requirements again in the next iteration, **including** those you may have already finished.
+Every year, I get some students who have partially completed the requirements the previous year, and want to finish the course this year. While I normally would agree, from this year and iteration of the course, this will no longer be possible. It causes a mess in Canvas, for grading and for ensuring all students are treated fairly due to changing requirements. If you want to finish the course, you have until the re-exam period of the same term/iteration (typically the beginning of June since the course is given in Period 3). After that, if you still want to complete the course, you will have to retake the course next year and complete all of the requirements again in the next iteration, **including** those you may have already finished. Not completing all the requirements within this period will result in a failing grade.
 
 ## Own Development Setup
 

@@ -203,7 +203,7 @@
     "href": "course-organization.html#course-organization",
     "title": "Course Information",
     "section": "Course Organization",
-    "text": "Course Organization\nThis course is organized into three main sections: lectures and labs, assignments, and project. The lectures will introduce you to the concepts and techniques of applied machine learning, and the assignments will give you an opportunity to apply what you’ve learned in lecture to real-world data analysis problems. The project will allow you to work on a larger, more open-ended data analysis problem in a team setting.",
+    "text": "Course Organization\nThis course is organized into two main sections:\n\nLectures and Labs\nAssignments and Project.\n\nThe lectures will introduce you to the concepts and techniques of applied machine learning, and the assignments will give you an opportunity to apply what you’ve learned in lecture to real-world data analysis problems. The project will allow you to work on a larger, more open-ended data analysis problem in a team setting.",
     "crumbs": [
       "Course information",
       "Organization"
@@ -225,7 +225,7 @@
     "href": "course-organization.html#course-information",
     "title": "Course Information",
     "section": "Course Information",
-    "text": "Course Information\n\nAll the content, i.e., preparatory material, slides, exercises and experimental notebooks are posted on this website, and not on Canvas.\nAssignments, projects, announcements, discussions and grades will be posted, and managed on Canvas. So please read through the assignments and submit on Canvas.",
+    "text": "Course Information\n\nAll the content, i.e., preparatory material, slides, exercises and experimental notebooks are posted on this website, and not on Canvas.\nAssignments, projects, announcements, discussions and grades will be posted and managed on Canvas. So please read through the assignments and submit on Canvas.",
     "crumbs": [
       "Course information",
       "Organization"
@@ -291,7 +291,7 @@
     "href": "course-organization.html#late-submissions",
     "title": "Course Information",
     "section": "Late Submissions",
-    "text": "Late Submissions\nYou are expected to submit within the due date (+/- few hours). The TAs will start posting feedback in a linear fashion (reading assignment after another) after this due date. If you are unable to submit in a reasonable time frame around the due date, you can submit your assignments/project during the re-exam period. This late submission will obviously impact your grade. If you submit at anytime in between the due date and the re-exam period (and the TAs have not already provided feedback), your assignment/project will not get feedback.",
+    "text": "Late Submissions\nYou are expected to submit within the due date (+/- few hours). The assignment will be closed for submission after this. The TAs will start posting feedback in a linear fashion (reading one student’s assignment after another) after this due date. If you are unable to submit within the due date, you can submit your pending assignments/project during the re-exam period. This late submission will obviously impact your grade. The assignments/project will be opened again for submission a few days before the re-exam perdiod ends, and the same feedback schedule will be followed.",
     "crumbs": [
       "Course information",
       "Organization"
@@ -313,7 +313,7 @@
     "href": "course-organization.html#labs",
     "title": "Course Information",
     "section": "Labs",
-    "text": "Labs\nIn labs, you will get support to setup your development environment, and get started with your first data mining and modeling task. The labs are meant to provide practical support, and include one assessed submission. You are expected to apply the concepts discussed in lecture to various data analysis scenarios, with a focus on the computation.",
+    "text": "Labs\nIn labs, you will get support to setup your development environment, and get started with your first data mining and modeling task. The labs are meant to provide practical support. For CM1001, labs will include one assessed submission. You are expected to apply the concepts discussed in lecture to various data analysis scenarios, with a focus on the computation.",
     "crumbs": [
       "Course information",
       "Organization"
@@ -692,7 +692,7 @@
     "href": "course-faq.html",
     "title": "FAQ",
     "section": "",
-    "text": "Every year, I get some students who have partially completed the requirements the previous year, and want to finish the course this year. While I normally would agree, from this year and iteration of the course, this will no longer be possible. It generally causes a mess in Canvas, for grading and for ensuring all students are treated fairly due to changing requirements. If you want to finish the course, you have until the re-exam period of the same year/iteration. After that, if you still want to complete the course, you will have to retake the course and complete all of the requirements again in the next iteration, including those you may have already finished.",
+    "text": "Every year, I get some students who have partially completed the requirements the previous year, and want to finish the course this year. While I normally would agree, from this year and iteration of the course, this will no longer be possible. It causes a mess in Canvas, for grading and for ensuring all students are treated fairly due to changing requirements. If you want to finish the course, you have until the re-exam period of the same term/iteration (typically the beginning of June since the course is given in Period 3). After that, if you still want to complete the course, you will have to retake the course next year and complete all of the requirements again in the next iteration, including those you may have already finished. Not completing all the requirements within this period will result in a failing grade.",
     "crumbs": [
       "Course information",
       "FAQ"
@@ -703,7 +703,7 @@
     "href": "course-faq.html#completing-the-course",
     "title": "FAQ",
     "section": "",
-    "text": "Every year, I get some students who have partially completed the requirements the previous year, and want to finish the course this year. While I normally would agree, from this year and iteration of the course, this will no longer be possible. It generally causes a mess in Canvas, for grading and for ensuring all students are treated fairly due to changing requirements. If you want to finish the course, you have until the re-exam period of the same year/iteration. After that, if you still want to complete the course, you will have to retake the course and complete all of the requirements again in the next iteration, including those you may have already finished.",
+    "text": "Every year, I get some students who have partially completed the requirements the previous year, and want to finish the course this year. While I normally would agree, from this year and iteration of the course, this will no longer be possible. It causes a mess in Canvas, for grading and for ensuring all students are treated fairly due to changing requirements. If you want to finish the course, you have until the re-exam period of the same term/iteration (typically the beginning of June since the course is given in Period 3). After that, if you still want to complete the course, you will have to retake the course next year and complete all of the requirements again in the next iteration, including those you may have already finished. Not completing all the requirements within this period will result in a failing grade.",
     "crumbs": [
       "Course information",
       "FAQ"
@@ -1545,5 +1545,264 @@
       "Course information",
       "Teaching team"
     ]
+  },
+  {
+    "objectID": "slides/ethics.html#algorithmic-curation.-most-commonly-known-as-the-filter-bubble-concern-algorithms-designed-by-platforms-to-keep-users-engaged-produce-ever-more-refined-rabbit-holes-down-which-users-can-go-in-a-dynamic-of-reinforcement-learning-that-leads-them-to-ever-more-extreme-versions-of-their-beliefs-and-opinions.",
+    "href": "slides/ethics.html#algorithmic-curation.-most-commonly-known-as-the-filter-bubble-concern-algorithms-designed-by-platforms-to-keep-users-engaged-produce-ever-more-refined-rabbit-holes-down-which-users-can-go-in-a-dynamic-of-reinforcement-learning-that-leads-them-to-ever-more-extreme-versions-of-their-beliefs-and-opinions.",
+    "title": "Pandora’s Box",
+    "section": "Algorithmic curation. Most commonly known as the “filter bubble” concern, algorithms designed by platforms to keep users engaged produce ever-more refined rabbit holes down which users can go in a dynamic of reinforcement learning that leads them to ever-more extreme versions of their beliefs and opinions.",
+    "text": "Algorithmic curation. Most commonly known as the “filter bubble” concern, algorithms designed by platforms to keep users engaged produce ever-more refined rabbit holes down which users can go in a dynamic of reinforcement learning that leads them to ever-more extreme versions of their beliefs and opinions."
+  },
+  {
+    "objectID": "slides/ethics.html#a-thought-experiment",
+    "href": "slides/ethics.html#a-thought-experiment",
+    "title": "Pandora’s Box",
+    "section": "A Thought Experiment",
+    "text": "A Thought Experiment\n\n\n\n\n\n\nMany people would throw the switch, but not push the person. The outcomes are identical, yet benefit and harm do not weigh equally."
+  },
+  {
+    "objectID": "slides/ethics.html#what-is-ethics",
+    "href": "slides/ethics.html#what-is-ethics",
+    "title": "Pandora’s Box",
+    "section": "What is Ethics?",
+    "text": "What is Ethics?\n\nEthics asks questions like what is good or bad, what is right or wrong, and what is justice, well-being or equality.\nAs a discipline, it systematizes, defends and recommends concepts of right and wrong conduct using conceptual analysis, thought experiments and argumentation.\nAI ethics asks how developers, manufacturers, authorities and operators should behave to minimize the ethical risks of AI in society — from design, inappropriate application, or intentional misuse."
+  },
+  {
+    "objectID": "slides/ethics.html#three-time-frames",
+    "href": "slides/ethics.html#three-time-frames",
+    "title": "Pandora’s Box",
+    "section": "Three Time Frames",
+    "text": "Three Time Frames\n\nImmediate: security, privacy and transparency in AI systems\nMedium-term: the impact of AI on the military, medical care, justice and education\nLong-term: the fundamental ethical goals of developing and implementing AI in society"
+  },
+  {
+    "objectID": "slides/ethics.html#a-framework-five-principles",
+    "href": "slides/ethics.html#a-framework-five-principles",
+    "title": "Pandora’s Box",
+    "section": "A Framework: Five Principles",
+    "text": "A Framework: Five Principles\nAI ethics has converged quite rapidly on five principles, each answering a different question:\n\n\n\n\n\n\n\nPrinciple\nQuestion\n\n\n\n\nBeneficence / non-maleficence\nShould we use AI for good and not to cause harm?\n\n\nAccountability\nWho should be blamed when AI causes harm?\n\n\nTransparency & explainability\nShould we understand what AI does, and why?\n\n\nJustice & fairness\nShould AI be fair and non-discriminatory?\n\n\nHuman rights\nShould AI respect and promote rights such as privacy and security?"
+  },
+  {
+    "objectID": "slides/ethics.html#from-principles-to-practice-fat",
+    "href": "slides/ethics.html#from-principles-to-practice-fat",
+    "title": "Pandora’s Box",
+    "section": "From Principles to Practice: FAT",
+    "text": "From Principles to Practice: FAT\n\n\nFairness: algorithmic decisions should not create discriminatory or unjust impacts across demographics (e.g. race, sex).\nAuditability: third parties can probe, understand and review the algorithm’s behaviour — through documentation, suitable APIs and permissive terms of use.\nAccuracy: identify, log and articulate sources of error and uncertainty, so expected and worst-case implications can inform mitigation.\nExplainability: decisions, and the data driving them, can be explained to end-users and stakeholders in non-technical terms.\nResponsibility: visible avenues of redress for adverse effects, and a designated internal role responsible for timely remedy.\nInterpretability: the degree to which a human can understand the cause of a decision — or consistently predict the model’s result.\n\n\nEach of these returns below, with guiding questions and technical methods."
+  },
+  {
+    "objectID": "slides/ethics.html#weighing-benefits",
+    "href": "slides/ethics.html#weighing-benefits",
+    "title": "Pandora’s Box",
+    "section": "Weighing Benefits",
+    "text": "Weighing Benefits\n\nCalculating benefits means assigning values to harms and benefits and comparing them.\nSome benefits cannot be calculated — e.g. public CCTV, police surveillance, AI in courts.\nThe common good approach: everyone should have access to the benefits of AI.\n\nBenefits should not accumulate unequally, and should reach as many people as possible.\nAI should align with values, goals and norms, respecting cultural and individual diversity."
+  },
+  {
+    "objectID": "slides/ethics.html#accountability",
+    "href": "slides/ethics.html#accountability",
+    "title": "Pandora’s Box",
+    "section": "Accountability",
+    "text": "Accountability\n\nLegal: who is liable, when a legal system can penalize an actor\nMoral: who can be blamed\nThree dimensions:\n\nResponsibility: which individuals or groups are accountable for the impact of an algorithm? Who is responsible for what within the socio-technical system?\nA feature of the societal system that develops, produces and uses AI\nA feature of the AI system itself"
+  },
+  {
+    "objectID": "slides/ethics.html#who-should-be-blamed-and-for-what",
+    "href": "slides/ethics.html#who-should-be-blamed-and-for-what",
+    "title": "Pandora’s Box",
+    "section": "Who Should Be Blamed, and for What?",
+    "text": "Who Should Be Blamed, and for What?\n\nAgency covers both actions and omissions.\nMoral responsibility requires:\n\nMoral autonomy — the capacity to rule oneself without manipulation, and to act without external or internal constraints; authentic desires, values and emotions that move one to act\nEvaluating consequences — sufficient cognitive skill to predict and compare the consequences of actions, and to judge motives by ethically meaningful criteria\n\nDecision support systems complicate this: suggestiveness, persuasion.\nIndividuating responsibility is very difficult."
+  },
+  {
+    "objectID": "slides/ethics.html#in-practice-responsibility",
+    "href": "slides/ethics.html#in-practice-responsibility",
+    "title": "Pandora’s Box",
+    "section": "In Practice: Responsibility",
+    "text": "In Practice: Responsibility\n\nGuiding questions\n\nWho is responsible if users are harmed by this product?\nWhat will the reporting process and process for recourse be?\nWho has the power to decide on changes to the system during design, pre-launch and post-launch?\n\nInitial steps\n\nDesignate a person responsible for the social impact of the algorithm.\nPublish contact information so users know how to proceed if there are issues.\nPlan for unintended consequences, including post-launch monitoring.\nDevelop a sunset plan to manage algorithm and data risks once the product is no longer actively developed."
+  },
+  {
+    "objectID": "slides/ethics.html#in-practice-auditability",
+    "href": "slides/ethics.html#in-practice-auditability",
+    "title": "Pandora’s Box",
+    "section": "In Practice: Auditability",
+    "text": "In Practice: Auditability\n\nGuiding questions\n\nCan you allow public auditing, or does sensitive information require a designated third party?\nHow will you facilitate auditing without opening the system to manipulation?\n\nInitial steps\n\nDocument and publish an API that lets third parties query the system and assess its responses.\nIf auditing needs data (e.g. training data for an ML model), make samples available.\nMake sure your terms of service allow automated public audits by researchers.\nPlan how to communicate with outside parties interested in auditing your algorithm."
+  },
+  {
+    "objectID": "slides/ethics.html#technical-methods-accountability",
+    "href": "slides/ethics.html#technical-methods-accountability",
+    "title": "Pandora’s Box",
+    "section": "Technical Methods: Accountability",
+    "text": "Technical Methods: Accountability\n\nAuditing: systematic evaluation of algorithms and their impacts (e.g. algorithmic impact assessments)\nLogging and tracing: detailed records of data provenance and model decisions\nAuditable interfaces: mechanisms for external parties to verify system properties"
+  },
+  {
+    "objectID": "slides/ethics.html#transparency",
+    "href": "slides/ethics.html#transparency",
+    "title": "Pandora’s Box",
+    "section": "Transparency",
+    "text": "Transparency\n\nThe justification of decisions.\nA right to know.\nA moral obligation to understand the consequences of our actions.\nTransparency is a property of an AI system:\n\nSimulatability — understanding how the model functions\nDecomposability — understanding its individual components\nAlgorithmic transparency — visibility of the algorithms"
+  },
+  {
+    "objectID": "slides/ethics.html#opacity-of-ai-systems",
+    "href": "slides/ethics.html#opacity-of-ai-systems",
+    "title": "Pandora’s Box",
+    "section": "Opacity of AI Systems",
+    "text": "Opacity of AI Systems\n\n“Significant concerns about lack of due process, accountability, community engagement, and auditing.”\nThe affected person cannot know how the system reached its output — it is opaque to them.\nLearning systems extract patterns from data, with or without “correct” answers (supervised, semi-supervised, unsupervised).\nThe programmer does not really know which patterns the system uses. As new data and feedback arrive, the patterns change — so the system remains opaque even to its programmer."
+  },
+  {
+    "objectID": "slides/ethics.html#explainability",
+    "href": "slides/ethics.html#explainability",
+    "title": "Pandora’s Box",
+    "section": "Explainability",
+    "text": "Explainability\n\nA mechanism for elucidating the power structures, biases and influences that computational artefacts exercise in society\n“Algorithmic accountability reporting”\nCan we expect an AI to “explain its reasoning”? (Problems with this, later.)\nA possible double standard: we demand explanations from machines that humans often don’t meet themselves."
+  },
+  {
+    "objectID": "slides/ethics.html#how",
+    "href": "slides/ethics.html#how",
+    "title": "Pandora’s Box",
+    "section": "How?",
+    "text": "How?\n\nUse simpler models\nCombine simple and sophisticated models\nModify inputs to track dependencies between inputs and outputs\nDesign the models for the user"
+  },
+  {
+    "objectID": "slides/ethics.html#in-practice-explainability",
+    "href": "slides/ethics.html#in-practice-explainability",
+    "title": "Pandora’s Box",
+    "section": "In Practice: Explainability",
+    "text": "In Practice: Explainability\n\nGuiding questions\n\nWho are your end-users and stakeholders?\nHow much of your system can you explain to them?\nHow much of the data sources can you disclose?\n\nInitial steps\n\nPlan how decisions will be explained to users and subjects — possibly an automated explanation per decision.\nGive data subjects visibility into the data you store about them, and a process to change it.\nIf you use a machine-learning model:\n\nconsider whether a directly interpretable model can be used\ndescribe the training data: how, when and why it was collected and sampled\ndescribe how and when data about an individual used for a decision is collected or inferred\n\nDisclose data sources and attributes, and explain how data was cleaned or transformed."
+  },
+  {
+    "objectID": "slides/ethics.html#in-practice-accuracy",
+    "href": "slides/ethics.html#in-practice-accuracy",
+    "title": "Pandora’s Box",
+    "section": "In Practice: Accuracy",
+    "text": "In Practice: Accuracy\n\nGuiding questions\n\nWhat sources of error do you have, and how will you mitigate them?\nHow confident are the decisions your system outputs?\nWhat are realistic worst-case scenarios for how errors affect society, individuals and stakeholders?\nHave you evaluated the provenance and veracity of your data, and considered alternatives?\n\nInitial steps\n\nAssess the potential for errors and the resulting potential for harm.\nRun a sensitivity analysis: how does output uncertainty relate to input uncertainty?\nProvide a process for correcting errors in input data, training data and output decisions.\nValidate early: manually check a random sample of your data and publicly report its error rate.\nDecide how to communicate the uncertainty / margin of error for each decision."
+  },
+  {
+    "objectID": "slides/ethics.html#technical-methods-transparency",
+    "href": "slides/ethics.html#technical-methods-transparency",
+    "title": "Pandora’s Box",
+    "section": "Technical Methods: Transparency",
+    "text": "Technical Methods: Transparency\n\nExplainable AI (XAI):\n\nLocal explanations: why was this specific prediction made? (e.g. LIME, SHAP)\nGlobal explanations: how does the model work in general? (e.g. feature importance, surrogate models)\n\nModel and data documentation: standardized formats such as Model Cards and Datasheets for Datasets to communicate limitations and training data characteristics"
+  },
+  {
+    "objectID": "slides/ethics.html#bias",
+    "href": "slides/ethics.html#bias",
+    "title": "Pandora’s Box",
+    "section": "Bias",
+    "text": "Bias"
+  },
+  {
+    "objectID": "slides/ethics.html#more-biases",
+    "href": "slides/ethics.html#more-biases",
+    "title": "Pandora’s Box",
+    "section": "More Biases",
+    "text": "More Biases\n\nSocial bias: discriminatory policing, predictive analytics, …\nConfirmation bias: humans interpret information as confirming what they already believe. Should AI act like humans and exhibit the same biases?\nStatistical bias: a dataset is only unbiased for a single kind of issue; used for another, it may turn out biased.\nTechnological fixes need a mathematical notion of fairness, which is hard to come by — try defining race mathematically.\nAI/ML systems perpetuate the biases of the systems they were developed in."
+  },
+  {
+    "objectID": "slides/ethics.html#systemic-problems",
+    "href": "slides/ethics.html#systemic-problems",
+    "title": "Pandora’s Box",
+    "section": "Systemic Problems",
+    "text": "Systemic Problems\n\nAs developers, you need critical engagement with society, politics and law.\nSystemic problems need systemic solutions, not technical ones."
+  },
+  {
+    "objectID": "slides/ethics.html#kinds-of-justice",
+    "href": "slides/ethics.html#kinds-of-justice",
+    "title": "Pandora’s Box",
+    "section": "Kinds of Justice",
+    "text": "Kinds of Justice\n\nDistributive justice: whether society’s institutions distribute benefits and burdens fairly. Think about COVID vaccines.\nRetributive justice: whether punishments are fair and just. Think about race.\nCompensatory justice: whether people are fairly compensated by those who injured them, in proportion to the loss inflicted."
+  },
+  {
+    "objectID": "slides/ethics.html#harms-from-discrimination-and-bias",
+    "href": "slides/ethics.html#harms-from-discrimination-and-bias",
+    "title": "Pandora’s Box",
+    "section": "Harms from Discrimination and Bias",
+    "text": "Harms from Discrimination and Bias\n\nAllocative harms\nRepresentational harms: denigration, stereotyping, misrecognition, and exnomination\n\nExnomination (from media studies): framing a category as the norm by not naming it — e.g. “athlete” vs “female athlete”\n\nWhere do they come from?\n\nNon-representative samples\nLabel bias: predicting crime from past arrests — arrests are not a proxy for crime\nCultural unawareness: sanitizing signals you don’t understand"
+  },
+  {
+    "objectID": "slides/ethics.html#in-practice-fairness",
+    "href": "slides/ethics.html#in-practice-fairness",
+    "title": "Pandora’s Box",
+    "section": "In Practice: Fairness",
+    "text": "In Practice: Fairness\n\nGuiding questions\n\nWhich groups may be advantaged or disadvantaged by the system, in the context where you deploy it?\nWhat is the potential damage of uncertainty and errors for different groups?\n\nInitial steps\n\nTalk to people familiar with the social context of deployment. Consider whether these aspects of identity affect equitable access and outcomes:\n\nrace, sex, gender identity, ability status, socio-economic status, education level, religion, country of origin\n\nFor automated decision-making tools, use a fairness-aware data mining algorithm.\nCompute error rates and types (false positives vs false negatives) per sub-population and assess differential impacts."
+  },
+  {
+    "objectID": "slides/ethics.html#technical-methods-fairness",
+    "href": "slides/ethics.html#technical-methods-fairness",
+    "title": "Pandora’s Box",
+    "section": "Technical Methods: Fairness",
+    "text": "Technical Methods: Fairness\n\nPre-processing: transform the data to remove bias before training (e.g. reweighing, suppression)\nIn-processing: build fairness constraints into the learning algorithm (e.g. adversarial debiasing, regularized loss)\nPost-processing: adjust predictions to meet fairness criteria (e.g. threshold moving)"
+  },
+  {
+    "objectID": "slides/ethics.html#main-debates",
+    "href": "slides/ethics.html#main-debates",
+    "title": "Pandora’s Box",
+    "section": "Main Debates",
+    "text": "Main Debates\n\n\n\nPrivacy and surveillance\nManipulation of behaviour\nOpacity of AI systems\nBias in decision systems\nHuman–robot interaction\n\n\n\nAutomation and employment\nAutonomous systems\nMachine ethics\nArtificial moral agents\nSingularity"
+  },
+  {
+    "objectID": "slides/ethics.html#privacy-and-human-rights",
+    "href": "slides/ethics.html#privacy-and-human-rights",
+    "title": "Pandora’s Box",
+    "section": "Privacy and Human Rights",
+    "text": "Privacy and Human Rights\n\n\n\n\n\nhttps://www.whichfaceisreal.com/index.php"
+  },
+  {
+    "objectID": "slides/ethics.html#manipulation-of-behaviour",
+    "href": "slides/ethics.html#manipulation-of-behaviour",
+    "title": "Pandora’s Box",
+    "section": "Manipulation of Behaviour",
+    "text": "Manipulation of Behaviour\n\nNetflix’s The Social Dilemma?\n“The best minds of my generation are thinking about how to make people click ads. That sucks.”\nNudging\nAlgorithmic curation — the “filter bubble”: engagement-optimized algorithms build ever-more refined rabbit holes, reinforcing users toward ever-more extreme versions of their beliefs."
+  },
+  {
+    "objectID": "slides/ethics.html#manipulation-tools-of-influence",
+    "href": "slides/ethics.html#manipulation-tools-of-influence",
+    "title": "Pandora’s Box",
+    "section": "Manipulation: Tools of Influence",
+    "text": "Manipulation: Tools of Influence\n\nBots: increasingly convincing simulations of human participants let propagandists run large-scale influence campaigns with armies of hard-to-detect automated accounts.\nFake reports and videos: automated news and manipulated audio/video can produce seemingly authentic footage of political actors — irreparably harming reputations and spreading false reporting.\nTargeted behavioural marketing: vast amounts of individually identifiable data let algorithms refine each person’s content stream to manipulate political opinions and behaviour."
+  },
+  {
+    "objectID": "slides/ethics.html#automation-and-employment",
+    "href": "slides/ethics.html#automation-and-employment",
+    "title": "Pandora’s Box",
+    "section": "Automation and Employment",
+    "text": "Automation and Employment"
+  },
+  {
+    "objectID": "slides/ethics.html#not-just-job-loss",
+    "href": "slides/ethics.html#not-just-job-loss",
+    "title": "Pandora’s Box",
+    "section": "Not Just Job Loss",
+    "text": "Not Just Job Loss\n\nMonopoly power: Google, eBay, Mozilla … AI will exacerbate monopoly power — see the latest Google antitrust lawsuit.\nUnderemployment\nTraining and learning: implications for how people are educated and reskilled\nEnvironment: tech superpowers create wealth while society bears the environmental costs\nCommons governance: where would Uber and Google Maps be without free, taxpayer-funded GPS? Should they pay for such services?"
+  },
+  {
+    "objectID": "slides/ethics.html#autonomous-systems",
+    "href": "slides/ethics.html#autonomous-systems",
+    "title": "Pandora’s Box",
+    "section": "Autonomous Systems",
+    "text": "Autonomous Systems\n\nAutonomy is the basis for responsibility and personhood.\nResponsibility implies autonomy, but not the reverse — there are degrees of autonomy, and most raise no concerns.\nLike bias and opacity, autonomy concerns a power relation: who is in control, and who is responsible?\nYou will never solve the trolley problem in real life — but speeding and risk-taking can be solved by strict adherence to rules, serving the common good over personal interest.\nAccountability shifts from the motorist to manufacturers, operators, and the bodies making infrastructure, policy and legal decisions.\nAutonomous weapons: the responsibility gap, removing the human cost from warfare, distributing risk and blurring authority."
+  },
+  {
+    "objectID": "slides/ethics.html#machine-ethics-and-moral-agents",
+    "href": "slides/ethics.html#machine-ethics-and-moral-agents",
+    "title": "Pandora’s Box",
+    "section": "Machine Ethics and Moral Agents",
+    "text": "Machine Ethics and Moral Agents\n\nAI reasoning should account for societal values and moral considerations; weigh the priorities of different stakeholders across multicultural contexts; explain its reasoning; and guarantee transparency.\nResponsibility and rights for robots?"
+  },
+  {
+    "objectID": "slides/ethics.html#the-limits-of-ethics-guidelines",
+    "href": "slides/ethics.html#the-limits-of-ethics-guidelines",
+    "title": "Pandora’s Box",
+    "section": "The Limits of Ethics Guidelines",
+    "text": "The Limits of Ethics Guidelines\n\n“[Ethics] plays the role of a bicycle brake on an intercontinental airplane.”\nMost ethical discussion of AI has focused on defining principles to prevent risks.\nEthics washing:\n\nTechnical fixes — the most common response, usually mathematical notions of fairness — are not enough, and obscure larger socio-technical problems.\nGuidelines as calls for deregulation\nGuidelines as assurances\nGuidelines as expertise\n\nCan Facebook really be trusted to regulate itself?"
+  },
+  {
+    "objectID": "slides/ethics.html#ask",
+    "href": "slides/ethics.html#ask",
+    "title": "Pandora’s Box",
+    "section": "Ask",
+    "text": "Ask\n\n\n\nIs this really a problem?\nCan technology address this problem?\nIs the problem phrased correctly?\nAm I the right person to solve this?\n\n\n\nIs this the right group to solve this?\nWho should be included in the group?\nIs this a solution?\nIs this the right solution?"
+  },
+  {
+    "objectID": "slides/ethics.html#its-your-turn-now",
+    "href": "slides/ethics.html#its-your-turn-now",
+    "title": "Pandora’s Box",
+    "section": "It’s Your Turn Now",
+    "text": "It’s Your Turn Now\n\nAI systems raise ethical issues including their impact on decision-making, equality, polarization and well-being.\nThey affect sectors such as employment and labour, social interaction, healthcare, education, weaponization, transport and media.\nThey touch on freedom of expression, access to information, privacy, democracy and discrimination.\nThey can change human experience, challenge human agency, raise concerns about the reliability of information, and question the ideal of fundamental dignity."
   }
 ]
