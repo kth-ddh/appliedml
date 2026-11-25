@@ -6,24 +6,24 @@ tbl-colwidths: [5,10,30,5,5,5,5]
 This page contains an outline of the topics, content, and experiments for the semester. Note that this schedule will be updated as the semester progresses, with all changes documented here. Note that assignment deadlines are NOT listed here.
 
 ::: column-screen-inset-right
-| Week | Date | Topic | Prepare | Observe | Experience | Experiment |
+| Day | Date | Topic | Prepare | Observe | Experience | Experiment |
 |:---------:|-----------|-----------|:---------:|:---------:|:---------:|:---------:|
-| [0](/weeks/week-0.html) | TBD | Course Preparation | [📖](/weeks/week-0.html#prepare){aria-label="Week 1 summary"} |  |  |  |
-| [1](/weeks/week-1.html) | Wed, Jan 5 | Introduction | [📖](/weeks/week-1.html#prepare){aria-label="Week 1 summary"} | [🖥️](/slides/aiintro.html "Lab slides"){aria-label="Lab 0 slides"} |  |  |
-|  | Thu, Jan 6 | Ethics | [📖](/weeks/week-1.html#prepare){aria-label="Week 1 summary"} |  |  |  |
-| [2](/weeks/week-2.html) | Mon, Jan 10 | Lab 1 - Setup your dev environment |  | [🖥️](/slides/lab1.html "Lab slides"){aria-label="Lab 1 slides"} |  |  |
-|  | Tue, Jan 11 | Supervised Learning - Regressions | [📖](/weeks/week-2.html#prepare){aria-label="Week 2 summary"} | [🖥️](/slides/supervised_learning.html "Lecture slides"){aria-label="Lecture 2 slides"} |  |  |
-|  | Thu, Jan 13 | Supervised Learning - Decision Trees |  | [🖥️](/slides/lec-3.html "Lecture slides"){aria-label="Lecture 3 slides"} | [📋](/ae/ae-1-dcbikeshare.html "Application exercise"){aria-label="Application Exercise 1 instructions"} |  |
-|  | Fri, Jan 14 | Lab 2 - Data Mining |  |  |  |  |
-| [3](/weeks/week-3.html) | Mon, Jan 17 | Generalization |  |  |  |  |
-|  | Tue, Jan 18 | Unsupervised Learning - Clustering | [📖](/weeks/week-3.html#prepare){aria-label="Week 3 summary"} | [🖥️](/slides/lec-4.html "Lecture slides"){aria-label="Lecture 4 slides"} | [📋](/ae/ae-2-dcbikeshare.html "Application exercise"){aria-label="Application Exercise 2 instructions"} |  |
-|  | Thu, Jan 20 | Lab 3 - Modeling |  | [🖥️](/slides/lec-5.html "Lab slides"){aria-label="Lecture 5 slides"} |  |  |
-|  | Fri, Jan 21 | Ensembles |  |  |  |  |
-| [4](/weeks/week-4.html) | Mon, Jan 24 | Architectures for Deep Learning |  | [🖥️](/slides/lab-2.pdf "Lab slides"){aria-label="Lab 2 slides"} |  | [💻](/labs/lab-2.html "Lab instructions"){aria-label="Lab 2 instructions"} |
-|  |  | Design and Gradient Descent |  |  |  |  |
-|  | Tue, Jan 25 | CNNs | [📖](/weeks/week-4.html#prepare){aria-label="Week 4 summary"} | [🖥️](/slides/lec-6.html "Lecture slides"){aria-label="Lecture 6 slides"} |  |  |
-|  | Thu, Jan 27 | RNNs and LSTMs |  | [🖥️](/slides/lec-7.html "Lecture slides"){aria-label="Lecture 7 slides"} | [📋](/ae/ae-3-duke-forest.html "Application exercise"){aria-label="Application Exercise 3 instructions"} |  |
-|  | Fri, Jan 28 | Lab 4 - Assignment Support |  |  |  | [💻](/labs/lab-2.html "Lab instructions"){aria-label="Lab 2 instructions"} [🗝️](https://sakai.duke.edu/access/content/group/779c3ebe-3b88-4bcc-bd01-1813e8396a23/lab-2-key.pdf){aria-label="Lab 2 key"} |
-| [5](/weeks/week-5.html) | Mon, Jan 31 | NLP and Embeddings |  | [🖥️](/slides/lab-3.html "Lab slides"){aria-label="Lab 3 slides"} |  | [💻](/labs/lab-3.html "Lab instructions"){aria-label="Lab 3 instructions"} |
-|  | Tue, Feb 1 | Transformers | [📖](/weeks/week-5.html#prepare){aria-label="Week 5 summary"} | [🖥️](/slides/lec-8.html "Lecture slides"){aria-label="Lecture 8 slides"} |  |  |
+| [0](days/day-0.html) | TBD | Course Preparation | [📖](/days/day-0.html#prepare){aria-label="Week 1 summary"} |  |  |  |
+| [1](/days/day-1.html) | Wed, Jan 13 | Introduction | [📖](/days/day-1.html#prepare){aria-label="Week 1 summary"} | [🖥️](/slides/aiintro.html "Lab slides"){aria-label="Lab 0 slides"} |  |  |
+| [2](/days/day-2.html) | Tue, Jan 19 | Ethics | [📖](/days/day-2.html#prepare){aria-label="Week 1 summary"} | [🖥️](/slides/ethics.html "Lab slides"){aria-label="Lab 0 slides"} |  |  |
+| [3](/days/day-3.html) | Wed, Jan 20 | CM1001: Lab 1 - Setup your dev environment | [📖](/days/day-3.html#prepare){aria-label="Week 1 summary"} | [🖥️](/slides/lab1.html "Lab slides"){aria-label="Lab 1 slides"} |  |  |
+|  | Thu, Jan 21 | CM2007 and CM2011: Setup your dev environment | [📖](/days/day-3.html#prepare){aria-label="Week 2 summary"} | [🖥️](/slides/lab1.html "Lab slides"){aria-label="Lab 1 slides"} |  |  |
+| [4](/days/day-4.html) | Tue, Jan 26 | Supervised Learning - Regression, Regularization, Decision Trees | [📖](/days/day-4.html#prepare){aria-label="Week 2 summary"} | [🖥️](/slides/supervised_learning.html "Lab slides"){aria-label="Lab 1 slides"} |  |  |
+| [5](/days/day-5.html) | Wed, Jan 27 | CM1001: Lab 2 - Data Mining, Bias and Variance | [📖](/days/day-5.html#prepare){aria-label="Week 2 summary"} |  |  |  |
+|  | Thu, Jan 28 | CM2007 and CM2011: Lab 2 - Data Mining, Bias and Variance | [📖](/days/day-5.html#prepare){aria-label="Week 2 summary"} |  |  |  |
+| [6](/days/day-6.html) | Mon, Feb 1 | Unsupervised Learning and Ensembles | [📖](/days/day-6.html#prepare){aria-label="Week 2 summary"} |  |  |  |
+| [7](/days/day-7.html) | Tue, Feb 2 | CM1001: Lab 3 - Modeling and Errors | [📖](/days/day-7.html#prepare){aria-label="Week 2 summary"} |  |  |  |
+|  | Fri, Feb 5 | CM2007 and CM2011: Lab 3 - Modeling and Errors | [📖](/days/day-7.html#prepare){aria-label="Week 2 summary"} |  |  |  |
+| [8](/days/day-8.html) | Tue, Feb 9 | Deep Learning and Gradient Descent | [📖](/days/day-8.html#prepare){aria-label="Week 2 summary"} |  |  |  |
+| [9](/days/day-9.html) | Wed, Feb 10 | CM1001: Lab 4 - MLOps | [📖](/days/day-9.html#prepare){aria-label="Week 2 summary"} |  |  |  |
+|  | Fri, Feb 12 | CM2007 and CM2011: Lab 4 - MLOps and MLSpace | [📖](/days/day-9.html#prepare){aria-label="Week 2 summary"} |  |  |  |
+| [10](days/day-19.html) | Tue, Feb 16 | CNNs and Double Descent | [📖](/days/day-10.html#prepare){aria-label="Week 2 summary"} |  |  |  |
+| [11](days/day-11.html) | Thu, Feb 18 | RNNs and LSTMs, Gradient Descent Optimization | [📖](/days/day-11.html#prepare){aria-label="Week 2 summary"} |  |  |  |
+| [12](days/day-12.html) | Tue, Feb 23 | NLP and Embeddings | [📖](/days/day-12.html#prepare){aria-label="Week 2 summary"} |  |  |  |
+| [13](days/day-13.html) | Thu, Feb 25 | Transformers and LLMs | [📖](/days/day-13.html#prepare){aria-label="Week 2 summary"} |  |  |  |
 :::

@@ -1,0 +1,31 @@
+---
+title: "Supervised Learning"
+subtitle: "Regressions, Decision Trees etc."
+editor: visual
+---
+
+## Prepare
+
+📖 Read the following:
+
+1.  Emily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. [On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜](https://doi.org/10.1145/3442188.3445922). In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT '21). Association for Computing Machinery, New York, NY, USA, 610–623.
+
+2.  Gebru, T., & Torres, Émile P. (2024). [The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence](https://doi.org/10.5210/fm.v29i4.13636). *First Monday*, *29*(4).
+
+3.  Zuboff, Shoshana, "Caveat Usor: Surveillance Capitalism as Epistemic Inequality," in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: <https://ssrn.com/abstract=3809169>
+
+4.  Zuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: <https://ssrn.com/abstract=2594754>
+
+5.  [UNESCO Ethics of Artificial Intelligence](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics)
+
+## Observe
+
+🖥️ [Lecture 1 - An Introduction](/slides/aiintro.html)
+
+## Experience
+
+## Experiment
+
+::: {style="font-size: 0.875em;"}
+Back to [course schedule](/ "Course schedule") ⏎
+:::

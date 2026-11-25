@@ -10,6 +10,10 @@ format:
     footer: "Applied Machine Learning - CM1001 / CM2007 / CM2011"
     incremental: false
     theme: [simple]
+jupyter: python3
+execute: 
+  cache: true
+  keep-ipynb: false
 ---
 
 # Problem Setup

@@ -52,41 +52,36 @@ website:
             text: Offline Slides
           - href: computing-troubleshooting.qmd
             text: ML Flow
-      - section: "Weekly materials"
+      - section: "Daily Materials"
         contents:
-          - href: weeks/week-0.qmd
-            text: "Week 0"
-          - href: weeks/week-1.qmd
-            text: "Week 1"
-          - href: weeks/week-2.qmd
-            text: "Week 2"
-          - href: weeks/week-3.qmd
-            text: "Week 3"
-          - href: weeks/week-4.qmd
-            text: "Week 4"
-          - href: weeks/week-5.qmd
-            text: "Week 5"
-          - href: weeks/week-6.qmd
-            text: "Week 6"
-          - href: weeks/week-7.qmd
-            text: "Week 7"
-          - href: weeks/week-8.qmd
-            text: "Week 8"
-          - href: weeks/week-9.qmd
-            text: "Week 9"
-          - href: weeks/week-10.qmd
-            text: "Week 10"
-          - href: weeks/week-11.qmd
-            text: "Week 11"
-          - href: weeks/week-12.qmd
-            text: "Week 12"
-          - href: weeks/week-13.qmd
-            text: "Week 13"
-          - href: weeks/week-14.qmd
-            text: "Week 14"
-          - href: weeks/week-15.qmd
-            text: "Week 15"
-
+          - href: days/day-0.qmd
+            text: "Day 0"
+          - href: days/day-1.qmd
+            text: "Day 1"
+          - href: days/day-2.qmd
+            text: "Day 2"
+          - href: days/day-3.qmd
+            text: "Day 3"
+          - href: days/day-4.qmd
+            text: "Day 4"
+          - href: days/day-5.qmd
+            text: "Day 5"
+          - href: days/day-6.qmd
+            text: "Day 6"
+          - href: days/day-7.qmd
+            text: "Day 7"
+          - href: days/day-8.qmd
+            text: "Day 8"
+          - href: days/day-9.qmd
+            text: "Day 0"
+          - href: days/day-10.qmd
+            text: "Day 10"
+          - href: days/day-11.qmd
+            text: "Day 11"
+          - href: days/day-12.qmd
+            text: "Day 12"
+          - href: days/day-13.qmd
+            text: "Day 13"          
 format:
   html:
     theme:

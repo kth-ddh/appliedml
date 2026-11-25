@@ -1,6 +1,6 @@
 ---
-title: "Presentation Title"
-author: "Author"
+title: "Architectures for Deep Learning"
+author: "Jayanth Raghothama"
 format: 
   revealjs:
     slide-number: c/t
