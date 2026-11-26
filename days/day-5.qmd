@@ -1,0 +1,19 @@
+---
+title: "Programmers will always begin their index at 0"
+subtitle: "Prepare for the course"
+editor: visual
+---
+
+## Prepare
+
+📖 Read the [course information](/course-organization.html)
+
+📖 Read the [prerequisites](/course-prerequisites.html) and ensure you have completed those
+
+📖 Ensure there are no discrepancies with the [schedule](/index.html)
+
+📖 Go through the assignments on Canvas
+
+::: {style="font-size: 0.875em;"}
+Back to [course schedule](/ "Course schedule") ⏎
+:::

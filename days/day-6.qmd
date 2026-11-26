@@ -1,0 +1,29 @@
+---
+title: "Do Androids dream of electric sheep?"
+subtitle: "An introduction to the field"
+editor: visual
+---
+
+## Prepare
+
+📖 Read the following:
+
+1.  A. Halevy, P. Norvig and F. Pereira, "[The Unreasonable Effectiveness of Data,](https://dl.acm.org/doi/10.1109/MIS.2009.36)" in *IEEE Intelligent Systems*, vol. 24, no. 2, pp. 8-12, March-April 2009, doi: 10.1109/MIS.2009.36.
+
+2.  [Exploratory Data Analysis](https://r4ds.had.co.nz/exploratory-data-analysis.html) and [EDA with Python](https://jakevdp.github.io/PythonDataScienceHandbook/03.00-introduction-to-pandas.html)
+
+3.  [Chapter 1](https://hastie.su.domains/ISLP/ISLP_website.pdf.download.html) of [An Introduction to Statistical Learning](https://www.statlearning.com/)
+
+4.  [Chapter 1](https://d2l.ai/chapter_introduction/index.html) of [Dive Into Deep Learning](https://d2l.ai/index.html)
+
+## Observe
+
+🖥️ [Lecture 1 - An Introduction](/slides/aiintro.html)
+
+## Experience
+
+## Experiment
+
+::: {style="font-size: 0.875em;"}
+Back to [course schedule](/ "Course schedule") ⏎
+:::
