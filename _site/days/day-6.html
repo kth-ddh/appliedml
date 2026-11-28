@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Do Androids dream of electric sheep? – Applied Machine Learning and Data Mining</title>
+<title>Finding Structure, Combining Strength – Applied Machine Learning and Data Mining</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -81,8 +81,8 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
-<meta property="og:title" content="Do Androids dream of electric sheep? – Applied Machine Learning and Data Mining">
-<meta property="og:description" content="An introduction to the field">
+<meta property="og:title" content="Finding Structure, Combining Strength – Applied Machine Learning and Data Mining">
+<meta property="og:description" content="Unsupervised learning and ensembles">
 <meta property="og:site_name" content="Applied Machine Learning and Data Mining">
 </head>
 
@@ -428,7 +428,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../days/day-9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Day 0</span></a>
+ <span class="menu-text">Day 9</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -467,7 +467,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a></li>
+  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a>
+  <ul class="collapse">
+  <li><a href="#foundations" id="toc-foundations" class="nav-link" data-scroll-target="#foundations">Foundations</a></li>
+  <li><a href="#applications-in-clinical-medicine" id="toc-applications-in-clinical-medicine" class="nav-link" data-scroll-target="#applications-in-clinical-medicine">Applications in clinical medicine</a></li>
+  <li><a href="#applications-in-sports-and-physiology" id="toc-applications-in-sports-and-physiology" class="nav-link" data-scroll-target="#applications-in-sports-and-physiology">Applications in sports and physiology</a></li>
+  </ul></li>
   <li><a href="#observe" id="toc-observe" class="nav-link" data-scroll-target="#observe">Observe</a></li>
   <li><a href="#experience" id="toc-experience" class="nav-link" data-scroll-target="#experience">Experience</a></li>
   <li><a href="#experiment" id="toc-experiment" class="nav-link" data-scroll-target="#experiment">Experiment</a></li>
@@ -480,8 +485,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../days/day-0.html">Daily Materials</a></li><li class="breadcrumb-item"><a href="../days/day-6.html">Day 6</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Do Androids dream of electric sheep?</h1>
-<p class="subtitle lead">An introduction to the field</p>
+<h1 class="title">Finding Structure, Combining Strength</h1>
+<p class="subtitle lead">Unsupervised learning and ensembles</p>
 </div>
 
 
@@ -501,16 +506,37 @@ ul.task-list li input[type="checkbox"] {
 <section id="prepare" class="level2">
 <h2 class="anchored" data-anchor-id="prepare">Prepare</h2>
 <p>📖 Read the following:</p>
+<section id="foundations" class="level3">
+<h3 class="anchored" data-anchor-id="foundations">Foundations</h3>
 <ol type="1">
-<li><p>A. Halevy, P. Norvig and F. Pereira, “<a href="https://dl.acm.org/doi/10.1109/MIS.2009.36">The Unreasonable Effectiveness of Data,</a>” in <em>IEEE Intelligent Systems</em>, vol.&nbsp;24, no. 2, pp.&nbsp;8-12, March-April 2009, doi: 10.1109/MIS.2009.36.</p></li>
-<li><p><a href="https://r4ds.had.co.nz/exploratory-data-analysis.html">Exploratory Data Analysis</a> and <a href="https://jakevdp.github.io/PythonDataScienceHandbook/03.00-introduction-to-pandas.html">EDA with Python</a></p></li>
-<li><p><a href="https://hastie.su.domains/ISLP/ISLP_website.pdf.download.html">Chapter 1</a> of <a href="https://www.statlearning.com/">An Introduction to Statistical Learning</a></p></li>
-<li><p><a href="https://d2l.ai/chapter_introduction/index.html">Chapter 1</a> of <a href="https://d2l.ai/index.html">Dive Into Deep Learning</a></p></li>
+<li><p>Chapter 12 (Unsupervised Learning) and Section 8.2 (Bagging, Random Forests, Boosting) of <a href="https://www.statlearning.com/">An Introduction to Statistical Learning</a>.</p></li>
+<li><p>K. Pearson (1901). “<a href="https://doi.org/10.1080/14786440109462720">On lines and planes of closest fit to systems of points in space</a>.” <em>The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science</em>, 2(11), 559–572. <em>The origin of principal component analysis.</em></p></li>
+<li><p>S. P. Lloyd (1982). “<a href="https://doi.org/10.1109/TIT.1982.1056489">Least squares quantization in PCM</a>.” <em>IEEE Transactions on Information Theory</em>, 28(2), 129–137. <em>The algorithm behind k-means: alternate between assigning points to centres and moving each centre to the mean of its points.</em></p></li>
+<li><p>L. Breiman (1996). “<a href="https://doi.org/10.1007/BF00058655">Bagging Predictors</a>.” <em>Machine Learning</em>, 24(2), 123–140. <em>Averaging models trained on bootstrap samples reduces variance.</em></p></li>
+<li><p>L. Breiman (2001). “<a href="https://doi.org/10.1023/A:1010933404324">Random Forests</a>.” <em>Machine Learning</em>, 45(1), 5–32. <em>Bagging plus random feature selection: one of the most reliable off-the-shelf models.</em></p></li>
+<li><p>Y. Freund and R. E. Schapire (1997). “<a href="https://doi.org/10.1006/jcss.1997.1504">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>.” <em>Journal of Computer and System Sciences</em>, 55(1), 119–139. <em>AdaBoost: build an ensemble one model at a time, each focusing on the previous models’ mistakes.</em></p></li>
+<li><p>T. Chen and C. Guestrin (2016). “<a href="https://doi.org/10.1145/2939672.2939785">XGBoost: A Scalable Tree Boosting System</a>.” <em>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</em>, pp.&nbsp;785–794. <em>The gradient-boosting library that dominates competitions on tabular data.</em></p></li>
 </ol>
+</section>
+<section id="applications-in-clinical-medicine" class="level3">
+<h3 class="anchored" data-anchor-id="applications-in-clinical-medicine">Applications in clinical medicine</h3>
+<ol start="8" type="1">
+<li><p>C. W. Seymour et al.&nbsp;(2019). “<a href="https://doi.org/10.1001/jama.2019.5791">Derivation, Validation, and Potential Treatment Implications of Novel Clinical Phenotypes for Sepsis</a>.” <em>JAMA</em>, 321(20), 2003–2017. <em>Clustering of routine clinical data reveals four sepsis phenotypes with different outcomes and treatment responses.</em></p></li>
+<li><p>M. M. Churpek et al.&nbsp;(2016). “<a href="https://doi.org/10.1097/CCM.0000000000001571">Multicenter Comparison of Machine Learning Methods and Conventional Regression for Predicting Clinical Deterioration on the Wards</a>.” <em>Critical Care Medicine</em>, 44(2), 368–374. <em>Random forests and gradient boosting outperform logistic regression for predicting which ward patients will deteriorate.</em></p></li>
+</ol>
+</section>
+<section id="applications-in-sports-and-physiology" class="level3">
+<h3 class="anchored" data-anchor-id="applications-in-sports-and-physiology">Applications in sports and physiology</h3>
+<ol start="10" type="1">
+<li><p>A. Bialkowski et al.&nbsp;(2014). “<a href="https://doi.org/10.1109/ICDM.2014.133">Large-Scale Analysis of Soccer Matches Using Spatiotemporal Tracking Data</a>.” <em>2014 IEEE International Conference on Data Mining</em>, pp.&nbsp;725–730. <em>Unsupervised discovery of player roles and team formations from tracking data.</em></p></li>
+<li><p>A. López-Valenciano et al.&nbsp;(2018). “<a href="https://doi.org/10.1249/MSS.0000000000001535">A Preventive Model for Muscle Injuries: A Novel Approach based on Learning Algorithms</a>.” <em>Medicine &amp; Science in Sports &amp; Exercise</em>, 50(5), 915–927. <em>Ensemble methods applied to screening data to identify athletes at risk of muscle injury.</em></p></li>
+</ol>
+</section>
 </section>
 <section id="observe" class="level2">
 <h2 class="anchored" data-anchor-id="observe">Observe</h2>
-<p>🖥️ <a href="../slides/aiintro.html">Lecture 1 - An Introduction</a></p>
+<p>🖥️ <a href="../slides/unsupervised.html">Lecture 6 - Unsupervised Learning</a></p>
+<p>🖥️ <a href="../slides/ensembles.html">Lecture 6 - Decision Trees and Ensembles</a></p>
 </section>
 <section id="experience" class="level2">
 <h2 class="anchored" data-anchor-id="experience">Experience</h2>

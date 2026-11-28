@@ -1,169 +1,546 @@
 ---
-title: "Presentation Title"
-author: "Author"
-format: 
+title: "Bias, Variance & Exploring Your Data"
+subtitle: "Test-error decomposition, model complexity, and quick tips for data mining"
+author: "Applied Machine Learning Course"
+format:
   revealjs:
     slide-number: c/t
     width: 1600
     height: 900
+    html-math-method: mathjax
     logo: img/logo.png
-    footer: "Organization"
-    incremental: true
+    footer: "Applied Machine Learning - CM1001 / CM2007 / CM2011"
+    incremental: false
     theme: [simple]
+jupyter: python3
+execute:
+  cache: true
+  keep-ipynb: false
+  echo: false
+  warning: false
+  message: false
 ---
 
-# Bias Variance Tradeoff
+```{python}
+# Shared setup: every plot in this deck comes from core_logic.
+# The cache only re-runs a cell when its text changes. After editing core_logic,
+# render with `quarto render bias_variance.qmd --cache-refresh`.
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))
 
-------------------------------------------------------------------------
+import numpy as np
+import pandas as pd
+from IPython.display import display, Markdown
 
-# Bias Vs Variance
+from core_logic.bias_variance_engine import (
+    sample_dataset, plot_fit_with_mse, plot_realizations_and_decomposition,
+    decomposition_vs_complexity, plot_decomposition_vs_complexity, plot_decomposition_bars,
+    plot_dartboard, plot_learning_curves, compute_bias_variance_errors, plot_bias_variance_tradeoff,
+)
+from core_logic.eda_engine import (
+    generate_messy_dataset, clean_dataset, plot_category_cleanup, plot_missing_values,
+    plot_imputation_comparison, plot_distribution, plot_skew_comparison, plot_outliers_iqr,
+    plot_correlation_heatmap, plot_scatter_relation, plot_box_by_category, plot_anscombe,
+)
 
-**What is bias?**
+def sized(fig, width=1200, height=560):
+    fig.update_layout(width=width, height=height)
+    return fig
 
-Bias is the difference between the average prediction of our model and the correct value which we are trying to predict. Model with high bias pays very little attention to the training data and oversimplifies the model. It always leads to high error on training and test data.
+# One small training set and one test set, reused by the first few slides
+X_tr, y_tr = sample_dataset(15, noise=0.25, seed=3)
+X_te, y_te = sample_dataset(15, noise=0.25, seed=4)
 
-**What is variance?**
+# The full simulation: 200 training sets for every polynomial degree 0-10
+bv = decomposition_vs_complexity(range(0, 11), n_datasets=200, n_samples=30, noise=0.25)
 
-Variance is the variability of model prediction for a given data point or a value which tells us spread of our data. Model with high variance pays a lot of attention to training data and does not generalize on the data which it hasn’t seen before. As a result, such models perform very well on training data but has high error rates on test data.
+# The messy dataset for the EDA part
+raw = generate_messy_dataset()
+clean, cleaning_log = clean_dataset(raw)
+```
 
-------------------------------------------------------------------------
+# Bias–Variance Tradeoff
 
-The bias–variance tradeoff describes the relationship between a model's complexity, the accuracy of its predictions, and how well it can make predictions on previously unseen data that were not used to train the model. In general, as we increase the number of tunable parameters in a model, it becomes more flexible, and can better fit a training data set. It is said to have lower error, or bias. However, for more flexible models, there will tend to be greater variance to the model fit each time we take a set of samples to create a new training data set. It is said that there is greater variance in the model's estimated parameters.
+## Recap: Training Error Lies
 
-------------------------------------------------------------------------
+```{python}
+X_big, y_big = sample_dataset(30, noise=0.25, seed=7)
+X_test_big, y_test_big = sample_dataset(500, noise=0.25, seed=8)
+degrees, train_err, test_err = compute_bias_variance_errors(X_big, y_big, X_test_big, y_test_big, max_degree=12)
+fig = plot_bias_variance_tradeoff(degrees, train_err, test_err)
+fig.update_layout(yaxis_type="log", yaxis_title="MSE (log scale)", plot_bgcolor='white')
+sized(fig, 1100, 500)
+```
 
-The bias error is an error from erroneous assumptions in the learning algorithm. High bias can cause an algorithm to miss the relevant relations between features and target outputs (underfitting).
+Last lecture: as a model gets more complex, training error keeps falling, but test error falls and then **rises**. Today: *why* it rises, and what the test error is made of.
 
-The variance is an error from sensitivity to small fluctuations in the training set. High variance may result from an algorithm modeling the random noise in the training data (overfitting).
+## Where Does the Data Come From?
 
-------------------------------------------------------------------------
+We assume every observation is generated by a **true function** plus **noise**:
+$$y = f(x) + \varepsilon, \qquad \mathbb{E}[\varepsilon] = 0, \qquad \text{Var}(\varepsilon) = \sigma^2$$
 
-# Bias
+From one training set $D$ we fit a model $\hat{f}_D(x)$ that tries to approximate $f(x)$.
 
-Variance
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** each $y$ is the "real" value $f(x)$ plus a random nudge $\varepsilon$. The nudges average out to zero, and $\sigma^2$ says how big they typically are. Think of house prices: a fair price set by size and location, plus luck on the day of the sale.
 
-Underfit
+**What it means for the model:** we never see $f$, only noisy samples of it. The model is learned from one particular sample $D$, so a different sample would have given a different model. That randomness is where variance comes from.
+:::
 
-High error in both training and test set
+## A Simple Model
 
-Consistently and predictably wrong on all datasets
+```{python}
+sized(plot_fit_with_mse(X_tr, y_tr, 1, title="<b>A straight line (degree 1)</b>"), 1300, 520)
+```
 
-Overfit
+The line misses an obvious pattern in the data. Its training error is high.
 
-Low error in training set, high error in test sets
+## A Simple Model on Unseen Data
 
-High variability in predictions on different datasets: may be good in some, terribly wrong in others
+```{python}
+sized(plot_fit_with_mse(X_tr, y_tr, 1, X_te, y_te, title="<b>Degree 1: training vs test data</b>"), 1300, 520)
+```
 
-------------------------------------------------------------------------
+Test error is high too. The model is **underfitting**: too simple to capture the relationship between $x$ and $y$.
 
-![](img/BiasVariance_0.png)
+## A Complex Model
 
-# A simple model
+```{python}
+sized(plot_fit_with_mse(X_tr, y_tr, 12, title="<b>A degree-12 polynomial</b>"), 1300, 520)
+```
 
-Our simple model isn’t the best at modeling the relationship - clearly there's information in the data that it's failing to capture.
+The curve passes almost exactly through every training point, so training error is close to **zero**.
 
-We'll measure the performance of our model by looking at the mean-squared error of its output and the true values. Our model is close to some of the training points, but overall there's definitely room for improvement.
+## A Complex Model on Unseen Data
 
-The error on the training data is important for model tuning, but what we really care about is how it performs on data we haven't seen before, called test data. So let's check that out as well.
+```{python}
+sized(plot_fit_with_mse(X_tr, y_tr, 12, X_te, y_te, title="<b>Degree 12: training vs test data</b>"), 1300, 520)
+```
 
-------------------------------------------------------------------------
+On new points the error is large. The model memorized the noise instead of the trend: it is **overfitting**.
 
-![](img/BiasVariance_1.png)
+## Underfitting vs Overfitting
 
-# Low complexity and underfitting
+| | Underfitting | Overfitting |
+|:--|:--|:--|
+| **Training error** | high | very low |
+| **Test error** | high | high |
+| **Gap (test − train)** | small | large |
+| **Across different datasets** | consistently wrong in the same way | right on some, badly wrong on others |
+| **Cause** | model too simple (high **bias**) | model too flexible (high **variance**) |
 
-In this case, we say that our model is underfitting the data: our model is so simple that it fails to adequately capture the relationships in the data. The high test error is a direct result of the lack of complexity of our model.
+To make "bias" and "variance" precise, we need to think about **many** training sets.
 
-An underfit model is one that is too simple to accurately capture the relationships between its features X and label Y.
+## One Dataset Is One Draw
 
-------------------------------------------------------------------------
+- If we collected the data again, we would get different points and a different fitted model.
+- So the fitted model $\hat{f}_D$ is itself **random**: it depends on which training set $D$ we happened to draw.
+- Imagine training the same model on many independent training sets of the same size and looking at:
+  - the **average prediction** at each $x$, written $\mathbb{E}[\hat{f}(x)]$
+  - how much the predictions **spread out** around that average
+- We can't do this with real data, but with simulated data we can, because we know $f$.
 
-![](img/BiasVariance_2.png)
+## Expected Test Error
 
-# A complex model
+For a new test point at $x$, the error we expect, averaged over training sets $D$ and over the noise, is:
+$$\text{Err}(x) = \mathbb{E}_{D,\,\varepsilon}\Big[\big(y - \hat{f}_D(x)\big)^2\Big]$$
 
-Our previous model performed poorly because it was too simple. Let's get as complex as we can - let's train a model that predicts every point in our training data perfectly.
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** take a new point, measure the squared gap between its true $y$ and the model's prediction, then average that over every training set we might have drawn and every noise value we might have seen.
 
-Great! Now our training error is zero.
+**What it means for the model:** this is the honest score of a *modelling approach* (for example "fit a degree-3 polynomial to 30 points"), not of one lucky or unlucky fit. It's what a test set estimates.
+:::
 
-------------------------------------------------------------------------
+## The Decomposition
 
-![](img/BiasVariance_3.png)
+$$\underbrace{\mathbb{E}\Big[\big(y - \hat{f}(x)\big)^2\Big]}_{\text{expected test error}} = \underbrace{\Big(\mathbb{E}[\hat{f}(x)] - f(x)\Big)^2}_{\text{Bias}^2} + \underbrace{\mathbb{E}\Big[\big(\hat{f}(x) - \mathbb{E}[\hat{f}(x)]\big)^2\Big]}_{\text{Variance}} + \underbrace{\sigma^2}_{\text{Noise}}$$
 
-# High complexity and overfitting
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** it splits the expected test error into three separate sources and adds them up. **Bias²**: how far the average model is from the truth. **Variance**: how much individual models wobble around that average. **Noise**: randomness in $y$ itself.
 
-Unsurprisingly, our model is too complicated. We say that it overfits the data. Instead of learning the true trends underlying our dataset, it memorized noise and, as a result, the model is not generalizable to datasets beyond its training data.
+**What it means for the model:** we can't change the noise, but we choose how complex the model is, and that moves bias and variance in **opposite directions**. Lowering test error means finding the best balance between them.
+:::
 
-Overfitting refers to the case when a model is so specific to the data on which it was trained that it is no longer applicable to different datasets.
+## Where the Decomposition Comes From
 
-------------------------------------------------------------------------
+::: {.smaller}
+Write $f = f(x)$, $\hat{f} = \hat{f}_D(x)$ and $\bar{f} = \mathbb{E}_D[\hat{f}_D(x)]$. Add and subtract $\bar{f}$:
+$$y - \hat{f} = \underbrace{(f - \bar{f})}_{\text{fixed}} + \underbrace{(\bar{f} - \hat{f})}_{\text{mean } 0} + \underbrace{\varepsilon}_{\text{mean } 0}$$
 
-![](img/BiasVariance_4.png)
+Square both sides and take the expectation. The three squared terms give $(f - \bar{f})^2$, $\mathbb{E}[(\hat{f} - \bar{f})^2]$ and $\sigma^2$. Every cross term is zero:
 
-# Test Error Decomposition
+- $\mathbb{E}[\bar{f} - \hat{f}] = 0$ by the definition of $\bar{f}$, so $\;2(f - \bar{f})\,\mathbb{E}[\bar{f} - \hat{f}] = 0$.
+- The test point's noise $\varepsilon$ is independent of the training set and has mean 0, so the terms containing $\varepsilon$ vanish.
+:::
 
-In the general case, mean-squared error can be decomposed into three components: error due to bias, error to to variance, and error due to noise.Error=Bias2+Variance+Noise
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the derivation does:** it breaks the total miss into three gaps (truth to average model, average model to this model, and the noise) and shows they don't interact: on average, the in-between terms cancel out.
 
-We can’t do much about the noise, but we can tradeoff bias and variance
+**What it means for the model:** the three sources of error can be studied, and reduced, **separately**.
+:::
 
-![](img/BiasVariance_5.png)
+## Bias
 
-------------------------------------------------------------------------
+$$\text{Bias}^2(x) = \Big(\mathbb{E}[\hat{f}(x)] - f(x)\Big)^2$$
 
-![](img/BiasVariance_6.png)
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** average the predictions of all the models trained on different datasets, then square the distance between that average and the true value.
 
-# Bias
+**What it means for the model:** bias is **systematic error**, the mistake the model makes *even on average*. It comes from assumptions that are too strong, such as "the relationship is a straight line". More data doesn't fix it; only a more flexible model does. Underfit models are dominated by bias.
+:::
 
-Bias represents the difference between the average prediction and the true value
+## Variance
 
-The term  *E* \[ *f* ​( *x* )\] is a tricky one. It refers to the average prediction after the model has been trained over several independent datasets. We can think of the bias as measuring a *systematic* error in prediction.
+$$\text{Variance}(x) = \mathbb{E}\Big[\big(\hat{f}(x) - \mathbb{E}[\hat{f}(x)]\big)^2\Big]$$
 
-For underfit models, majority of the error comes from bias
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** for each trained model, measure how far its prediction is from the average prediction, square it, and average over all the models.
 
-![](img/BiasVariance_7.png)
+**What it means for the model:** variance is **sensitivity to the particular training set**. A flexible model bends to follow whichever noisy points it happened to see, so each training set gives a very different curve. Overfit models are dominated by variance. More data and regularization both reduce it.
+:::
 
-------------------------------------------------------------------------
+## Noise
 
-![](img/BiasVariance_8.png)
+$$\text{Noise} = \sigma^2 = \text{Var}(\varepsilon)$$
 
-# Variance
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** it is simply how much $y$ scatters around the true function $f(x)$.
 
-variance measures how much, on average, predictions vary for a given data point
+**What it means for the model:** this is the **irreducible error**. Even a model that knew $f$ exactly would still miss by this much on average, because the noise in a new $y$ is unpredictable. It sets a floor that no model can go below. The only way to lower it is better data, such as more precise measurements or more informative features.
+:::
 
-As you can see in the bottom plot, predictions from overfit (high-complexity) models show a lot more error from variance than from bias. It’s easy to imagine that any unseen data points will be predicted with high error.
+## A Simple Model, Many Training Sets
 
-![](img/BiasVariance_9.png)
+```{python}
+sized(plot_realizations_and_decomposition(1, title="Simple model: degree 1"), 1300, 640)
+```
 
-------------------------------------------------------------------------
+The lines barely move from one dataset to the next (**low variance**), but on average they miss the curve (**high bias**).
 
-![](img/BiasVariance_10.png)
+## A Complex Model, Many Training Sets
 
-# Finding a balance
+```{python}
+sized(plot_realizations_and_decomposition(9, title="Complex model: degree 9"), 1300, 640)
+```
 
-Work to find a happy medium between a model that is so basic it fails to learn meaningful patterns in our data, and one that is so complex it fails to generalize to unseen data .
+On average the curves follow the truth (**low bias**), but each one wiggles in its own way (**high variance**), especially near the edges where data is sparse.
 
-We don’t want an underfit model, but we don’t want an overfit model either. We want something in between - something with enough complexity to learn learn the generalizable patterns in our data.
+## A Balanced Model, Many Training Sets
 
-By trading some bias for variance (i.e. increasing the complexity of our model), and without going overboard, we can find a balanced model for our dataset.
+```{python}
+sized(plot_realizations_and_decomposition(3, title="Balanced model: degree 3"), 1300, 640)
+```
 
-------------------------------------------------------------------------
+Flexible enough to follow the curve and stable enough not to chase noise: both bias and variance are small. The error is close to the noise floor.
 
-![](img/BiasVariance_11.png)
+## The Tradeoff Across Complexity
 
-# Bias Variance Trade off
+```{python}
+sized(plot_decomposition_vs_complexity(bv), 1200, 600)
+```
 
-Across our range of model complexities, we can see the relationship between bias and variance in prediction errors manifests itself as a U-shaped curve detailing the trade off between bias and variance.
+As complexity grows, bias² falls and variance rises. Their sum with the noise is the **U-shaped** test error. The black crosses are test error measured directly on fresh data, and they land on the sum.
 
-You can experiment with this, train too deep DTs and you will have high variance, whereas simple regressions will have high bias
+## Where Does the Error Come From?
 
-------------------------------------------------------------------------
+```{python}
+sized(plot_decomposition_bars(bv, degrees_to_show=(1, 3, 8),
+                              labels=["Degree 1 (underfit)", "Degree 3 (balanced)", "Degree 8 (overfit)"]),
+      1200, 450)
+```
 
-![](img/BiasVariance_12.png)
+The same total error can come from very different places. The cure depends on **which part is large**.
 
-------------------------------------------------------------------------
+## The Dartboard Picture
 
-![](img/BiasVariance_13.png)
+```{python}
+sized(plot_dartboard(), 900, 680)
+```
 
-------------------------------------------------------------------------
+Each dart is one model trained on a different dataset, and the bullseye is the truth. **Bias** is how far the cluster's centre is from the bullseye. **Variance** is how spread out the cluster is.
 
-![](img/BiasVariance_14.png)
+## Check Your Understanding
+
+1. A model has training MSE 0.02 and test MSE 0.90. Is the problem mostly bias or mostly variance?
+2. You double the amount of training data. Which term(s) of the decomposition can shrink?
+3. Two models have the same test error. Model A has bias² 0.20 and variance 0.01; model B has bias² 0.01 and variance 0.20. What would you try for each?
+
+::: {.notes}
+1. Variance (overfitting): tiny training error, large gap.
+2. Variance shrinks; bias stays (it's a property of the model family); noise is unchanged.
+3. A: more flexible model / more features / less regularization. B: more data, more regularization, simpler model, or averaging (ensembles).
+:::
+
+# Diagnosing and Fixing in Practice
+
+## We Can't Compute Bias and Variance on Real Data
+
+- On real data we don't know $f$, and we usually have only **one** dataset. So we read the symptoms instead:
+
+| Symptom | Likely problem |
+|:--|:--|
+| Training error high, validation error about the same | **high bias** (underfitting) |
+| Training error low, validation error much higher | **high variance** (overfitting) |
+| Both low and close together | about right |
+| Validation error can't go below some level whatever you try | you may have hit the **noise floor** |
+
+- Compare against a simple **baseline** (such as predicting the mean) to know what "high" means.
+
+## Learning Curves
+
+```{python}
+sized(plot_learning_curves(degrees=(1, 3, 12)), 1400, 520)
+```
+
+- **Degree 1:** the curves meet quickly, at a high level. More data won't help; it needs a more flexible model.
+- **Degree 12:** there's a big gap that closes as data grows. More data helps a lot.
+
+## Turning the Knobs
+
+| To reduce **bias** | To reduce **variance** |
+|:--|:--|
+| Use a more flexible model (higher degree, deeper tree, RBF kernel) | Get more training data |
+| Add more informative features | Use regularization (larger $\alpha$, smaller $C$) |
+| Reduce regularization (smaller $\alpha$, larger $C$) | Use a simpler model (lower degree, shallower tree) |
+| Train longer or on better features | Select fewer features |
+| | Average many models (bagging, random forests) |
+
+Every hyperparameter from last lecture (degree, $\alpha$, $C$, $\gamma$, tree depth) is a dial on this tradeoff. **Cross-validation** is how we find the best setting.
+
+# Exploratory Data Analysis
+
+## Why Explore Before You Model?
+
+- **Garbage in, garbage out:** no algorithm can fix duplicated, mislabelled or missing data that you never noticed.
+- EDA is where you learn what the data actually contains, before choosing a model.
+- A typical workflow:
+  1. **First look**: size, columns, types, a few rows
+  2. **Clean**: duplicates, inconsistent labels, impossible values
+  3. **Handle missing values**
+  4. **Summarize distributions**: centre, spread, shape, outliers
+  5. **Explore relations**: between features, and with the target
+- Expect to go round this loop several times.
+
+## Our Dataset: Apartment Listings
+
+```{python}
+display(raw.head(8))
+display(Markdown(f"{raw.shape[0]} listings and {raw.shape[1]} columns. The target is `price_kSEK`. "
+                 "This dataset is synthetic and deliberately messy."))
+```
+
+## First Look
+
+```python
+df.shape            # rows, columns
+df.head()           # a few example rows
+df.info()           # column types and non-missing counts
+df.describe()       # summary statistics for numeric columns
+df.isna().sum()     # missing values per column
+df["district"].value_counts()   # categories and their frequencies
+```
+
+```{python}
+display(raw.describe().round(1))
+```
+
+Already suspicious: a minimum `area_m2` of **0**, a maximum of **650**, and a negative `age_years`.
+
+# Data Cleaning
+
+## A Cleaning Checklist
+
+- **Duplicates:** the same record entered twice inflates its weight and leaks between train and test.
+- **Inconsistent labels:** "södermalm", "Södermalm " and "SÖDERMALM" are one district, not three.
+- **Wrong types:** numbers stored as text, dates stored as strings, booleans stored as "yes"/"no".
+- **Impossible values:** an area of 0 m², a negative age, a 650 m² two-bedroom (probably a typo).
+- **Units and scales:** metres vs feet, kSEK vs SEK, percentages as 0–1 vs 0–100.
+- **Keep the raw data.** Do every cleaning step in code, so it can be repeated and checked.
+
+## Inconsistent Labels
+
+```{python}
+sized(plot_category_cleanup(raw, clean), 1300, 520)
+```
+
+```{python}
+display(Markdown("\n".join(f"- {line}" for line in cleaning_log)))
+```
+
+# Missing Values
+
+## Where Is Data Missing?
+
+```{python}
+sized(plot_missing_values(clean), 1300, 560)
+```
+
+Missing values are rarely spread evenly. Look for **patterns**: in the map, the gaps in `age_years` cluster in one district.
+
+## Why Is It Missing?
+
+| Type | Meaning | Example in our data | Risk if ignored |
+|:--|:--|:--|:--|
+| **MCAR**: missing completely at random | missingness has nothing to do with any value | `area_m2` lost in a random data-entry glitch | less data, but no bias |
+| **MAR**: missing at random | missingness depends on *other* observed columns | `age_years` is often blank for Bromma listings | biased if you just drop rows |
+| **MNAR**: missing not at random | missingness depends on the *missing value itself* | sellers on high floors leave `floor` blank | biased, and hard to fix |
+
+The reason data is missing decides which fix is safe. Ask the people who collected the data.
+
+## Handling Missing Values
+
+| Strategy | How | Good for | Watch out for |
+|:--|:--|:--|:--|
+| **Drop rows** | remove records with gaps | few gaps, MCAR | throws data away; biased under MAR/MNAR |
+| **Drop column** | remove the feature | mostly-empty columns | losing a useful feature |
+| **Mean / median / mode** | fill with a single typical value | quick baseline | shrinks spread, distorts relationships |
+| **Model-based (KNN, iterative)** | predict the gap from other columns | MAR | slower; can still be wrong |
+| **Missing indicator** | add a column "was this missing?" | MNAR, or when missingness itself is informative | more features |
+
+## Comparing Imputation Methods
+
+```{python}
+sized(plot_imputation_comparison(clean, "age_years"), 1400, 520)
+```
+
+Mean and median imputation stack every gap onto **one value**, an artificial spike. KNN fills each gap from similar listings and keeps the shape of the distribution.
+
+## Imputation Without Leakage
+
+- Fit the imputer (the mean, the median, or the KNN neighbours) on the **training split only**, then apply it to validation and test data.
+- Otherwise information from the test set leaks into training, and your test score is too optimistic.
+- In scikit-learn, put the imputer inside a `Pipeline` so cross-validation handles this automatically:
+
+```python
+from sklearn.pipeline import make_pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import Ridge
+
+model = make_pipeline(SimpleImputer(strategy="median"), Ridge(alpha=1.0))
+model.fit(X_train, y_train)      # the median is learned from X_train only
+```
+
+# Summarizing Distributions
+
+## Centre and Spread
+
+$$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i \qquad s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n} (x_i - \bar{x})^2} \qquad \text{IQR} = Q_3 - Q_1$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equations do:** the **mean** $\bar{x}$ adds up the values and divides by how many there are. The **standard deviation** $s$ measures the typical distance of a value from the mean: square the distances, average them, then take the square root to get back to the original units. The **median** is the middle value once sorted. $Q_1$ and $Q_3$ are the values a quarter and three quarters of the way up, so the **IQR** is the width of the middle half of the data.
+
+**What it means for the analysis:** mean and $s$ are pulled around by extreme values. Median and IQR are **robust**: a single crazy value barely moves them. When mean and median disagree, the distribution is skewed.
+:::
+
+## Look at the Shape
+
+```{python}
+sized(plot_distribution(clean, "price_kSEK"), 1200, 580)
+```
+
+Prices have a long right tail: the mean sits to the right of the median. Always plot the distribution, not just its summary numbers.
+
+## Taming Skew
+
+```{python}
+sized(plot_skew_comparison(clean, "price_kSEK"), 1300, 500)
+```
+
+- A **log transform** turns multiplicative differences ("20% more expensive") into additive ones, and pulls in the long tail.
+- Many models, especially linear ones with squared-error loss, behave better on roughly symmetric targets and features.
+
+## Outliers: The IQR Rule
+
+$$\text{outlier if} \quad x < Q_1 - 1.5\cdot\text{IQR} \quad \text{or} \quad x > Q_3 + 1.5\cdot\text{IQR}$$
+
+```{python}
+sized(plot_outliers_iqr(clean, "price_kSEK"), 1300, 400)
+```
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the rule does:** build "fences" one and a half IQRs beyond the middle half of the data, and flag anything outside them. **What it means for the analysis:** a flag is a prompt to **investigate**, not to delete. An outlier can be a typo (fix it), a rare but real case (keep it), or a sign that the data is skewed (transform it).
+:::
+
+# Exploring Relations
+
+## Correlation
+
+$$r_{xy} = \frac{\sum_{i}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_i (x_i - \bar{x})^2}\,\sqrt{\sum_i (y_i - \bar{y})^2}}$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** for each record, check whether $x$ and $y$ are both above their averages, both below, or on opposite sides, and add up those products. The bottom of the fraction rescales the total so that $r$ always lies between −1 and +1. $+1$ is a perfect rising straight line, $-1$ a perfect falling one, and $0$ means no *straight-line* relationship.
+
+**What it means for the analysis:** $r$ quickly shows which features move with the target and which features are near-duplicates of each other (redundant features). But it only measures **linear** relationships, and it says nothing about **cause**.
+:::
+
+## The Correlation Matrix
+
+```{python}
+sized(plot_correlation_heatmap(clean), 950, 650)
+```
+
+`area_m2` and `rooms` are strongly correlated with each other and with price: useful, but partly **redundant**. `floor` barely relates to anything.
+
+## Two Numeric Variables: Scatter Plots
+
+```{python}
+sized(plot_scatter_relation(clean, "area_m2", "price_kSEK", color="district"), 1200, 600)
+```
+
+The overall trend is strong, but colour reveals more: at the same size, Bromma listings are consistently cheaper. **Look for groups**, not just one trend line.
+
+## Numeric vs Categorical: Box Plots
+
+```{python}
+sized(plot_box_by_category(clean, "price_kSEK", "district"), 1100, 560)
+```
+
+Box plots compare the centre, spread and outliers of the target across categories at a glance.
+
+## Always Plot: Anscombe's Quartet
+
+```{python}
+sized(plot_anscombe(), 1450, 450)
+```
+
+All four datasets have the same mean, variance, correlation ($r \approx 0.82$) and regression line, but completely different stories: a straight line, a curve, one outlier distorting a line, and one point creating a "correlation" on its own.
+
+# Quick Tips for Data Mining
+
+## Quick Tips
+
+1. **Look before you model.** Ten minutes of plots saves days of debugging.
+2. **Split first.** Separate the test set before any cleaning statistics, imputation or scaling are computed.
+3. **Keep the raw data**, and do every transformation in code, so the whole process can be repeated.
+4. **Start with a baseline** (the mean, or the most common class) so you know what "good" means.
+5. **Check for leakage:** features that wouldn't be available at prediction time, or that encode the target.
+6. **Check class balance** for classification. 95% accuracy is meaningless if 95% of rows are one class.
+7. **Question every surprising result.** A spectacular score is more often a bug than a breakthrough.
+8. **Diagnose before you tune:** read the learning curves to decide whether you need more data, more features, or more regularization.
+
+## Key Takeaways
+
+1. **Expected test error = Bias² + Variance + Noise.**
+2. **Bias** is systematic error from a model that is too simple. **Variance** is sensitivity to the particular training set, from a model that is too flexible. **Noise** is the floor.
+3. Model complexity trades bias for variance. The best model sits at the bottom of the U-curve, and cross-validation finds it.
+4. More data reduces **variance**, not bias. Learning curves tell you which one you're fighting.
+5. **EDA comes first:** clean, understand why data is missing, impute carefully (fit on training data only), plot distributions, and plot relations, because summary statistics alone can mislead.
+
+## Now Try It Yourself
+
+- **Demo app** → *⚖️ Bias–Variance Tradeoff* (run `streamlit run demo_app/app.py`):
+  - change the degree and watch one fit, then 100 fits, then the full U-curve
+  - add more training points and watch the variance curve flatten and the best degree move right
+  - raise the noise and watch the floor rise
+- **Code:** `core_logic/bias_variance_engine.py` runs the simulation and `core_logic/eda_engine.py` builds the messy dataset. Open them, change them, and re-run.

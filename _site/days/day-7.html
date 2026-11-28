@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Ethics – Applied Machine Learning and Data Mining</title>
+<title>All Models Are Wrong – Applied Machine Learning and Data Mining</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -81,8 +81,8 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
-<meta property="og:title" content="Ethics – Applied Machine Learning and Data Mining">
-<meta property="og:description" content="And why we should care">
+<meta property="og:title" content="All Models Are Wrong – Applied Machine Learning and Data Mining">
+<meta property="og:description" content="Lab 3: modelling and errors">
 <meta property="og:site_name" content="Applied Machine Learning and Data Mining">
 </head>
 
@@ -428,7 +428,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../days/day-9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Day 0</span></a>
+ <span class="menu-text">Day 9</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -467,7 +467,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a></li>
+  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a>
+  <ul class="collapse">
+  <li><a href="#foundations" id="toc-foundations" class="nav-link" data-scroll-target="#foundations">Foundations</a></li>
+  <li><a href="#applications-in-clinical-medicine" id="toc-applications-in-clinical-medicine" class="nav-link" data-scroll-target="#applications-in-clinical-medicine">Applications in clinical medicine</a></li>
+  <li><a href="#applications-in-sports-and-physiology" id="toc-applications-in-sports-and-physiology" class="nav-link" data-scroll-target="#applications-in-sports-and-physiology">Applications in sports and physiology</a></li>
+  </ul></li>
   <li><a href="#observe" id="toc-observe" class="nav-link" data-scroll-target="#observe">Observe</a></li>
   <li><a href="#experience" id="toc-experience" class="nav-link" data-scroll-target="#experience">Experience</a></li>
   <li><a href="#experiment" id="toc-experiment" class="nav-link" data-scroll-target="#experiment">Experiment</a></li>
@@ -480,8 +485,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../days/day-0.html">Daily Materials</a></li><li class="breadcrumb-item"><a href="../days/day-7.html">Day 7</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Ethics</h1>
-<p class="subtitle lead">And why we should care</p>
+<h1 class="title">All Models Are Wrong</h1>
+<p class="subtitle lead">Lab 3: modelling and errors</p>
 </div>
 
 
@@ -501,17 +506,35 @@ ul.task-list li input[type="checkbox"] {
 <section id="prepare" class="level2">
 <h2 class="anchored" data-anchor-id="prepare">Prepare</h2>
 <p>📖 Read the following:</p>
+<section id="foundations" class="level3">
+<h3 class="anchored" data-anchor-id="foundations">Foundations</h3>
 <ol type="1">
-<li><p>Emily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. <a href="https://doi.org/10.1145/3442188.3445922">On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜</a>. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.</p></li>
-<li><p>Gebru, T., &amp; Torres, Émile P. (2024). <a href="https://doi.org/10.5210/fm.v29i4.13636">The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence</a>. <em>First Monday</em>, <em>29</em>(4).</p></li>
-<li><p>Zuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: <a href="https://ssrn.com/abstract=3809169" class="uri">https://ssrn.com/abstract=3809169</a></p></li>
-<li><p>Zuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: <a href="https://ssrn.com/abstract=2594754" class="uri">https://ssrn.com/abstract=2594754</a></p></li>
-<li><p><a href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics">UNESCO Ethics of Artificial Intelligence</a></p></li>
+<li><p>Chapter 5 (Resampling Methods) of <a href="https://www.statlearning.com/">An Introduction to Statistical Learning</a>.</p></li>
+<li><p>M. Stone (1974). “<a href="https://doi.org/10.1111/j.2517-6161.1974.tb00994.x">Cross-Validatory Choice and Assessment of Statistical Predictions</a>.” <em>Journal of the Royal Statistical Society: Series B</em>, 36(2), 111–133. <em>The foundational paper on cross-validation for model choice and assessment.</em></p></li>
+<li><p>T. Fawcett (2006). “<a href="https://doi.org/10.1016/j.patrec.2005.10.010">An introduction to ROC analysis</a>.” <em>Pattern Recognition Letters</em>, 27(8), 861–874. <em>The standard tutorial on ROC curves, AUC and choosing operating points.</em></p></li>
+<li><p>T. Saito and M. Rehmsmeier (2015). “<a href="https://doi.org/10.1371/journal.pone.0118432">The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets</a>.” <em>PLOS ONE</em>, 10(3), e0118432. <em>Why ROC curves can look reassuring when the positive class is rare, and what to use instead.</em></p></li>
+<li><p>S. Varma and R. Simon (2006). “<a href="https://doi.org/10.1186/1471-2105-7-91">Bias in error estimation when using cross-validation for model selection</a>.” <em>BMC Bioinformatics</em>, 7, 91. <em>Tuning and evaluating on the same folds gives optimistic estimates. Nested cross-validation fixes it.</em></p></li>
+<li><p>S. Kaufman, S. Rosset, C. Perlich and O. Stitelman (2012). “<a href="https://doi.org/10.1145/2382577.2382579">Leakage in data mining: Formulation, detection, and avoidance</a>.” <em>ACM Transactions on Knowledge Discovery from Data</em>, 6(4), 1–21. <em>How information from the future or from the target sneaks into features, and how to catch it.</em></p></li>
 </ol>
+</section>
+<section id="applications-in-clinical-medicine" class="level3">
+<h3 class="anchored" data-anchor-id="applications-in-clinical-medicine">Applications in clinical medicine</h3>
+<ol start="7" type="1">
+<li><p>G. S. Collins, J. B. Reitsma, D. G. Altman and K. G. M. Moons (2015). “<a href="https://doi.org/10.1136/bmj.g7594">Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (TRIPOD): the TRIPOD statement</a>.” <em>BMJ</em>, 350, g7594. <em>The reporting checklist for clinical prediction models: how to describe development, validation and performance honestly.</em></p></li>
+<li><p>J. R. Zech et al.&nbsp;(2018). “<a href="https://doi.org/10.1371/journal.pmed.1002683">Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study</a>.” <em>PLOS Medicine</em>, 15(11), e1002683. <em>A model that performed well at the hospitals it was trained on dropped in accuracy at new ones, partly by learning which hospital an image came from.</em></p></li>
+</ol>
+</section>
+<section id="applications-in-sports-and-physiology" class="level3">
+<h3 class="anchored" data-anchor-id="applications-in-sports-and-physiology">Applications in sports and physiology</h3>
+<ol start="9" type="1">
+<li><p>R. Bahr (2016). “<a href="https://doi.org/10.1136/bjsports-2016-096256">Why screening tests to predict injury do not work—and probably never will…: a critical review</a>.” <em>British Journal of Sports Medicine</em>, 50(13), 776–780. <em>A strong association between a risk factor and injury is not the same as good predictive performance: a lesson in ROC curves.</em></p></li>
+<li><p>G. Atkinson and A. M. Nevill (1998). “<a href="https://doi.org/10.2165/00007256-199826040-00002">Statistical Methods For Assessing Measurement Error (Reliability) in Variables Relevant to Sports Medicine</a>.” <em>Sports Medicine</em>, 26(4), 217–238. <em>Before modelling, know how noisy your measurements are. This sets the floor on achievable error.</em></p></li>
+</ol>
+</section>
 </section>
 <section id="observe" class="level2">
 <h2 class="anchored" data-anchor-id="observe">Observe</h2>
-<p>🖥️ <a href="../slides/ethics.html">Lecture 2 - AI and Data Ethics</a></p>
+<p>🖥️ <a href="../slides/model_evaluation.html">Lab 3 - Model Evaluation: Splits, Metrics, Cross-Validation &amp; ROC-AUC</a></p>
 </section>
 <section id="experience" class="level2">
 <h2 class="anchored" data-anchor-id="experience">Experience</h2>

@@ -1,6 +1,6 @@
 ---
-title: "Supervised Learning"
-subtitle: "Regressions, Decision Trees etc."
+title: "Setting Up Your Workbench"
+subtitle: "Lab 1: a reproducible development environment"
 editor: visual
 ---
 
@@ -8,19 +8,39 @@ editor: visual
 
 📖 Read the following:
 
-1.  Emily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. [On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜](https://doi.org/10.1145/3442188.3445922). In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT '21). Association for Computing Machinery, New York, NY, USA, 610–623.
+### Foundations
 
-2.  Gebru, T., & Torres, Émile P. (2024). [The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence](https://doi.org/10.5210/fm.v29i4.13636). *First Monday*, *29*(4).
+1.  G. Wilson et al. (2014). "[Best Practices for Scientific Computing](https://doi.org/10.1371/journal.pbio.1001745)." *PLoS Biology*, 12(1), e1001745.
+    *Version control, automation, testing and documentation: the habits that make code trustworthy.*
 
-3.  Zuboff, Shoshana, "Caveat Usor: Surveillance Capitalism as Epistemic Inequality," in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: <https://ssrn.com/abstract=3809169>
+2.  G. Wilson et al. (2017). "[Good enough practices in scientific computing](https://doi.org/10.1371/journal.pcbi.1005510)." *PLoS Computational Biology*, 13(6), e1005510.
+    *A shorter, more pragmatic follow-up: the minimum every project should do.*
 
-4.  Zuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: <https://ssrn.com/abstract=2594754>
+3.  G. K. Sandve, A. Nekrutenko, J. Taylor and E. Hovig (2013). "[Ten Simple Rules for Reproducible Computational Research](https://doi.org/10.1371/journal.pcbi.1003285)." *PLoS Computational Biology*, 9(10), e1003285.
+    *Record every step, version everything, and avoid manual data manipulation.*
 
-5.  [UNESCO Ethics of Artificial Intelligence](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics)
+4.  J. F. Pimentel, L. Murta, V. Braganholo and J. Freire (2019). "[A Large-Scale Study About Quality and Reproducibility of Jupyter Notebooks](https://doi.org/10.1109/MSR.2019.00077)." *2019 IEEE/ACM 16th International Conference on Mining Software Repositories (MSR)*, pp. 507–517.
+    *Analysed over a million notebooks on GitHub and found that few re-run with the same results. Read it before you trust a notebook.*
+
+### Applications in clinical medicine
+
+5.  M. B. A. McDermott et al. (2021). "[Reproducibility in machine learning for health research: Still a ways to go](https://doi.org/10.1126/scitranslmed.abb1655)." *Science Translational Medicine*, 13(586), eabb1655.
+    *Compares reproducibility in machine learning for health with other ML fields, and finds that health lags behind on sharing code and data.*
+
+6.  M. Roberts et al. (2021). "[Common pitfalls and recommendations for using machine learning to detect and prognosticate for COVID-19 using chest radiographs and CT scans](https://doi.org/10.1038/s42256-021-00307-0)." *Nature Machine Intelligence*, 3(3), 199–217.
+    *A review of hundreds of COVID-19 models that concludes almost none were fit for clinical use, often because of undocumented data and methods.*
+
+### Applications in sports and physiology
+
+7.  A. L. Goldberger et al. (2000). "[PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiologic Signals](https://doi.org/10.1161/01.CIR.101.23.e215)." *Circulation*, 101(23), e215–e220.
+    *The open repository behind much physiological machine-learning research: a model for sharing data together with the tools to read it.*
+
+8.  A. R. Caldwell et al. (2020). "[Moving Sport and Exercise Science Forward: A Call for the Adoption of More Transparent Research Practices](https://doi.org/10.1007/s40279-019-01227-1)." *Sports Medicine*, 50(3), 449–459.
+    *Pre-registration, open data and open code in sport science: why they matter and how to start.*
 
 ## Observe
 
-🖥️ [Lecture 1 - An Introduction](/slides/aiintro.html)
+🖥️ [Lab 1 - Setup your dev environment](/slides/lab1.html)
 
 ## Experience
 

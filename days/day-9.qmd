@@ -1,6 +1,6 @@
 ---
-title: "Supervised Learning"
-subtitle: "Regressions, Decision Trees etc."
+title: "From Notebook to Production"
+subtitle: "Lab 4: MLOps"
 editor: visual
 ---
 
@@ -8,19 +8,40 @@ editor: visual
 
 📖 Read the following:
 
-1.  Emily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. [On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜](https://doi.org/10.1145/3442188.3445922). In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT '21). Association for Computing Machinery, New York, NY, USA, 610–623.
+### Foundations
 
-2.  Gebru, T., & Torres, Émile P. (2024). [The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence](https://doi.org/10.5210/fm.v29i4.13636). *First Monday*, *29*(4).
+1.  D. Sculley et al. (2015). "[Hidden Technical Debt in Machine Learning Systems](https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html)." *Advances in Neural Information Processing Systems 28 (NeurIPS 2015)*.
+    *The model is a small part of a real ML system. Most of the cost is in the data, configuration and plumbing around it.*
 
-3.  Zuboff, Shoshana, "Caveat Usor: Surveillance Capitalism as Epistemic Inequality," in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: <https://ssrn.com/abstract=3809169>
+2.  E. Breck, S. Cai, E. Nielsen, M. Salib and D. Sculley (2017). "[The ML test score: A rubric for ML production readiness and technical debt reduction](https://doi.org/10.1109/BigData.2017.8258038)." *2017 IEEE International Conference on Big Data*, pp. 1123–1132.
+    *A checklist of tests for data, models, infrastructure and monitoring.*
 
-4.  Zuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: <https://ssrn.com/abstract=2594754>
+3.  S. Amershi et al. (2019). "[Software Engineering for Machine Learning: A Case Study](https://doi.org/10.1109/ICSE-SEIP.2019.00042)." *2019 IEEE/ACM 41st International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP)*, pp. 291–300.
+    *How teams at Microsoft build ML systems, and how that differs from ordinary software.*
 
-5.  [UNESCO Ethics of Artificial Intelligence](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics)
+4.  D. Kreuzberger, N. Kühl and S. Hirschl (2023). "[Machine Learning Operations (MLOps): Overview, Definition, and Architecture](https://doi.org/10.1109/ACCESS.2023.3262138)." *IEEE Access*, 11, 31866–31879.
+    *A clear map of MLOps principles, roles, components and workflows.*
+
+5.  M. Mitchell et al. (2019). "[Model Cards for Model Reporting](https://doi.org/10.1145/3287560.3287596)." *Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT\* '19)*, pp. 220–229.
+    *Short, standardized documentation for every deployed model.*
+
+### Applications in clinical medicine
+
+6.  S. G. Finlayson et al. (2021). "[The Clinician and Dataset Shift in Artificial Intelligence](https://doi.org/10.1056/NEJMc2104626)." *New England Journal of Medicine*, 385(3), 283–286.
+    *How changes in patients, equipment and practice quietly break deployed clinical models.*
+
+7.  S. E. Davis, T. A. Lasko, G. Chen, E. D. Siew and M. E. Matheny (2017). "[Calibration drift in regression and machine learning models for acute kidney injury](https://doi.org/10.1093/jamia/ocx030)." *Journal of the American Medical Informatics Association*, 24(6), 1052–1061.
+    *Tracks how clinical models lose calibration over years: the case for monitoring after deployment.*
+
+### Applications in sports and physiology
+
+8.  D. R. Seshadri et al. (2019). "[Wearable sensors for monitoring the physiological and biochemical profile of the athlete](https://doi.org/10.1038/s41746-019-0150-9)." *npj Digital Medicine*, 2, 72.
+    *What it takes to collect, process and act on continuous physiological data from athletes.*
+
+9.  M. V. Perez et al. (2019). "[Large-Scale Assessment of a Smartwatch to Identify Atrial Fibrillation](https://doi.org/10.1056/NEJMoa1901183)." *New England Journal of Medicine*, 381(20), 1909–1917.
+    *The Apple Heart Study: a physiological algorithm deployed to more than 400,000 people, with follow-up to check its alerts.*
 
 ## Observe
-
-🖥️ [Lecture 1 - An Introduction](/slides/aiintro.html)
 
 ## Experience
 

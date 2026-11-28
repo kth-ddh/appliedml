@@ -1,7 +1,8 @@
 ---
-title: "Supervised Learning: Regressions, Regularization & Decision Trees"
+title: "Supervised Learning"
+subtitle: "Linear Models, Regularization, Logistic Regression, SVMs & Decision Trees"
 author: "Applied Machine Learning Course"
-format: 
+format:
   revealjs:
     slide-number: c/t
     width: 1600
@@ -11,10 +12,47 @@ format:
     incremental: false
     theme: [simple]
 jupyter: python3
-execute: 
+execute:
   cache: true
   keep-ipynb: false
+  echo: false
+  warning: false
+  message: false
 ---
+
+```{python}
+# Shared setup: every plot in this deck comes from core_logic.
+# Note: the cache only re-runs a cell when its text changes. After editing
+# core_logic, render with `quarto render supervised_learning.qmd --cache-refresh`.
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))
+
+import numpy as np
+from IPython.display import display
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+from core_logic.regression_regularization_engine import (
+    generate_simple_linear_data, fit_simple_regression_loss,
+    plot_simple_linear_fit_with_residuals, plot_loss_surface,
+    generate_regression_data, fit_regression_model, plot_regression_fit,
+    generate_collinear_data, plot_coefficient_shrinkage, plot_regularization_geometry,
+)
+from core_logic.bias_variance_engine import compute_bias_variance_errors, plot_bias_variance_tradeoff
+from core_logic.logistic_regression_engine import (
+    generate_logistic_data, fit_logistic_model, plot_logistic_boundary, plot_sigmoid,
+)
+from core_logic.svm_engine import generate_svm_data, fit_svm_model, plot_svm_boundary
+from core_logic.decision_tree_engine import (
+    generate_tree_data, fit_tree_model, plot_tree_decision_boundary, plot_tree_regression_fit,
+)
+
+def small(fig, width=760, height=480):
+    """Resize a figure for side-by-side layouts."""
+    fig.update_layout(width=width, height=height, margin=dict(l=40, r=20, t=80, b=40))
+    return fig
+```
 
 # Problem Setup
 
@@ -22,269 +60,647 @@ execute:
 
 Source: <https://m.xkcd.com/2048/>
 
-## What are we trying to do?
+## What is Supervised Learning?
 
-- **Objective**: Predict a continuous numerical value $y$ given a set of features $\mathbf{X}$.
-- Assume $\mathbf{X}$ and $\mathbf{y}$ are scalars (for now)
-- $\mathbf{y}$ is the target, and $\mathbf{X}$ is the input(s)
+- We are given **labelled examples** $(\mathbf{x}_1, y_1), \dots, (\mathbf{x}_n, y_n)$ and want a function $f$ with $f(\mathbf{x}) \approx y$ on **new** data.
+- **Regression:** $y$ is a continuous number (house price, temperature).
+- **Classification:** $y$ is a category (spam / not spam, tumour type).
+- Today: two regression models, three classifiers, and one idea that runs through all of them — *controlling complexity*.
 
-## Modular Approach
+## Notation
 
-- Choose a *model* describing the relationships of interest
+| Symbol | Meaning |
+|:--|:--|
+| $n$ | number of training examples |
+| $p$ | number of features |
+| $\mathbf{x}_i \in \mathbb{R}^p$ | feature vector of example $i$ (one row of the matrix $\mathbf{X}$) |
+| $y_i$ | target of example $i$ (a number, or a class label) |
+| $\boldsymbol{\beta} = (\beta_1, \dots, \beta_p)$, $\beta_0$ | model weights and intercept |
+| $\hat{y}$ | the model's prediction |
 
-- Define a *loss function* quantifying how bad the model is
+We use $\boldsymbol{\beta}, \beta_0$ for **every** linear model today. Libraries and textbooks often write $\mathbf{w}, b$ instead — same thing.
 
-- Choose a *regularizer* saying how much we prefer different candidate explanations
+## The Modular Approach
 
-- fit the model using an *optimization algorithm*
+Every model today is built from the same four parts:
 
-# Section 1: Regressions & Polynomial Complexity
+1. A **model** describing the relationship between $\mathbf{x}$ and $y$
+2. A **loss function** quantifying how bad the model's predictions are
+3. A **regularizer** saying which candidate explanations we prefer (usually: simpler ones)
+4. An **optimization algorithm** that finds the best parameters
 
-------------------------------------------------------------------------
+We'll come back to this recipe at the end of every section.
 
-## The Regression Problem
+# Linear Regression & Loss Functions
 
-- **Objective**: Predict a continuous numerical value $y$ given a set of features $\mathbf{X}$.
-- **Hypothesis Space**: The functions $f(\mathbf{X})$ that map feature inputs to continuous outputs.
-- **Ordinary Least Squares (OLS)**: Linear Regression finds parameter weights $\beta$ that minimize the Residual Sum of Squares (RSS): $$\text{RSS}(\beta) = \sum_{i=1}^{n} (y_i - \mathbf{x}_i^T \beta)^2$$
-- Linear assumptions are powerful but struggle with non-linear relationships.
+## The Regression Model
 
-------------------------------------------------------------------------
+**Model:** a straight line (or, with many features, a flat plane) through the data:
+$$\hat{y} = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p = \beta_0 + \mathbf{x}^T \boldsymbol{\beta}$$
 
-## Polynomial Feature Expansion
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** multiply each feature $x_j$ by its weight $\beta_j$, add the results, and add a base value $\beta_0$. For example, *price = 500,000 + 30,000 × (rooms) − 2,000 × (km from centre)*. Each weight says how much the prediction moves when its feature goes up by one.
 
-- To capture non-linear relationships, we expand the input feature space.
-- **1D Feature** $X$ mapped to $d$-dimensions: $$\phi(x) = [1, x, x^2, x^3, \dots, x^d]^T$$
-- Fits a linear model on the transformed higher-dimensional space: $$\hat{y} = \beta_0 + \beta_1 x + \beta_2 x^2 + \dots + \beta_d x^d$$
-- **Danger**: As $d$ increases, the model capacity blows up. The curve flexes wildly to fit outliers.
+**How it builds the model:** this equation is the model's fixed *shape*. The weights are the only unknowns, so training means choosing them. Once they're chosen, predicting for a new example is just plugging in its features.
+:::
 
-------------------------------------------------------------------------
+## Measuring Error: Residual Sum of Squares
 
-## Polynomial Fit (Overfitting in Action)
+**Loss:** Ordinary Least Squares (OLS) picks the $\boldsymbol{\beta}$ that minimizes the **Residual Sum of Squares**:
+$$\text{RSS}(\boldsymbol{\beta}) = \sum_{i=1}^{n} \big(y_i - \beta_0 - \mathbf{x}_i^T \boldsymbol{\beta}\big)^2$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** for each point $i$, compute the prediction and subtract it from the true value $y_i$. That gap is the **residual**. Square it, so misses above and below don't cancel and big misses count much more. Add the squares over all $n$ points to get one number.
+
+**How it builds the model:** RSS gives every possible set of weights a score. Training means searching for the weights with the **lowest** score. For OLS there's a direct formula that finds them in one step.
+:::
+
+## Residuals: What the Loss Measures
 
 ```{python}
-#| echo: false
-#| warning: false
-#| message: false
-import sys
-import os
-sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))
-
-from core_logic.regression_regularization_engine import generate_regression_data, fit_regression_model, plot_regression_fit
-import plotly.io as pio
-
-# Generate training data and fit a high-capacity OLS model
-X, y = generate_regression_data(n_samples=50, noise=2.5, seed=42)
-model = fit_regression_model(X, y, model_type="Linear", degree=8, alpha=0)
-fig = plot_regression_fit(X, y, model, model_type="OLS Linear", degree=8, alpha=0)
-fig.update_layout(width=1000, height=500)
+X_lin, y_lin = generate_simple_linear_data(n_samples=15, noise=3.0, seed=42)
+beta_mse = fit_simple_regression_loss(X_lin, y_lin, loss_type="MSE")
+fig = plot_simple_linear_fit_with_residuals(X_lin, y_lin, beta_mse, loss_type="MSE")
+fig.update_layout(width=1000, height=540)
 fig
 ```
 
-------------------------------------------------------------------------
+OLS makes the dashed lines as short as possible — measured by their **squared** length.
 
-# Section 2: Regularization (Ridge, Lasso & ElasticNet)
+## Fitting = Finding the Bottom of the Loss Surface
 
-------------------------------------------------------------------------
+```{python}
+fig = plot_loss_surface(X_lin, y_lin, current_slope=0.0, current_intercept=0.0, loss_type="MSE")
+fig.update_layout(width=1000, height=560)
+fig
+```
+
+Every (slope, intercept) pair has a loss. The optimizer walks downhill to the star.
+
+## Choice of Loss Matters: Outliers
+
+```{python}
+#| layout-ncol: 2
+X_out, y_out = generate_simple_linear_data(n_samples=15, noise=3.0, outlier=True, seed=42)
+for loss in ["MSE", "MAE"]:
+    beta = fit_simple_regression_loss(X_out, y_out, loss_type=loss)
+    display(small(plot_simple_linear_fit_with_residuals(X_out, y_out, beta, loss_type=loss)))
+```
+
+- **MSE** squares errors, so one big outlier drags the whole line towards it.
+- **MAE** (mean absolute error) grows linearly and is more robust.
+
+# Polynomial Features & Overfitting
+
+## Polynomial Feature Expansion
+
+- A straight line can't capture curved relationships.
+- **Trick:** keep the model linear, but expand the input. A single feature $x$ becomes
+  $$\phi(x) = [x, x^2, x^3, \dots, x^d]$$
+- Then fit an ordinary linear model on the new features:
+  $$\hat{y} = \beta_0 + \beta_1 x + \beta_2 x^2 + \dots + \beta_d x^d$$
+- The degree $d$ controls **model capacity**: higher $d$ means a more flexible curve.
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** $\phi$ turns one number $x$ into a list: $x, x^2, \dots, x^d$. The prediction then gives each item its own weight and adds them up, exactly as before.
+
+**How it builds the model:** training doesn't change. It's the same RSS and the same fitting, just with more columns. $d$ decides how many times the fitted curve can **bend**. Too many bends and it starts chasing noise.
+:::
+
+## Underfitting, Good Fit, Overfitting
+
+The true relationship below is a **cubic**. Orange diamonds are held-out test points the model never saw.
+
+```{python}
+#| layout-ncol: 3
+X, y = generate_regression_data(n_samples=50, noise=2.5, seed=42)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=0)
+for d in [1, 3, 12]:
+    m = fit_regression_model(X_tr, y_tr, model_type="Linear", degree=d, alpha=0)
+    display(small(plot_regression_fit(X_tr, y_tr, m, model_type="OLS", degree=d, alpha=0,
+                                      X_test=X_te, y_test=y_te), width=520, height=460))
+```
+
+Degree 12 has the **lowest training error** and the **worst test error**.
+
+## Training Error Lies
+
+```{python}
+degrees, train_err, test_err = compute_bias_variance_errors(X_tr, y_tr, X_te, y_te, max_degree=12)
+fig = plot_bias_variance_tradeoff(degrees, train_err, test_err)
+fig.update_layout(width=1000, height=520, yaxis_type="log", yaxis_title="MSE (log scale)")
+fig
+```
+
+- Training error always goes down as complexity grows.
+- Test error falls, then **rises again**: the model starts fitting noise.
+- That's why we always judge a model on data it didn't train on.
+
+# Regularization: Ridge, Lasso & ElasticNet
 
 ## Shrinkage and Penalized Loss
 
-- Overfitting occurs when weights $\beta$ blow up to fit training noise.
-- **Solution**: Add a penalty term directly to the loss function that penalizes large weights.
-- **Loss Function**: $$\text{Loss}(\beta) = \text{Error}(\beta) + \alpha \cdot \text{Penalty}(\beta)$$
-- $\alpha$ (Regularization Strength):
-  - $\alpha = 0$: Standard OLS (High Variance).
-  - $\alpha \to \infty$: Penalty dominates. Weights contract to 0 (High Bias).
+- Overfit models tend to have huge weights. **Idea:** penalize large weights directly in the loss:
+  $$\text{Loss}(\boldsymbol\beta) = \underbrace{\text{RSS}(\boldsymbol\beta)}_{\text{fit the data}} + \alpha \cdot \underbrace{\text{Penalty}(\boldsymbol\beta)}_{\text{stay simple}}$$
+- $\alpha \ge 0$ is the **regularization strength**: $\alpha = 0$ is plain OLS, and $\alpha \to \infty$ forces all weights to 0.
+- The intercept $\beta_0$ is not penalized, and features **must be standardized** first, otherwise the penalty treats features on different scales unfairly.
 
-------------------------------------------------------------------------
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** it adds two scores. RSS says how badly the weights fit the data. The penalty says how big the weights are. $\alpha$ sets how much the penalty counts.
+
+**How it builds the model:** training now minimizes the sum, so a weight only grows if it lowers RSS by more than it raises the penalty. $\alpha$ isn't learned from the training data: we pick it beforehand, by trying several values and checking each on validation data.
+:::
+
+## Regularization Tames the Overfit Curve
+
+```{python}
+#| layout-ncol: 2
+m_ols = fit_regression_model(X_tr, y_tr, model_type="Linear", degree=12, alpha=0)
+m_ridge = fit_regression_model(X_tr, y_tr, model_type="Ridge", degree=12, alpha=1.0)
+display(small(plot_regression_fit(X_tr, y_tr, m_ols, model_type="OLS", degree=12, alpha=0,
+                                  X_test=X_te, y_test=y_te)))
+display(small(plot_regression_fit(X_tr, y_tr, m_ridge, model_type="Ridge", degree=12, alpha=1.0,
+                                  X_test=X_te, y_test=y_te)))
+```
+
+Same degree-12 features, and the only change is the Ridge penalty. Compare the test MSE in the titles.
 
 ## L2 Regularization: Ridge Regression
 
-- Uses a **squared Euclidean L2 norm** penalty: $$\text{Loss}_{\text{Ridge}}(\beta) = \sum_{i=1}^{n} (y_i - \mathbf{x}_i^T \beta)^2 + \alpha \sum_{j=1}^{p} \beta_j^2$$
-- **Geometric View**: Shrinks weights spherically towards zero.
-- **Effect**: Shrinks highly correlated features together, preventing individual coefficients from inflating. Never sets weights to exactly zero.
+$$\text{Loss}_{\text{Ridge}}(\boldsymbol\beta) = \text{RSS}(\boldsymbol\beta) + \alpha \sum_{j=1}^{p} \beta_j^2$$
 
-------------------------------------------------------------------------
+- Penalizes the **squared** size of each weight.
+- Shrinks all weights smoothly towards zero, but **never exactly to zero**.
+- With correlated features, Ridge shares the weight between them instead of letting one coefficient blow up.
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** square every weight, add the squares, multiply by $\alpha$, and add that to RSS. A weight of 10 costs 100, but a weight of 0.1 costs only 0.01.
+
+**How it builds the model:** big weights are very expensive and tiny ones almost free. So training shrinks every weight but stops short of zero, spreading the weight across features. Ridge still has a direct formula, so it fits as fast as OLS.
+:::
 
 ## L1 Regularization: Lasso Regression
 
-- Uses an **absolute value L1 norm** penalty: $$\text{Loss}_{\text{Lasso}}(\beta) = \sum_{i=1}^{n} (y_i - \mathbf{x}_i^T \beta)^2 + \alpha \sum_{j=1}^{p} |\beta_j|$$
-- **Geometric View**: The L1 boundary has sharp corners at the parameter axes.
-- **Effect**: Forces uninformative or redundant feature weights to **exactly zero** ($\beta_j = 0$). Lasso behaves as built-in **feature selection**.
+$$\text{Loss}_{\text{Lasso}}(\boldsymbol\beta) = \text{RSS}(\boldsymbol\beta) + \alpha \sum_{j=1}^{p} |\beta_j|$$
 
-------------------------------------------------------------------------
+- Penalizes the **absolute** size of each weight.
+- Pushes uninformative weights to **exactly zero**, so Lasso does built-in **feature selection**.
+- Why the difference? See the picture on the next slide.
 
-## ElasticNet: The Hybrid Approach
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** add up the size of every weight, ignoring the sign, and multiply by $\alpha$. Every unit of weight costs the same, even close to zero.
 
-- Blends both L1 and L2 penalties using a mixing ratio parameter $\rho$ (`l1_ratio`): $$\text{Loss}_{\text{EN}}(\beta) = \text{RSS}(\beta) + \alpha \left[ \rho \sum_{j=1}^{p} |\beta_j| + \frac{1 - \rho}{2} \sum_{j=1}^{p} \beta_j^2 \right]$$
-- **Why blend?**:
-  - Lasso selects only one feature out of a group of highly correlated ones and drops the rest arbitrarily.
-  - Ridge keeps all of them.
-  - ElasticNet groups correlated features together (Ridge effect) while maintaining overall sparsity (Lasso effect).
+**How it builds the model:** during training, each feature has to *earn* its weight. If giving it weight doesn't lower RSS by more than the price, its weight is set to exactly 0. The finished model uses only the features that survive.
+:::
 
-------------------------------------------------------------------------
-
-## Lasso Coefficient Shrinkage Path
+## Why Lasso Gives Exact Zeros
 
 ```{python}
-#| echo: false
-#| warning: false
-#| message: false
-from core_logic.regression_regularization_engine import generate_collinear_data, plot_coefficient_shrinkage
-
-# High correlation data
-X_col, y_col = generate_collinear_data(n_samples=100, noise=1.5)
-fig_coef = plot_coefficient_shrinkage(X_col, y_col, model_type="Lasso")
-fig_coef.update_layout(width=1000, height=550)
-fig_coef
+fig = plot_regularization_geometry()
+fig.update_layout(width=1300, height=440)
+fig
 ```
 
-------------------------------------------------------------------------
+The solution is where the smallest RSS ellipse **touches** the constraint region. The L1 diamond has corners on the axes, and the ellipse usually hits a corner, where one $\beta_j = 0$.
 
-# Section 3: Decision Trees (Splitting & Boundaries)
+**In plain words:** every point on these plots is one possible pair of weights. Adding a penalty is the same as only allowing weights inside the shaded **budget** (larger $\alpha$ means a smaller budget). Training picks the point inside the budget with the lowest RSS, which is where a ring first touches the shape. The diamond's corners sit on the axes, so that point often has one weight exactly 0.
 
-------------------------------------------------------------------------
+## Coefficient Paths: Ridge vs Lasso
+
+```{python}
+#| layout-ncol: 2
+X_col, y_col = generate_collinear_data(n_samples=100, noise=1.5)
+for kind in ["Ridge", "Lasso"]:
+    display(small(plot_coefficient_shrinkage(X_col, y_col, model_type=kind), height=520))
+```
+
+Only $X_1, X_2$ (green) truly matter, and the orange features are near-copies of them. Ridge shrinks everything gradually. Lasso drops features one by one and keeps **one arbitrary representative** of each correlated group.
+
+## ElasticNet: The Hybrid
+
+- Mixes both penalties with a ratio $\rho$ (`l1_ratio` in scikit-learn):
+  $$\text{Loss}_{\text{EN}}(\boldsymbol\beta) = \text{RSS}(\boldsymbol\beta) + \alpha \Big[ \rho \sum_j |\beta_j| + \tfrac{1 - \rho}{2} \sum_j \beta_j^2 \Big]$$
+- **Why blend?**
+  - Lasso picks one feature from a correlated group and drops the rest arbitrarily.
+  - Ridge keeps them all, but selects nothing.
+  - ElasticNet keeps correlated features together (Ridge) while still zeroing out useless ones (Lasso).
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** inside the brackets, take a share $\rho$ of the Lasso penalty and a share $1-\rho$ of (half) the Ridge penalty. $\alpha$ scales the whole mix. $\rho = 0$ is pure Ridge, and $\rho = 1$ is pure Lasso.
+
+**How it builds the model:** both dials are set before training. The fitted model then drops useless features (Lasso) and shares weight among similar ones (Ridge), in proportions set by $\rho$.
+:::
+
+::: {.notes}
+scikit-learn scales the RSS term by 1/(2n), so its alpha values aren't directly comparable to the formula on the slide.
+:::
+
+## Recap: Regularized Linear Regression
+
+| Part | Choice |
+|:--|:--|
+| Model | $\hat y = \beta_0 + \mathbf{x}^T\boldsymbol\beta$ (possibly on polynomial features) |
+| Loss | RSS / MSE |
+| Regularizer | none (OLS), L2 (Ridge), L1 (Lasso), or both (ElasticNet), with strength $\alpha$ |
+| Optimizer | closed form (OLS, Ridge), coordinate descent (Lasso, ElasticNet) |
+
+**When to use:** Ridge when many features each help a little. Lasso when you suspect only a few features matter and want to know which ones.
+
+## Check Your Understanding
+
+1. You increase the polynomial degree from 3 to 15. What happens to the **training** error? To the **test** error?
+2. As $\alpha \to \infty$, what happens to the Lasso coefficients? To the predictions?
+3. Why must we standardize features before applying Ridge or Lasso?
+
+::: {.notes}
+1. Training error keeps decreasing; test error typically increases (overfitting).
+2. All coefficients become exactly zero; predictions collapse to the constant mean of y (the intercept).
+3. The penalty depends on coefficient size, which depends on feature units. Unscaled features would be penalized unequally.
+:::
+
+# Logistic Regression
+
+## From Regression to Classification
+
+- For a yes/no target $y \in \{0, 1\}$, a straight line gives "probabilities" below 0 and above 1.
+- **Fix:** compute the same linear score $z = \beta_0 + \mathbf{x}^T\boldsymbol\beta$, then squash it into $(0, 1)$ with the **sigmoid**:
+  $$p(\mathbf{x}) = \sigma(z) = \frac{1}{1 + e^{-z}}$$
+- $z$ is the **log-odds**: $z = \log \frac{p}{1-p}$. Each $\beta_j$ says how much one unit of $x_j$ changes the log-odds.
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** step 1 computes a score $z$ with the same weighted sum as linear regression. Step 2 feeds it through $\sigma$, which sends big positive scores close to 1, big negative scores close to 0, and $z = 0$ to exactly 0.5. The score is also the log of the betting odds (0.75 is odds of 3 to 1).
+
+**How it builds the model:** the model is *linear score + squashing step*, and it outputs a probability. A 0.5 threshold turns that into a class. Training still means finding the weights, but now they're scored with cross-entropy (next slide).
+:::
+
+## The Sigmoid Function
+
+```{python}
+fig = plot_sigmoid()
+fig.update_layout(width=1000, height=520)
+fig
+```
+
+**Decision rule:** predict class 1 if $p(\mathbf{x}) \ge 0.5$, which is the same as $z \ge 0$. So the **decision boundary is a straight line** (a hyperplane).
+
+## Loss: Cross-Entropy
+
+$$\text{Loss}(\boldsymbol\beta) = - \frac{1}{n} \sum_{i=1}^{n} \Big[ y_i \log p_i + (1-y_i) \log (1-p_i) \Big]$$
+
+- If $y_i = 1$, only $-\log p_i$ remains: we pay a lot when we're confident and **wrong** ($p_i \to 0$).
+- If $y_i = 0$, only $-\log(1 - p_i)$ remains, which is symmetric.
+- No closed form: fitted by iterative optimizers (gradient-based, or `liblinear`).
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** for each point, $y_i$ switches on one of the two terms, so we take $-\log$ of the probability the model gave to the *correct* class. Then we average over all points. Saying 0.9 for the right answer costs about 0.1, and saying 0.01 costs about 4.6.
+
+**How it builds the model:** cross-entropy replaces RSS as the score for a set of weights. There's no direct formula, so the optimizer starts from some weights and repeatedly nudges them downhill until the loss stops falling.
+:::
+
+## Regularizing Logistic Regression
+
+- Logistic regression supports L1 / L2 penalties, just like Ridge and Lasso: add the penalty to the cross-entropy loss.
+- L2 keeps all weights small. L1 switches unhelpful features off.
+
+::: {.callout-warning}
+## $C$ is backwards
+scikit-learn's `LogisticRegression` (and `SVC`) use $C \approx 1/\alpha$. **Large $C$ = weak regularization**, small $C$ = strong regularization. This is the opposite of $\alpha$ in Ridge and Lasso.
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** scikit-learn multiplies the *data* term by $C$ instead of multiplying the penalty by $\alpha$, so it minimizes *penalty + C × (loss on the data)*.
+
+**How it builds the model:** a large $C$ lets the data term dominate, so the model fits the training data closely. A small $C$ lets the penalty dominate, so it stays simple. Like $\alpha$, $C$ is set before training.
+:::
+
+## A Linear Boundary on Non-Linear Data
+
+```{python}
+X_raw, y_cls = generate_logistic_data(dataset_type="moons", n_samples=200, noise=0.2, seed=42)
+X_cls = StandardScaler().fit_transform(X_raw)
+model_lr = fit_logistic_model(X_cls, y_cls, C=1.0, penalty="l2")
+fig = plot_logistic_boundary(X_cls, y_cls, model_lr, C=1.0, penalty="l2")
+fig.update_layout(width=1000, height=540)
+fig
+```
+
+The boundary (dashed) is **straight**, so it can't follow the moons. We need either new features or a different model. That's where SVMs come in.
+
+## Recap: Logistic Regression
+
+| Part | Choice |
+|:--|:--|
+| Model | $p(\mathbf{x}) = \sigma(\beta_0 + \mathbf{x}^T\boldsymbol\beta)$ — linear boundary |
+| Loss | cross-entropy (negative log-likelihood) |
+| Regularizer | L2 or L1, strength $1/C$ |
+| Optimizer | iterative (gradient-based, `liblinear`, `lbfgs`) |
+
+**When to use:** a strong, fast baseline for classification. The coefficients are interpretable, and you get calibrated probabilities.
+
+# Support Vector Machines
+
+## Maximum-Margin Classifier
+
+- Many lines separate two classes. Which one is best?
+- **SVM answer:** the one with the **widest margin**, the largest empty corridor between the classes.
+- The boundary depends only on the points on or inside the margin: the **support vectors**. Moving any other point changes nothing.
+
+## The Margin, Drawn
+
+```{python}
+X_sep, y_sep = generate_svm_data(dataset_type="separable", n_samples=120, seed=42)
+X_sep = StandardScaler().fit_transform(X_sep)
+m_lin = fit_svm_model(X_sep, y_sep, kernel="linear", C=1.0)
+fig = plot_svm_boundary(X_sep, y_sep, m_lin, kernel="linear", C=1.0, show_margins=True)
+fig.update_layout(width=1000, height=540)
+fig
+```
+
+Solid line: decision boundary $f(\mathbf{x}) = 0$. Dotted lines: the margin edges $f(\mathbf{x}) = \pm 1$. Green rings: support vectors.
+
+## Soft Margin: The Objective
+
+Real data overlaps, so we allow some points to violate the margin. With labels $y_i \in \{-1, +1\}$, the SVM minimizes:
+$$\frac{1}{2}\|\boldsymbol\beta\|^2 + C \sum_{i=1}^n \max\big(0,\; 1 - y_i(\beta_0 + \mathbf{x}_i^T\boldsymbol\beta)\big)$$
+
+- The first term is an **L2 regularizer** that makes the margin wide.
+- The second is the **hinge loss**: zero for points safely outside the margin, growing linearly for violations.
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** picture a **street** between the classes. The first term adds up the squared weights, and smaller weights mean a wider street. In the second term, $y_i(\beta_0 + \mathbf{x}_i^T\boldsymbol\beta)$ measures how far point $i$ sits on its correct side. At 1 or more it is off the street and costs 0. Otherwise it costs more the further in it is.
+
+**How it builds the model:** it's the same recipe as before, with hinge loss as the error and an L2 regularizer. Training finds the weights, and only the points on or inside the street (the support vectors) end up shaping the boundary.
+:::
+
+## The $C$ Parameter
+
+- **Large $C$:** violations are expensive, so the margin is narrow and the model may fit noise.
+- **Small $C$:** violations are cheap, so the margin is wide, giving a smoother, more biased model.
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** $C$ is the exchange rate between the two terms: how much one unit of trespassing costs compared with narrowing the street.
+
+**How it builds the model:** with a large $C$, training squeezes the street narrow to keep every point off it. With a small $C$, it accepts a few trespassers in exchange for a wide, simple street. $C$ is set before training, usually by cross-validation.
+:::
+
+## Small vs Large $C$
+
+```{python}
+#| layout-ncol: 2
+X_ov, y_ov = generate_svm_data(dataset_type="overlapping", n_samples=150, seed=42)
+X_ov = StandardScaler().fit_transform(X_ov)
+for c in [0.01, 100.0]:
+    m = fit_svm_model(X_ov, y_ov, kernel="linear", C=c)
+    display(small(plot_svm_boundary(X_ov, y_ov, m, kernel="linear", C=c, show_margins=True)))
+```
+
+Small $C$ gives a wide margin with many support vectors. Large $C$ gives a narrow margin with few support vectors.
+
+## The Kernel Trick: Why
+
+- Some data can't be separated by any straight line (e.g. one class inside a ring of the other).
+- **Idea:** map the inputs to a higher-dimensional space $\Phi(\mathbf{x})$ where a hyperplane *does* separate them, like the polynomial features earlier.
+- **Trick:** the SVM only ever needs dot products $\langle \Phi(\mathbf{x}_i), \Phi(\mathbf{x}_j) \rangle$. A **kernel** computes them directly, without ever building $\Phi$:
+  $$K(\mathbf{x}_i, \mathbf{x}_j) = \langle \Phi(\mathbf{x}_i), \Phi(\mathbf{x}_j) \rangle$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** $\Phi$ would turn each point into a long list of new features. $K$ returns the dot product of two such lists, a single **similarity score**, but computes it straight from the original points without ever building the lists.
+
+**How it builds the model:** SVM training and prediction only ever use dot products, so we swap each one for $K$. A new point is then classified by a weighted vote of its similarity to the support vectors. That boundary is curved in the original space but straight in the $\Phi$ space.
+:::
+
+## The Kernel Trick: Which Kernels
+
+- **Linear:** $K(\mathbf{x}, \mathbf{z}) = \mathbf{x}^T\mathbf{z}$, the plain SVM.
+- **Polynomial:** $K(\mathbf{x}, \mathbf{z}) = (\gamma\, \mathbf{x}^T \mathbf{z} + r)^d$, equivalent to all polynomial features up to degree $d$.
+- **Radial Basis Function (RBF):** $K(\mathbf{x}, \mathbf{z}) = \exp(-\gamma \|\mathbf{x} - \mathbf{z}\|^2)$, a similarity that decays with distance (an infinite-dimensional $\Phi$). In plain words: take the squared distance between the points, multiply by $\gamma$, and compute $e$ to the minus that. Points in the same spot get 1, and far-apart points get almost 0, so a new point is classified mainly by its nearby support vectors.
+  - **Small $\gamma$:** each point influences a wide area, giving smooth boundaries.
+  - **Large $\gamma$:** each point influences only its neighbourhood, giving wiggly boundaries and overfitting.
+
+## Linear vs RBF Kernel
+
+```{python}
+#| layout-ncol: 2
+X_circ, y_circ = generate_svm_data(dataset_type="circles", n_samples=200, noise=0.1, seed=42)
+X_circ = StandardScaler().fit_transform(X_circ)
+for kern in ["linear", "rbf"]:
+    m = fit_svm_model(X_circ, y_circ, kernel=kern, C=1.0, gamma=1.0)
+    display(small(plot_svm_boundary(X_circ, y_circ, m, kernel=kern, C=1.0, gamma=1.0, show_margins=True)))
+```
+
+The same algorithm and the same data: only the kernel changes.
+
+## RBF SVM on the Moons
+
+```{python}
+model_svm = fit_svm_model(X_cls, y_cls, kernel="rbf", C=1.0, gamma=1.0)
+fig = plot_svm_boundary(X_cls, y_cls, model_svm, highlight_support_vectors=True,
+                        kernel="rbf", C=1.0, gamma=1.0, show_margins=True)
+fig.update_layout(width=1000, height=540)
+fig
+```
+
+The moons that defeated logistic regression, now separated by a curved boundary.
+
+## Recap: Support Vector Machines
+
+| Part | Choice |
+|:--|:--|
+| Model | maximum-margin hyperplane, in the original or a kernel feature space |
+| Loss | hinge loss |
+| Regularizer | L2 on $\boldsymbol\beta$ (margin width), strength $1/C$; plus kernel parameters like $\gamma$ |
+| Optimizer | quadratic programming (e.g. SMO in `libsvm`) |
+
+**When to use:** small-to-medium datasets with complex boundaries. Needs feature scaling, and is slow on very large $n$.
+
+## Check Your Understanding
+
+1. Which value of $C$ gives the wider margin: 0.01 or 100?
+2. If you delete a point that is **not** a support vector and retrain, what changes?
+3. Your RBF SVM gets 100% training accuracy and poor test accuracy. Which parameters would you change, and in which direction?
+
+::: {.notes}
+1. C = 0.01 (cheap violations, wide margin).
+2. Nothing — the boundary only depends on support vectors.
+3. Decrease gamma (smoother boundary) and/or decrease C (more regularization).
+:::
+
+# Decision Trees
 
 ## What is a Decision Tree?
 
-- **Concept**: A non-parametric supervised model that splits feature space recursively into hyper-rectangles.
-- **Structure**:
-  - **Root Node**: The initial feature split.
-  - **Internal Nodes**: Secondary splitting rules.
-  - **Leaf Nodes**: Terminal prediction values (majority class in classification, average in regression).
-- **Properties**: Highly interpretable, does not require feature scaling, captures non-linear step-like patterns easily.
+- A sequence of yes/no questions about the features: *"Is $x_2 \le 0.3$?"* → *"Is $x_1 > 1.1$?"* → predict.
+- It recursively splits the feature space into **axis-aligned rectangles**.
+- **Root node:** the first split. **Internal nodes:** further splits. **Leaves:** the prediction (majority class for classification, mean value for regression).
+- **Non-parametric:** no fixed equation, so the structure grows with the data.
+- Easy to read, needs **no feature scaling**, and captures non-linear, step-like patterns.
 
-------------------------------------------------------------------------
+## Measuring Impurity
 
-## Splitting Criteria: Classification
+At each node, try every feature $x_j$ and threshold $t$, and pick the split that makes the children **purest**. Here $p_k$ is the fraction of points in the node that belong to class $k$.
 
-- At each node, we choose a feature $X_j$ and split threshold $t$ to maximize **node purity**.
-- **Gini Impurity**: Probability of misclassification: $$I_G(D) = 1 - \sum_{k=1}^{K} p_k^2$$
-- **Entropy**: Logarithmic impurity (information content): $$H(D) = - \sum_{k=1}^{K} p_k \log_2(p_k)$$
-- We select the split maximizing the **Information Gain** (decrease in Gini or Entropy before vs after split).
+- **Gini impurity:** $\quad I_G(D) = 1 - \sum_{k=1}^{K} p_k^2$
+- **Entropy:** $\quad H(D) = - \sum_{k=1}^{K} p_k \log_2 p_k$
 
-------------------------------------------------------------------------
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equations do:** both take a node's class fractions and return one number for **how mixed** it is. Gini squares each fraction, adds them, and subtracts from 1: the chance of mislabelling a random point if you guessed using the node's mix. Entropy is the average number of yes/no questions needed to identify a point's class. Both are 0 for a pure node and largest for an even mix.
+
+**How it builds the model:** this is the tree's error measure for a single node. The next slide uses it to score candidate splits.
+:::
+
+## Choosing the Split: Information Gain
+
+$$\Delta I = I(D) - \sum_{c \in \{\text{left}, \text{right}\}} \frac{|D_c|}{|D|} \, I(D_c)$$
+
+Information gain is the impurity before the split minus the size-weighted impurity after it.
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** take the parent's impurity $I(D)$. For each child, multiply its impurity by its share of the points, $|D_c|/|D|$, and add those up. Subtract that total from the parent's impurity. The result is how much the split helped sort the classes.
+
+**How it builds the model:** the tree grows greedily. At the root, compute the gain for every feature and threshold and keep the best split. Then repeat inside each child until a stopping rule kicks in. The finished model is that list of questions.
+:::
+
+## Worked Example: Gini Gain
+
+A node holds **10 points: 6 A, 4 B**. A candidate split sends **5 A + 1 B left** and **1 A + 3 B right**.
+
+| Node | Class mix | Gini |
+|:--|:--|:--|
+| Parent | 6/10 A, 4/10 B | $1 - (0.6^2 + 0.4^2) = 0.48$ |
+| Left (6 pts) | 5/6 A, 1/6 B | $1 - (\tfrac{25}{36} + \tfrac{1}{36}) \approx 0.278$ |
+| Right (4 pts) | 1/4 A, 3/4 B | $1 - (\tfrac{1}{16} + \tfrac{9}{16}) = 0.375$ |
+
+Weighted after split: $0.6 \times 0.278 + 0.4 \times 0.375 \approx 0.317$
+
+**Gain** $= 0.48 - 0.317 \approx 0.163$. The tree computes this for every possible split and keeps the best one.
+
+## 2D Decision Boundaries (Moons)
+
+```{python}
+X_tree, y_tree = generate_tree_data(dataset_type="moons", n_samples=300, noise=0.25)
+model_tree = fit_tree_model(X_tree, y_tree, task_type="classification", max_depth=5, min_samples_split=2)
+fig = plot_tree_decision_boundary(X_tree, y_tree, model_tree, max_depth=5, min_samples_split=2)
+fig.update_layout(width=1000, height=540)
+fig
+```
+
+Every boundary segment is horizontal or vertical: each split looks at **one feature at a time**.
 
 ## Splitting Criteria: Regression
 
-- For regression, we split regions to minimize the variance of labels in each child node.
-- **Mean Squared Error (MSE)** Criterion: $$\text{MSE}(D) = \frac{1}{|D|} \sum_{i \in D} (y_i - \bar{y})^2$$
-- Where $\bar{y}$ is the average target value of points landing in region $D$.
-- The tree steps down the continuous function, building a staircase-like partition.
+- For a continuous target, a node's impurity is the **variance** (MSE) of the targets in it:
+  $$\text{MSE}(D) = \frac{1}{|D|} \sum_{i \in D} (y_i - \bar{y}_D)^2$$
+  where $\bar{y}_D$ is the mean target in node $D$, which is also the node's prediction.
+- Choose the split that reduces the weighted MSE the most.
+- The result is a **staircase**: a constant prediction in each region.
 
-------------------------------------------------------------------------
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** find the average target $\bar{y}_D$ in the node. For each point, take its gap to that average, square it, and average the squares.
 
-## 2D Decision Boundaries (Moons Dataset)
+**How it builds the model:** a leaf predicts $\bar{y}_D$, so this MSE is exactly that leaf's error. Growing works as for classification, with MSE in place of Gini. The staircase is the set of leaf averages.
+:::
 
-```{python}
-#| echo: false
-#| warning: false
-#| message: false
-from core_logic.decision_tree_engine import generate_tree_data, fit_tree_model, plot_tree_decision_boundary
-
-# Fit a tree classifier on moons dataset
-X_tree, y_tree = generate_tree_data(dataset_type="moons", n_samples=300, noise=0.25)
-model_tree = fit_tree_model(X_tree, y_tree, task_type="classification", max_depth=5, min_samples_split=2)
-fig_tree = plot_tree_decision_boundary(X_tree, y_tree, model_tree, max_depth=5, min_samples_split=2)
-fig_tree.update_layout(width=1000, height=550)
-fig_tree
-```
-
-------------------------------------------------------------------------
-
-## Tree Overfitting & Regularization (Pruning)
-
-- **Unlimited Trees**: A tree will split recursively until every leaf is perfectly pure (Gini/Entropy/MSE = 0).
-- **The result**: Thin rectangular islands surrounding isolated noise points (High Variance).
-- **Regularization Strategies (Pruning)**:
-- **Max Depth**: Limits the maximum levels from root to leaf.
-  - **Min Samples Split**: Minimum data points required in a node to perform another split.
-  - **Min Samples Leaf**: Minimum data points required in a final leaf node.
-
-# Section 4: Logistic Regression
-
-------------------------------------------------------------------------
-
-## Logistic Regression for Classification
-
-- **Concept**: Maps a continuous linear combinations of features to a probability between 0 and 1 using the **Sigmoid (Logistic) Function**: $$p(X) = \sigma(\mathbf{w}^T \mathbf{x} + b) = \frac{1}{1 + e^{-(\mathbf{w}^T \mathbf{x} + b)}}$$
-- **Decision Rule**: Classify as $1$ if $p(X) \ge 0.5$, else $0$.
-- **Loss Function**: Minimize the negative log-likelihood (Cross-Entropy Loss): $$\text{Loss}(\mathbf{w}) = - \frac{1}{n} \sum_{i=1}^{n} \left[ y_i \log(p_i) + (1-y_i) \log(1-p_i) \right]$$
-- Supports L1/L2 regularization exactly like linear regression to control overfitting.
-
-------------------------------------------------------------------------
-
-## Interactive Decision Boundaries
+## Regression Tree: The Staircase
 
 ```{python}
-#| echo: false
-#| warning: false
-#| message: false
-from core_logic.logistic_regression_engine import generate_logistic_data, fit_logistic_model, plot_logistic_boundary
-from sklearn.preprocessing import StandardScaler
-
-# Generate and scale moons data
-X_raw, y_cls = generate_logistic_data(dataset_type="moons", n_samples=200, noise=0.2, seed=42)
-scaler = StandardScaler()
-X_cls = scaler.fit_transform(X_raw)
-
-# Fit Logistic Regression and plot
-model_lr = fit_logistic_model(X_cls, y_cls, C=1.0, penalty="l2")
-fig_lr = plot_logistic_boundary(X_cls, y_cls, model_lr, C=1.0, penalty="l2")
-fig_lr.update_layout(width=1000, height=520)
-fig_lr
+X_rt, y_rt = generate_tree_data(dataset_type="regression_step", n_samples=150)
+model_rt = fit_tree_model(X_rt, y_rt, task_type="regression", max_depth=3, criterion="squared_error")
+fig = plot_tree_regression_fit(X_rt, y_rt, model_rt, max_depth=3, min_samples_split=2)
+fig.update_layout(width=1000, height=520)
+fig
 ```
 
-------------------------------------------------------------------------
+Depth 3 gives at most $2^3 = 8$ steps.
 
-# Section 5: Support Vector Machines (SVM)
-
-------------------------------------------------------------------------
-
-## Support Vector Machines (SVM)
-
-- **Objective**: Find the **maximum-margin separating hyperplane** that separates binary classes with the widest corridor possible.
-- **Margin Boundary**: Determined entirely by a few critical edge data points called **Support Vectors**.
-- **Soft Margin Classifier (C-SVM)**:
-  - Adds slack variables $\xi_i$ to tolerate margin violations.
-  - $C$ Parameter: Controls the trade-off between maximizing the margin and minimizing misclassifications.
-  - *Large* $C$: High penalty on errors (narrow margin, fits noise).
-  - *Small* $C$: Tolerant of errors (wider margin, higher bias).
-
-------------------------------------------------------------------------
-
-## The Kernel Trick
-
-- Linear hyperplanes cannot separate non-linear data structures (e.g. concentric circles).
-- **The Solution**: Map input features into a higher-dimensional space where they *become* linearly separable: $$\Phi: \mathbb{R}^d \to \mathbb{R}^D \quad (D \gg d)$$
-- **Kernel Function**: Computes dot products in high-dimensional space without explicitly computing coordinates: $$K(\mathbf{x}_i, \mathbf{x}_j) = \langle \Phi(\mathbf{x}_i), \Phi(\mathbf{x}_j) \rangle$$
-- **Popular Kernels**:
-  - **Polynomial**: $K(\mathbf{x}, \mathbf{z}) = (\gamma \mathbf{x}^T \mathbf{z} + r)^d$
-  - **Radial Basis Function (RBF)**: $K(\mathbf{x}, \mathbf{z}) = \exp(-\gamma \|\mathbf{x} - \mathbf{z}\|^2)$ (infinite-dimensional mapping!).
-
-------------------------------------------------------------------------
-
-## SVM Classification with Support Vectors
+## Tree Overfitting
 
 ```{python}
-#| echo: false
-#| warning: false
-#| message: false
-from core_logic.svm_engine import generate_svm_data, fit_svm_model, plot_svm_boundary
-from sklearn.preprocessing import StandardScaler
-
-# Generate moon data
-X_raw, y_cls = generate_svm_data(dataset_type="moons", n_samples=200, noise=0.2, seed=42)
-scaler = StandardScaler()
-X_cls = scaler.fit_transform(X_raw)
-
-# Fit SVM with non-linear RBF kernel and show support vectors
-model_svm = fit_svm_model(X_cls, y_cls, kernel="rbf", C=1.0, gamma=1.0)
-fig_svm = plot_svm_boundary(
-    X_cls, y_cls, model_svm, 
-    highlight_support_vectors=True,
-    kernel="rbf", C=1.0, gamma=1.0
-)
-fig_svm.update_layout(width=1000, height=520)
-fig_svm
+#| layout-ncol: 2
+for depth in [2, None]:
+    m = fit_tree_model(X_tree, y_tree, task_type="classification", max_depth=depth, min_samples_split=2)
+    display(small(plot_tree_decision_boundary(X_tree, y_tree, m, max_depth=depth, min_samples_split=2)))
 ```
+
+Left: too simple (underfits). Right: unlimited depth splits until every leaf is pure, drawing thin islands around individual noisy points (high variance).
+
+## Controlling Tree Complexity
+
+- **Pre-pruning (early stopping):** stop growing before the tree gets too deep.
+  - `max_depth`: maximum number of levels from root to leaf
+  - `min_samples_split`: a node needs at least this many points to be split
+  - `min_samples_leaf`: every leaf must keep at least this many points
+- **Post-pruning (cost-complexity pruning):** grow the full tree, then cut back branches that don't pay for themselves.
+  - `ccp_alpha`: minimizes $\text{Impurity}(T) + \alpha \cdot |\text{leaves}(T)|$, the same "error + α × complexity" pattern as Ridge and Lasso.
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** add up the total error across the tree's leaves, then add a price $\alpha$ for every leaf.
+
+**How it builds the model:** after growing the full tree, cut away branches whose error reduction is worth less than the leaves they cost, weakest first. A higher $\alpha$ gives a smaller tree, and $\alpha$ is chosen by cross-validation.
+:::
+
+## Recap: Decision Trees
+
+| Part | Choice |
+|:--|:--|
+| Model | piecewise-constant function on axis-aligned rectangles |
+| Loss | Gini / entropy (classification), MSE (regression) |
+| Regularizer | depth and leaf-size limits, or cost-complexity pruning (`ccp_alpha`) |
+| Optimizer | greedy, top-down search over splits (no gradients) |
+
+**When to use:** when you need to explain the rules to people, or with mixed feature types and no scaling. A single tree is unstable, and ensembles (next lecture) fix this.
+
+## Check Your Understanding
+
+1. A node contains only class A. What is its Gini impurity? Its entropy?
+2. Why doesn't a decision tree need feature scaling, while an SVM does?
+3. Your unlimited-depth tree has 100% training accuracy. Is that good news?
+
+::: {.notes}
+1. Both are 0 — a pure node.
+2. A tree only compares one feature to a threshold, so rescaling a feature just rescales the threshold. SVMs and regularized models use distances and weight sizes, which depend on scale.
+3. Not necessarily — it almost certainly memorised noise. Check validation/test accuracy.
+:::
+
+# Summary
+
+## Comparing the Models
+
+| | Linear / Ridge / Lasso | Logistic Regression | SVM | Decision Tree |
+|:--|:--|:--|:--|:--|
+| **Task** | regression | classification | classification (+ regression) | both |
+| **Boundary / fit** | linear in features | linear | linear, or curved via kernels | axis-aligned steps |
+| **Loss** | RSS | cross-entropy | hinge | Gini / entropy / MSE |
+| **Complexity knob** | degree, $\alpha$ | $C$ (= $1/\alpha$) | $C$, kernel, $\gamma$ | depth, leaf size, `ccp_alpha` |
+| **Needs scaling?** | yes (if regularized) | yes | yes | no |
+| **Interpretable?** | coefficients | coefficients (log-odds) | hard with kernels | yes, readable rules |
+
+## Key Takeaways
+
+1. Every model is **model + loss + regularizer + optimizer**. Learn the recipe, not five separate algorithms.
+2. **Training error is not the goal.** Always evaluate on held-out data.
+3. Every model has a **complexity knob** (degree, $\alpha$, $C$, $\gamma$, depth). Too little complexity underfits, too much overfits.
+4. **Regularization** is how we turn that knob: penalize complexity directly in the loss.
+5. Mind the units: **scale your features** for distance- and weight-based models, and remember that $C$ runs opposite to $\alpha$.
+
+## Now Try It Yourself
+
+- **Demo app** (`demo_app/app.py`): move the sliders for degree, $\alpha$, $C$, $\gamma$ and tree depth, and watch the boundaries change. Run it with `streamlit run demo_app/app.py`.
+- **Lab** (`notebooks/lab_session.ipynb`): open up `core_logic`, change the functions, and see the effect in both the notebook and the demo.
+- **Coming up:** ensembles, where many trees beat one.

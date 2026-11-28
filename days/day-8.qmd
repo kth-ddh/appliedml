@@ -1,6 +1,6 @@
 ---
-title: "Supervised Learning"
-subtitle: "Regressions, Decision Trees etc."
+title: "Going Deeper"
+subtitle: "Deep learning and gradient descent"
 editor: visual
 ---
 
@@ -8,19 +8,44 @@ editor: visual
 
 📖 Read the following:
 
-1.  Emily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. [On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜](https://doi.org/10.1145/3442188.3445922). In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT '21). Association for Computing Machinery, New York, NY, USA, 610–623.
+### Foundations
 
-2.  Gebru, T., & Torres, Émile P. (2024). [The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence](https://doi.org/10.5210/fm.v29i4.13636). *First Monday*, *29*(4).
+1.  The chapters on [Multilayer Perceptrons](https://d2l.ai/chapter_multilayer-perceptrons/index.html) and [Optimization Algorithms](https://d2l.ai/chapter_optimization/index.html) in [Dive Into Deep Learning](https://d2l.ai/index.html), and Chapter 10 (Deep Learning) of [An Introduction to Statistical Learning](https://www.statlearning.com/).
 
-3.  Zuboff, Shoshana, "Caveat Usor: Surveillance Capitalism as Epistemic Inequality," in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: <https://ssrn.com/abstract=3809169>
+2.  F. Rosenblatt (1958). "[The perceptron: A probabilistic model for information storage and organization in the brain](https://doi.org/10.1037/h0042519)." *Psychological Review*, 65(6), 386–408.
+    *The first trainable artificial neuron.*
 
-4.  Zuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: <https://ssrn.com/abstract=2594754>
+3.  H. Robbins and S. Monro (1951). "[A Stochastic Approximation Method](https://doi.org/10.1214/aoms/1177729586)." *The Annals of Mathematical Statistics*, 22(3), 400–407.
+    *The mathematical root of stochastic gradient descent.*
 
-5.  [UNESCO Ethics of Artificial Intelligence](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics)
+4.  D. E. Rumelhart, G. E. Hinton and R. J. Williams (1986). "[Learning representations by back-propagating errors](https://doi.org/10.1038/323533a0)." *Nature*, 323(6088), 533–536.
+    *Backpropagation: how to compute gradients through many layers efficiently.*
+
+5.  K. Hornik, M. Stinchcombe and H. White (1989). "[Multilayer feedforward networks are universal approximators](https://doi.org/10.1016/0893-6080(89)90020-8)." *Neural Networks*, 2(5), 359–366.
+    *Why a network with one hidden layer can, in principle, approximate almost any function.*
+
+6.  Y. LeCun, Y. Bengio and G. Hinton (2015). "[Deep learning](https://doi.org/10.1038/nature14539)." *Nature*, 521(7553), 436–444.
+    *A review of the field by three of its pioneers.*
+
+### Applications in clinical medicine
+
+7.  A. Rajkomar et al. (2018). "[Scalable and accurate deep learning with electronic health records](https://doi.org/10.1038/s41746-018-0029-1)." *npj Digital Medicine*, 1, 18.
+    *Deep networks trained on raw hospital records predict mortality, readmission and length of stay.*
+
+8.  E. J. Topol (2019). "[High-performance medicine: the convergence of human and artificial intelligence](https://doi.org/10.1038/s41591-018-0300-7)." *Nature Medicine*, 25(1), 44–56.
+    *A broad review of where deep learning is, and isn't yet, changing clinical medicine.*
+
+### Applications in sports and physiology
+
+9.  J. Staudenmayer, D. Pober, S. Crouter, D. Bassett and P. Freedson (2009). "[An artificial neural network to estimate physical activity energy expenditure and identify physical activity type from an accelerometer](https://doi.org/10.1152/japplphysiol.00465.2009)." *Journal of Applied Physiology*, 107(4), 1300–1307.
+    *A neural network turns raw accelerometer signals into energy expenditure and activity type.*
+
+10. J. G. Claudino et al. (2019). "[Current Approaches to the Use of Artificial Intelligence for Injury Risk Assessment and Performance Prediction in Team Sports: a Systematic Review](https://doi.org/10.1186/s40798-019-0202-3)." *Sports Medicine - Open*, 5, 28.
+    *A survey of neural networks and other AI methods in team sports, and of their limitations.*
 
 ## Observe
 
-🖥️ [Lecture 1 - An Introduction](/slides/aiintro.html)
+🖥️ [Lecture 8 - Architectures for Deep Learning](/slides/architectures.html)
 
 ## Experience
 

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Supervised Learning – Applied Machine Learning and Data Mining</title>
+<title>Going Deeper – Applied Machine Learning and Data Mining</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -81,8 +81,8 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
-<meta property="og:title" content="Supervised Learning – Applied Machine Learning and Data Mining">
-<meta property="og:description" content="Regressions, Decision Trees etc.">
+<meta property="og:title" content="Going Deeper – Applied Machine Learning and Data Mining">
+<meta property="og:description" content="Deep learning and gradient descent">
 <meta property="og:site_name" content="Applied Machine Learning and Data Mining">
 </head>
 
@@ -428,7 +428,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../days/day-9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Day 0</span></a>
+ <span class="menu-text">Day 9</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -467,7 +467,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a></li>
+  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a>
+  <ul class="collapse">
+  <li><a href="#foundations" id="toc-foundations" class="nav-link" data-scroll-target="#foundations">Foundations</a></li>
+  <li><a href="#applications-in-clinical-medicine" id="toc-applications-in-clinical-medicine" class="nav-link" data-scroll-target="#applications-in-clinical-medicine">Applications in clinical medicine</a></li>
+  <li><a href="#applications-in-sports-and-physiology" id="toc-applications-in-sports-and-physiology" class="nav-link" data-scroll-target="#applications-in-sports-and-physiology">Applications in sports and physiology</a></li>
+  </ul></li>
   <li><a href="#observe" id="toc-observe" class="nav-link" data-scroll-target="#observe">Observe</a></li>
   <li><a href="#experience" id="toc-experience" class="nav-link" data-scroll-target="#experience">Experience</a></li>
   <li><a href="#experiment" id="toc-experiment" class="nav-link" data-scroll-target="#experiment">Experiment</a></li>
@@ -480,8 +485,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../days/day-0.html">Daily Materials</a></li><li class="breadcrumb-item"><a href="../days/day-8.html">Day 8</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Supervised Learning</h1>
-<p class="subtitle lead">Regressions, Decision Trees etc.</p>
+<h1 class="title">Going Deeper</h1>
+<p class="subtitle lead">Deep learning and gradient descent</p>
 </div>
 
 
@@ -501,17 +506,35 @@ ul.task-list li input[type="checkbox"] {
 <section id="prepare" class="level2">
 <h2 class="anchored" data-anchor-id="prepare">Prepare</h2>
 <p>📖 Read the following:</p>
+<section id="foundations" class="level3">
+<h3 class="anchored" data-anchor-id="foundations">Foundations</h3>
 <ol type="1">
-<li><p>Emily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. <a href="https://doi.org/10.1145/3442188.3445922">On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜</a>. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.</p></li>
-<li><p>Gebru, T., &amp; Torres, Émile P. (2024). <a href="https://doi.org/10.5210/fm.v29i4.13636">The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence</a>. <em>First Monday</em>, <em>29</em>(4).</p></li>
-<li><p>Zuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: <a href="https://ssrn.com/abstract=3809169" class="uri">https://ssrn.com/abstract=3809169</a></p></li>
-<li><p>Zuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: <a href="https://ssrn.com/abstract=2594754" class="uri">https://ssrn.com/abstract=2594754</a></p></li>
-<li><p><a href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics">UNESCO Ethics of Artificial Intelligence</a></p></li>
+<li><p>The chapters on <a href="https://d2l.ai/chapter_multilayer-perceptrons/index.html">Multilayer Perceptrons</a> and <a href="https://d2l.ai/chapter_optimization/index.html">Optimization Algorithms</a> in <a href="https://d2l.ai/index.html">Dive Into Deep Learning</a>, and Chapter 10 (Deep Learning) of <a href="https://www.statlearning.com/">An Introduction to Statistical Learning</a>.</p></li>
+<li><p>F. Rosenblatt (1958). “<a href="https://doi.org/10.1037/h0042519">The perceptron: A probabilistic model for information storage and organization in the brain</a>.” <em>Psychological Review</em>, 65(6), 386–408. <em>The first trainable artificial neuron.</em></p></li>
+<li><p>H. Robbins and S. Monro (1951). “<a href="https://doi.org/10.1214/aoms/1177729586">A Stochastic Approximation Method</a>.” <em>The Annals of Mathematical Statistics</em>, 22(3), 400–407. <em>The mathematical root of stochastic gradient descent.</em></p></li>
+<li><p>D. E. Rumelhart, G. E. Hinton and R. J. Williams (1986). “<a href="https://doi.org/10.1038/323533a0">Learning representations by back-propagating errors</a>.” <em>Nature</em>, 323(6088), 533–536. <em>Backpropagation: how to compute gradients through many layers efficiently.</em></p></li>
+<li><p>K. Hornik, M. Stinchcombe and H. White (1989). “<a href="https://doi.org/10.1016/0893-6080(89)90020-8">Multilayer feedforward networks are universal approximators</a>.” <em>Neural Networks</em>, 2(5), 359–366. <em>Why a network with one hidden layer can, in principle, approximate almost any function.</em></p></li>
+<li><p>Y. LeCun, Y. Bengio and G. Hinton (2015). “<a href="https://doi.org/10.1038/nature14539">Deep learning</a>.” <em>Nature</em>, 521(7553), 436–444. <em>A review of the field by three of its pioneers.</em></p></li>
 </ol>
+</section>
+<section id="applications-in-clinical-medicine" class="level3">
+<h3 class="anchored" data-anchor-id="applications-in-clinical-medicine">Applications in clinical medicine</h3>
+<ol start="7" type="1">
+<li><p>A. Rajkomar et al.&nbsp;(2018). “<a href="https://doi.org/10.1038/s41746-018-0029-1">Scalable and accurate deep learning with electronic health records</a>.” <em>npj Digital Medicine</em>, 1, 18. <em>Deep networks trained on raw hospital records predict mortality, readmission and length of stay.</em></p></li>
+<li><p>E. J. Topol (2019). “<a href="https://doi.org/10.1038/s41591-018-0300-7">High-performance medicine: the convergence of human and artificial intelligence</a>.” <em>Nature Medicine</em>, 25(1), 44–56. <em>A broad review of where deep learning is, and isn’t yet, changing clinical medicine.</em></p></li>
+</ol>
+</section>
+<section id="applications-in-sports-and-physiology" class="level3">
+<h3 class="anchored" data-anchor-id="applications-in-sports-and-physiology">Applications in sports and physiology</h3>
+<ol start="9" type="1">
+<li><p>J. Staudenmayer, D. Pober, S. Crouter, D. Bassett and P. Freedson (2009). “<a href="https://doi.org/10.1152/japplphysiol.00465.2009">An artificial neural network to estimate physical activity energy expenditure and identify physical activity type from an accelerometer</a>.” <em>Journal of Applied Physiology</em>, 107(4), 1300–1307. <em>A neural network turns raw accelerometer signals into energy expenditure and activity type.</em></p></li>
+<li><p>J. G. Claudino et al.&nbsp;(2019). “<a href="https://doi.org/10.1186/s40798-019-0202-3">Current Approaches to the Use of Artificial Intelligence for Injury Risk Assessment and Performance Prediction in Team Sports: a Systematic Review</a>.” <em>Sports Medicine - Open</em>, 5, 28. <em>A survey of neural networks and other AI methods in team sports, and of their limitations.</em></p></li>
+</ol>
+</section>
 </section>
 <section id="observe" class="level2">
 <h2 class="anchored" data-anchor-id="observe">Observe</h2>
-<p>🖥️ <a href="../slides/aiintro.html">Lecture 1 - An Introduction</a></p>
+<p>🖥️ <a href="../slides/architectures.html">Lecture 8 - Architectures for Deep Learning</a></p>
 </section>
 <section id="experience" class="level2">
 <h2 class="anchored" data-anchor-id="experience">Experience</h2>
@@ -1057,8 +1080,8 @@ ul.task-list li input[type="checkbox"] {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../days/day-9.html" class="pagination-link" aria-label="Day 0">
-        <span class="nav-page-text">Day 0</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../days/day-9.html" class="pagination-link" aria-label="Day 9">
+        <span class="nav-page-text">Day 9</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

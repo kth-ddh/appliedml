@@ -65,9 +65,11 @@ def fit_regression_model(X, y, model_type="Linear", degree=1, alpha=1.0, l1_rati
     model.fit(X, y)
     return model
 
-def plot_regression_fit(X, y, model, model_type="Linear", degree=1, alpha=1.0):
+def plot_regression_fit(X, y, model, model_type="Linear", degree=1, alpha=1.0, X_test=None, y_test=None):
     """
     Generates a Plotly figure showing the data points and the fitted regression curve.
+    Metrics in the title are computed on the training data. If X_test and y_test are
+    given, the held-out points are drawn too and the test MSE is shown alongside.
     """
     # Predict over a smooth interval for visualization
     X_smooth = np.linspace(X.min() - 0.2, X.max() + 0.2, 300).reshape(-1, 1)
@@ -82,6 +84,14 @@ def plot_regression_fit(X, y, model, model_type="Linear", degree=1, alpha=1.0):
         name='Training Data',
         marker=dict(color='#4F46E5', size=8, opacity=0.75, line=dict(width=1, color='#312E81')),
     ))
+
+    if X_test is not None and y_test is not None:
+        fig.add_trace(go.Scatter(
+            x=X_test.flatten(), y=y_test,
+            mode='markers',
+            name='Test Data (held out)',
+            marker=dict(color='#F59E0B', size=8, symbol='diamond', opacity=0.85, line=dict(width=1, color='#92400E')),
+        ))
 
     # Fitted curve
     label = f"{model_type} Fit (Degree {degree})"
@@ -98,15 +108,15 @@ def plot_regression_fit(X, y, model, model_type="Linear", degree=1, alpha=1.0):
     # Compute metrics for title
     y_train_pred = model.predict(X)
     mse = np.mean((y - y_train_pred) ** 2)
-    r2 = 1 - (np.sum((y - y) ** 2) / np.sum((y - np.mean(y)) ** 2)) # Simple fallback or sklearn score
-    try:
-        r2 = model.score(X, y)
-    except:
-        pass
+    r2 = model.score(X, y)
+    metrics = f"Train MSE: {mse:.3f} | Train R²: {r2:.3f}"
+    if X_test is not None and y_test is not None:
+        test_mse = np.mean((y_test - model.predict(X_test)) ** 2)
+        metrics += f" | Test MSE: {test_mse:.3f}"
 
     fig.update_layout(
         title=dict(
-            text=f"<b>{model_type} Regression (Degree {degree})</b><br><span style='font-size:12px;color:gray'>MSE: {mse:.3f} | R²: {r2:.3f}</span>",
+            text=f"<b>{model_type} Regression (Degree {degree})</b><br><span style='font-size:12px;color:gray'>{metrics}</span>",
             font=dict(size=16)
         ),
         xaxis=dict(title="Feature (X)", gridcolor='#E5E7EB'),
@@ -359,3 +369,85 @@ def plot_loss_surface(X, y, current_slope, current_intercept, loss_type="MSE"):
     return fig
 
 
+
+def plot_regularization_geometry(beta_ols=(2.0, 0.6), budget=1.0):
+    """
+    Side-by-side view of why Lasso gives exact zeros and Ridge does not.
+
+    Each panel shows elliptical contours of the RSS loss around the unpenalized
+    OLS solution, the constraint region (L2 circle or L1 diamond) of size `budget`,
+    and the constrained optimum: the first point where an RSS contour touches the region.
+    """
+    from plotly.subplots import make_subplots
+
+    b_ols = np.array(beta_ols, dtype=float)
+    # Correlated features give tilted elliptical RSS contours
+    A = np.array([[1.0, 0.6], [0.6, 1.0]])
+
+    def rss(b):
+        d = b - b_ols
+        return d @ A @ d
+
+    # Points on the boundary of each constraint region
+    t = np.linspace(0, 2 * np.pi, 4000)
+    boundaries = {
+        "L2": budget * np.c_[np.cos(t), np.sin(t)],
+        "L1": budget * np.c_[np.cos(t), np.sin(t)] / (np.abs(np.cos(t)) + np.abs(np.sin(t)))[:, None],
+    }
+
+    grid = np.linspace(-1.6, 3.0, 200)
+    B1, B2 = np.meshgrid(grid, grid)
+    D1, D2 = B1 - b_ols[0], B2 - b_ols[1]
+    Z = A[0, 0] * D1 ** 2 + 2 * A[0, 1] * D1 * D2 + A[1, 1] * D2 ** 2
+
+    fig = make_subplots(rows=1, cols=2, horizontal_spacing=0.08,
+                        subplot_titles=("Ridge (L2): circle → shrinks, rarely zero",
+                                        "Lasso (L1): diamond → corners give exact zeros"))
+
+    for col, key in enumerate(["L2", "L1"], start=1):
+        pts = boundaries[key]
+        losses = np.array([rss(p) for p in pts])
+        best = pts[np.argmin(losses)]
+        level = losses.min()
+
+        fig.add_trace(go.Contour(
+            x=grid, y=grid, z=Z,
+            contours=dict(coloring='lines', start=level, end=level * 9, size=level * 2),
+            line=dict(width=1.5), colorscale=[[0, '#6B7280'], [1, '#6B7280']],
+            showscale=False, hoverinfo='skip', showlegend=False,
+        ), row=1, col=col)
+        # Contour that just touches the constraint region
+        fig.add_trace(go.Contour(
+            x=grid, y=grid, z=Z,
+            contours=dict(coloring='none', start=level, end=level, size=1),
+            line=dict(width=3, color='#EF4444'),
+            showscale=False, hoverinfo='skip', showlegend=False,
+        ), row=1, col=col)
+        fig.add_trace(go.Scatter(
+            x=np.append(pts[:, 0], pts[0, 0]), y=np.append(pts[:, 1], pts[0, 1]),
+            mode='lines', fill='toself', fillcolor='rgba(79,70,229,0.15)',
+            line=dict(color='#4F46E5', width=2), name='Constraint region',
+            showlegend=(col == 1), hoverinfo='skip',
+        ), row=1, col=col)
+        fig.add_trace(go.Scatter(
+            x=[b_ols[0]], y=[b_ols[1]], mode='markers+text',
+            marker=dict(color='#111827', size=10), text=["OLS β̂"], textposition='top right',
+            name='Unpenalized OLS solution', showlegend=(col == 1),
+        ), row=1, col=col)
+        fig.add_trace(go.Scatter(
+            x=[best[0]], y=[best[1]], mode='markers+text',
+            marker=dict(color='#10B981', size=14, symbol='star', line=dict(color='white', width=1)),
+            text=[f"({best[0]:.2f}, {best[1]:.2f})"], textposition='bottom right',
+            name='Regularized solution', showlegend=(col == 1),
+        ), row=1, col=col)
+
+        fig.update_xaxes(title_text="β₁", range=[-1.6, 3.0], zeroline=True, zerolinecolor='#111827',
+                         gridcolor='#E5E7EB', row=1, col=col)
+        fig.update_yaxes(title_text="β₂", range=[-1.6, 3.0], zeroline=True, zerolinecolor='#111827',
+                         gridcolor='#E5E7EB', scaleanchor=f"x{'' if col == 1 else col}", row=1, col=col)
+
+    fig.update_layout(
+        plot_bgcolor='white', paper_bgcolor='white',
+        legend=dict(orientation="h", yanchor="top", y=-0.15, xanchor="center", x=0.5),
+    )
+    return fig

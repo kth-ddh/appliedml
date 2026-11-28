@@ -1,18 +1,59 @@
 ---
-title: "Programmers will always begin their index at 0"
-subtitle: "Prepare for the course"
+title: "Look Before You Leap"
+subtitle: "Lab 2: data mining, bias and variance"
 editor: visual
 ---
 
 ## Prepare
 
-📖 Read the [course information](/course-organization.html)
+📖 Read the following:
 
-📖 Read the [prerequisites](/course-prerequisites.html) and ensure you have completed those
+### Foundations
 
-📖 Ensure there are no discrepancies with the [schedule](/index.html)
+1.  Section 2.2 (Assessing Model Accuracy, including the bias–variance trade-off) of [An Introduction to Statistical Learning](https://www.statlearning.com/).
 
-📖 Go through the assignments on Canvas
+2.  J. W. Tukey (1962). "[The Future of Data Analysis](https://doi.org/10.1214/aoms/1177704711)." *The Annals of Mathematical Statistics*, 33(1), 1–67.
+    *The founding argument for treating data analysis, and exploration, as a discipline in its own right.*
+
+3.  U. Fayyad, G. Piatetsky-Shapiro and P. Smyth (1996). "[From Data Mining to Knowledge Discovery in Databases](https://doi.org/10.1609/aimag.v17i3.1230)." *AI Magazine*, 17(3), 37–54.
+    *Defines the knowledge-discovery process: selection, preprocessing, transformation, mining and interpretation.*
+
+4.  H. Wickham (2014). "[Tidy Data](https://doi.org/10.18637/jss.v059.i10)." *Journal of Statistical Software*, 59(10).
+    *Each variable a column, each observation a row: the data shape that makes exploration easy.*
+
+5.  D. B. Rubin (1976). "[Inference and Missing Data](https://doi.org/10.1093/biomet/63.3.581)." *Biometrika*, 63(3), 581–592.
+    *Where "missing at random" comes from, and why the reason data is missing matters.*
+
+6.  S. Geman, E. Bienenstock and R. Doursat (1992). "[Neural Networks and the Bias/Variance Dilemma](https://doi.org/10.1162/neco.1992.4.1.1)." *Neural Computation*, 4(1), 1–58.
+    *The classic treatment of the bias–variance decomposition and what it means for flexible models.*
+
+### Applications in clinical medicine
+
+7.  J. A. C. Sterne et al. (2009). "[Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls](https://doi.org/10.1136/bmj.b2393)." *BMJ*, 338, b2393.
+    *A practical guide to imputation in clinical studies, and to how it goes wrong.*
+
+8.  D. Agniel, I. S. Kohane and G. M. Weber (2018). "[Biases in electronic health record data due to processes within the healthcare system: retrospective observational study](https://doi.org/10.1136/bmj.k1479)." *BMJ*, 361, k1479.
+    *The timing and presence of a lab test can predict outcomes better than its result: missingness that is not at random, in practice.*
+
+### Applications in sports and physiology
+
+9.  T. L. Weissgerber, N. M. Milic, S. J. Winham and V. D. Garovic (2015). "[Beyond Bar and Line Graphs: Time for a New Data Presentation Paradigm](https://doi.org/10.1371/journal.pbio.1002128)." *PLoS Biology*, 13(4), e1002128.
+    *A survey of physiology papers showing how bar charts hide distributions, and what to plot instead.*
+
+10. W. G. Hopkins, S. W. Marshall, A. M. Batterham and J. Hanin (2009). "[Progressive Statistics for Studies in Sports Medicine and Exercise Science](https://doi.org/10.1249/MSS.0b013e31818cb278)." *Medicine & Science in Sports & Exercise*, 41(1), 3–12.
+    *Guidelines for summarizing and presenting data in sports science, including effect sizes and uncertainty.*
+
+## Observe
+
+🖥️ [Lab 2 - Bias, Variance & Exploring Your Data](/slides/bias_variance.html)
+
+## Experience
+
+## Experiment
+
+💻 [Lab 2 notebook: EDA of diabetes patient records](/notebooks/lab_2.ipynb) (download and open in Jupyter)
+
+💻 Demo app workspaces *⚖️ Bias–Variance Tradeoff* and *🔍 Exploratory Data Analysis*: run `streamlit run demo_app/app.py` from the course repository
 
 ::: {style="font-size: 0.875em;"}
 Back to [course schedule](/ "Course schedule") ⏎

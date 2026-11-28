@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Supervised Learning – Applied Machine Learning and Data Mining</title>
+<title>Attention Is All You Need? – Applied Machine Learning and Data Mining</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -80,8 +80,8 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
-<meta property="og:title" content="Supervised Learning – Applied Machine Learning and Data Mining">
-<meta property="og:description" content="Regressions, Decision Trees etc.">
+<meta property="og:title" content="Attention Is All You Need? – Applied Machine Learning and Data Mining">
+<meta property="og:description" content="Transformers and large language models">
 <meta property="og:site_name" content="Applied Machine Learning and Data Mining">
 </head>
 
@@ -427,7 +427,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../days/day-9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Day 0</span></a>
+ <span class="menu-text">Day 9</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -466,7 +466,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a></li>
+  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a>
+  <ul class="collapse">
+  <li><a href="#foundations" id="toc-foundations" class="nav-link" data-scroll-target="#foundations">Foundations</a></li>
+  <li><a href="#applications-in-clinical-medicine" id="toc-applications-in-clinical-medicine" class="nav-link" data-scroll-target="#applications-in-clinical-medicine">Applications in clinical medicine</a></li>
+  <li><a href="#applications-in-sports-and-physiology" id="toc-applications-in-sports-and-physiology" class="nav-link" data-scroll-target="#applications-in-sports-and-physiology">Applications in sports and physiology</a></li>
+  </ul></li>
   <li><a href="#observe" id="toc-observe" class="nav-link" data-scroll-target="#observe">Observe</a></li>
   <li><a href="#experience" id="toc-experience" class="nav-link" data-scroll-target="#experience">Experience</a></li>
   <li><a href="#experiment" id="toc-experiment" class="nav-link" data-scroll-target="#experiment">Experiment</a></li>
@@ -479,8 +484,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../days/day-0.html">Daily Materials</a></li><li class="breadcrumb-item"><a href="../days/day-13.html">Day 13</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Supervised Learning</h1>
-<p class="subtitle lead">Regressions, Decision Trees etc.</p>
+<h1 class="title">Attention Is All You Need?</h1>
+<p class="subtitle lead">Transformers and large language models</p>
 </div>
 
 
@@ -500,17 +505,36 @@ ul.task-list li input[type="checkbox"] {
 <section id="prepare" class="level2">
 <h2 class="anchored" data-anchor-id="prepare">Prepare</h2>
 <p>📖 Read the following:</p>
+<section id="foundations" class="level3">
+<h3 class="anchored" data-anchor-id="foundations">Foundations</h3>
 <ol type="1">
-<li><p>Emily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. <a href="https://doi.org/10.1145/3442188.3445922">On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜</a>. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.</p></li>
-<li><p>Gebru, T., &amp; Torres, Émile P. (2024). <a href="https://doi.org/10.5210/fm.v29i4.13636">The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence</a>. <em>First Monday</em>, <em>29</em>(4).</p></li>
-<li><p>Zuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: <a href="https://ssrn.com/abstract=3809169" class="uri">https://ssrn.com/abstract=3809169</a></p></li>
-<li><p>Zuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: <a href="https://ssrn.com/abstract=2594754" class="uri">https://ssrn.com/abstract=2594754</a></p></li>
-<li><p><a href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics">UNESCO Ethics of Artificial Intelligence</a></p></li>
+<li><p>The chapter on <a href="https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html">Attention Mechanisms and Transformers</a> in <a href="https://d2l.ai/index.html">Dive Into Deep Learning</a>.</p></li>
+<li><p>D. Bahdanau, K. Cho and Y. Bengio (2015). “<a href="https://arxiv.org/abs/1409.0473">Neural Machine Translation by Jointly Learning to Align and Translate</a>.” <em>International Conference on Learning Representations (ICLR 2015)</em>. <em>Introduces attention: let the decoder look back at every input position instead of a single summary vector.</em></p></li>
+<li><p>A. Vaswani et al.&nbsp;(2017). “<a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>.” <em>Advances in Neural Information Processing Systems 30 (NeurIPS 2017)</em>. <em>The transformer: drop recurrence entirely and rely on self-attention.</em></p></li>
+<li><p>J. Devlin, M.-W. Chang, K. Lee and K. Toutanova (2019). “<a href="https://doi.org/10.18653/v1/N19-1423">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>.” <em>Proceedings of NAACL-HLT 2019</em>, pp.&nbsp;4171–4186. <em>Pre-train once on unlabelled text, then fine-tune for many tasks.</em></p></li>
+<li><p>T. B. Brown et al.&nbsp;(2020). “<a href="https://arxiv.org/abs/2005.14165">Language Models are Few-Shot Learners</a>.” <em>Advances in Neural Information Processing Systems 33 (NeurIPS 2020)</em>. <em>GPT-3: at sufficient scale, a language model can perform new tasks from a few examples in its prompt.</em></p></li>
+<li><p>J. Kaplan et al.&nbsp;(2020). “<a href="https://arxiv.org/abs/2001.08361">Scaling Laws for Neural Language Models</a>.” <em>arXiv:2001.08361</em>. <em>Test loss falls predictably as a power law in model size, data and compute.</em></p></li>
+<li><p>L. Ouyang et al.&nbsp;(2022). “<a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback</a>.” <em>Advances in Neural Information Processing Systems 35 (NeurIPS 2022)</em>. <em>Reinforcement learning from human feedback (RLHF): how a raw language model becomes an assistant.</em></p></li>
 </ol>
+</section>
+<section id="applications-in-clinical-medicine" class="level3">
+<h3 class="anchored" data-anchor-id="applications-in-clinical-medicine">Applications in clinical medicine</h3>
+<ol start="8" type="1">
+<li><p>K. Singhal et al.&nbsp;(2023). “<a href="https://doi.org/10.1038/s41586-023-06291-2">Large language models encode clinical knowledge</a>.” <em>Nature</em>, 620(7972), 172–180. <em>Med-PaLM: evaluating an LLM on medical exam questions and consumer health questions, with clinicians rating its answers.</em></p></li>
+<li><p>A. J. Thirunavukarasu et al.&nbsp;(2023). “<a href="https://doi.org/10.1038/s41591-023-02448-8">Large language models in medicine</a>.” <em>Nature Medicine</em>, 29(8), 1930–1940. <em>A review of how LLMs work, where they could help in medicine, and their risks.</em></p></li>
+</ol>
+</section>
+<section id="applications-in-sports-and-physiology" class="level3">
+<h3 class="anchored" data-anchor-id="applications-in-sports-and-physiology">Applications in sports and physiology</h3>
+<ol start="10" type="1">
+<li><p>J. Cosentino et al.&nbsp;(2024). “<a href="https://arxiv.org/abs/2406.06474">Towards a Personal Health Large Language Model</a>.” <em>arXiv:2406.06474</em>. <em>An LLM fine-tuned to reason over wearable data for sleep and fitness coaching, compared against human experts.</em></p></li>
+<li><p>G. Narayanswamy et al.&nbsp;(2024). “<a href="https://arxiv.org/abs/2410.13638">Scaling Wearable Foundation Models</a>.” <em>arXiv:2410.13638</em>. <em>Transformer-style foundation models trained on large amounts of wearable sensor data (heart rate, activity, sleep), and how they scale.</em></p></li>
+</ol>
+</section>
 </section>
 <section id="observe" class="level2">
 <h2 class="anchored" data-anchor-id="observe">Observe</h2>
-<p>🖥️ <a href="../slides/aiintro.html">Lecture 1 - An Introduction</a></p>
+<p>🖥️ <a href="../slides/transformers.html">Lecture 13 - Transformers and LLMs</a></p>
 </section>
 <section id="experience" class="level2">
 <h2 class="anchored" data-anchor-id="experience">Experience</h2>

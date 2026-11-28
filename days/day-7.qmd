@@ -1,6 +1,6 @@
 ---
-title: "Ethics"
-subtitle: "And why we should care"
+title: "All Models Are Wrong"
+subtitle: "Lab 3: modelling and errors"
 editor: visual
 ---
 
@@ -8,19 +8,44 @@ editor: visual
 
 📖 Read the following:
 
-1.  Emily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. [On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜](https://doi.org/10.1145/3442188.3445922). In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT '21). Association for Computing Machinery, New York, NY, USA, 610–623.
+### Foundations
 
-2.  Gebru, T., & Torres, Émile P. (2024). [The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence](https://doi.org/10.5210/fm.v29i4.13636). *First Monday*, *29*(4).
+1.  Chapter 5 (Resampling Methods) of [An Introduction to Statistical Learning](https://www.statlearning.com/).
 
-3.  Zuboff, Shoshana, "Caveat Usor: Surveillance Capitalism as Epistemic Inequality," in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: <https://ssrn.com/abstract=3809169>
+2.  M. Stone (1974). "[Cross-Validatory Choice and Assessment of Statistical Predictions](https://doi.org/10.1111/j.2517-6161.1974.tb00994.x)." *Journal of the Royal Statistical Society: Series B*, 36(2), 111–133.
+    *The foundational paper on cross-validation for model choice and assessment.*
 
-4.  Zuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: <https://ssrn.com/abstract=2594754>
+3.  T. Fawcett (2006). "[An introduction to ROC analysis](https://doi.org/10.1016/j.patrec.2005.10.010)." *Pattern Recognition Letters*, 27(8), 861–874.
+    *The standard tutorial on ROC curves, AUC and choosing operating points.*
 
-5.  [UNESCO Ethics of Artificial Intelligence](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics)
+4.  T. Saito and M. Rehmsmeier (2015). "[The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets](https://doi.org/10.1371/journal.pone.0118432)." *PLOS ONE*, 10(3), e0118432.
+    *Why ROC curves can look reassuring when the positive class is rare, and what to use instead.*
+
+5.  S. Varma and R. Simon (2006). "[Bias in error estimation when using cross-validation for model selection](https://doi.org/10.1186/1471-2105-7-91)." *BMC Bioinformatics*, 7, 91.
+    *Tuning and evaluating on the same folds gives optimistic estimates. Nested cross-validation fixes it.*
+
+6.  S. Kaufman, S. Rosset, C. Perlich and O. Stitelman (2012). "[Leakage in data mining: Formulation, detection, and avoidance](https://doi.org/10.1145/2382577.2382579)." *ACM Transactions on Knowledge Discovery from Data*, 6(4), 1–21.
+    *How information from the future or from the target sneaks into features, and how to catch it.*
+
+### Applications in clinical medicine
+
+7.  G. S. Collins, J. B. Reitsma, D. G. Altman and K. G. M. Moons (2015). "[Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (TRIPOD): the TRIPOD statement](https://doi.org/10.1136/bmj.g7594)." *BMJ*, 350, g7594.
+    *The reporting checklist for clinical prediction models: how to describe development, validation and performance honestly.*
+
+8.  J. R. Zech et al. (2018). "[Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study](https://doi.org/10.1371/journal.pmed.1002683)." *PLOS Medicine*, 15(11), e1002683.
+    *A model that performed well at the hospitals it was trained on dropped in accuracy at new ones, partly by learning which hospital an image came from.*
+
+### Applications in sports and physiology
+
+9.  R. Bahr (2016). "[Why screening tests to predict injury do not work—and probably never will…: a critical review](https://doi.org/10.1136/bjsports-2016-096256)." *British Journal of Sports Medicine*, 50(13), 776–780.
+    *A strong association between a risk factor and injury is not the same as good predictive performance: a lesson in ROC curves.*
+
+10. G. Atkinson and A. M. Nevill (1998). "[Statistical Methods For Assessing Measurement Error (Reliability) in Variables Relevant to Sports Medicine](https://doi.org/10.2165/00007256-199826040-00002)." *Sports Medicine*, 26(4), 217–238.
+    *Before modelling, know how noisy your measurements are. This sets the floor on achievable error.*
 
 ## Observe
 
-🖥️ [Lecture 2 - AI and Data Ethics](/slides/ethics.html)
+🖥️ [Lab 3 - Model Evaluation: Splits, Metrics, Cross-Validation & ROC-AUC](/slides/model_evaluation.html)
 
 ## Experience
 

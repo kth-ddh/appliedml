@@ -1,6 +1,6 @@
 ---
-title: "Supervised Learning"
-subtitle: "Regressions, Decision Trees etc."
+title: "Attention Is All You Need?"
+subtitle: "Transformers and large language models"
 editor: visual
 ---
 
@@ -8,19 +8,47 @@ editor: visual
 
 📖 Read the following:
 
-1.  Emily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. [On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜](https://doi.org/10.1145/3442188.3445922). In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT '21). Association for Computing Machinery, New York, NY, USA, 610–623.
+### Foundations
 
-2.  Gebru, T., & Torres, Émile P. (2024). [The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence](https://doi.org/10.5210/fm.v29i4.13636). *First Monday*, *29*(4).
+1.  The chapter on [Attention Mechanisms and Transformers](https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html) in [Dive Into Deep Learning](https://d2l.ai/index.html).
 
-3.  Zuboff, Shoshana, "Caveat Usor: Surveillance Capitalism as Epistemic Inequality," in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: <https://ssrn.com/abstract=3809169>
+2.  D. Bahdanau, K. Cho and Y. Bengio (2015). "[Neural Machine Translation by Jointly Learning to Align and Translate](https://arxiv.org/abs/1409.0473)." *International Conference on Learning Representations (ICLR 2015)*.
+    *Introduces attention: let the decoder look back at every input position instead of a single summary vector.*
 
-4.  Zuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: <https://ssrn.com/abstract=2594754>
+3.  A. Vaswani et al. (2017). "[Attention Is All You Need](https://arxiv.org/abs/1706.03762)." *Advances in Neural Information Processing Systems 30 (NeurIPS 2017)*.
+    *The transformer: drop recurrence entirely and rely on self-attention.*
 
-5.  [UNESCO Ethics of Artificial Intelligence](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics)
+4.  J. Devlin, M.-W. Chang, K. Lee and K. Toutanova (2019). "[BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](https://doi.org/10.18653/v1/N19-1423)." *Proceedings of NAACL-HLT 2019*, pp. 4171–4186.
+    *Pre-train once on unlabelled text, then fine-tune for many tasks.*
+
+5.  T. B. Brown et al. (2020). "[Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)." *Advances in Neural Information Processing Systems 33 (NeurIPS 2020)*.
+    *GPT-3: at sufficient scale, a language model can perform new tasks from a few examples in its prompt.*
+
+6.  J. Kaplan et al. (2020). "[Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361)." *arXiv:2001.08361*.
+    *Test loss falls predictably as a power law in model size, data and compute.*
+
+7.  L. Ouyang et al. (2022). "[Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155)." *Advances in Neural Information Processing Systems 35 (NeurIPS 2022)*.
+    *Reinforcement learning from human feedback (RLHF): how a raw language model becomes an assistant.*
+
+### Applications in clinical medicine
+
+8.  K. Singhal et al. (2023). "[Large language models encode clinical knowledge](https://doi.org/10.1038/s41586-023-06291-2)." *Nature*, 620(7972), 172–180.
+    *Med-PaLM: evaluating an LLM on medical exam questions and consumer health questions, with clinicians rating its answers.*
+
+9.  A. J. Thirunavukarasu et al. (2023). "[Large language models in medicine](https://doi.org/10.1038/s41591-023-02448-8)." *Nature Medicine*, 29(8), 1930–1940.
+    *A review of how LLMs work, where they could help in medicine, and their risks.*
+
+### Applications in sports and physiology
+
+10. J. Cosentino et al. (2024). "[Towards a Personal Health Large Language Model](https://arxiv.org/abs/2406.06474)." *arXiv:2406.06474*.
+    *An LLM fine-tuned to reason over wearable data for sleep and fitness coaching, compared against human experts.*
+
+11. G. Narayanswamy et al. (2024). "[Scaling Wearable Foundation Models](https://arxiv.org/abs/2410.13638)." *arXiv:2410.13638*.
+    *Transformer-style foundation models trained on large amounts of wearable sensor data (heart rate, activity, sleep), and how they scale.*
 
 ## Observe
 
-🖥️ [Lecture 1 - An Introduction](/slides/aiintro.html)
+🖥️ [Lecture 13 - Transformers and LLMs](/slides/transformers.html)
 
 ## Experience
 

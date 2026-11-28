@@ -42,16 +42,16 @@
   {
     "objectID": "slides/supervised_learning.html#the-regression-problem",
     "href": "slides/supervised_learning.html#the-regression-problem",
-    "title": "Supervised Learning: Regressions, Regularization & Decision Trees",
+    "title": "Supervised Learning",
     "section": "The Regression Problem",
-    "text": "The Regression Problem\n\nObjective: Predict a continuous numerical value \\(y\\) given a set of features \\(\\mathbf{X}\\).\nHypothesis Space: The functions \\(f(\\mathbf{X})\\) that map feature inputs to continuous outputs.\nOrdinary Least Squares (OLS): Linear Regression finds parameter weights \\(\\beta\\) that minimize the Residual Sum of Squares (RSS): \\[\\text{RSS}(\\beta) = \\sum_{i=1}^{n} (y_i - \\mathbf{x}_i^T \\beta)^2\\]\nLinear assumptions are powerful but struggle with non-linear relationships."
+    "text": "The Regression Problem\n\nModel: a straight line (or hyperplane) through the data: \\[\\hat{y} = \\beta_0 + \\beta_1 x_1 + \\dots + \\beta_p x_p = \\beta_0 + \\mathbf{x}^T \\boldsymbol{\\beta}\\]\nLoss: Ordinary Least Squares (OLS) picks the \\(\\boldsymbol{\\beta}\\) that minimizes the Residual Sum of Squares: \\[\\text{RSS}(\\boldsymbol{\\beta}) = \\sum_{i=1}^{n} \\big(y_i - \\beta_0 - \\mathbf{x}_i^T \\boldsymbol{\\beta}\\big)^2\\]\nA residual is the vertical gap between a data point and the line."
   },
   {
     "objectID": "slides/supervised_learning.html#polynomial-feature-expansion",
     "href": "slides/supervised_learning.html#polynomial-feature-expansion",
-    "title": "Supervised Learning: Regressions, Regularization & Decision Trees",
+    "title": "Supervised Learning",
     "section": "Polynomial Feature Expansion",
-    "text": "Polynomial Feature Expansion\n\nTo capture non-linear relationships, we expand the input feature space.\n1D Feature \\(X\\) mapped to \\(d\\)-dimensions: \\[\\phi(x) = [1, x, x^2, x^3, \\dots, x^d]^T\\]\nFits a linear model on the transformed higher-dimensional space: \\[\\hat{y} = \\beta_0 + \\beta_1 x + \\beta_2 x^2 + \\dots + \\beta_d x^d\\]\nDanger: As \\(d\\) increases, the model capacity blows up. The curve flexes wildly to fit outliers."
+    "text": "Polynomial Feature Expansion\n\nA straight line can’t capture curved relationships.\nTrick: keep the model linear, but expand the input. A single feature \\(x\\) becomes \\[\\phi(x) = [x, x^2, x^3, \\dots, x^d]\\]\nThen fit an ordinary linear model on the new features: \\[\\hat{y} = \\beta_0 + \\beta_1 x + \\beta_2 x^2 + \\dots + \\beta_d x^d\\]\nThe degree \\(d\\) controls model capacity: higher \\(d\\) means a more flexible curve.\n\n\n\n\nIn plain words\n\n\nWhat the equation does: \\(\\phi\\) turns one number \\(x\\) into a list: \\(x, x^2, \\dots, x^d\\). The prediction then gives each item its own weight and adds them up, exactly as before.\nHow it builds the model: training doesn’t change. It’s the same RSS and the same fitting, just with more columns. \\(d\\) decides how many times the fitted curve can bend. Too many bends and it starts chasing noise."
   },
   {
     "objectID": "slides/supervised_learning.html#polynomial-fit-overfitting-in-action",
@@ -63,23 +63,23 @@
   {
     "objectID": "slides/supervised_learning.html#shrinkage-and-penalized-loss",
     "href": "slides/supervised_learning.html#shrinkage-and-penalized-loss",
-    "title": "Supervised Learning: Regressions, Regularization & Decision Trees",
+    "title": "Supervised Learning",
     "section": "Shrinkage and Penalized Loss",
-    "text": "Shrinkage and Penalized Loss\n\nOverfitting occurs when weights \\(\\beta\\) blow up to fit training noise.\nSolution: Add a penalty term directly to the loss function that penalizes large weights.\nLoss Function: \\[\\text{Loss}(\\beta) = \\text{Error}(\\beta) + \\alpha \\cdot \\text{Penalty}(\\beta)\\]\n\\(\\alpha\\) (Regularization Strength):\n\n\\(\\alpha = 0\\): Standard OLS (High Variance).\n\\(\\alpha \\to \\infty\\): Penalty dominates. Weights contract to 0 (High Bias)."
+    "text": "Shrinkage and Penalized Loss\n\nOverfit models tend to have huge weights. Idea: penalize large weights directly in the loss: \\[\\text{Loss}(\\boldsymbol\\beta) = \\underbrace{\\text{RSS}(\\boldsymbol\\beta)}_{\\text{fit the data}} + \\alpha \\cdot \\underbrace{\\text{Penalty}(\\boldsymbol\\beta)}_{\\text{stay simple}}\\]\n\\(\\alpha \\ge 0\\) is the regularization strength: \\(\\alpha = 0\\) is plain OLS, and \\(\\alpha \\to \\infty\\) forces all weights to 0.\nThe intercept \\(\\beta_0\\) is not penalized, and features must be standardized first, otherwise the penalty treats features on different scales unfairly.\n\n\n\n\nIn plain words\n\n\nWhat the equation does: it adds two scores. RSS says how badly the weights fit the data. The penalty says how big the weights are. \\(\\alpha\\) sets how much the penalty counts.\nHow it builds the model: training now minimizes the sum, so a weight only grows if it lowers RSS by more than it raises the penalty. \\(\\alpha\\) isn’t learned from the training data: we pick it beforehand, by trying several values and checking each on validation data."
   },
   {
     "objectID": "slides/supervised_learning.html#l2-regularization-ridge-regression",
     "href": "slides/supervised_learning.html#l2-regularization-ridge-regression",
-    "title": "Supervised Learning: Regressions, Regularization & Decision Trees",
+    "title": "Supervised Learning",
     "section": "L2 Regularization: Ridge Regression",
-    "text": "L2 Regularization: Ridge Regression\n\nUses a squared Euclidean L2 norm penalty: \\[\\text{Loss}_{\\text{Ridge}}(\\beta) = \\sum_{i=1}^{n} (y_i - \\mathbf{x}_i^T \\beta)^2 + \\alpha \\sum_{j=1}^{p} \\beta_j^2\\]\nGeometric View: Shrinks weights spherically towards zero.\nEffect: Shrinks highly correlated features together, preventing individual coefficients from inflating. Never sets weights to exactly zero."
+    "text": "L2 Regularization: Ridge Regression\n\\[\\text{Loss}_{\\text{Ridge}}(\\boldsymbol\\beta) = \\text{RSS}(\\boldsymbol\\beta) + \\alpha \\sum_{j=1}^{p} \\beta_j^2\\]\n\nPenalizes the squared size of each weight.\nShrinks all weights smoothly towards zero, but never exactly to zero.\nWith correlated features, Ridge shares the weight between them instead of letting one coefficient blow up.\n\n\n\n\nIn plain words\n\n\nWhat the equation does: square every weight, add the squares, multiply by \\(\\alpha\\), and add that to RSS. A weight of 10 costs 100, but a weight of 0.1 costs only 0.01.\nHow it builds the model: big weights are very expensive and tiny ones almost free. So training shrinks every weight but stops short of zero, spreading the weight across features. Ridge still has a direct formula, so it fits as fast as OLS."
   },
   {
     "objectID": "slides/supervised_learning.html#l1-regularization-lasso-regression",
     "href": "slides/supervised_learning.html#l1-regularization-lasso-regression",
-    "title": "Supervised Learning: Regressions, Regularization & Decision Trees",
+    "title": "Supervised Learning",
     "section": "L1 Regularization: Lasso Regression",
-    "text": "L1 Regularization: Lasso Regression\n\nUses an absolute value L1 norm penalty: \\[\\text{Loss}_{\\text{Lasso}}(\\beta) = \\sum_{i=1}^{n} (y_i - \\mathbf{x}_i^T \\beta)^2 + \\alpha \\sum_{j=1}^{p} |\\beta_j|\\]\nGeometric View: The L1 boundary has sharp corners at the parameter axes.\nEffect: Forces uninformative or redundant feature weights to exactly zero (\\(\\beta_j = 0\\)). Lasso behaves as built-in feature selection."
+    "text": "L1 Regularization: Lasso Regression\n\\[\\text{Loss}_{\\text{Lasso}}(\\boldsymbol\\beta) = \\text{RSS}(\\boldsymbol\\beta) + \\alpha \\sum_{j=1}^{p} |\\beta_j|\\]\n\nPenalizes the absolute size of each weight.\nPushes uninformative weights to exactly zero, so Lasso does built-in feature selection.\nWhy the difference? See the picture on the next slide.\n\n\n\n\nIn plain words\n\n\nWhat the equation does: add up the size of every weight, ignoring the sign, and multiply by \\(\\alpha\\). Every unit of weight costs the same, even close to zero.\nHow it builds the model: during training, each feature has to earn its weight. If giving it weight doesn’t lower RSS by more than the price, its weight is set to exactly 0. The finished model uses only the features that survive."
   },
   {
     "objectID": "slides/supervised_learning.html#elasticnet-the-hybrid-approach",
@@ -98,23 +98,23 @@
   {
     "objectID": "slides/supervised_learning.html#what-is-a-decision-tree",
     "href": "slides/supervised_learning.html#what-is-a-decision-tree",
-    "title": "Supervised Learning: Regressions, Regularization & Decision Trees",
+    "title": "Supervised Learning",
     "section": "What is a Decision Tree?",
-    "text": "What is a Decision Tree?\n\nConcept: A non-parametric supervised model that splits feature space recursively into hyper-rectangles.\nStructure:\n\nRoot Node: The initial feature split.\nInternal Nodes: Secondary splitting rules.\nLeaf Nodes: Terminal prediction values (majority class in classification, average in regression).\n\nProperties: Highly interpretable, does not require feature scaling, captures non-linear step-like patterns easily."
+    "text": "What is a Decision Tree?\n\nA sequence of yes/no questions about the features: “Is \\(x_2 \\le 0.3\\)?” → “Is \\(x_1 &gt; 1.1\\)?” → predict.\nIt recursively splits the feature space into axis-aligned rectangles.\nRoot node: the first split. Internal nodes: further splits. Leaves: the prediction (majority class for classification, mean value for regression).\nNon-parametric: no fixed equation, so the structure grows with the data.\nEasy to read, needs no feature scaling, and captures non-linear, step-like patterns."
   },
   {
     "objectID": "slides/supervised_learning.html#splitting-criteria-classification",
     "href": "slides/supervised_learning.html#splitting-criteria-classification",
-    "title": "Supervised Learning: Regressions, Regularization & Decision Trees",
+    "title": "Supervised Learning",
     "section": "Splitting Criteria: Classification",
-    "text": "Splitting Criteria: Classification\n\nAt each node, we choose a feature \\(X_j\\) and split threshold \\(t\\) to maximize node purity.\nGini Impurity: Probability of misclassification: \\[I_G(D) = 1 - \\sum_{k=1}^{K} p_k^2\\]\nEntropy: Logarithmic impurity (information content): \\[H(D) = - \\sum_{k=1}^{K} p_k \\log_2(p_k)\\]\nWe select the split maximizing the Information Gain (decrease in Gini or Entropy before vs after split)."
+    "text": "Splitting Criteria: Classification\nAt each node, try every feature \\(x_j\\) and threshold \\(t\\), and pick the split that makes the children purest.\n\nGini impurity, the probability of misclassifying a random point labelled at random according to the node’s class mix: \\[I_G(D) = 1 - \\sum_{k=1}^{K} p_k^2\\]\nEntropy, the information content of the class mix: \\[H(D) = - \\sum_{k=1}^{K} p_k \\log_2 p_k\\]\nInformation gain is the impurity before the split minus the size-weighted impurity after it: \\[\\Delta I = I(D) - \\sum_{c \\in \\{\\text{left}, \\text{right}\\}} \\frac{|D_c|}{|D|} \\, I(D_c)\\]"
   },
   {
     "objectID": "slides/supervised_learning.html#splitting-criteria-regression",
     "href": "slides/supervised_learning.html#splitting-criteria-regression",
-    "title": "Supervised Learning: Regressions, Regularization & Decision Trees",
+    "title": "Supervised Learning",
     "section": "Splitting Criteria: Regression",
-    "text": "Splitting Criteria: Regression\n\nFor regression, we split regions to minimize the variance of labels in each child node.\nMean Squared Error (MSE) Criterion: \\[\\text{MSE}(D) = \\frac{1}{|D|} \\sum_{i \\in D} (y_i - \\bar{y})^2\\]\nWhere \\(\\bar{y}\\) is the average target value of points landing in region \\(D\\).\nThe tree steps down the continuous function, building a staircase-like partition."
+    "text": "Splitting Criteria: Regression\n\nFor a continuous target, a node’s impurity is the variance (MSE) of the targets in it: \\[\\text{MSE}(D) = \\frac{1}{|D|} \\sum_{i \\in D} (y_i - \\bar{y}_D)^2\\] where \\(\\bar{y}_D\\) is the mean target in node \\(D\\), which is also the node’s prediction.\nChoose the split that reduces the weighted MSE the most.\nThe result is a staircase: a constant prediction in each region.\n\n\n\n\nIn plain words\n\n\nWhat the equation does: find the average target \\(\\bar{y}_D\\) in the node. For each point, take its gap to that average, square it, and average the squares.\nHow it builds the model: a leaf predicts \\(\\bar{y}_D\\), so this MSE is exactly that leaf’s error. Growing works as for classification, with MSE in place of Gini. The staircase is the set of leaf averages."
   },
   {
     "objectID": "slides/supervised_learning.html#d-decision-boundaries-moons-dataset",
@@ -170,7 +170,7 @@
     "href": "index.html",
     "title": "Applied Machine Learning and Data Mining",
     "section": "",
-    "text": "This page contains an outline of the topics, content, and experiments for the semester. Note that this schedule will be updated as the semester progresses, with all changes documented here. Note that assignment deadlines are NOT listed here.\n\n\n\n\n\n\n\n\n\n\n\n\n\nDay\nDate\nTopic\nPrepare\nObserve\nExperience\nExperiment\n\n\n\n\n0\nTBD\nCourse Preparation\n📖\n\n\n\n\n\n1\nWed, Jan 13\nIntroduction\n📖\n🖥️\n\n\n\n\n2\nTue, Jan 19\nEthics\n📖\n🖥️\n\n\n\n\n3\nWed, Jan 20\nCM1001: Lab 1 - Setup your dev environment\n📖\n🖥️\n\n\n\n\n\nThu, Jan 21\nCM2007 and CM2011: Setup your dev environment\n📖\n🖥️\n\n\n\n\n4\nTue, Jan 26\nSupervised Learning - Regression, Regularization, Decision Trees\n📖\n🖥️\n\n\n\n\n5\nWed, Jan 27\nCM1001: Lab 2 - Data Mining, Bias and Variance\n📖\n\n\n\n\n\n\nThu, Jan 28\nCM2007 and CM2011: Lab 2 - Data Mining, Bias and Variance\n📖\n\n\n\n\n\n6\nMon, Feb 1\nUnsupervised Learning and Ensembles\n📖\n\n\n\n\n\n7\nTue, Feb 2\nCM1001: Lab 3 - Modeling and Errors\n📖\n\n\n\n\n\n\nFri, Feb 5\nCM2007 and CM2011: Lab 3 - Modeling and Errors\n📖\n\n\n\n\n\n8\nTue, Feb 9\nDeep Learning and Gradient Descent\n📖\n\n\n\n\n\n9\nWed, Feb 10\nCM1001: Lab 4 - MLOps\n📖\n\n\n\n\n\n\nFri, Feb 12\nCM2007 and CM2011: Lab 4 - MLOps and MLSpace\n📖\n\n\n\n\n\n10\nTue, Feb 16\nCNNs and Double Descent\n📖\n\n\n\n\n\n11\nThu, Feb 18\nRNNs and LSTMs, Gradient Descent Optimization\n📖\n\n\n\n\n\n12\nTue, Feb 23\nNLP and Embeddings\n📖\n\n\n\n\n\n13\nThu, Feb 25\nTransformers and LLMs\n📖",
+    "text": "This page contains an outline of the topics, content, and experiments for the semester. Note that this schedule will be updated as the semester progresses, with all changes documented here. Note that assignment deadlines are NOT listed here.\n\n\n\n\n\n\n\n\n\n\n\n\n\nDay\nDate\nTopic\nPrepare\nObserve\nExperience\nExperiment\n\n\n\n\n0\nTBD\nCourse Preparation\n📖\n\n\n\n\n\n1\nWed, Jan 13\nIntroduction\n📖\n🖥️\n\n\n\n\n2\nTue, Jan 19\nEthics\n📖\n🖥️\n\n\n\n\n3\nWed, Jan 20\nCM1001: Lab 1 - Setup your dev environment\n📖\n🖥️\n\n\n\n\n\nThu, Jan 21\nCM2007 and CM2011: Setup your dev environment\n📖\n🖥️\n\n\n\n\n4\nTue, Jan 26\nSupervised Learning - Regression, Regularization, Decision Trees\n📖\n🖥️\n\n\n\n\n5\nWed, Jan 27\nCM1001: Lab 2 - Data Mining, Bias and Variance\n📖\n🖥️\n\n📓\n\n\n\nThu, Jan 28\nCM2007 and CM2011: Lab 2 - Data Mining, Bias and Variance\n📖\n🖥️\n\n📓\n\n\n6\nMon, Feb 1\nUnsupervised Learning and Ensembles\n📖\n🖥️ 🖥️\n\n\n\n\n7\nTue, Feb 2\nCM1001: Lab 3 - Modeling and Errors\n📖\n🖥️\n\n\n\n\n\nFri, Feb 5\nCM2007 and CM2011: Lab 3 - Modeling and Errors\n📖\n🖥️\n\n\n\n\n8\nTue, Feb 9\nDeep Learning and Gradient Descent\n📖\n🖥️\n\n\n\n\n9\nWed, Feb 10\nCM1001: Lab 4 - MLOps\n📖\n\n\n\n\n\n\nFri, Feb 12\nCM2007 and CM2011: Lab 4 - MLOps and MLSpace\n📖\n\n\n\n\n\n10\nTue, Feb 16\nCNNs and Double Descent\n📖\n🖥️ 🖥️\n\n\n\n\n11\nThu, Feb 18\nRNNs and LSTMs, Gradient Descent Optimization\n📖\n🖥️\n\n\n\n\n12\nTue, Feb 23\nNLP and Embeddings\n📖\n🖥️\n\n\n\n\n13\nThu, Feb 25\nTransformers and LLMs\n📖\n🖥️",
     "crumbs": [
       "Course information",
       "Schedule"
@@ -1830,9 +1830,9 @@
   {
     "objectID": "days/day-3.html",
     "href": "days/day-3.html",
-    "title": "Supervised Learning",
+    "title": "Setting Up Your Workbench",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nG. Wilson et al. (2014). “Best Practices for Scientific Computing.” PLoS Biology, 12(1), e1001745. Version control, automation, testing and documentation: the habits that make code trustworthy.\nG. Wilson et al. (2017). “Good enough practices in scientific computing.” PLoS Computational Biology, 13(6), e1005510. A shorter, more pragmatic follow-up: the minimum every project should do.\nG. K. Sandve, A. Nekrutenko, J. Taylor and E. Hovig (2013). “Ten Simple Rules for Reproducible Computational Research.” PLoS Computational Biology, 9(10), e1003285. Record every step, version everything, and avoid manual data manipulation.\nJ. F. Pimentel, L. Murta, V. Braganholo and J. Freire (2019). “A Large-Scale Study About Quality and Reproducibility of Jupyter Notebooks.” 2019 IEEE/ACM 16th International Conference on Mining Software Repositories (MSR), pp. 507–517. Analysed over a million notebooks on GitHub and found that few re-run with the same results. Read it before you trust a notebook.\n\n\n\n\n\nM. B. A. McDermott et al. (2021). “Reproducibility in machine learning for health research: Still a ways to go.” Science Translational Medicine, 13(586), eabb1655. Compares reproducibility in machine learning for health with other ML fields, and finds that health lags behind on sharing code and data.\nM. Roberts et al. (2021). “Common pitfalls and recommendations for using machine learning to detect and prognosticate for COVID-19 using chest radiographs and CT scans.” Nature Machine Intelligence, 3(3), 199–217. A review of hundreds of COVID-19 models that concludes almost none were fit for clinical use, often because of undocumented data and methods.\n\n\n\n\n\nA. L. Goldberger et al. (2000). “PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiologic Signals.” Circulation, 101(23), e215–e220. The open repository behind much physiological machine-learning research: a model for sharing data together with the tools to read it.\nA. R. Caldwell et al. (2020). “Moving Sport and Exercise Science Forward: A Call for the Adoption of More Transparent Research Practices.” Sports Medicine, 50(3), 449–459. Pre-registration, open data and open code in sport science: why they matter and how to start.",
     "crumbs": [
       "Daily Materials",
       "Day 3"
@@ -1841,9 +1841,9 @@
   {
     "objectID": "days/day-3.html#prepare",
     "href": "days/day-3.html#prepare",
-    "title": "Supervised Learning",
+    "title": "Setting Up Your Workbench",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nG. Wilson et al. (2014). “Best Practices for Scientific Computing.” PLoS Biology, 12(1), e1001745. Version control, automation, testing and documentation: the habits that make code trustworthy.\nG. Wilson et al. (2017). “Good enough practices in scientific computing.” PLoS Computational Biology, 13(6), e1005510. A shorter, more pragmatic follow-up: the minimum every project should do.\nG. K. Sandve, A. Nekrutenko, J. Taylor and E. Hovig (2013). “Ten Simple Rules for Reproducible Computational Research.” PLoS Computational Biology, 9(10), e1003285. Record every step, version everything, and avoid manual data manipulation.\nJ. F. Pimentel, L. Murta, V. Braganholo and J. Freire (2019). “A Large-Scale Study About Quality and Reproducibility of Jupyter Notebooks.” 2019 IEEE/ACM 16th International Conference on Mining Software Repositories (MSR), pp. 507–517. Analysed over a million notebooks on GitHub and found that few re-run with the same results. Read it before you trust a notebook.\n\n\n\n\n\nM. B. A. McDermott et al. (2021). “Reproducibility in machine learning for health research: Still a ways to go.” Science Translational Medicine, 13(586), eabb1655. Compares reproducibility in machine learning for health with other ML fields, and finds that health lags behind on sharing code and data.\nM. Roberts et al. (2021). “Common pitfalls and recommendations for using machine learning to detect and prognosticate for COVID-19 using chest radiographs and CT scans.” Nature Machine Intelligence, 3(3), 199–217. A review of hundreds of COVID-19 models that concludes almost none were fit for clinical use, often because of undocumented data and methods.\n\n\n\n\n\nA. L. Goldberger et al. (2000). “PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiologic Signals.” Circulation, 101(23), e215–e220. The open repository behind much physiological machine-learning research: a model for sharing data together with the tools to read it.\nA. R. Caldwell et al. (2020). “Moving Sport and Exercise Science Forward: A Call for the Adoption of More Transparent Research Practices.” Sports Medicine, 50(3), 449–459. Pre-registration, open data and open code in sport science: why they matter and how to start.",
     "crumbs": [
       "Daily Materials",
       "Day 3"
@@ -1852,9 +1852,9 @@
   {
     "objectID": "days/day-3.html#observe",
     "href": "days/day-3.html#observe",
-    "title": "Supervised Learning",
+    "title": "Setting Up Your Workbench",
     "section": "Observe",
-    "text": "Observe\n🖥️ Lecture 1 - An Introduction",
+    "text": "Observe\n🖥️ Lab 1 - Setup your dev environment",
     "crumbs": [
       "Daily Materials",
       "Day 3"
@@ -1863,7 +1863,7 @@
   {
     "objectID": "days/day-3.html#experience",
     "href": "days/day-3.html#experience",
-    "title": "Supervised Learning",
+    "title": "Setting Up Your Workbench",
     "section": "Experience",
     "text": "Experience",
     "crumbs": [
@@ -1874,7 +1874,7 @@
   {
     "objectID": "days/day-3.html#experiment",
     "href": "days/day-3.html#experiment",
-    "title": "Supervised Learning",
+    "title": "Setting Up Your Workbench",
     "section": "Experiment",
     "text": "Experiment\n\nBack to course schedule ⏎",
     "crumbs": [
@@ -1997,7 +1997,7 @@
     "href": "days/day-4.html",
     "title": "Supervised Learning",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nChapters 3 (Linear Regression), 4 (Classification), 6 (Linear Model Selection and Regularization), 8 (Tree-Based Methods) and 9 (Support Vector Machines) of An Introduction to Statistical Learning.\nA. E. Hoerl and R. W. Kennard (1970). “Ridge Regression: Biased Estimation for Nonorthogonal Problems.” Technometrics, 12(1), 55–67. The original L2 penalty: accept a little bias to make coefficients far more stable.\nR. Tibshirani (1996). “Regression Shrinkage and Selection via the Lasso.” Journal of the Royal Statistical Society: Series B, 58(1), 267–288. Introduces the L1 penalty, which shrinks coefficients and sets some exactly to zero.\nH. Zou and T. Hastie (2005). “Regularization and Variable Selection via the Elastic Net.” Journal of the Royal Statistical Society: Series B, 67(2), 301–320. Combines ridge and lasso to handle groups of correlated features.\nJ. R. Quinlan (1986). “Induction of Decision Trees.” Machine Learning, 1(1), 81–106. The ID3 algorithm: growing a tree by repeatedly choosing the split with the largest information gain.\nC. Cortes and V. Vapnik (1995). “Support-Vector Networks.” Machine Learning, 20(3), 273–297. The soft-margin SVM and the kernel trick.\n\n\n\n\n\nP. W. F. Wilson et al. (1998). “Prediction of Coronary Heart Disease Using Risk Factor Categories.” Circulation, 97(18), 1837–1847. The Framingham risk score: a regression model that has shaped clinical practice for decades.\nE. Christodoulou et al. (2019). “A systematic review shows no performance benefit of machine learning over logistic regression for clinical prediction models.” Journal of Clinical Epidemiology, 110, 12–22. When studies compare fairly, plain logistic regression often matches more complex models on clinical data.\n\n\n\n\n\nH. Tanaka, K. D. Monahan and D. R. Seals (2001). “Age-predicted maximal heart rate revisited.” Journal of the American College of Cardiology, 37(1), 153–156. A meta-analysis that replaced “220 − age” with a better-fitting regression line, HRmax = 208 − 0.7 × age.\nA. Rossi et al. (2018). “Effective injury forecasting in soccer with GPS training data and machine learning.” PLOS ONE, 13(7), e0201264. Uses decision trees on GPS training-load data to forecast player injuries, with interpretable rules coaches can act on.",
     "crumbs": [
       "Daily Materials",
       "Day 4"
@@ -2008,7 +2008,7 @@
     "href": "days/day-4.html#prepare",
     "title": "Supervised Learning",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nChapters 3 (Linear Regression), 4 (Classification), 6 (Linear Model Selection and Regularization), 8 (Tree-Based Methods) and 9 (Support Vector Machines) of An Introduction to Statistical Learning.\nA. E. Hoerl and R. W. Kennard (1970). “Ridge Regression: Biased Estimation for Nonorthogonal Problems.” Technometrics, 12(1), 55–67. The original L2 penalty: accept a little bias to make coefficients far more stable.\nR. Tibshirani (1996). “Regression Shrinkage and Selection via the Lasso.” Journal of the Royal Statistical Society: Series B, 58(1), 267–288. Introduces the L1 penalty, which shrinks coefficients and sets some exactly to zero.\nH. Zou and T. Hastie (2005). “Regularization and Variable Selection via the Elastic Net.” Journal of the Royal Statistical Society: Series B, 67(2), 301–320. Combines ridge and lasso to handle groups of correlated features.\nJ. R. Quinlan (1986). “Induction of Decision Trees.” Machine Learning, 1(1), 81–106. The ID3 algorithm: growing a tree by repeatedly choosing the split with the largest information gain.\nC. Cortes and V. Vapnik (1995). “Support-Vector Networks.” Machine Learning, 20(3), 273–297. The soft-margin SVM and the kernel trick.\n\n\n\n\n\nP. W. F. Wilson et al. (1998). “Prediction of Coronary Heart Disease Using Risk Factor Categories.” Circulation, 97(18), 1837–1847. The Framingham risk score: a regression model that has shaped clinical practice for decades.\nE. Christodoulou et al. (2019). “A systematic review shows no performance benefit of machine learning over logistic regression for clinical prediction models.” Journal of Clinical Epidemiology, 110, 12–22. When studies compare fairly, plain logistic regression often matches more complex models on clinical data.\n\n\n\n\n\nH. Tanaka, K. D. Monahan and D. R. Seals (2001). “Age-predicted maximal heart rate revisited.” Journal of the American College of Cardiology, 37(1), 153–156. A meta-analysis that replaced “220 − age” with a better-fitting regression line, HRmax = 208 − 0.7 × age.\nA. Rossi et al. (2018). “Effective injury forecasting in soccer with GPS training data and machine learning.” PLOS ONE, 13(7), e0201264. Uses decision trees on GPS training-load data to forecast player injuries, with interpretable rules coaches can act on.",
     "crumbs": [
       "Daily Materials",
       "Day 4"
@@ -2019,7 +2019,7 @@
     "href": "days/day-4.html#observe",
     "title": "Supervised Learning",
     "section": "Observe",
-    "text": "Observe\n🖥️ Lecture 1 - An Introduction",
+    "text": "Observe\n🖥️ Lecture 4 - Supervised Learning",
     "crumbs": [
       "Daily Materials",
       "Day 4"
@@ -2050,9 +2050,9 @@
   {
     "objectID": "days/day-6.html",
     "href": "days/day-6.html",
-    "title": "Do Androids dream of electric sheep?",
+    "title": "Finding Structure, Combining Strength",
     "section": "",
-    "text": "📖 Read the following:\n\nA. Halevy, P. Norvig and F. Pereira, “The Unreasonable Effectiveness of Data,” in IEEE Intelligent Systems, vol. 24, no. 2, pp. 8-12, March-April 2009, doi: 10.1109/MIS.2009.36.\nExploratory Data Analysis and EDA with Python\nChapter 1 of An Introduction to Statistical Learning\nChapter 1 of Dive Into Deep Learning",
+    "text": "📖 Read the following:\n\n\n\nChapter 12 (Unsupervised Learning) and Section 8.2 (Bagging, Random Forests, Boosting) of An Introduction to Statistical Learning.\nK. Pearson (1901). “On lines and planes of closest fit to systems of points in space.” The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science, 2(11), 559–572. The origin of principal component analysis.\nS. P. Lloyd (1982). “Least squares quantization in PCM.” IEEE Transactions on Information Theory, 28(2), 129–137. The algorithm behind k-means: alternate between assigning points to centres and moving each centre to the mean of its points.\nL. Breiman (1996). “Bagging Predictors.” Machine Learning, 24(2), 123–140. Averaging models trained on bootstrap samples reduces variance.\nL. Breiman (2001). “Random Forests.” Machine Learning, 45(1), 5–32. Bagging plus random feature selection: one of the most reliable off-the-shelf models.\nY. Freund and R. E. Schapire (1997). “A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting.” Journal of Computer and System Sciences, 55(1), 119–139. AdaBoost: build an ensemble one model at a time, each focusing on the previous models’ mistakes.\nT. Chen and C. Guestrin (2016). “XGBoost: A Scalable Tree Boosting System.” Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, pp. 785–794. The gradient-boosting library that dominates competitions on tabular data.\n\n\n\n\n\nC. W. Seymour et al. (2019). “Derivation, Validation, and Potential Treatment Implications of Novel Clinical Phenotypes for Sepsis.” JAMA, 321(20), 2003–2017. Clustering of routine clinical data reveals four sepsis phenotypes with different outcomes and treatment responses.\nM. M. Churpek et al. (2016). “Multicenter Comparison of Machine Learning Methods and Conventional Regression for Predicting Clinical Deterioration on the Wards.” Critical Care Medicine, 44(2), 368–374. Random forests and gradient boosting outperform logistic regression for predicting which ward patients will deteriorate.\n\n\n\n\n\nA. Bialkowski et al. (2014). “Large-Scale Analysis of Soccer Matches Using Spatiotemporal Tracking Data.” 2014 IEEE International Conference on Data Mining, pp. 725–730. Unsupervised discovery of player roles and team formations from tracking data.\nA. López-Valenciano et al. (2018). “A Preventive Model for Muscle Injuries: A Novel Approach based on Learning Algorithms.” Medicine & Science in Sports & Exercise, 50(5), 915–927. Ensemble methods applied to screening data to identify athletes at risk of muscle injury.",
     "crumbs": [
       "Daily Materials",
       "Day 6"
@@ -2061,9 +2061,9 @@
   {
     "objectID": "days/day-6.html#prepare",
     "href": "days/day-6.html#prepare",
-    "title": "Do Androids dream of electric sheep?",
+    "title": "Finding Structure, Combining Strength",
     "section": "",
-    "text": "📖 Read the following:\n\nA. Halevy, P. Norvig and F. Pereira, “The Unreasonable Effectiveness of Data,” in IEEE Intelligent Systems, vol. 24, no. 2, pp. 8-12, March-April 2009, doi: 10.1109/MIS.2009.36.\nExploratory Data Analysis and EDA with Python\nChapter 1 of An Introduction to Statistical Learning\nChapter 1 of Dive Into Deep Learning",
+    "text": "📖 Read the following:\n\n\n\nChapter 12 (Unsupervised Learning) and Section 8.2 (Bagging, Random Forests, Boosting) of An Introduction to Statistical Learning.\nK. Pearson (1901). “On lines and planes of closest fit to systems of points in space.” The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science, 2(11), 559–572. The origin of principal component analysis.\nS. P. Lloyd (1982). “Least squares quantization in PCM.” IEEE Transactions on Information Theory, 28(2), 129–137. The algorithm behind k-means: alternate between assigning points to centres and moving each centre to the mean of its points.\nL. Breiman (1996). “Bagging Predictors.” Machine Learning, 24(2), 123–140. Averaging models trained on bootstrap samples reduces variance.\nL. Breiman (2001). “Random Forests.” Machine Learning, 45(1), 5–32. Bagging plus random feature selection: one of the most reliable off-the-shelf models.\nY. Freund and R. E. Schapire (1997). “A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting.” Journal of Computer and System Sciences, 55(1), 119–139. AdaBoost: build an ensemble one model at a time, each focusing on the previous models’ mistakes.\nT. Chen and C. Guestrin (2016). “XGBoost: A Scalable Tree Boosting System.” Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, pp. 785–794. The gradient-boosting library that dominates competitions on tabular data.\n\n\n\n\n\nC. W. Seymour et al. (2019). “Derivation, Validation, and Potential Treatment Implications of Novel Clinical Phenotypes for Sepsis.” JAMA, 321(20), 2003–2017. Clustering of routine clinical data reveals four sepsis phenotypes with different outcomes and treatment responses.\nM. M. Churpek et al. (2016). “Multicenter Comparison of Machine Learning Methods and Conventional Regression for Predicting Clinical Deterioration on the Wards.” Critical Care Medicine, 44(2), 368–374. Random forests and gradient boosting outperform logistic regression for predicting which ward patients will deteriorate.\n\n\n\n\n\nA. Bialkowski et al. (2014). “Large-Scale Analysis of Soccer Matches Using Spatiotemporal Tracking Data.” 2014 IEEE International Conference on Data Mining, pp. 725–730. Unsupervised discovery of player roles and team formations from tracking data.\nA. López-Valenciano et al. (2018). “A Preventive Model for Muscle Injuries: A Novel Approach based on Learning Algorithms.” Medicine & Science in Sports & Exercise, 50(5), 915–927. Ensemble methods applied to screening data to identify athletes at risk of muscle injury.",
     "crumbs": [
       "Daily Materials",
       "Day 6"
@@ -2072,9 +2072,9 @@
   {
     "objectID": "days/day-6.html#observe",
     "href": "days/day-6.html#observe",
-    "title": "Do Androids dream of electric sheep?",
+    "title": "Finding Structure, Combining Strength",
     "section": "Observe",
-    "text": "Observe\n🖥️ Lecture 1 - An Introduction",
+    "text": "Observe\n🖥️ Lecture 6 - Unsupervised Learning\n🖥️ Lecture 6 - Decision Trees and Ensembles",
     "crumbs": [
       "Daily Materials",
       "Day 6"
@@ -2083,7 +2083,7 @@
   {
     "objectID": "days/day-6.html#experience",
     "href": "days/day-6.html#experience",
-    "title": "Do Androids dream of electric sheep?",
+    "title": "Finding Structure, Combining Strength",
     "section": "Experience",
     "text": "Experience",
     "crumbs": [
@@ -2094,7 +2094,7 @@
   {
     "objectID": "days/day-6.html#experiment",
     "href": "days/day-6.html#experiment",
-    "title": "Do Androids dream of electric sheep?",
+    "title": "Finding Structure, Combining Strength",
     "section": "Experiment",
     "text": "Experiment\n\nBack to course schedule ⏎",
     "crumbs": [
@@ -2105,9 +2105,9 @@
   {
     "objectID": "days/day-5.html",
     "href": "days/day-5.html",
-    "title": "Programmers will always begin their index at 0",
+    "title": "Look Before You Leap",
     "section": "",
-    "text": "📖 Read the course information\n📖 Read the prerequisites and ensure you have completed those\n📖 Ensure there are no discrepancies with the schedule\n📖 Go through the assignments on Canvas\n\nBack to course schedule ⏎",
+    "text": "📖 Read the following:\n\n\n\nSection 2.2 (Assessing Model Accuracy, including the bias–variance trade-off) of An Introduction to Statistical Learning.\nJ. W. Tukey (1962). “The Future of Data Analysis.” The Annals of Mathematical Statistics, 33(1), 1–67. The founding argument for treating data analysis, and exploration, as a discipline in its own right.\nU. Fayyad, G. Piatetsky-Shapiro and P. Smyth (1996). “From Data Mining to Knowledge Discovery in Databases.” AI Magazine, 17(3), 37–54. Defines the knowledge-discovery process: selection, preprocessing, transformation, mining and interpretation.\nH. Wickham (2014). “Tidy Data.” Journal of Statistical Software, 59(10). Each variable a column, each observation a row: the data shape that makes exploration easy.\nD. B. Rubin (1976). “Inference and Missing Data.” Biometrika, 63(3), 581–592. Where “missing at random” comes from, and why the reason data is missing matters.\nS. Geman, E. Bienenstock and R. Doursat (1992). “Neural Networks and the Bias/Variance Dilemma.” Neural Computation, 4(1), 1–58. The classic treatment of the bias–variance decomposition and what it means for flexible models.\n\n\n\n\n\nJ. A. C. Sterne et al. (2009). “Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls.” BMJ, 338, b2393. A practical guide to imputation in clinical studies, and to how it goes wrong.\nD. Agniel, I. S. Kohane and G. M. Weber (2018). “Biases in electronic health record data due to processes within the healthcare system: retrospective observational study.” BMJ, 361, k1479. The timing and presence of a lab test can predict outcomes better than its result: missingness that is not at random, in practice.\n\n\n\n\n\nT. L. Weissgerber, N. M. Milic, S. J. Winham and V. D. Garovic (2015). “Beyond Bar and Line Graphs: Time for a New Data Presentation Paradigm.” PLoS Biology, 13(4), e1002128. A survey of physiology papers showing how bar charts hide distributions, and what to plot instead.\nW. G. Hopkins, S. W. Marshall, A. M. Batterham and J. Hanin (2009). “Progressive Statistics for Studies in Sports Medicine and Exercise Science.” Medicine & Science in Sports & Exercise, 41(1), 3–12. Guidelines for summarizing and presenting data in sports science, including effect sizes and uncertainty.",
     "crumbs": [
       "Daily Materials",
       "Day 5"
@@ -2116,9 +2116,9 @@
   {
     "objectID": "days/day-5.html#prepare",
     "href": "days/day-5.html#prepare",
-    "title": "Programmers will always begin their index at 0",
+    "title": "Look Before You Leap",
     "section": "",
-    "text": "📖 Read the course information\n📖 Read the prerequisites and ensure you have completed those\n📖 Ensure there are no discrepancies with the schedule\n📖 Go through the assignments on Canvas\n\nBack to course schedule ⏎",
+    "text": "📖 Read the following:\n\n\n\nSection 2.2 (Assessing Model Accuracy, including the bias–variance trade-off) of An Introduction to Statistical Learning.\nJ. W. Tukey (1962). “The Future of Data Analysis.” The Annals of Mathematical Statistics, 33(1), 1–67. The founding argument for treating data analysis, and exploration, as a discipline in its own right.\nU. Fayyad, G. Piatetsky-Shapiro and P. Smyth (1996). “From Data Mining to Knowledge Discovery in Databases.” AI Magazine, 17(3), 37–54. Defines the knowledge-discovery process: selection, preprocessing, transformation, mining and interpretation.\nH. Wickham (2014). “Tidy Data.” Journal of Statistical Software, 59(10). Each variable a column, each observation a row: the data shape that makes exploration easy.\nD. B. Rubin (1976). “Inference and Missing Data.” Biometrika, 63(3), 581–592. Where “missing at random” comes from, and why the reason data is missing matters.\nS. Geman, E. Bienenstock and R. Doursat (1992). “Neural Networks and the Bias/Variance Dilemma.” Neural Computation, 4(1), 1–58. The classic treatment of the bias–variance decomposition and what it means for flexible models.\n\n\n\n\n\nJ. A. C. Sterne et al. (2009). “Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls.” BMJ, 338, b2393. A practical guide to imputation in clinical studies, and to how it goes wrong.\nD. Agniel, I. S. Kohane and G. M. Weber (2018). “Biases in electronic health record data due to processes within the healthcare system: retrospective observational study.” BMJ, 361, k1479. The timing and presence of a lab test can predict outcomes better than its result: missingness that is not at random, in practice.\n\n\n\n\n\nT. L. Weissgerber, N. M. Milic, S. J. Winham and V. D. Garovic (2015). “Beyond Bar and Line Graphs: Time for a New Data Presentation Paradigm.” PLoS Biology, 13(4), e1002128. A survey of physiology papers showing how bar charts hide distributions, and what to plot instead.\nW. G. Hopkins, S. W. Marshall, A. M. Batterham and J. Hanin (2009). “Progressive Statistics for Studies in Sports Medicine and Exercise Science.” Medicine & Science in Sports & Exercise, 41(1), 3–12. Guidelines for summarizing and presenting data in sports science, including effect sizes and uncertainty.",
     "crumbs": [
       "Daily Materials",
       "Day 5"
@@ -2127,9 +2127,9 @@
   {
     "objectID": "days/day-8.html",
     "href": "days/day-8.html",
-    "title": "Supervised Learning",
+    "title": "Going Deeper",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nThe chapters on Multilayer Perceptrons and Optimization Algorithms in Dive Into Deep Learning, and Chapter 10 (Deep Learning) of An Introduction to Statistical Learning.\nF. Rosenblatt (1958). “The perceptron: A probabilistic model for information storage and organization in the brain.” Psychological Review, 65(6), 386–408. The first trainable artificial neuron.\nH. Robbins and S. Monro (1951). “A Stochastic Approximation Method.” The Annals of Mathematical Statistics, 22(3), 400–407. The mathematical root of stochastic gradient descent.\nD. E. Rumelhart, G. E. Hinton and R. J. Williams (1986). “Learning representations by back-propagating errors.” Nature, 323(6088), 533–536. Backpropagation: how to compute gradients through many layers efficiently.\nK. Hornik, M. Stinchcombe and H. White (1989). “Multilayer feedforward networks are universal approximators.” Neural Networks, 2(5), 359–366. Why a network with one hidden layer can, in principle, approximate almost any function.\nY. LeCun, Y. Bengio and G. Hinton (2015). “Deep learning.” Nature, 521(7553), 436–444. A review of the field by three of its pioneers.\n\n\n\n\n\nA. Rajkomar et al. (2018). “Scalable and accurate deep learning with electronic health records.” npj Digital Medicine, 1, 18. Deep networks trained on raw hospital records predict mortality, readmission and length of stay.\nE. J. Topol (2019). “High-performance medicine: the convergence of human and artificial intelligence.” Nature Medicine, 25(1), 44–56. A broad review of where deep learning is, and isn’t yet, changing clinical medicine.\n\n\n\n\n\nJ. Staudenmayer, D. Pober, S. Crouter, D. Bassett and P. Freedson (2009). “An artificial neural network to estimate physical activity energy expenditure and identify physical activity type from an accelerometer.” Journal of Applied Physiology, 107(4), 1300–1307. A neural network turns raw accelerometer signals into energy expenditure and activity type.\nJ. G. Claudino et al. (2019). “Current Approaches to the Use of Artificial Intelligence for Injury Risk Assessment and Performance Prediction in Team Sports: a Systematic Review.” Sports Medicine - Open, 5, 28. A survey of neural networks and other AI methods in team sports, and of their limitations.",
     "crumbs": [
       "Daily Materials",
       "Day 8"
@@ -2138,9 +2138,9 @@
   {
     "objectID": "days/day-8.html#prepare",
     "href": "days/day-8.html#prepare",
-    "title": "Supervised Learning",
+    "title": "Going Deeper",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nThe chapters on Multilayer Perceptrons and Optimization Algorithms in Dive Into Deep Learning, and Chapter 10 (Deep Learning) of An Introduction to Statistical Learning.\nF. Rosenblatt (1958). “The perceptron: A probabilistic model for information storage and organization in the brain.” Psychological Review, 65(6), 386–408. The first trainable artificial neuron.\nH. Robbins and S. Monro (1951). “A Stochastic Approximation Method.” The Annals of Mathematical Statistics, 22(3), 400–407. The mathematical root of stochastic gradient descent.\nD. E. Rumelhart, G. E. Hinton and R. J. Williams (1986). “Learning representations by back-propagating errors.” Nature, 323(6088), 533–536. Backpropagation: how to compute gradients through many layers efficiently.\nK. Hornik, M. Stinchcombe and H. White (1989). “Multilayer feedforward networks are universal approximators.” Neural Networks, 2(5), 359–366. Why a network with one hidden layer can, in principle, approximate almost any function.\nY. LeCun, Y. Bengio and G. Hinton (2015). “Deep learning.” Nature, 521(7553), 436–444. A review of the field by three of its pioneers.\n\n\n\n\n\nA. Rajkomar et al. (2018). “Scalable and accurate deep learning with electronic health records.” npj Digital Medicine, 1, 18. Deep networks trained on raw hospital records predict mortality, readmission and length of stay.\nE. J. Topol (2019). “High-performance medicine: the convergence of human and artificial intelligence.” Nature Medicine, 25(1), 44–56. A broad review of where deep learning is, and isn’t yet, changing clinical medicine.\n\n\n\n\n\nJ. Staudenmayer, D. Pober, S. Crouter, D. Bassett and P. Freedson (2009). “An artificial neural network to estimate physical activity energy expenditure and identify physical activity type from an accelerometer.” Journal of Applied Physiology, 107(4), 1300–1307. A neural network turns raw accelerometer signals into energy expenditure and activity type.\nJ. G. Claudino et al. (2019). “Current Approaches to the Use of Artificial Intelligence for Injury Risk Assessment and Performance Prediction in Team Sports: a Systematic Review.” Sports Medicine - Open, 5, 28. A survey of neural networks and other AI methods in team sports, and of their limitations.",
     "crumbs": [
       "Daily Materials",
       "Day 8"
@@ -2149,9 +2149,9 @@
   {
     "objectID": "days/day-8.html#observe",
     "href": "days/day-8.html#observe",
-    "title": "Supervised Learning",
+    "title": "Going Deeper",
     "section": "Observe",
-    "text": "Observe\n🖥️ Lecture 1 - An Introduction",
+    "text": "Observe\n🖥️ Lecture 8 - Architectures for Deep Learning",
     "crumbs": [
       "Daily Materials",
       "Day 8"
@@ -2160,7 +2160,7 @@
   {
     "objectID": "days/day-8.html#experience",
     "href": "days/day-8.html#experience",
-    "title": "Supervised Learning",
+    "title": "Going Deeper",
     "section": "Experience",
     "text": "Experience",
     "crumbs": [
@@ -2171,7 +2171,7 @@
   {
     "objectID": "days/day-8.html#experiment",
     "href": "days/day-8.html#experiment",
-    "title": "Supervised Learning",
+    "title": "Going Deeper",
     "section": "Experiment",
     "text": "Experiment\n\nBack to course schedule ⏎",
     "crumbs": [
@@ -2182,9 +2182,9 @@
   {
     "objectID": "days/day-13.html",
     "href": "days/day-13.html",
-    "title": "Supervised Learning",
+    "title": "Attention Is All You Need?",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nThe chapter on Attention Mechanisms and Transformers in Dive Into Deep Learning.\nD. Bahdanau, K. Cho and Y. Bengio (2015). “Neural Machine Translation by Jointly Learning to Align and Translate.” International Conference on Learning Representations (ICLR 2015). Introduces attention: let the decoder look back at every input position instead of a single summary vector.\nA. Vaswani et al. (2017). “Attention Is All You Need.” Advances in Neural Information Processing Systems 30 (NeurIPS 2017). The transformer: drop recurrence entirely and rely on self-attention.\nJ. Devlin, M.-W. Chang, K. Lee and K. Toutanova (2019). “BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding.” Proceedings of NAACL-HLT 2019, pp. 4171–4186. Pre-train once on unlabelled text, then fine-tune for many tasks.\nT. B. Brown et al. (2020). “Language Models are Few-Shot Learners.” Advances in Neural Information Processing Systems 33 (NeurIPS 2020). GPT-3: at sufficient scale, a language model can perform new tasks from a few examples in its prompt.\nJ. Kaplan et al. (2020). “Scaling Laws for Neural Language Models.” arXiv:2001.08361. Test loss falls predictably as a power law in model size, data and compute.\nL. Ouyang et al. (2022). “Training language models to follow instructions with human feedback.” Advances in Neural Information Processing Systems 35 (NeurIPS 2022). Reinforcement learning from human feedback (RLHF): how a raw language model becomes an assistant.\n\n\n\n\n\nK. Singhal et al. (2023). “Large language models encode clinical knowledge.” Nature, 620(7972), 172–180. Med-PaLM: evaluating an LLM on medical exam questions and consumer health questions, with clinicians rating its answers.\nA. J. Thirunavukarasu et al. (2023). “Large language models in medicine.” Nature Medicine, 29(8), 1930–1940. A review of how LLMs work, where they could help in medicine, and their risks.\n\n\n\n\n\nJ. Cosentino et al. (2024). “Towards a Personal Health Large Language Model.” arXiv:2406.06474. An LLM fine-tuned to reason over wearable data for sleep and fitness coaching, compared against human experts.\nG. Narayanswamy et al. (2024). “Scaling Wearable Foundation Models.” arXiv:2410.13638. Transformer-style foundation models trained on large amounts of wearable sensor data (heart rate, activity, sleep), and how they scale.",
     "crumbs": [
       "Daily Materials",
       "Day 13"
@@ -2193,9 +2193,9 @@
   {
     "objectID": "days/day-13.html#prepare",
     "href": "days/day-13.html#prepare",
-    "title": "Supervised Learning",
+    "title": "Attention Is All You Need?",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nThe chapter on Attention Mechanisms and Transformers in Dive Into Deep Learning.\nD. Bahdanau, K. Cho and Y. Bengio (2015). “Neural Machine Translation by Jointly Learning to Align and Translate.” International Conference on Learning Representations (ICLR 2015). Introduces attention: let the decoder look back at every input position instead of a single summary vector.\nA. Vaswani et al. (2017). “Attention Is All You Need.” Advances in Neural Information Processing Systems 30 (NeurIPS 2017). The transformer: drop recurrence entirely and rely on self-attention.\nJ. Devlin, M.-W. Chang, K. Lee and K. Toutanova (2019). “BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding.” Proceedings of NAACL-HLT 2019, pp. 4171–4186. Pre-train once on unlabelled text, then fine-tune for many tasks.\nT. B. Brown et al. (2020). “Language Models are Few-Shot Learners.” Advances in Neural Information Processing Systems 33 (NeurIPS 2020). GPT-3: at sufficient scale, a language model can perform new tasks from a few examples in its prompt.\nJ. Kaplan et al. (2020). “Scaling Laws for Neural Language Models.” arXiv:2001.08361. Test loss falls predictably as a power law in model size, data and compute.\nL. Ouyang et al. (2022). “Training language models to follow instructions with human feedback.” Advances in Neural Information Processing Systems 35 (NeurIPS 2022). Reinforcement learning from human feedback (RLHF): how a raw language model becomes an assistant.\n\n\n\n\n\nK. Singhal et al. (2023). “Large language models encode clinical knowledge.” Nature, 620(7972), 172–180. Med-PaLM: evaluating an LLM on medical exam questions and consumer health questions, with clinicians rating its answers.\nA. J. Thirunavukarasu et al. (2023). “Large language models in medicine.” Nature Medicine, 29(8), 1930–1940. A review of how LLMs work, where they could help in medicine, and their risks.\n\n\n\n\n\nJ. Cosentino et al. (2024). “Towards a Personal Health Large Language Model.” arXiv:2406.06474. An LLM fine-tuned to reason over wearable data for sleep and fitness coaching, compared against human experts.\nG. Narayanswamy et al. (2024). “Scaling Wearable Foundation Models.” arXiv:2410.13638. Transformer-style foundation models trained on large amounts of wearable sensor data (heart rate, activity, sleep), and how they scale.",
     "crumbs": [
       "Daily Materials",
       "Day 13"
@@ -2204,9 +2204,9 @@
   {
     "objectID": "days/day-13.html#observe",
     "href": "days/day-13.html#observe",
-    "title": "Supervised Learning",
+    "title": "Attention Is All You Need?",
     "section": "Observe",
-    "text": "Observe\n🖥️ Lecture 1 - An Introduction",
+    "text": "Observe\n🖥️ Lecture 13 - Transformers and LLMs",
     "crumbs": [
       "Daily Materials",
       "Day 13"
@@ -2215,7 +2215,7 @@
   {
     "objectID": "days/day-13.html#experience",
     "href": "days/day-13.html#experience",
-    "title": "Supervised Learning",
+    "title": "Attention Is All You Need?",
     "section": "Experience",
     "text": "Experience",
     "crumbs": [
@@ -2226,7 +2226,7 @@
   {
     "objectID": "days/day-13.html#experiment",
     "href": "days/day-13.html#experiment",
-    "title": "Supervised Learning",
+    "title": "Attention Is All You Need?",
     "section": "Experiment",
     "text": "Experiment\n\nBack to course schedule ⏎",
     "crumbs": [
@@ -2237,9 +2237,9 @@
   {
     "objectID": "days/day-10.html",
     "href": "days/day-10.html",
-    "title": "Supervised Learning",
+    "title": "Seeing with Convolutions",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nThe chapters on Convolutional Neural Networks and Modern Convolutional Neural Networks in Dive Into Deep Learning.\nY. LeCun, L. Bottou, Y. Bengio and P. Haffner (1998). “Gradient-based learning applied to document recognition.” Proceedings of the IEEE, 86(11), 2278–2324. LeNet: convolution, pooling and weight sharing, applied to reading handwritten digits.\nA. Krizhevsky, I. Sutskever and G. E. Hinton (2017). “ImageNet classification with deep convolutional neural networks.” Communications of the ACM, 60(6), 84–90. (Originally presented at NeurIPS 2012.) AlexNet: the result that started the deep-learning boom in computer vision.\nK. He, X. Zhang, S. Ren and J. Sun (2016). “Deep Residual Learning for Image Recognition.” 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR), pp. 770–778. Skip connections make networks with hundreds of layers trainable.\nM. Belkin, D. Hsu, S. Ma and S. Mandal (2019). “Reconciling modern machine-learning practice and the classical bias–variance trade-off.” PNAS, 116(32), 15849–15854. Introduces “double descent”: past the point of fitting the training data exactly, test error can fall again.\nP. Nakkiran et al. (2021). “Deep double descent: where bigger models and more data hurt.” Journal of Statistical Mechanics: Theory and Experiment, 2021(12), 124003. Shows double descent in CNNs and transformers, as a function of model size, training time and data size.\nC. Zhang, S. Bengio, M. Hardt, B. Recht and O. Vinyals (2021). “Understanding deep learning (still) requires rethinking generalization.” Communications of the ACM, 64(3), 107–115. Large networks can memorize random labels, yet still generalize on real ones. Why?\n\n\n\n\n\nV. Gulshan et al. (2016). “Development and Validation of a Deep Learning Algorithm for Detection of Diabetic Retinopathy in Retinal Fundus Photographs.” JAMA, 316(22), 2402–2410. A CNN screens retinal photographs for diabetic eye disease with high sensitivity and specificity.\nA. Esteva et al. (2017). “Dermatologist-level classification of skin cancer with deep neural networks.” Nature, 542(7639), 115–118. Transfer learning from ImageNet to classify skin lesions from photographs.\n\n\n\n\n\nA. Y. Hannun et al. (2019). “Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using a deep neural network.” Nature Medicine, 25(1), 65–69. A one-dimensional CNN reads raw single-lead ECGs and classifies 12 rhythm classes.\nA. Mathis et al. (2018). “DeepLabCut: markerless pose estimation of user-defined body parts with deep learning.” Nature Neuroscience, 21(9), 1281–1289. Tracks body parts in video without markers, widely used in biomechanics and movement science.",
     "crumbs": [
       "Daily Materials",
       "Day 10"
@@ -2248,9 +2248,9 @@
   {
     "objectID": "days/day-10.html#prepare",
     "href": "days/day-10.html#prepare",
-    "title": "Supervised Learning",
+    "title": "Seeing with Convolutions",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nThe chapters on Convolutional Neural Networks and Modern Convolutional Neural Networks in Dive Into Deep Learning.\nY. LeCun, L. Bottou, Y. Bengio and P. Haffner (1998). “Gradient-based learning applied to document recognition.” Proceedings of the IEEE, 86(11), 2278–2324. LeNet: convolution, pooling and weight sharing, applied to reading handwritten digits.\nA. Krizhevsky, I. Sutskever and G. E. Hinton (2017). “ImageNet classification with deep convolutional neural networks.” Communications of the ACM, 60(6), 84–90. (Originally presented at NeurIPS 2012.) AlexNet: the result that started the deep-learning boom in computer vision.\nK. He, X. Zhang, S. Ren and J. Sun (2016). “Deep Residual Learning for Image Recognition.” 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR), pp. 770–778. Skip connections make networks with hundreds of layers trainable.\nM. Belkin, D. Hsu, S. Ma and S. Mandal (2019). “Reconciling modern machine-learning practice and the classical bias–variance trade-off.” PNAS, 116(32), 15849–15854. Introduces “double descent”: past the point of fitting the training data exactly, test error can fall again.\nP. Nakkiran et al. (2021). “Deep double descent: where bigger models and more data hurt.” Journal of Statistical Mechanics: Theory and Experiment, 2021(12), 124003. Shows double descent in CNNs and transformers, as a function of model size, training time and data size.\nC. Zhang, S. Bengio, M. Hardt, B. Recht and O. Vinyals (2021). “Understanding deep learning (still) requires rethinking generalization.” Communications of the ACM, 64(3), 107–115. Large networks can memorize random labels, yet still generalize on real ones. Why?\n\n\n\n\n\nV. Gulshan et al. (2016). “Development and Validation of a Deep Learning Algorithm for Detection of Diabetic Retinopathy in Retinal Fundus Photographs.” JAMA, 316(22), 2402–2410. A CNN screens retinal photographs for diabetic eye disease with high sensitivity and specificity.\nA. Esteva et al. (2017). “Dermatologist-level classification of skin cancer with deep neural networks.” Nature, 542(7639), 115–118. Transfer learning from ImageNet to classify skin lesions from photographs.\n\n\n\n\n\nA. Y. Hannun et al. (2019). “Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using a deep neural network.” Nature Medicine, 25(1), 65–69. A one-dimensional CNN reads raw single-lead ECGs and classifies 12 rhythm classes.\nA. Mathis et al. (2018). “DeepLabCut: markerless pose estimation of user-defined body parts with deep learning.” Nature Neuroscience, 21(9), 1281–1289. Tracks body parts in video without markers, widely used in biomechanics and movement science.",
     "crumbs": [
       "Daily Materials",
       "Day 10"
@@ -2259,9 +2259,9 @@
   {
     "objectID": "days/day-10.html#observe",
     "href": "days/day-10.html#observe",
-    "title": "Supervised Learning",
+    "title": "Seeing with Convolutions",
     "section": "Observe",
-    "text": "Observe\n🖥️ Lecture 1 - An Introduction",
+    "text": "Observe\n🖥️ Lecture 10 - CNNs, RNNs, LSTMs and Word Embeddings\n🖥️ Lecture 10 - Segue: Double Descent",
     "crumbs": [
       "Daily Materials",
       "Day 10"
@@ -2270,7 +2270,7 @@
   {
     "objectID": "days/day-10.html#experience",
     "href": "days/day-10.html#experience",
-    "title": "Supervised Learning",
+    "title": "Seeing with Convolutions",
     "section": "Experience",
     "text": "Experience",
     "crumbs": [
@@ -2281,7 +2281,7 @@
   {
     "objectID": "days/day-10.html#experiment",
     "href": "days/day-10.html#experiment",
-    "title": "Supervised Learning",
+    "title": "Seeing with Convolutions",
     "section": "Experiment",
     "text": "Experiment\n\nBack to course schedule ⏎",
     "crumbs": [
@@ -2292,9 +2292,9 @@
   {
     "objectID": "days/day-11.html",
     "href": "days/day-11.html",
-    "title": "Supervised Learning",
+    "title": "Remembering the Past",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nThe chapters on Sequence Models and Optimization Algorithms in Dive Into Deep Learning.\nY. Bengio, P. Simard and P. Frasconi (1994). “Learning long-term dependencies with gradient descent is difficult.” IEEE Transactions on Neural Networks, 5(2), 157–166. Why gradients vanish or explode when you train recurrent networks over long sequences.\nS. Hochreiter and J. Schmidhuber (1997). “Long Short-Term Memory.” Neural Computation, 9(8), 1735–1780. The LSTM: gated memory cells that keep gradients flowing over long time spans.\nK. Cho et al. (2014). “Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation.” Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP), pp. 1724–1734. Introduces the encoder–decoder architecture and the GRU, a simpler gated unit.\nD. P. Kingma and J. Ba (2015). “Adam: A Method for Stochastic Optimization.” International Conference on Learning Representations (ICLR 2015). The default optimizer for most deep learning today.\nS. Ruder (2016). “An overview of gradient descent optimization algorithms.” arXiv:1609.04747. A readable tour of momentum, Adagrad, RMSprop, Adam and related methods.\n\n\n\n\n\nZ. C. Lipton, D. C. Kale, C. Elkan and R. Wetzel (2016). “Learning to Diagnose with LSTM Recurrent Neural Networks.” International Conference on Learning Representations (ICLR 2016). LSTMs read irregular intensive-care time series to predict diagnoses.\nN. Tomašev et al. (2019). “A clinically applicable approach to continuous prediction of future acute kidney injury.” Nature, 572(7767), 116–119. A recurrent model on electronic health records predicts kidney injury up to 48 hours ahead.\n\n\n\n\n\nF. J. Ordóñez and D. Roggen (2016). “Deep Convolutional and LSTM Recurrent Neural Networks for Multimodal Wearable Activity Recognition.” Sensors, 16(1), 115. DeepConvLSTM: recognizes human activities from wearable sensor streams.\nS. Zheng, Y. Yue and J. Hobbs (2016). “Generating Long-term Trajectories Using Deep Hierarchical Networks.” Advances in Neural Information Processing Systems 29 (NeurIPS 2016). Recurrent networks learn to generate realistic basketball player movements from tracking data.",
     "crumbs": [
       "Daily Materials",
       "Day 11"
@@ -2303,9 +2303,9 @@
   {
     "objectID": "days/day-11.html#prepare",
     "href": "days/day-11.html#prepare",
-    "title": "Supervised Learning",
+    "title": "Remembering the Past",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nThe chapters on Sequence Models and Optimization Algorithms in Dive Into Deep Learning.\nY. Bengio, P. Simard and P. Frasconi (1994). “Learning long-term dependencies with gradient descent is difficult.” IEEE Transactions on Neural Networks, 5(2), 157–166. Why gradients vanish or explode when you train recurrent networks over long sequences.\nS. Hochreiter and J. Schmidhuber (1997). “Long Short-Term Memory.” Neural Computation, 9(8), 1735–1780. The LSTM: gated memory cells that keep gradients flowing over long time spans.\nK. Cho et al. (2014). “Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation.” Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP), pp. 1724–1734. Introduces the encoder–decoder architecture and the GRU, a simpler gated unit.\nD. P. Kingma and J. Ba (2015). “Adam: A Method for Stochastic Optimization.” International Conference on Learning Representations (ICLR 2015). The default optimizer for most deep learning today.\nS. Ruder (2016). “An overview of gradient descent optimization algorithms.” arXiv:1609.04747. A readable tour of momentum, Adagrad, RMSprop, Adam and related methods.\n\n\n\n\n\nZ. C. Lipton, D. C. Kale, C. Elkan and R. Wetzel (2016). “Learning to Diagnose with LSTM Recurrent Neural Networks.” International Conference on Learning Representations (ICLR 2016). LSTMs read irregular intensive-care time series to predict diagnoses.\nN. Tomašev et al. (2019). “A clinically applicable approach to continuous prediction of future acute kidney injury.” Nature, 572(7767), 116–119. A recurrent model on electronic health records predicts kidney injury up to 48 hours ahead.\n\n\n\n\n\nF. J. Ordóñez and D. Roggen (2016). “Deep Convolutional and LSTM Recurrent Neural Networks for Multimodal Wearable Activity Recognition.” Sensors, 16(1), 115. DeepConvLSTM: recognizes human activities from wearable sensor streams.\nS. Zheng, Y. Yue and J. Hobbs (2016). “Generating Long-term Trajectories Using Deep Hierarchical Networks.” Advances in Neural Information Processing Systems 29 (NeurIPS 2016). Recurrent networks learn to generate realistic basketball player movements from tracking data.",
     "crumbs": [
       "Daily Materials",
       "Day 11"
@@ -2314,9 +2314,9 @@
   {
     "objectID": "days/day-11.html#observe",
     "href": "days/day-11.html#observe",
-    "title": "Supervised Learning",
+    "title": "Remembering the Past",
     "section": "Observe",
-    "text": "Observe\n🖥️ Lecture 1 - An Introduction",
+    "text": "Observe\n🖥️ Lecture 11 - CNNs, RNNs, LSTMs and Word Embeddings",
     "crumbs": [
       "Daily Materials",
       "Day 11"
@@ -2325,7 +2325,7 @@
   {
     "objectID": "days/day-11.html#experience",
     "href": "days/day-11.html#experience",
-    "title": "Supervised Learning",
+    "title": "Remembering the Past",
     "section": "Experience",
     "text": "Experience",
     "crumbs": [
@@ -2336,7 +2336,7 @@
   {
     "objectID": "days/day-11.html#experiment",
     "href": "days/day-11.html#experiment",
-    "title": "Supervised Learning",
+    "title": "Remembering the Past",
     "section": "Experiment",
     "text": "Experiment\n\nBack to course schedule ⏎",
     "crumbs": [
@@ -2347,9 +2347,9 @@
   {
     "objectID": "days/day-12.html",
     "href": "days/day-12.html",
-    "title": "Supervised Learning",
+    "title": "You Shall Know a Word by the Company It Keeps",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nThe chapter on Encoders, Embeddings and Retrieval in Dive Into Deep Learning.\nZ. S. Harris (1954). “Distributional Structure.” WORD, 10(2–3), 146–162. The linguistic idea behind every embedding: words that appear in similar contexts have similar meanings.\nY. Bengio, R. Ducharme, P. Vincent and C. Jauvin (2003). “A Neural Probabilistic Language Model.” Journal of Machine Learning Research, 3, 1137–1155. Learns word vectors and a language model together: the ancestor of modern neural NLP.\nT. Mikolov, K. Chen, G. Corrado and J. Dean (2013). “Efficient Estimation of Word Representations in Vector Space.” arXiv:1301.3781. word2vec: fast, simple models that learn vectors where king − man + woman ≈ queen.\nT. Mikolov, I. Sutskever, K. Chen, G. Corrado and J. Dean (2013). “Distributed Representations of Words and Phrases and their Compositionality.” Advances in Neural Information Processing Systems 26 (NeurIPS 2013). Negative sampling and phrase vectors: the tricks that made word2vec practical.\nJ. Pennington, R. Socher and C. Manning (2014). “GloVe: Global Vectors for Word Representation.” Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP), pp. 1532–1543. Embeddings learned from global word co-occurrence counts.\nT. Bolukbasi, K.-W. Chang, J. Zou, V. Saligrama and A. Kalai (2016). “Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings.” Advances in Neural Information Processing Systems 29 (NeurIPS 2016). Embeddings absorb the biases of their training text, which links back to the ethics lecture.\n\n\n\n\n\nE. Choi et al. (2016). “Multi-layer Representation Learning for Medical Concepts.” Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, pp. 1495–1504. Med2Vec: embeddings of diagnosis and procedure codes learned from patient visits.\nA. L. Beam et al. (2020). “Clinical Concept Embeddings Learned from Massive Sources of Multimodal Medical Data.” Pacific Symposium on Biocomputing, 25, 295–306. cui2vec: embeddings for 108,000 medical concepts, learned from insurance claims, clinical notes and journal articles.\n\n\n\n\n\nM. A. Alcorn (2018). “(batter|pitcher)2vec: Statistic-Free Talent Modeling With Neural Player Embeddings.” MIT Sloan Sports Analytics Conference. word2vec applied to baseball: players become vectors learned from at-bat outcomes.\nA. C. Miller and L. Bornn (2017). “Possession Sketches: Mapping NBA Strategies.” MIT Sloan Sports Analytics Conference. Treats player movements as a vocabulary of “actions” and uses topic modelling (LDA) to discover team strategies.",
     "crumbs": [
       "Daily Materials",
       "Day 12"
@@ -2358,9 +2358,9 @@
   {
     "objectID": "days/day-12.html#prepare",
     "href": "days/day-12.html#prepare",
-    "title": "Supervised Learning",
+    "title": "You Shall Know a Word by the Company It Keeps",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nThe chapter on Encoders, Embeddings and Retrieval in Dive Into Deep Learning.\nZ. S. Harris (1954). “Distributional Structure.” WORD, 10(2–3), 146–162. The linguistic idea behind every embedding: words that appear in similar contexts have similar meanings.\nY. Bengio, R. Ducharme, P. Vincent and C. Jauvin (2003). “A Neural Probabilistic Language Model.” Journal of Machine Learning Research, 3, 1137–1155. Learns word vectors and a language model together: the ancestor of modern neural NLP.\nT. Mikolov, K. Chen, G. Corrado and J. Dean (2013). “Efficient Estimation of Word Representations in Vector Space.” arXiv:1301.3781. word2vec: fast, simple models that learn vectors where king − man + woman ≈ queen.\nT. Mikolov, I. Sutskever, K. Chen, G. Corrado and J. Dean (2013). “Distributed Representations of Words and Phrases and their Compositionality.” Advances in Neural Information Processing Systems 26 (NeurIPS 2013). Negative sampling and phrase vectors: the tricks that made word2vec practical.\nJ. Pennington, R. Socher and C. Manning (2014). “GloVe: Global Vectors for Word Representation.” Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP), pp. 1532–1543. Embeddings learned from global word co-occurrence counts.\nT. Bolukbasi, K.-W. Chang, J. Zou, V. Saligrama and A. Kalai (2016). “Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings.” Advances in Neural Information Processing Systems 29 (NeurIPS 2016). Embeddings absorb the biases of their training text, which links back to the ethics lecture.\n\n\n\n\n\nE. Choi et al. (2016). “Multi-layer Representation Learning for Medical Concepts.” Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, pp. 1495–1504. Med2Vec: embeddings of diagnosis and procedure codes learned from patient visits.\nA. L. Beam et al. (2020). “Clinical Concept Embeddings Learned from Massive Sources of Multimodal Medical Data.” Pacific Symposium on Biocomputing, 25, 295–306. cui2vec: embeddings for 108,000 medical concepts, learned from insurance claims, clinical notes and journal articles.\n\n\n\n\n\nM. A. Alcorn (2018). “(batter|pitcher)2vec: Statistic-Free Talent Modeling With Neural Player Embeddings.” MIT Sloan Sports Analytics Conference. word2vec applied to baseball: players become vectors learned from at-bat outcomes.\nA. C. Miller and L. Bornn (2017). “Possession Sketches: Mapping NBA Strategies.” MIT Sloan Sports Analytics Conference. Treats player movements as a vocabulary of “actions” and uses topic modelling (LDA) to discover team strategies.",
     "crumbs": [
       "Daily Materials",
       "Day 12"
@@ -2369,9 +2369,9 @@
   {
     "objectID": "days/day-12.html#observe",
     "href": "days/day-12.html#observe",
-    "title": "Supervised Learning",
+    "title": "You Shall Know a Word by the Company It Keeps",
     "section": "Observe",
-    "text": "Observe\n🖥️ Lecture 1 - An Introduction",
+    "text": "Observe\n🖥️ Lecture 12 - CNNs, RNNs, LSTMs and Word Embeddings",
     "crumbs": [
       "Daily Materials",
       "Day 12"
@@ -2380,7 +2380,7 @@
   {
     "objectID": "days/day-12.html#experience",
     "href": "days/day-12.html#experience",
-    "title": "Supervised Learning",
+    "title": "You Shall Know a Word by the Company It Keeps",
     "section": "Experience",
     "text": "Experience",
     "crumbs": [
@@ -2391,7 +2391,7 @@
   {
     "objectID": "days/day-12.html#experiment",
     "href": "days/day-12.html#experiment",
-    "title": "Supervised Learning",
+    "title": "You Shall Know a Word by the Company It Keeps",
     "section": "Experiment",
     "text": "Experiment\n\nBack to course schedule ⏎",
     "crumbs": [
@@ -2402,64 +2402,64 @@
   {
     "objectID": "days/day-9.html",
     "href": "days/day-9.html",
-    "title": "Supervised Learning",
+    "title": "From Notebook to Production",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nD. Sculley et al. (2015). “Hidden Technical Debt in Machine Learning Systems.” Advances in Neural Information Processing Systems 28 (NeurIPS 2015). The model is a small part of a real ML system. Most of the cost is in the data, configuration and plumbing around it.\nE. Breck, S. Cai, E. Nielsen, M. Salib and D. Sculley (2017). “The ML test score: A rubric for ML production readiness and technical debt reduction.” 2017 IEEE International Conference on Big Data, pp. 1123–1132. A checklist of tests for data, models, infrastructure and monitoring.\nS. Amershi et al. (2019). “Software Engineering for Machine Learning: A Case Study.” 2019 IEEE/ACM 41st International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP), pp. 291–300. How teams at Microsoft build ML systems, and how that differs from ordinary software.\nD. Kreuzberger, N. Kühl and S. Hirschl (2023). “Machine Learning Operations (MLOps): Overview, Definition, and Architecture.” IEEE Access, 11, 31866–31879. A clear map of MLOps principles, roles, components and workflows.\nM. Mitchell et al. (2019). “Model Cards for Model Reporting.” Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT* ’19), pp. 220–229. Short, standardized documentation for every deployed model.\n\n\n\n\n\nS. G. Finlayson et al. (2021). “The Clinician and Dataset Shift in Artificial Intelligence.” New England Journal of Medicine, 385(3), 283–286. How changes in patients, equipment and practice quietly break deployed clinical models.\nS. E. Davis, T. A. Lasko, G. Chen, E. D. Siew and M. E. Matheny (2017). “Calibration drift in regression and machine learning models for acute kidney injury.” Journal of the American Medical Informatics Association, 24(6), 1052–1061. Tracks how clinical models lose calibration over years: the case for monitoring after deployment.\n\n\n\n\n\nD. R. Seshadri et al. (2019). “Wearable sensors for monitoring the physiological and biochemical profile of the athlete.” npj Digital Medicine, 2, 72. What it takes to collect, process and act on continuous physiological data from athletes.\nM. V. Perez et al. (2019). “Large-Scale Assessment of a Smartwatch to Identify Atrial Fibrillation.” New England Journal of Medicine, 381(20), 1909–1917. The Apple Heart Study: a physiological algorithm deployed to more than 400,000 people, with follow-up to check its alerts.",
     "crumbs": [
       "Daily Materials",
-      "Day 0"
+      "Day 9"
     ]
   },
   {
     "objectID": "days/day-9.html#prepare",
     "href": "days/day-9.html#prepare",
-    "title": "Supervised Learning",
+    "title": "From Notebook to Production",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nD. Sculley et al. (2015). “Hidden Technical Debt in Machine Learning Systems.” Advances in Neural Information Processing Systems 28 (NeurIPS 2015). The model is a small part of a real ML system. Most of the cost is in the data, configuration and plumbing around it.\nE. Breck, S. Cai, E. Nielsen, M. Salib and D. Sculley (2017). “The ML test score: A rubric for ML production readiness and technical debt reduction.” 2017 IEEE International Conference on Big Data, pp. 1123–1132. A checklist of tests for data, models, infrastructure and monitoring.\nS. Amershi et al. (2019). “Software Engineering for Machine Learning: A Case Study.” 2019 IEEE/ACM 41st International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP), pp. 291–300. How teams at Microsoft build ML systems, and how that differs from ordinary software.\nD. Kreuzberger, N. Kühl and S. Hirschl (2023). “Machine Learning Operations (MLOps): Overview, Definition, and Architecture.” IEEE Access, 11, 31866–31879. A clear map of MLOps principles, roles, components and workflows.\nM. Mitchell et al. (2019). “Model Cards for Model Reporting.” Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT* ’19), pp. 220–229. Short, standardized documentation for every deployed model.\n\n\n\n\n\nS. G. Finlayson et al. (2021). “The Clinician and Dataset Shift in Artificial Intelligence.” New England Journal of Medicine, 385(3), 283–286. How changes in patients, equipment and practice quietly break deployed clinical models.\nS. E. Davis, T. A. Lasko, G. Chen, E. D. Siew and M. E. Matheny (2017). “Calibration drift in regression and machine learning models for acute kidney injury.” Journal of the American Medical Informatics Association, 24(6), 1052–1061. Tracks how clinical models lose calibration over years: the case for monitoring after deployment.\n\n\n\n\n\nD. R. Seshadri et al. (2019). “Wearable sensors for monitoring the physiological and biochemical profile of the athlete.” npj Digital Medicine, 2, 72. What it takes to collect, process and act on continuous physiological data from athletes.\nM. V. Perez et al. (2019). “Large-Scale Assessment of a Smartwatch to Identify Atrial Fibrillation.” New England Journal of Medicine, 381(20), 1909–1917. The Apple Heart Study: a physiological algorithm deployed to more than 400,000 people, with follow-up to check its alerts.",
     "crumbs": [
       "Daily Materials",
-      "Day 0"
+      "Day 9"
     ]
   },
   {
     "objectID": "days/day-9.html#observe",
     "href": "days/day-9.html#observe",
-    "title": "Supervised Learning",
+    "title": "From Notebook to Production",
     "section": "Observe",
-    "text": "Observe\n🖥️ Lecture 1 - An Introduction",
+    "text": "Observe",
     "crumbs": [
       "Daily Materials",
-      "Day 0"
+      "Day 9"
     ]
   },
   {
     "objectID": "days/day-9.html#experience",
     "href": "days/day-9.html#experience",
-    "title": "Supervised Learning",
+    "title": "From Notebook to Production",
     "section": "Experience",
     "text": "Experience",
     "crumbs": [
       "Daily Materials",
-      "Day 0"
+      "Day 9"
     ]
   },
   {
     "objectID": "days/day-9.html#experiment",
     "href": "days/day-9.html#experiment",
-    "title": "Supervised Learning",
+    "title": "From Notebook to Production",
     "section": "Experiment",
     "text": "Experiment\n\nBack to course schedule ⏎",
     "crumbs": [
       "Daily Materials",
-      "Day 0"
+      "Day 9"
     ]
   },
   {
     "objectID": "days/day-7.html",
     "href": "days/day-7.html",
-    "title": "Ethics",
+    "title": "All Models Are Wrong",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nChapter 5 (Resampling Methods) of An Introduction to Statistical Learning.\nM. Stone (1974). “Cross-Validatory Choice and Assessment of Statistical Predictions.” Journal of the Royal Statistical Society: Series B, 36(2), 111–133. The foundational paper on cross-validation for model choice and assessment.\nT. Fawcett (2006). “An introduction to ROC analysis.” Pattern Recognition Letters, 27(8), 861–874. The standard tutorial on ROC curves, AUC and choosing operating points.\nT. Saito and M. Rehmsmeier (2015). “The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets.” PLOS ONE, 10(3), e0118432. Why ROC curves can look reassuring when the positive class is rare, and what to use instead.\nS. Varma and R. Simon (2006). “Bias in error estimation when using cross-validation for model selection.” BMC Bioinformatics, 7, 91. Tuning and evaluating on the same folds gives optimistic estimates. Nested cross-validation fixes it.\nS. Kaufman, S. Rosset, C. Perlich and O. Stitelman (2012). “Leakage in data mining: Formulation, detection, and avoidance.” ACM Transactions on Knowledge Discovery from Data, 6(4), 1–21. How information from the future or from the target sneaks into features, and how to catch it.\n\n\n\n\n\nG. S. Collins, J. B. Reitsma, D. G. Altman and K. G. M. Moons (2015). “Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (TRIPOD): the TRIPOD statement.” BMJ, 350, g7594. The reporting checklist for clinical prediction models: how to describe development, validation and performance honestly.\nJ. R. Zech et al. (2018). “Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study.” PLOS Medicine, 15(11), e1002683. A model that performed well at the hospitals it was trained on dropped in accuracy at new ones, partly by learning which hospital an image came from.\n\n\n\n\n\nR. Bahr (2016). “Why screening tests to predict injury do not work—and probably never will…: a critical review.” British Journal of Sports Medicine, 50(13), 776–780. A strong association between a risk factor and injury is not the same as good predictive performance: a lesson in ROC curves.\nG. Atkinson and A. M. Nevill (1998). “Statistical Methods For Assessing Measurement Error (Reliability) in Variables Relevant to Sports Medicine.” Sports Medicine, 26(4), 217–238. Before modelling, know how noisy your measurements are. This sets the floor on achievable error.",
     "crumbs": [
       "Daily Materials",
       "Day 7"
@@ -2468,9 +2468,9 @@
   {
     "objectID": "days/day-7.html#prepare",
     "href": "days/day-7.html#prepare",
-    "title": "Ethics",
+    "title": "All Models Are Wrong",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\n\n\nChapter 5 (Resampling Methods) of An Introduction to Statistical Learning.\nM. Stone (1974). “Cross-Validatory Choice and Assessment of Statistical Predictions.” Journal of the Royal Statistical Society: Series B, 36(2), 111–133. The foundational paper on cross-validation for model choice and assessment.\nT. Fawcett (2006). “An introduction to ROC analysis.” Pattern Recognition Letters, 27(8), 861–874. The standard tutorial on ROC curves, AUC and choosing operating points.\nT. Saito and M. Rehmsmeier (2015). “The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets.” PLOS ONE, 10(3), e0118432. Why ROC curves can look reassuring when the positive class is rare, and what to use instead.\nS. Varma and R. Simon (2006). “Bias in error estimation when using cross-validation for model selection.” BMC Bioinformatics, 7, 91. Tuning and evaluating on the same folds gives optimistic estimates. Nested cross-validation fixes it.\nS. Kaufman, S. Rosset, C. Perlich and O. Stitelman (2012). “Leakage in data mining: Formulation, detection, and avoidance.” ACM Transactions on Knowledge Discovery from Data, 6(4), 1–21. How information from the future or from the target sneaks into features, and how to catch it.\n\n\n\n\n\nG. S. Collins, J. B. Reitsma, D. G. Altman and K. G. M. Moons (2015). “Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (TRIPOD): the TRIPOD statement.” BMJ, 350, g7594. The reporting checklist for clinical prediction models: how to describe development, validation and performance honestly.\nJ. R. Zech et al. (2018). “Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study.” PLOS Medicine, 15(11), e1002683. A model that performed well at the hospitals it was trained on dropped in accuracy at new ones, partly by learning which hospital an image came from.\n\n\n\n\n\nR. Bahr (2016). “Why screening tests to predict injury do not work—and probably never will…: a critical review.” British Journal of Sports Medicine, 50(13), 776–780. A strong association between a risk factor and injury is not the same as good predictive performance: a lesson in ROC curves.\nG. Atkinson and A. M. Nevill (1998). “Statistical Methods For Assessing Measurement Error (Reliability) in Variables Relevant to Sports Medicine.” Sports Medicine, 26(4), 217–238. Before modelling, know how noisy your measurements are. This sets the floor on achievable error.",
     "crumbs": [
       "Daily Materials",
       "Day 7"
@@ -2479,9 +2479,9 @@
   {
     "objectID": "days/day-7.html#observe",
     "href": "days/day-7.html#observe",
-    "title": "Ethics",
+    "title": "All Models Are Wrong",
     "section": "Observe",
-    "text": "Observe\n🖥️ Lecture 2 - AI and Data Ethics",
+    "text": "Observe\n🖥️ Lab 3 - Model Evaluation: Splits, Metrics, Cross-Validation & ROC-AUC",
     "crumbs": [
       "Daily Materials",
       "Day 7"
@@ -2490,7 +2490,7 @@
   {
     "objectID": "days/day-7.html#experience",
     "href": "days/day-7.html#experience",
-    "title": "Ethics",
+    "title": "All Models Are Wrong",
     "section": "Experience",
     "text": "Experience",
     "crumbs": [
@@ -2501,12 +2501,759 @@
   {
     "objectID": "days/day-7.html#experiment",
     "href": "days/day-7.html#experiment",
-    "title": "Ethics",
+    "title": "All Models Are Wrong",
     "section": "Experiment",
     "text": "Experiment\n\nBack to course schedule ⏎",
     "crumbs": [
       "Daily Materials",
       "Day 7"
+    ]
+  },
+  {
+    "objectID": "slides/supervised_learning.html#what-is-supervised-learning",
+    "href": "slides/supervised_learning.html#what-is-supervised-learning",
+    "title": "Supervised Learning",
+    "section": "What is Supervised Learning?",
+    "text": "What is Supervised Learning?\n\nWe are given labelled examples \\((\\mathbf{x}_1, y_1), \\dots, (\\mathbf{x}_n, y_n)\\) and want a function \\(f\\) with \\(f(\\mathbf{x}) \\approx y\\) on new data.\nRegression: \\(y\\) is a continuous number (house price, temperature).\nClassification: \\(y\\) is a category (spam / not spam, tumour type).\nToday: two regression models, three classifiers, and one idea that runs through all of them — controlling complexity."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#notation",
+    "href": "slides/supervised_learning.html#notation",
+    "title": "Supervised Learning",
+    "section": "Notation",
+    "text": "Notation\n\n\n\n\n\n\n\nSymbol\nMeaning\n\n\n\n\n\\(n\\)\nnumber of training examples\n\n\n\\(p\\)\nnumber of features\n\n\n\\(\\mathbf{x}_i \\in \\mathbb{R}^p\\)\nfeature vector of example \\(i\\) (one row of the matrix \\(\\mathbf{X}\\))\n\n\n\\(y_i\\)\ntarget of example \\(i\\) (a number, or a class label)\n\n\n\\(\\boldsymbol{\\beta} = (\\beta_1, \\dots, \\beta_p)\\), \\(\\beta_0\\)\nmodel weights and intercept\n\n\n\\(\\hat{y}\\)\nthe model’s prediction\n\n\n\nWe use \\(\\boldsymbol{\\beta}, \\beta_0\\) for every linear model today. Libraries and textbooks often write \\(\\mathbf{w}, b\\) instead — same thing."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#the-modular-approach",
+    "href": "slides/supervised_learning.html#the-modular-approach",
+    "title": "Supervised Learning",
+    "section": "The Modular Approach",
+    "text": "The Modular Approach\nEvery model today is built from the same four parts:\n\nA model describing the relationship between \\(\\mathbf{x}\\) and \\(y\\)\nA loss function quantifying how bad the model’s predictions are\nA regularizer saying which candidate explanations we prefer (usually: simpler ones)\nAn optimization algorithm that finds the best parameters\n\nWe’ll come back to this recipe at the end of every section."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#residuals-what-the-loss-measures",
+    "href": "slides/supervised_learning.html#residuals-what-the-loss-measures",
+    "title": "Supervised Learning",
+    "section": "Residuals: What the Loss Measures",
+    "text": "Residuals: What the Loss Measures\n\n\n                                                \n\n\nOLS makes the dashed lines as short as possible — measured by their squared length."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#fitting-finding-the-bottom-of-the-loss-surface",
+    "href": "slides/supervised_learning.html#fitting-finding-the-bottom-of-the-loss-surface",
+    "title": "Supervised Learning",
+    "section": "Fitting = Finding the Bottom of the Loss Surface",
+    "text": "Fitting = Finding the Bottom of the Loss Surface\n\n\n                                                \n\n\nEvery (slope, intercept) pair has a loss. The optimizer walks downhill to the star."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#choice-of-loss-matters-outliers",
+    "href": "slides/supervised_learning.html#choice-of-loss-matters-outliers",
+    "title": "Supervised Learning",
+    "section": "Choice of Loss Matters: Outliers",
+    "text": "Choice of Loss Matters: Outliers\n\n\n\n                                                \n\n\n                                                \n\n\n\n\nMSE squares errors, so one big outlier drags the whole line towards it.\nMAE (mean absolute error) grows linearly and is more robust."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#underfitting-good-fit-overfitting",
+    "href": "slides/supervised_learning.html#underfitting-good-fit-overfitting",
+    "title": "Supervised Learning",
+    "section": "Underfitting, Good Fit, Overfitting",
+    "text": "Underfitting, Good Fit, Overfitting\nThe true relationship below is a cubic. Orange diamonds are held-out test points the model never saw.\n\n\n\n                                                \n\n\n                                                \n\n\n                                                \n\n\n\nDegree 12 has the lowest training error and the worst test error."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#training-error-lies",
+    "href": "slides/supervised_learning.html#training-error-lies",
+    "title": "Supervised Learning",
+    "section": "Training Error Lies",
+    "text": "Training Error Lies\n\n\n                                                \n\n\n\nTraining error always goes down as complexity grows.\nTest error falls, then rises again: the model starts fitting noise.\nThat’s why we always judge a model on data it didn’t train on."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#regularization-tames-the-overfit-curve",
+    "href": "slides/supervised_learning.html#regularization-tames-the-overfit-curve",
+    "title": "Supervised Learning",
+    "section": "Regularization Tames the Overfit Curve",
+    "text": "Regularization Tames the Overfit Curve\n\n\n\n                                                \n\n\n                                                \n\n\n\nSame degree-12 features, and the only change is the Ridge penalty. Compare the test MSE in the titles."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#why-lasso-gives-exact-zeros",
+    "href": "slides/supervised_learning.html#why-lasso-gives-exact-zeros",
+    "title": "Supervised Learning",
+    "section": "Why Lasso Gives Exact Zeros",
+    "text": "Why Lasso Gives Exact Zeros\n\n\n                                                \n\n\nThe solution is where the smallest RSS ellipse touches the constraint region. The L1 diamond has corners on the axes, and the ellipse usually hits a corner, where one \\(\\beta_j = 0\\).\nIn plain words: every point on these plots is one possible pair of weights. Adding a penalty is the same as only allowing weights inside the shaded budget (larger \\(\\alpha\\) means a smaller budget). Training picks the point inside the budget with the lowest RSS, which is where a ring first touches the shape. The diamond’s corners sit on the axes, so that point often has one weight exactly 0."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#coefficient-paths-ridge-vs-lasso",
+    "href": "slides/supervised_learning.html#coefficient-paths-ridge-vs-lasso",
+    "title": "Supervised Learning",
+    "section": "Coefficient Paths: Ridge vs Lasso",
+    "text": "Coefficient Paths: Ridge vs Lasso\n\n\n\n                                                \n\n\n                                                \n\n\n\nOnly \\(X_1, X_2\\) (green) truly matter, and the orange features are near-copies of them. Ridge shrinks everything gradually. Lasso drops features one by one and keeps one arbitrary representative of each correlated group."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#elasticnet-the-hybrid",
+    "href": "slides/supervised_learning.html#elasticnet-the-hybrid",
+    "title": "Supervised Learning",
+    "section": "ElasticNet: The Hybrid",
+    "text": "ElasticNet: The Hybrid\n\nMixes both penalties with a ratio \\(\\rho\\) (l1_ratio in scikit-learn): \\[\\text{Loss}_{\\text{EN}}(\\boldsymbol\\beta) = \\text{RSS}(\\boldsymbol\\beta) + \\alpha \\Big[ \\rho \\sum_j |\\beta_j| + \\tfrac{1 - \\rho}{2} \\sum_j \\beta_j^2 \\Big]\\]\nWhy blend?\n\nLasso picks one feature from a correlated group and drops the rest arbitrarily.\nRidge keeps them all, but selects nothing.\nElasticNet keeps correlated features together (Ridge) while still zeroing out useless ones (Lasso).\n\n\n\n\n\nIn plain words\n\n\nWhat the equation does: inside the brackets, take a share \\(\\rho\\) of the Lasso penalty and a share \\(1-\\rho\\) of (half) the Ridge penalty. \\(\\alpha\\) scales the whole mix. \\(\\rho = 0\\) is pure Ridge, and \\(\\rho = 1\\) is pure Lasso.\nHow it builds the model: both dials are set before training. The fitted model then drops useless features (Lasso) and shares weight among similar ones (Ridge), in proportions set by \\(\\rho\\).\n\n\n\n\nscikit-learn scales the RSS term by 1/(2n), so its alpha values aren’t directly comparable to the formula on the slide."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#recap-regularized-linear-regression",
+    "href": "slides/supervised_learning.html#recap-regularized-linear-regression",
+    "title": "Supervised Learning",
+    "section": "Recap: Regularized Linear Regression",
+    "text": "Recap: Regularized Linear Regression\n\n\n\n\n\n\n\nPart\nChoice\n\n\n\n\nModel\n\\(\\hat y = \\beta_0 + \\mathbf{x}^T\\boldsymbol\\beta\\) (possibly on polynomial features)\n\n\nLoss\nRSS / MSE\n\n\nRegularizer\nnone (OLS), L2 (Ridge), L1 (Lasso), or both (ElasticNet), with strength \\(\\alpha\\)\n\n\nOptimizer\nclosed form (OLS, Ridge), coordinate descent (Lasso, ElasticNet)\n\n\n\nWhen to use: Ridge when many features each help a little. Lasso when you suspect only a few features matter and want to know which ones."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#check-your-understanding",
+    "href": "slides/supervised_learning.html#check-your-understanding",
+    "title": "Supervised Learning",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nYou increase the polynomial degree from 3 to 15. What happens to the training error? To the test error?\nAs \\(\\alpha \\to \\infty\\), what happens to the Lasso coefficients? To the predictions?\nWhy must we standardize features before applying Ridge or Lasso?\n\n\n\nTraining error keeps decreasing; test error typically increases (overfitting).\nAll coefficients become exactly zero; predictions collapse to the constant mean of y (the intercept).\nThe penalty depends on coefficient size, which depends on feature units. Unscaled features would be penalized unequally."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#from-regression-to-classification",
+    "href": "slides/supervised_learning.html#from-regression-to-classification",
+    "title": "Supervised Learning",
+    "section": "From Regression to Classification",
+    "text": "From Regression to Classification\n\nFor a yes/no target \\(y \\in \\{0, 1\\}\\), a straight line gives “probabilities” below 0 and above 1.\nFix: compute the same linear score \\(z = \\beta_0 + \\mathbf{x}^T\\boldsymbol\\beta\\), then squash it into \\((0, 1)\\) with the sigmoid: \\[p(\\mathbf{x}) = \\sigma(z) = \\frac{1}{1 + e^{-z}}\\]\n\\(z\\) is the log-odds: \\(z = \\log \\frac{p}{1-p}\\). Each \\(\\beta_j\\) says how much one unit of \\(x_j\\) changes the log-odds.\n\n\n\n\nIn plain words\n\n\nWhat the equation does: step 1 computes a score \\(z\\) with the same weighted sum as linear regression. Step 2 feeds it through \\(\\sigma\\), which sends big positive scores close to 1, big negative scores close to 0, and \\(z = 0\\) to exactly 0.5. The score is also the log of the betting odds (0.75 is odds of 3 to 1).\nHow it builds the model: the model is linear score + squashing step, and it outputs a probability. A 0.5 threshold turns that into a class. Training still means finding the weights, but now they’re scored with cross-entropy (next slide)."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#the-sigmoid-function",
+    "href": "slides/supervised_learning.html#the-sigmoid-function",
+    "title": "Supervised Learning",
+    "section": "The Sigmoid Function",
+    "text": "The Sigmoid Function\n\n\n                                                \n\n\nDecision rule: predict class 1 if \\(p(\\mathbf{x}) \\ge 0.5\\), which is the same as \\(z \\ge 0\\). So the decision boundary is a straight line (a hyperplane)."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#loss-cross-entropy",
+    "href": "slides/supervised_learning.html#loss-cross-entropy",
+    "title": "Supervised Learning",
+    "section": "Loss: Cross-Entropy",
+    "text": "Loss: Cross-Entropy\n\\[\\text{Loss}(\\boldsymbol\\beta) = - \\frac{1}{n} \\sum_{i=1}^{n} \\Big[ y_i \\log p_i + (1-y_i) \\log (1-p_i) \\Big]\\]\n\nIf \\(y_i = 1\\), only \\(-\\log p_i\\) remains: we pay a lot when we’re confident and wrong (\\(p_i \\to 0\\)).\nIf \\(y_i = 0\\), only \\(-\\log(1 - p_i)\\) remains, which is symmetric.\nNo closed form: fitted by iterative optimizers (gradient-based, or liblinear).\n\n\n\n\nIn plain words\n\n\nWhat the equation does: for each point, \\(y_i\\) switches on one of the two terms, so we take \\(-\\log\\) of the probability the model gave to the correct class. Then we average over all points. Saying 0.9 for the right answer costs about 0.1, and saying 0.01 costs about 4.6.\nHow it builds the model: cross-entropy replaces RSS as the score for a set of weights. There’s no direct formula, so the optimizer starts from some weights and repeatedly nudges them downhill until the loss stops falling."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#a-linear-boundary-on-non-linear-data",
+    "href": "slides/supervised_learning.html#a-linear-boundary-on-non-linear-data",
+    "title": "Supervised Learning",
+    "section": "A Linear Boundary on Non-Linear Data",
+    "text": "A Linear Boundary on Non-Linear Data\n\n\n                                                \n\n\nThe boundary (dashed) is straight, so it can’t follow the moons. We need either new features or a different model. That’s where SVMs come in."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#recap-logistic-regression",
+    "href": "slides/supervised_learning.html#recap-logistic-regression",
+    "title": "Supervised Learning",
+    "section": "Recap: Logistic Regression",
+    "text": "Recap: Logistic Regression\n\n\n\n\n\n\n\nPart\nChoice\n\n\n\n\nModel\n\\(p(\\mathbf{x}) = \\sigma(\\beta_0 + \\mathbf{x}^T\\boldsymbol\\beta)\\) — linear boundary\n\n\nLoss\ncross-entropy (negative log-likelihood)\n\n\nRegularizer\nL2 or L1, strength \\(1/C\\)\n\n\nOptimizer\niterative (gradient-based, liblinear, lbfgs)\n\n\n\nWhen to use: a strong, fast baseline for classification. The coefficients are interpretable, and you get calibrated probabilities."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#maximum-margin-classifier",
+    "href": "slides/supervised_learning.html#maximum-margin-classifier",
+    "title": "Supervised Learning",
+    "section": "Maximum-Margin Classifier",
+    "text": "Maximum-Margin Classifier\n\nMany lines separate two classes. Which one is best?\nSVM answer: the one with the widest margin, the largest empty corridor between the classes.\nThe boundary depends only on the points on or inside the margin: the support vectors. Moving any other point changes nothing."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#the-margin-drawn",
+    "href": "slides/supervised_learning.html#the-margin-drawn",
+    "title": "Supervised Learning",
+    "section": "The Margin, Drawn",
+    "text": "The Margin, Drawn\n\n\n                                                \n\n\nSolid line: decision boundary \\(f(\\mathbf{x}) = 0\\). Dotted lines: the margin edges \\(f(\\mathbf{x}) = \\pm 1\\). Green rings: support vectors."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#soft-margin-and-the-c-parameter",
+    "href": "slides/supervised_learning.html#soft-margin-and-the-c-parameter",
+    "title": "Supervised Learning",
+    "section": "Soft Margin and the \\(C\\) Parameter",
+    "text": "Soft Margin and the \\(C\\) Parameter\n\nReal data overlaps, so we allow some points to violate the margin.\nWith labels \\(y_i \\in \\{-1, +1\\}\\), the SVM minimizes: \\[\\frac{1}{2}\\|\\boldsymbol\\beta\\|^2 + C \\sum_{i=1}^n \\max\\big(0,\\; 1 - y_i(\\beta_0 + \\mathbf{x}_i^T\\boldsymbol\\beta)\\big)\\]\n\nThe first term is an L2 regularizer that makes the margin wide.\nThe second is the hinge loss: zero for points safely outside the margin, growing linearly for violations.\n\nLarge \\(C\\): violations are expensive, so the margin is narrow and the model may fit noise.\nSmall \\(C\\): violations are cheap, so the margin is wide, giving a smoother, more biased model."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#small-vs-large-c",
+    "href": "slides/supervised_learning.html#small-vs-large-c",
+    "title": "Supervised Learning",
+    "section": "Small vs Large \\(C\\)",
+    "text": "Small vs Large \\(C\\)\n\n\n\n                                                \n\n\n                                                \n\n\n\nSmall \\(C\\) gives a wide margin with many support vectors. Large \\(C\\) gives a narrow margin with few support vectors."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#the-kernel-trick-why",
+    "href": "slides/supervised_learning.html#the-kernel-trick-why",
+    "title": "Supervised Learning",
+    "section": "The Kernel Trick: Why",
+    "text": "The Kernel Trick: Why\n\nSome data can’t be separated by any straight line (e.g. one class inside a ring of the other).\nIdea: map the inputs to a higher-dimensional space \\(\\Phi(\\mathbf{x})\\) where a hyperplane does separate them, like the polynomial features earlier.\nTrick: the SVM only ever needs dot products \\(\\langle \\Phi(\\mathbf{x}_i), \\Phi(\\mathbf{x}_j) \\rangle\\). A kernel computes them directly, without ever building \\(\\Phi\\): \\[K(\\mathbf{x}_i, \\mathbf{x}_j) = \\langle \\Phi(\\mathbf{x}_i), \\Phi(\\mathbf{x}_j) \\rangle\\]\n\n\n\n\nIn plain words\n\n\nWhat the equation does: \\(\\Phi\\) would turn each point into a long list of new features. \\(K\\) returns the dot product of two such lists, a single similarity score, but computes it straight from the original points without ever building the lists.\nHow it builds the model: SVM training and prediction only ever use dot products, so we swap each one for \\(K\\). A new point is then classified by a weighted vote of its similarity to the support vectors. That boundary is curved in the original space but straight in the \\(\\Phi\\) space."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#the-kernel-trick-which-kernels",
+    "href": "slides/supervised_learning.html#the-kernel-trick-which-kernels",
+    "title": "Supervised Learning",
+    "section": "The Kernel Trick: Which Kernels",
+    "text": "The Kernel Trick: Which Kernels\n\nLinear: \\(K(\\mathbf{x}, \\mathbf{z}) = \\mathbf{x}^T\\mathbf{z}\\), the plain SVM.\nPolynomial: \\(K(\\mathbf{x}, \\mathbf{z}) = (\\gamma\\, \\mathbf{x}^T \\mathbf{z} + r)^d\\), equivalent to all polynomial features up to degree \\(d\\).\nRadial Basis Function (RBF): \\(K(\\mathbf{x}, \\mathbf{z}) = \\exp(-\\gamma \\|\\mathbf{x} - \\mathbf{z}\\|^2)\\), a similarity that decays with distance (an infinite-dimensional \\(\\Phi\\)). In plain words: take the squared distance between the points, multiply by \\(\\gamma\\), and compute \\(e\\) to the minus that. Points in the same spot get 1, and far-apart points get almost 0, so a new point is classified mainly by its nearby support vectors.\n\nSmall \\(\\gamma\\): each point influences a wide area, giving smooth boundaries.\nLarge \\(\\gamma\\): each point influences only its neighbourhood, giving wiggly boundaries and overfitting."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#linear-vs-rbf-kernel",
+    "href": "slides/supervised_learning.html#linear-vs-rbf-kernel",
+    "title": "Supervised Learning",
+    "section": "Linear vs RBF Kernel",
+    "text": "Linear vs RBF Kernel\n\n\n\n                                                \n\n\n                                                \n\n\n\nThe same algorithm and the same data: only the kernel changes."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#rbf-svm-on-the-moons",
+    "href": "slides/supervised_learning.html#rbf-svm-on-the-moons",
+    "title": "Supervised Learning",
+    "section": "RBF SVM on the Moons",
+    "text": "RBF SVM on the Moons\n\n\n                                                \n\n\nThe moons that defeated logistic regression, now separated by a curved boundary."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#recap-support-vector-machines",
+    "href": "slides/supervised_learning.html#recap-support-vector-machines",
+    "title": "Supervised Learning",
+    "section": "Recap: Support Vector Machines",
+    "text": "Recap: Support Vector Machines\n\n\n\n\n\n\n\nPart\nChoice\n\n\n\n\nModel\nmaximum-margin hyperplane, in the original or a kernel feature space\n\n\nLoss\nhinge loss\n\n\nRegularizer\nL2 on \\(\\boldsymbol\\beta\\) (margin width), strength \\(1/C\\); plus kernel parameters like \\(\\gamma\\)\n\n\nOptimizer\nquadratic programming (e.g. SMO in libsvm)\n\n\n\nWhen to use: small-to-medium datasets with complex boundaries. Needs feature scaling, and is slow on very large \\(n\\)."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#check-your-understanding-1",
+    "href": "slides/supervised_learning.html#check-your-understanding-1",
+    "title": "Supervised Learning",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nWhich value of \\(C\\) gives the wider margin: 0.01 or 100?\nIf you delete a point that is not a support vector and retrain, what changes?\nYour RBF SVM gets 100% training accuracy and poor test accuracy. Which parameters would you change, and in which direction?\n\n\n\nC = 0.01 (cheap violations, wide margin).\nNothing — the boundary only depends on support vectors.\nDecrease gamma (smoother boundary) and/or decrease C (more regularization)."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#worked-example-gini-gain",
+    "href": "slides/supervised_learning.html#worked-example-gini-gain",
+    "title": "Supervised Learning",
+    "section": "Worked Example: Gini Gain",
+    "text": "Worked Example: Gini Gain\nA node holds 10 points: 6 A, 4 B. A candidate split sends 5 A + 1 B left and 1 A + 3 B right.\n\n\n\n\n\n\n\n\nNode\nClass mix\nGini\n\n\n\n\nParent\n6/10 A, 4/10 B\n\\(1 - (0.6^2 + 0.4^2) = 0.48\\)\n\n\nLeft (6 pts)\n5/6 A, 1/6 B\n\\(1 - (\\tfrac{25}{36} + \\tfrac{1}{36}) \\approx 0.278\\)\n\n\nRight (4 pts)\n1/4 A, 3/4 B\n\\(1 - (\\tfrac{1}{16} + \\tfrac{9}{16}) = 0.375\\)\n\n\n\nWeighted after split: \\(0.6 \\times 0.278 + 0.4 \\times 0.375 \\approx 0.317\\)\nGain \\(= 0.48 - 0.317 \\approx 0.163\\). The tree computes this for every possible split and keeps the best one."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#d-decision-boundaries-moons",
+    "href": "slides/supervised_learning.html#d-decision-boundaries-moons",
+    "title": "Supervised Learning",
+    "section": "2D Decision Boundaries (Moons)",
+    "text": "2D Decision Boundaries (Moons)\n\n\n                                                \n\n\nEvery boundary segment is horizontal or vertical: each split looks at one feature at a time."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#regression-tree-the-staircase",
+    "href": "slides/supervised_learning.html#regression-tree-the-staircase",
+    "title": "Supervised Learning",
+    "section": "Regression Tree: The Staircase",
+    "text": "Regression Tree: The Staircase\n\n\n                                                \n\n\nDepth 3 gives at most \\(2^3 = 8\\) steps."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#tree-overfitting",
+    "href": "slides/supervised_learning.html#tree-overfitting",
+    "title": "Supervised Learning",
+    "section": "Tree Overfitting",
+    "text": "Tree Overfitting\n\n\n\n                                                \n\n\n                                                \n\n\n\nLeft: too simple (underfits). Right: unlimited depth splits until every leaf is pure, drawing thin islands around individual noisy points (high variance)."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#controlling-tree-complexity",
+    "href": "slides/supervised_learning.html#controlling-tree-complexity",
+    "title": "Supervised Learning",
+    "section": "Controlling Tree Complexity",
+    "text": "Controlling Tree Complexity\n\nPre-pruning (early stopping): stop growing before the tree gets too deep.\n\nmax_depth: maximum number of levels from root to leaf\nmin_samples_split: a node needs at least this many points to be split\nmin_samples_leaf: every leaf must keep at least this many points\n\nPost-pruning (cost-complexity pruning): grow the full tree, then cut back branches that don’t pay for themselves.\n\nccp_alpha: minimizes \\(\\text{Impurity}(T) + \\alpha \\cdot |\\text{leaves}(T)|\\), the same “error + α × complexity” pattern as Ridge and Lasso.\n\n\n\n\n\nIn plain words\n\n\nWhat the equation does: add up the total error across the tree’s leaves, then add a price \\(\\alpha\\) for every leaf.\nHow it builds the model: after growing the full tree, cut away branches whose error reduction is worth less than the leaves they cost, weakest first. A higher \\(\\alpha\\) gives a smaller tree, and \\(\\alpha\\) is chosen by cross-validation."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#recap-decision-trees",
+    "href": "slides/supervised_learning.html#recap-decision-trees",
+    "title": "Supervised Learning",
+    "section": "Recap: Decision Trees",
+    "text": "Recap: Decision Trees\n\n\n\n\n\n\n\nPart\nChoice\n\n\n\n\nModel\npiecewise-constant function on axis-aligned rectangles\n\n\nLoss\nGini / entropy (classification), MSE (regression)\n\n\nRegularizer\ndepth and leaf-size limits, or cost-complexity pruning (ccp_alpha)\n\n\nOptimizer\ngreedy, top-down search over splits (no gradients)\n\n\n\nWhen to use: when you need to explain the rules to people, or with mixed feature types and no scaling. A single tree is unstable, and ensembles (next lecture) fix this."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#check-your-understanding-2",
+    "href": "slides/supervised_learning.html#check-your-understanding-2",
+    "title": "Supervised Learning",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nA node contains only class A. What is its Gini impurity? Its entropy?\nWhy doesn’t a decision tree need feature scaling, while an SVM does?\nYour unlimited-depth tree has 100% training accuracy. Is that good news?\n\n\n\nBoth are 0 — a pure node.\nA tree only compares one feature to a threshold, so rescaling a feature just rescales the threshold. SVMs and regularized models use distances and weight sizes, which depend on scale.\nNot necessarily — it almost certainly memorised noise. Check validation/test accuracy."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#comparing-the-models",
+    "href": "slides/supervised_learning.html#comparing-the-models",
+    "title": "Supervised Learning",
+    "section": "Comparing the Models",
+    "text": "Comparing the Models\n\n\n\n\n\n\n\n\n\n\n\nLinear / Ridge / Lasso\nLogistic Regression\nSVM\nDecision Tree\n\n\n\n\nTask\nregression\nclassification\nclassification (+ regression)\nboth\n\n\nBoundary / fit\nlinear in features\nlinear\nlinear, or curved via kernels\naxis-aligned steps\n\n\nLoss\nRSS\ncross-entropy\nhinge\nGini / entropy / MSE\n\n\nComplexity knob\ndegree, \\(\\alpha\\)\n\\(C\\) (= \\(1/\\alpha\\))\n\\(C\\), kernel, \\(\\gamma\\)\ndepth, leaf size, ccp_alpha\n\n\nNeeds scaling?\nyes (if regularized)\nyes\nyes\nno\n\n\nInterpretable?\ncoefficients\ncoefficients (log-odds)\nhard with kernels\nyes, readable rules"
+  },
+  {
+    "objectID": "slides/supervised_learning.html#key-takeaways",
+    "href": "slides/supervised_learning.html#key-takeaways",
+    "title": "Supervised Learning",
+    "section": "Key Takeaways",
+    "text": "Key Takeaways\n\nEvery model is model + loss + regularizer + optimizer. Learn the recipe, not five separate algorithms.\nTraining error is not the goal. Always evaluate on held-out data.\nEvery model has a complexity knob (degree, \\(\\alpha\\), \\(C\\), \\(\\gamma\\), depth). Too little complexity underfits, too much overfits.\nRegularization is how we turn that knob: penalize complexity directly in the loss.\nMind the units: scale your features for distance- and weight-based models, and remember that \\(C\\) runs opposite to \\(\\alpha\\)."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#now-try-it-yourself",
+    "href": "slides/supervised_learning.html#now-try-it-yourself",
+    "title": "Supervised Learning",
+    "section": "Now Try It Yourself",
+    "text": "Now Try It Yourself\n\nDemo app (demo_app/app.py): move the sliders for degree, \\(\\alpha\\), \\(C\\), \\(\\gamma\\) and tree depth, and watch the boundaries change. Run it with streamlit run demo_app/app.py.\nLab (notebooks/lab_session.ipynb): open up core_logic, change the functions, and see the effect in both the notebook and the demo.\nComing up: ensembles, where many trees beat one."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#the-regression-model",
+    "href": "slides/supervised_learning.html#the-regression-model",
+    "title": "Supervised Learning",
+    "section": "The Regression Model",
+    "text": "The Regression Model\nModel: a straight line (or, with many features, a flat plane) through the data: \\[\\hat{y} = \\beta_0 + \\beta_1 x_1 + \\dots + \\beta_p x_p = \\beta_0 + \\mathbf{x}^T \\boldsymbol{\\beta}\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: multiply each feature \\(x_j\\) by its weight \\(\\beta_j\\), add the results, and add a base value \\(\\beta_0\\). For example, price = 500,000 + 30,000 × (rooms) − 2,000 × (km from centre). Each weight says how much the prediction moves when its feature goes up by one.\nHow it builds the model: this equation is the model’s fixed shape. The weights are the only unknowns, so training means choosing them. Once they’re chosen, predicting for a new example is just plugging in its features."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#measuring-error-residual-sum-of-squares",
+    "href": "slides/supervised_learning.html#measuring-error-residual-sum-of-squares",
+    "title": "Supervised Learning",
+    "section": "Measuring Error: Residual Sum of Squares",
+    "text": "Measuring Error: Residual Sum of Squares\nLoss: Ordinary Least Squares (OLS) picks the \\(\\boldsymbol{\\beta}\\) that minimizes the Residual Sum of Squares: \\[\\text{RSS}(\\boldsymbol{\\beta}) = \\sum_{i=1}^{n} \\big(y_i - \\beta_0 - \\mathbf{x}_i^T \\boldsymbol{\\beta}\\big)^2\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: for each point \\(i\\), compute the prediction and subtract it from the true value \\(y_i\\). That gap is the residual. Square it, so misses above and below don’t cancel and big misses count much more. Add the squares over all \\(n\\) points to get one number.\nHow it builds the model: RSS gives every possible set of weights a score. Training means searching for the weights with the lowest score. For OLS there’s a direct formula that finds them in one step."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#regularizing-logistic-regression",
+    "href": "slides/supervised_learning.html#regularizing-logistic-regression",
+    "title": "Supervised Learning",
+    "section": "Regularizing Logistic Regression",
+    "text": "Regularizing Logistic Regression\n\nLogistic regression supports L1 / L2 penalties, just like Ridge and Lasso: add the penalty to the cross-entropy loss.\nL2 keeps all weights small. L1 switches unhelpful features off.\n\n\n\n\n\n\n\n\\(C\\) is backwards\n\n\nscikit-learn’s LogisticRegression (and SVC) use \\(C \\approx 1/\\alpha\\). Large \\(C\\) = weak regularization, small \\(C\\) = strong regularization. This is the opposite of \\(\\alpha\\) in Ridge and Lasso.\n\n\n\n\n\n\nIn plain words\n\n\nWhat the equation does: scikit-learn multiplies the data term by \\(C\\) instead of multiplying the penalty by \\(\\alpha\\), so it minimizes penalty + C × (loss on the data).\nHow it builds the model: a large \\(C\\) lets the data term dominate, so the model fits the training data closely. A small \\(C\\) lets the penalty dominate, so it stays simple. Like \\(\\alpha\\), \\(C\\) is set before training."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#soft-margin-the-objective",
+    "href": "slides/supervised_learning.html#soft-margin-the-objective",
+    "title": "Supervised Learning",
+    "section": "Soft Margin: The Objective",
+    "text": "Soft Margin: The Objective\nReal data overlaps, so we allow some points to violate the margin. With labels \\(y_i \\in \\{-1, +1\\}\\), the SVM minimizes: \\[\\frac{1}{2}\\|\\boldsymbol\\beta\\|^2 + C \\sum_{i=1}^n \\max\\big(0,\\; 1 - y_i(\\beta_0 + \\mathbf{x}_i^T\\boldsymbol\\beta)\\big)\\]\n\nThe first term is an L2 regularizer that makes the margin wide.\nThe second is the hinge loss: zero for points safely outside the margin, growing linearly for violations.\n\n\n\n\nIn plain words\n\n\nWhat the equation does: picture a street between the classes. The first term adds up the squared weights, and smaller weights mean a wider street. In the second term, \\(y_i(\\beta_0 + \\mathbf{x}_i^T\\boldsymbol\\beta)\\) measures how far point \\(i\\) sits on its correct side. At 1 or more it is off the street and costs 0. Otherwise it costs more the further in it is.\nHow it builds the model: it’s the same recipe as before, with hinge loss as the error and an L2 regularizer. Training finds the weights, and only the points on or inside the street (the support vectors) end up shaping the boundary."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#the-c-parameter",
+    "href": "slides/supervised_learning.html#the-c-parameter",
+    "title": "Supervised Learning",
+    "section": "The \\(C\\) Parameter",
+    "text": "The \\(C\\) Parameter\n\nLarge \\(C\\): violations are expensive, so the margin is narrow and the model may fit noise.\nSmall \\(C\\): violations are cheap, so the margin is wide, giving a smoother, more biased model.\n\n\n\n\nIn plain words\n\n\nWhat the equation does: \\(C\\) is the exchange rate between the two terms: how much one unit of trespassing costs compared with narrowing the street.\nHow it builds the model: with a large \\(C\\), training squeezes the street narrow to keep every point off it. With a small \\(C\\), it accepts a few trespassers in exchange for a wide, simple street. \\(C\\) is set before training, usually by cross-validation."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#measuring-impurity",
+    "href": "slides/supervised_learning.html#measuring-impurity",
+    "title": "Supervised Learning",
+    "section": "Measuring Impurity",
+    "text": "Measuring Impurity\nAt each node, try every feature \\(x_j\\) and threshold \\(t\\), and pick the split that makes the children purest. Here \\(p_k\\) is the fraction of points in the node that belong to class \\(k\\).\n\nGini impurity: \\(\\quad I_G(D) = 1 - \\sum_{k=1}^{K} p_k^2\\)\nEntropy: \\(\\quad H(D) = - \\sum_{k=1}^{K} p_k \\log_2 p_k\\)\n\n\n\n\nIn plain words\n\n\nWhat the equations do: both take a node’s class fractions and return one number for how mixed it is. Gini squares each fraction, adds them, and subtracts from 1: the chance of mislabelling a random point if you guessed using the node’s mix. Entropy is the average number of yes/no questions needed to identify a point’s class. Both are 0 for a pure node and largest for an even mix.\nHow it builds the model: this is the tree’s error measure for a single node. The next slide uses it to score candidate splits."
+  },
+  {
+    "objectID": "slides/supervised_learning.html#choosing-the-split-information-gain",
+    "href": "slides/supervised_learning.html#choosing-the-split-information-gain",
+    "title": "Supervised Learning",
+    "section": "Choosing the Split: Information Gain",
+    "text": "Choosing the Split: Information Gain\n\\[\\Delta I = I(D) - \\sum_{c \\in \\{\\text{left}, \\text{right}\\}} \\frac{|D_c|}{|D|} \\, I(D_c)\\]\nInformation gain is the impurity before the split minus the size-weighted impurity after it.\n\n\n\nIn plain words\n\n\nWhat the equation does: take the parent’s impurity \\(I(D)\\). For each child, multiply its impurity by its share of the points, \\(|D_c|/|D|\\), and add those up. Subtract that total from the parent’s impurity. The result is how much the split helped sort the classes.\nHow it builds the model: the tree grows greedily. At the root, compute the gain for every feature and threshold and keep the best split. Then repeat inside each child until a stopping rule kicks in. The finished model is that list of questions."
+  },
+  {
+    "objectID": "slides/bias_variance.html#recap-training-error-lies",
+    "href": "slides/bias_variance.html#recap-training-error-lies",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Recap: Training Error Lies",
+    "text": "Recap: Training Error Lies\n\n\n                                                \n\n\nLast lecture: as a model gets more complex, training error keeps falling, but test error falls and then rises. Today: why it rises, and what the test error is made of."
+  },
+  {
+    "objectID": "slides/bias_variance.html#where-does-the-data-come-from",
+    "href": "slides/bias_variance.html#where-does-the-data-come-from",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Where Does the Data Come From?",
+    "text": "Where Does the Data Come From?\nWe assume every observation is generated by a true function plus noise: \\[y = f(x) + \\varepsilon, \\qquad \\mathbb{E}[\\varepsilon] = 0, \\qquad \\text{Var}(\\varepsilon) = \\sigma^2\\]\nFrom one training set \\(D\\) we fit a model \\(\\hat{f}_D(x)\\) that tries to approximate \\(f(x)\\).\n\n\n\nIn plain words\n\n\nWhat the equation does: each \\(y\\) is the “real” value \\(f(x)\\) plus a random nudge \\(\\varepsilon\\). The nudges average out to zero, and \\(\\sigma^2\\) says how big they typically are. Think of house prices: a fair price set by size and location, plus luck on the day of the sale.\nWhat it means for the model: we never see \\(f\\), only noisy samples of it. The model is learned from one particular sample \\(D\\), so a different sample would have given a different model. That randomness is where variance comes from."
+  },
+  {
+    "objectID": "slides/bias_variance.html#a-simple-model",
+    "href": "slides/bias_variance.html#a-simple-model",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "A Simple Model",
+    "text": "A Simple Model\n\n\n                                                \n\n\nThe line misses an obvious pattern in the data. Its training error is high."
+  },
+  {
+    "objectID": "slides/bias_variance.html#a-simple-model-on-unseen-data",
+    "href": "slides/bias_variance.html#a-simple-model-on-unseen-data",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "A Simple Model on Unseen Data",
+    "text": "A Simple Model on Unseen Data\n\n\n                                                \n\n\nTest error is high too. The model is underfitting: too simple to capture the relationship between \\(x\\) and \\(y\\)."
+  },
+  {
+    "objectID": "slides/bias_variance.html#a-complex-model",
+    "href": "slides/bias_variance.html#a-complex-model",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "A Complex Model",
+    "text": "A Complex Model\n\n\n                                                \n\n\nThe curve passes almost exactly through every training point, so training error is close to zero."
+  },
+  {
+    "objectID": "slides/bias_variance.html#a-complex-model-on-unseen-data",
+    "href": "slides/bias_variance.html#a-complex-model-on-unseen-data",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "A Complex Model on Unseen Data",
+    "text": "A Complex Model on Unseen Data\n\n\n                                                \n\n\nOn new points the error is large. The model memorized the noise instead of the trend: it is overfitting."
+  },
+  {
+    "objectID": "slides/bias_variance.html#underfitting-vs-overfitting",
+    "href": "slides/bias_variance.html#underfitting-vs-overfitting",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Underfitting vs Overfitting",
+    "text": "Underfitting vs Overfitting\n\n\n\n\n\n\n\n\n\nUnderfitting\nOverfitting\n\n\n\n\nTraining error\nhigh\nvery low\n\n\nTest error\nhigh\nhigh\n\n\nGap (test − train)\nsmall\nlarge\n\n\nAcross different datasets\nconsistently wrong in the same way\nright on some, badly wrong on others\n\n\nCause\nmodel too simple (high bias)\nmodel too flexible (high variance)\n\n\n\nTo make “bias” and “variance” precise, we need to think about many training sets."
+  },
+  {
+    "objectID": "slides/bias_variance.html#one-dataset-is-one-draw",
+    "href": "slides/bias_variance.html#one-dataset-is-one-draw",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "One Dataset Is One Draw",
+    "text": "One Dataset Is One Draw\n\nIf we collected the data again, we would get different points and a different fitted model.\nSo the fitted model \\(\\hat{f}_D\\) is itself random: it depends on which training set \\(D\\) we happened to draw.\nImagine training the same model on many independent training sets of the same size and looking at:\n\nthe average prediction at each \\(x\\), written \\(\\mathbb{E}[\\hat{f}(x)]\\)\nhow much the predictions spread out around that average\n\nWe can’t do this with real data, but with simulated data we can, because we know \\(f\\)."
+  },
+  {
+    "objectID": "slides/bias_variance.html#expected-test-error",
+    "href": "slides/bias_variance.html#expected-test-error",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Expected Test Error",
+    "text": "Expected Test Error\nFor a new test point at \\(x\\), the error we expect, averaged over training sets \\(D\\) and over the noise, is: \\[\\text{Err}(x) = \\mathbb{E}_{D,\\,\\varepsilon}\\Big[\\big(y - \\hat{f}_D(x)\\big)^2\\Big]\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: take a new point, measure the squared gap between its true \\(y\\) and the model’s prediction, then average that over every training set we might have drawn and every noise value we might have seen.\nWhat it means for the model: this is the honest score of a modelling approach (for example “fit a degree-3 polynomial to 30 points”), not of one lucky or unlucky fit. It’s what a test set estimates."
+  },
+  {
+    "objectID": "slides/bias_variance.html#the-decomposition",
+    "href": "slides/bias_variance.html#the-decomposition",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "The Decomposition",
+    "text": "The Decomposition\n\\[\\underbrace{\\mathbb{E}\\Big[\\big(y - \\hat{f}(x)\\big)^2\\Big]}_{\\text{expected test error}} = \\underbrace{\\Big(\\mathbb{E}[\\hat{f}(x)] - f(x)\\Big)^2}_{\\text{Bias}^2} + \\underbrace{\\mathbb{E}\\Big[\\big(\\hat{f}(x) - \\mathbb{E}[\\hat{f}(x)]\\big)^2\\Big]}_{\\text{Variance}} + \\underbrace{\\sigma^2}_{\\text{Noise}}\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: it splits the expected test error into three separate sources and adds them up. Bias²: how far the average model is from the truth. Variance: how much individual models wobble around that average. Noise: randomness in \\(y\\) itself.\nWhat it means for the model: we can’t change the noise, but we choose how complex the model is, and that moves bias and variance in opposite directions. Lowering test error means finding the best balance between them."
+  },
+  {
+    "objectID": "slides/bias_variance.html#where-the-decomposition-comes-from",
+    "href": "slides/bias_variance.html#where-the-decomposition-comes-from",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Where the Decomposition Comes From",
+    "text": "Where the Decomposition Comes From\n\nWrite \\(f = f(x)\\), \\(\\hat{f} = \\hat{f}_D(x)\\) and \\(\\bar{f} = \\mathbb{E}_D[\\hat{f}_D(x)]\\). Add and subtract \\(\\bar{f}\\): \\[y - \\hat{f} = \\underbrace{(f - \\bar{f})}_{\\text{fixed}} + \\underbrace{(\\bar{f} - \\hat{f})}_{\\text{mean } 0} + \\underbrace{\\varepsilon}_{\\text{mean } 0}\\]\nSquare both sides and take the expectation. The three squared terms give \\((f - \\bar{f})^2\\), \\(\\mathbb{E}[(\\hat{f} - \\bar{f})^2]\\) and \\(\\sigma^2\\). Every cross term is zero:\n\n\\(\\mathbb{E}[\\bar{f} - \\hat{f}] = 0\\) by the definition of \\(\\bar{f}\\), so \\(\\;2(f - \\bar{f})\\,\\mathbb{E}[\\bar{f} - \\hat{f}] = 0\\).\nThe test point’s noise \\(\\varepsilon\\) is independent of the training set and has mean 0, so the terms containing \\(\\varepsilon\\) vanish.\n\n\n\n\n\nIn plain words\n\n\nWhat the derivation does: it breaks the total miss into three gaps (truth to average model, average model to this model, and the noise) and shows they don’t interact: on average, the in-between terms cancel out.\nWhat it means for the model: the three sources of error can be studied, and reduced, separately."
+  },
+  {
+    "objectID": "slides/bias_variance.html#bias",
+    "href": "slides/bias_variance.html#bias",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Bias",
+    "text": "Bias\n\\[\\text{Bias}^2(x) = \\Big(\\mathbb{E}[\\hat{f}(x)] - f(x)\\Big)^2\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: average the predictions of all the models trained on different datasets, then square the distance between that average and the true value.\nWhat it means for the model: bias is systematic error, the mistake the model makes even on average. It comes from assumptions that are too strong, such as “the relationship is a straight line”. More data doesn’t fix it; only a more flexible model does. Underfit models are dominated by bias."
+  },
+  {
+    "objectID": "slides/bias_variance.html#variance",
+    "href": "slides/bias_variance.html#variance",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Variance",
+    "text": "Variance\n\\[\\text{Variance}(x) = \\mathbb{E}\\Big[\\big(\\hat{f}(x) - \\mathbb{E}[\\hat{f}(x)]\\big)^2\\Big]\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: for each trained model, measure how far its prediction is from the average prediction, square it, and average over all the models.\nWhat it means for the model: variance is sensitivity to the particular training set. A flexible model bends to follow whichever noisy points it happened to see, so each training set gives a very different curve. Overfit models are dominated by variance. More data and regularization both reduce it."
+  },
+  {
+    "objectID": "slides/bias_variance.html#noise",
+    "href": "slides/bias_variance.html#noise",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Noise",
+    "text": "Noise\n\\[\\text{Noise} = \\sigma^2 = \\text{Var}(\\varepsilon)\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: it is simply how much \\(y\\) scatters around the true function \\(f(x)\\).\nWhat it means for the model: this is the irreducible error. Even a model that knew \\(f\\) exactly would still miss by this much on average, because the noise in a new \\(y\\) is unpredictable. It sets a floor that no model can go below. The only way to lower it is better data, such as more precise measurements or more informative features."
+  },
+  {
+    "objectID": "slides/bias_variance.html#a-simple-model-many-training-sets",
+    "href": "slides/bias_variance.html#a-simple-model-many-training-sets",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "A Simple Model, Many Training Sets",
+    "text": "A Simple Model, Many Training Sets\n\n\n                                                \n\n\nThe lines barely move from one dataset to the next (low variance), but on average they miss the curve (high bias)."
+  },
+  {
+    "objectID": "slides/bias_variance.html#a-complex-model-many-training-sets",
+    "href": "slides/bias_variance.html#a-complex-model-many-training-sets",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "A Complex Model, Many Training Sets",
+    "text": "A Complex Model, Many Training Sets\n\n\n                                                \n\n\nOn average the curves follow the truth (low bias), but each one wiggles in its own way (high variance), especially near the edges where data is sparse."
+  },
+  {
+    "objectID": "slides/bias_variance.html#a-balanced-model-many-training-sets",
+    "href": "slides/bias_variance.html#a-balanced-model-many-training-sets",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "A Balanced Model, Many Training Sets",
+    "text": "A Balanced Model, Many Training Sets\n\n\n                                                \n\n\nFlexible enough to follow the curve and stable enough not to chase noise: both bias and variance are small. The error is close to the noise floor."
+  },
+  {
+    "objectID": "slides/bias_variance.html#the-tradeoff-across-complexity",
+    "href": "slides/bias_variance.html#the-tradeoff-across-complexity",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "The Tradeoff Across Complexity",
+    "text": "The Tradeoff Across Complexity\n\n\n                                                \n\n\nAs complexity grows, bias² falls and variance rises. Their sum with the noise is the U-shaped test error. The black crosses are test error measured directly on fresh data, and they land on the sum."
+  },
+  {
+    "objectID": "slides/bias_variance.html#where-does-the-error-come-from",
+    "href": "slides/bias_variance.html#where-does-the-error-come-from",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Where Does the Error Come From?",
+    "text": "Where Does the Error Come From?\n\n\n                                                \n\n\nThe same total error can come from very different places. The cure depends on which part is large."
+  },
+  {
+    "objectID": "slides/bias_variance.html#the-dartboard-picture",
+    "href": "slides/bias_variance.html#the-dartboard-picture",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "The Dartboard Picture",
+    "text": "The Dartboard Picture\n\n\n                                                \n\n\nEach dart is one model trained on a different dataset, and the bullseye is the truth. Bias is how far the cluster’s centre is from the bullseye. Variance is how spread out the cluster is."
+  },
+  {
+    "objectID": "slides/bias_variance.html#check-your-understanding",
+    "href": "slides/bias_variance.html#check-your-understanding",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nA model has training MSE 0.02 and test MSE 0.90. Is the problem mostly bias or mostly variance?\nYou double the amount of training data. Which term(s) of the decomposition can shrink?\nTwo models have the same test error. Model A has bias² 0.20 and variance 0.01; model B has bias² 0.01 and variance 0.20. What would you try for each?\n\n\n\nVariance (overfitting): tiny training error, large gap.\nVariance shrinks; bias stays (it’s a property of the model family); noise is unchanged.\nA: more flexible model / more features / less regularization. B: more data, more regularization, simpler model, or averaging (ensembles)."
+  },
+  {
+    "objectID": "slides/bias_variance.html#we-cant-compute-bias-and-variance-on-real-data",
+    "href": "slides/bias_variance.html#we-cant-compute-bias-and-variance-on-real-data",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "We Can’t Compute Bias and Variance on Real Data",
+    "text": "We Can’t Compute Bias and Variance on Real Data\n\nOn real data we don’t know \\(f\\), and we usually have only one dataset. So we read the symptoms instead:\n\n\n\n\n\n\n\n\nSymptom\nLikely problem\n\n\n\n\nTraining error high, validation error about the same\nhigh bias (underfitting)\n\n\nTraining error low, validation error much higher\nhigh variance (overfitting)\n\n\nBoth low and close together\nabout right\n\n\nValidation error can’t go below some level whatever you try\nyou may have hit the noise floor\n\n\n\n\nCompare against a simple baseline (such as predicting the mean) to know what “high” means."
+  },
+  {
+    "objectID": "slides/bias_variance.html#learning-curves",
+    "href": "slides/bias_variance.html#learning-curves",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Learning Curves",
+    "text": "Learning Curves\n\n\n                                                \n\n\n\nDegree 1: the curves meet quickly, at a high level. More data won’t help; it needs a more flexible model.\nDegree 12: there’s a big gap that closes as data grows. More data helps a lot."
+  },
+  {
+    "objectID": "slides/bias_variance.html#turning-the-knobs",
+    "href": "slides/bias_variance.html#turning-the-knobs",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Turning the Knobs",
+    "text": "Turning the Knobs\n\n\n\n\n\n\n\nTo reduce bias\nTo reduce variance\n\n\n\n\nUse a more flexible model (higher degree, deeper tree, RBF kernel)\nGet more training data\n\n\nAdd more informative features\nUse regularization (larger \\(\\alpha\\), smaller \\(C\\))\n\n\nReduce regularization (smaller \\(\\alpha\\), larger \\(C\\))\nUse a simpler model (lower degree, shallower tree)\n\n\nTrain longer or on better features\nSelect fewer features\n\n\n\nAverage many models (bagging, random forests)\n\n\n\nEvery hyperparameter from last lecture (degree, \\(\\alpha\\), \\(C\\), \\(\\gamma\\), tree depth) is a dial on this tradeoff. Cross-validation is how we find the best setting."
+  },
+  {
+    "objectID": "slides/bias_variance.html#why-explore-before-you-model",
+    "href": "slides/bias_variance.html#why-explore-before-you-model",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Why Explore Before You Model?",
+    "text": "Why Explore Before You Model?\n\nGarbage in, garbage out: no algorithm can fix duplicated, mislabelled or missing data that you never noticed.\nEDA is where you learn what the data actually contains, before choosing a model.\nA typical workflow:\n\nFirst look: size, columns, types, a few rows\nClean: duplicates, inconsistent labels, impossible values\nHandle missing values\nSummarize distributions: centre, spread, shape, outliers\nExplore relations: between features, and with the target\n\nExpect to go round this loop several times."
+  },
+  {
+    "objectID": "slides/bias_variance.html#our-dataset-apartment-listings",
+    "href": "slides/bias_variance.html#our-dataset-apartment-listings",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Our Dataset: Apartment Listings",
+    "text": "Our Dataset: Apartment Listings\n\n\n\n\n\n\n\n\n\ndistrict\nrooms\narea_m2\nage_years\nfloor\nbalcony\nprice_kSEK\n\n\n\n\n0\nVasastan\n3\n0.0\n126.0\nNaN\nTrue\n5736.0\n\n\n1\nKungsholmen\n1\n22.0\n86.0\n1.0\nFalse\n1872.0\n\n\n2\nVasastan\n3\n72.0\n78.0\n2.0\nTrue\n5125.0\n\n\n3\nVasastan\n4\n88.0\n74.0\n0.0\nTrue\n6744.0\n\n\n4\nSödermalm\n3\n83.0\n43.0\n6.0\nTrue\n6541.0\n\n\n5\nVasastan\n1\n20.0\n37.0\n2.0\nFalse\n1184.0\n\n\n6\nKungsholmen\n3\n79.0\n31.0\n0.0\nTrue\n6373.0\n\n\n7\nVasastan\n2\n57.0\n15.0\n3.0\nTrue\n5198.0\n\n\n\n\n\n\n\n312 listings and 7 columns. The target is price_kSEK. This dataset is synthetic and deliberately messy."
+  },
+  {
+    "objectID": "slides/bias_variance.html#first-look",
+    "href": "slides/bias_variance.html#first-look",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "First Look",
+    "text": "First Look\ndf.shape            # rows, columns\ndf.head()           # a few example rows\ndf.info()           # column types and non-missing counts\ndf.describe()       # summary statistics for numeric columns\ndf.isna().sum()     # missing values per column\ndf[\"district\"].value_counts()   # categories and their frequencies\n\n\n\n\n\n\n\n\n\nrooms\narea_m2\nage_years\nfloor\nprice_kSEK\n\n\n\n\ncount\n312.0\n290.0\n281.0\n252.0\n312.0\n\n\nmean\n2.5\n64.3\n53.8\n3.4\n4279.6\n\n\nstd\n1.1\n43.0\n30.4\n2.3\n1972.7\n\n\nmin\n1.0\n0.0\n-5.0\n0.0\n867.0\n\n\n25%\n2.0\n45.0\n32.0\n1.0\n2716.0\n\n\n50%\n2.0\n60.5\n49.0\n3.0\n3993.0\n\n\n75%\n3.0\n79.0\n71.0\n5.0\n5461.5\n\n\nmax\n5.0\n650.0\n150.0\n8.0\n12071.0\n\n\n\n\n\n\n\nAlready suspicious: a minimum area_m2 of 0, a maximum of 650, and a negative age_years."
+  },
+  {
+    "objectID": "slides/bias_variance.html#a-cleaning-checklist",
+    "href": "slides/bias_variance.html#a-cleaning-checklist",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "A Cleaning Checklist",
+    "text": "A Cleaning Checklist\n\nDuplicates: the same record entered twice inflates its weight and leaks between train and test.\nInconsistent labels: “södermalm”, “Södermalm” and “SÖDERMALM” are one district, not three.\nWrong types: numbers stored as text, dates stored as strings, booleans stored as “yes”/“no”.\nImpossible values: an area of 0 m², a negative age, a 650 m² two-bedroom (probably a typo).\nUnits and scales: metres vs feet, kSEK vs SEK, percentages as 0–1 vs 0–100.\nKeep the raw data. Do every cleaning step in code, so it can be repeated and checked."
+  },
+  {
+    "objectID": "slides/bias_variance.html#inconsistent-labels",
+    "href": "slides/bias_variance.html#inconsistent-labels",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Inconsistent Labels",
+    "text": "Inconsistent Labels\n\n\n                                                \n\n\n\n\n\nStandardized district labels: 12 spellings → 4 districts\nDropped 12 duplicated rows\nSet 4 impossible areas and 2 negative ages to missing"
+  },
+  {
+    "objectID": "slides/bias_variance.html#where-is-data-missing",
+    "href": "slides/bias_variance.html#where-is-data-missing",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Where Is Data Missing?",
+    "text": "Where Is Data Missing?\n\n\n                                                \n\n\nMissing values are rarely spread evenly. Look for patterns: in the map, the gaps in age_years cluster in one district."
+  },
+  {
+    "objectID": "slides/bias_variance.html#why-is-it-missing",
+    "href": "slides/bias_variance.html#why-is-it-missing",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Why Is It Missing?",
+    "text": "Why Is It Missing?\n\n\n\n\n\n\n\n\n\nType\nMeaning\nExample in our data\nRisk if ignored\n\n\n\n\nMCAR: missing completely at random\nmissingness has nothing to do with any value\narea_m2 lost in a random data-entry glitch\nless data, but no bias\n\n\nMAR: missing at random\nmissingness depends on other observed columns\nage_years is often blank for Bromma listings\nbiased if you just drop rows\n\n\nMNAR: missing not at random\nmissingness depends on the missing value itself\nsellers on high floors leave floor blank\nbiased, and hard to fix\n\n\n\nThe reason data is missing decides which fix is safe. Ask the people who collected the data."
+  },
+  {
+    "objectID": "slides/bias_variance.html#handling-missing-values",
+    "href": "slides/bias_variance.html#handling-missing-values",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Handling Missing Values",
+    "text": "Handling Missing Values\n\n\n\n\n\n\n\n\n\nStrategy\nHow\nGood for\nWatch out for\n\n\n\n\nDrop rows\nremove records with gaps\nfew gaps, MCAR\nthrows data away; biased under MAR/MNAR\n\n\nDrop column\nremove the feature\nmostly-empty columns\nlosing a useful feature\n\n\nMean / median / mode\nfill with a single typical value\nquick baseline\nshrinks spread, distorts relationships\n\n\nModel-based (KNN, iterative)\npredict the gap from other columns\nMAR\nslower; can still be wrong\n\n\nMissing indicator\nadd a column “was this missing?”\nMNAR, or when missingness itself is informative\nmore features"
+  },
+  {
+    "objectID": "slides/bias_variance.html#comparing-imputation-methods",
+    "href": "slides/bias_variance.html#comparing-imputation-methods",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Comparing Imputation Methods",
+    "text": "Comparing Imputation Methods\n\n\n                                                \n\n\nMean and median imputation stack every gap onto one value, an artificial spike. KNN fills each gap from similar listings and keeps the shape of the distribution."
+  },
+  {
+    "objectID": "slides/bias_variance.html#imputation-without-leakage",
+    "href": "slides/bias_variance.html#imputation-without-leakage",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Imputation Without Leakage",
+    "text": "Imputation Without Leakage\n\nFit the imputer (the mean, the median, or the KNN neighbours) on the training split only, then apply it to validation and test data.\nOtherwise information from the test set leaks into training, and your test score is too optimistic.\nIn scikit-learn, put the imputer inside a Pipeline so cross-validation handles this automatically:\n\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import Ridge\n\nmodel = make_pipeline(SimpleImputer(strategy=\"median\"), Ridge(alpha=1.0))\nmodel.fit(X_train, y_train)      # the median is learned from X_train only"
+  },
+  {
+    "objectID": "slides/bias_variance.html#centre-and-spread",
+    "href": "slides/bias_variance.html#centre-and-spread",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Centre and Spread",
+    "text": "Centre and Spread\n\\[\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i \\qquad s = \\sqrt{\\frac{1}{n-1}\\sum_{i=1}^{n} (x_i - \\bar{x})^2} \\qquad \\text{IQR} = Q_3 - Q_1\\]\n\n\n\nIn plain words\n\n\nWhat the equations do: the mean \\(\\bar{x}\\) adds up the values and divides by how many there are. The standard deviation \\(s\\) measures the typical distance of a value from the mean: square the distances, average them, then take the square root to get back to the original units. The median is the middle value once sorted. \\(Q_1\\) and \\(Q_3\\) are the values a quarter and three quarters of the way up, so the IQR is the width of the middle half of the data.\nWhat it means for the analysis: mean and \\(s\\) are pulled around by extreme values. Median and IQR are robust: a single crazy value barely moves them. When mean and median disagree, the distribution is skewed."
+  },
+  {
+    "objectID": "slides/bias_variance.html#look-at-the-shape",
+    "href": "slides/bias_variance.html#look-at-the-shape",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Look at the Shape",
+    "text": "Look at the Shape\n\n\n                                                \n\n\nPrices have a long right tail: the mean sits to the right of the median. Always plot the distribution, not just its summary numbers."
+  },
+  {
+    "objectID": "slides/bias_variance.html#taming-skew",
+    "href": "slides/bias_variance.html#taming-skew",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Taming Skew",
+    "text": "Taming Skew\n\n\n                                                \n\n\n\nA log transform turns multiplicative differences (“20% more expensive”) into additive ones, and pulls in the long tail.\nMany models, especially linear ones with squared-error loss, behave better on roughly symmetric targets and features."
+  },
+  {
+    "objectID": "slides/bias_variance.html#outliers-the-iqr-rule",
+    "href": "slides/bias_variance.html#outliers-the-iqr-rule",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Outliers: The IQR Rule",
+    "text": "Outliers: The IQR Rule\n\\[\\text{outlier if} \\quad x &lt; Q_1 - 1.5\\cdot\\text{IQR} \\quad \\text{or} \\quad x &gt; Q_3 + 1.5\\cdot\\text{IQR}\\]\n\n\n                                                \n\n\n\n\n\nIn plain words\n\n\nWhat the rule does: build “fences” one and a half IQRs beyond the middle half of the data, and flag anything outside them. What it means for the analysis: a flag is a prompt to investigate, not to delete. An outlier can be a typo (fix it), a rare but real case (keep it), or a sign that the data is skewed (transform it)."
+  },
+  {
+    "objectID": "slides/bias_variance.html#correlation",
+    "href": "slides/bias_variance.html#correlation",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Correlation",
+    "text": "Correlation\n\\[r_{xy} = \\frac{\\sum_{i}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_i (x_i - \\bar{x})^2}\\,\\sqrt{\\sum_i (y_i - \\bar{y})^2}}\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: for each record, check whether \\(x\\) and \\(y\\) are both above their averages, both below, or on opposite sides, and add up those products. The bottom of the fraction rescales the total so that \\(r\\) always lies between −1 and +1. \\(+1\\) is a perfect rising straight line, \\(-1\\) a perfect falling one, and \\(0\\) means no straight-line relationship.\nWhat it means for the analysis: \\(r\\) quickly shows which features move with the target and which features are near-duplicates of each other (redundant features). But it only measures linear relationships, and it says nothing about cause."
+  },
+  {
+    "objectID": "slides/bias_variance.html#the-correlation-matrix",
+    "href": "slides/bias_variance.html#the-correlation-matrix",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "The Correlation Matrix",
+    "text": "The Correlation Matrix\n\n\n                                                \n\n\narea_m2 and rooms are strongly correlated with each other and with price: useful, but partly redundant. floor barely relates to anything."
+  },
+  {
+    "objectID": "slides/bias_variance.html#two-numeric-variables-scatter-plots",
+    "href": "slides/bias_variance.html#two-numeric-variables-scatter-plots",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Two Numeric Variables: Scatter Plots",
+    "text": "Two Numeric Variables: Scatter Plots\n\n\n                                                \n\n\nThe overall trend is strong, but colour reveals more: at the same size, Bromma listings are consistently cheaper. Look for groups, not just one trend line."
+  },
+  {
+    "objectID": "slides/bias_variance.html#numeric-vs-categorical-box-plots",
+    "href": "slides/bias_variance.html#numeric-vs-categorical-box-plots",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Numeric vs Categorical: Box Plots",
+    "text": "Numeric vs Categorical: Box Plots\n\n\n                                                \n\n\nBox plots compare the centre, spread and outliers of the target across categories at a glance."
+  },
+  {
+    "objectID": "slides/bias_variance.html#always-plot-anscombes-quartet",
+    "href": "slides/bias_variance.html#always-plot-anscombes-quartet",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Always Plot: Anscombe’s Quartet",
+    "text": "Always Plot: Anscombe’s Quartet\n\n\n                                                \n\n\nAll four datasets have the same mean, variance, correlation (\\(r \\approx 0.82\\)) and regression line, but completely different stories: a straight line, a curve, one outlier distorting a line, and one point creating a “correlation” on its own."
+  },
+  {
+    "objectID": "slides/bias_variance.html#quick-tips",
+    "href": "slides/bias_variance.html#quick-tips",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Quick Tips",
+    "text": "Quick Tips\n\nLook before you model. Ten minutes of plots saves days of debugging.\nSplit first. Separate the test set before any cleaning statistics, imputation or scaling are computed.\nKeep the raw data, and do every transformation in code, so the whole process can be repeated.\nStart with a baseline (the mean, or the most common class) so you know what “good” means.\nCheck for leakage: features that wouldn’t be available at prediction time, or that encode the target.\nCheck class balance for classification. 95% accuracy is meaningless if 95% of rows are one class.\nQuestion every surprising result. A spectacular score is more often a bug than a breakthrough.\nDiagnose before you tune: read the learning curves to decide whether you need more data, more features, or more regularization."
+  },
+  {
+    "objectID": "slides/bias_variance.html#key-takeaways",
+    "href": "slides/bias_variance.html#key-takeaways",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Key Takeaways",
+    "text": "Key Takeaways\n\nExpected test error = Bias² + Variance + Noise.\nBias is systematic error from a model that is too simple. Variance is sensitivity to the particular training set, from a model that is too flexible. Noise is the floor.\nModel complexity trades bias for variance. The best model sits at the bottom of the U-curve, and cross-validation finds it.\nMore data reduces variance, not bias. Learning curves tell you which one you’re fighting.\nEDA comes first: clean, understand why data is missing, impute carefully (fit on training data only), plot distributions, and plot relations, because summary statistics alone can mislead."
+  },
+  {
+    "objectID": "slides/bias_variance.html#now-try-it-yourself",
+    "href": "slides/bias_variance.html#now-try-it-yourself",
+    "title": "Bias, Variance & Exploring Your Data",
+    "section": "Now Try It Yourself",
+    "text": "Now Try It Yourself\n\nDemo app → ⚖️ Bias–Variance Tradeoff (run streamlit run demo_app/app.py):\n\nchange the degree and watch one fit, then 100 fits, then the full U-curve\nadd more training points and watch the variance curve flatten and the best degree move right\nraise the noise and watch the floor rise\n\nCode: core_logic/bias_variance_engine.py runs the simulation and core_logic/eda_engine.py builds the messy dataset. Open them, change them, and re-run."
+  },
+  {
+    "objectID": "notebooks/lab_2.html",
+    "href": "notebooks/lab_2.html",
+    "title": "Lab 2: Exploratory Data Analysis of Diabetes Patient Records",
+    "section": "",
+    "text": "In this lab you explore a real, messy medical dataset from start to finish: load it, clean it, investigate missing values, summarize distributions and look for relationships, then think about how your findings would shape a predictive model.\nThere is no starter code and no solutions. Each question says what kind of answer it needs:\nAdd extra cells whenever you need them. Explain your reasoning: in EDA, why you made a choice matters as much as the result."
+  },
+  {
+    "objectID": "notebooks/lab_2.html#the-dataset",
+    "href": "notebooks/lab_2.html#the-dataset",
+    "title": "Lab 2: Exploratory Data Analysis of Diabetes Patient Records",
+    "section": "The dataset",
+    "text": "The dataset\nDiabetes (AIM ’94), UCI Machine Learning Repository: https://archive.ics.uci.edu/dataset/34/diabetes\n\nKahn, M. Diabetes [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5T59G Licensed under Creative Commons Attribution 4.0 (CC BY 4.0).\n\nThe data are records from 70 patients with diabetes, collected from two sources:\n\nan automatic electronic recording device with an internal clock, giving realistic timestamps, and\npaper records, which only recorded “logical” time slots. These were assigned fixed times: breakfast 08:00, lunch 12:00, dinner 18:00 and bedtime 22:00.\n\nEach patient has one file. Every line in a file is one record with four tab-separated fields:\n\nDate, in MM-DD-YYYY format\nTime, in XX:YY format\nCode: what kind of record this is (table below)\nValue: the number associated with the record\n\n\n\n\n\n\n\n\n\n\nCode\nMeaning\nCode\nMeaning\n\n\n\n\n33\nRegular insulin dose\n62\nPre-supper blood glucose measurement\n\n\n34\nNPH insulin dose\n63\nPost-supper blood glucose measurement\n\n\n35\nUltraLente insulin dose\n64\nPre-snack blood glucose measurement\n\n\n48\nUnspecified blood glucose measurement\n65\nHypoglycemic symptoms\n\n\n57\nUnspecified blood glucose measurement\n66\nTypical meal ingestion\n\n\n58\nPre-breakfast blood glucose measurement\n67\nMore-than-usual meal ingestion\n\n\n59\nPost-breakfast blood glucose measurement\n68\nLess-than-usual meal ingestion\n\n\n60\nPre-lunch blood glucose measurement\n69\nTypical exercise activity\n\n\n61\nPost-lunch blood glucose measurement\n70\nMore-than-usual exercise activity\n\n\n\n\n71\nLess-than-usual exercise activity\n\n\n\n\n72\nUnspecified special event\n\n\n\nSome domain background. Blood glucose is measured in mg/dL. Regular insulin is fast-acting, NPH is intermediate-acting, and UltraLente is long-acting: they differ in how soon they start working and how long the effect lasts. Readings that are too low (hypoglycemia) are dangerous in the short term, and readings that are persistently too high (hyperglycemia) are harmful in the long term. Many clinical guidelines use about 70 mg/dL as the threshold for hypoglycemia. Look up reasonable ranges yourself when a question asks for them, and say where your numbers come from.\n\nGetting the data\nDownload diabetes-data.tar.Z from the dataset page and extract it. It uses the old Unix compress format: tar on macOS and Linux can usually extract it directly, and on Windows you can use 7-Zip. The archive contains the 70 patient files (data-01 to data-70) and some documentation files. Read the documentation first.\nThe dataset is a folder of raw text files rather than a single ready-made table, so plan to read the files yourself."
+  },
+  {
+    "objectID": "notebooks/lab_2.html#part-1-loading-the-data",
+    "href": "notebooks/lab_2.html#part-1-loading-the-data",
+    "title": "Lab 2: Exploratory Data Analysis of Diabetes Patient Records",
+    "section": "Part 1: Loading the data",
+    "text": "Part 1: Loading the data\n1.1 [Code] Write a function that reads one patient file into a DataFrame with the columns date, time, code and value, and adds a patient_id column taken from the file name. Use it to read all 70 files and combine them into a single DataFrame. Read every column as text for now: you will convert the types in Part 2.\n1.2 [Code + Discuss] How many records are there in total? How many records does each patient have (minimum, median, maximum)? Plot the distribution of records per patient. What does the spread tell you about how much each patient will influence any analysis of the pooled data?\nYour interpretation:\n1.3 [Discuss] What is one row of this table: a patient, a day, a measurement, or an event? Is the table in long or wide format? The dataset page says the data has no missing values. In what sense is that true, and in what sense is it misleading?\nYour answer:"
+  },
+  {
+    "objectID": "notebooks/lab_2.html#part-2-first-look",
+    "href": "notebooks/lab_2.html#part-2-first-look",
+    "title": "Lab 2: Exploratory Data Analysis of Diabetes Patient Records",
+    "section": "Part 2: First look",
+    "text": "Part 2: First look\n2.1 [Code] Try converting code and value to numbers. Which entries fail to convert? List the distinct values that cause problems and how often each occurs.\n2.2 [Code + Discuss] Make a frequency table of code. Which record types are most and least common? Are there any codes that are not in the documented list?\nYour interpretation:\n2.3 [Code + Discuss] Combine date and time into a single timestamp column. How many rows fail to parse? Inspect the failures. What kinds of problems do you find (for example impossible dates or malformed times)?\nYour interpretation:\n2.4 [Code] What is the overall date range of the data? What is the range for each patient? Plot the number of days covered per patient.\n2.5 [Discuss] Group the codes into a small number of categories (for example insulin, glucose measurement and event) and add a category column (do this in code too). For event records such as meals or exercise, what does the value field seem to contain? Should those values be analysed together with insulin doses and glucose readings?\nYour answer:"
+  },
+  {
+    "objectID": "notebooks/lab_2.html#part-3-cleaning",
+    "href": "notebooks/lab_2.html#part-3-cleaning",
+    "title": "Lab 2: Exploratory Data Analysis of Diabetes Patient Records",
+    "section": "Part 3: Cleaning",
+    "text": "Part 3: Cleaning\n3.1 [Discuss] For each kind of problem value you found in 2.1 and 2.3, decide whether to fix it, set it to missing, or drop the row. Justify each decision. Then implement your decisions in code.\nYour answer:\n3.2 [Code + Discuss] Check for exact duplicate rows. Then check for conflicting records: the same patient, timestamp and code, but different values. How many of each are there? What could explain them, and how will you handle them?\nYour interpretation:\n3.3 [Code + Discuss] Look at the blood-glucose readings (codes 48 and 57–64). Are there values that are physically implausible, such as 0 or extremely high numbers? Choose plausibility limits, say where they come from, and count how many readings fall outside them.\nYour interpretation:\n3.4 [Code + Discuss] Paper records use the fixed times 08:00, 12:00, 18:00 and 22:00. For each patient, compute the fraction of records at exactly one of these times. Plot it. Which patients look paper-recorded, which look electronic, and which are mixed? Add a column describing the likely recording source.\nYour interpretation:\n3.5 [Discuss] How could the mix of paper and electronic records bias an analysis of how glucose changes over the day? Suggest at least one way to handle this.\nYour answer:\n3.6 [Discuss] Write a cleaning log: a numbered list of every cleaning step, how many rows it affected, and why you did it. Keep the raw combined DataFrame untouched and apply your steps to a copy.\nYour answer:"
+  },
+  {
+    "objectID": "notebooks/lab_2.html#part-4-missing-values",
+    "href": "notebooks/lab_2.html#part-4-missing-values",
+    "title": "Lab 2: Exploratory Data Analysis of Diabetes Patient Records",
+    "section": "Part 4: Missing values",
+    "text": "Part 4: Missing values\nThe dataset page says there are no missing values. Once you look at the data per patient and per day, that turns out not to be the whole story.\n4.1 [Code] Reshape the data into a daily table: one row per patient per day, with columns for pre-breakfast, pre-lunch and pre-supper glucose, and the total daily dose of each insulin type. Decide what to do when a patient has several readings of the same type on one day, and explain your choice in a comment.\n4.2 [Code + Discuss] What percentage of each column in the daily table is missing? Visualize the missingness for a few patients (for example as a days × columns map). Describe any patterns you see.\nYour interpretation:\n4.3 [Code + Discuss] Is missingness related to which patient it is, the day of the week, or the recording source from 3.4? Compute and plot the evidence.\nYour interpretation:\n4.4 [Discuss] Take pre-lunch glucose. Give a concrete, realistic mechanism that would make its missingness MCAR, one that would make it MAR, and one that would make it MNAR. Which seems most plausible here, and why? (Hint: when might a patient be more likely to measure their glucose?)\nYour answer:\n4.5 [Code + Discuss] Pick one glucose column from the daily table and compare at least three ways of handling its missing values: dropping rows, imputing with a global median, imputing with each patient’s own median, and filling from neighbouring days of the same patient (for example interpolation). Compare the resulting distributions and summary statistics (mean, median, standard deviation).\nYour interpretation:\n4.6 [Discuss] Suppose you later build a model to predict hypoglycemia. Which of the strategies in 4.5 would you use, and why? What would go wrong if your imputation used information from later days or from patients in the test set?\nYour answer:"
+  },
+  {
+    "objectID": "notebooks/lab_2.html#part-5-summarizing-distributions",
+    "href": "notebooks/lab_2.html#part-5-summarizing-distributions",
+    "title": "Lab 2: Exploratory Data Analysis of Diabetes Patient Records",
+    "section": "Part 5: Summarizing distributions",
+    "text": "Part 5: Summarizing distributions\n5.1 [Code] Make a table of summary statistics (count, mean, median, standard deviation, IQR and skewness) for blood glucose, first overall and then separately for each measurement code from 58 to 64.\n5.2 [Code + Discuss] Plot histograms of blood glucose: overall, and pre-meal vs post-meal. Describe the shape of each (centre, spread, skew, number of peaks). Would a log transform make the distribution easier to work with?\nYour interpretation:\n5.3 [Code + Discuss] Apply the IQR rule (\\(Q_1 - 1.5\\cdot\\text{IQR}\\), \\(Q_3 + 1.5\\cdot\\text{IQR}\\)) to the glucose readings. Compare the flagged values with clinical thresholds for hypoglycemia and hyperglycemia. Which approach to “outliers” makes more sense for this data, and why might deleting IQR outliers be harmful here?\nYour interpretation:\n5.4 [Code + Discuss] Plot the distribution of doses for each insulin type. Are the doses spread continuously, or do they cluster on particular values? Suggest a reason.\nYour interpretation:\n5.5 [Code + Discuss] Make box plots of pre-breakfast glucose per patient, sorted by median. Then estimate how much of the variation is between patients and how much is within patients: compare the variance of the patient means with the average within-patient variance.\nYour interpretation:\n5.6 [Discuss] What does the between/within split from 5.5 imply about how you should split the data into training and test sets for a predictive model?\nYour answer:"
+  },
+  {
+    "objectID": "notebooks/lab_2.html#part-6-exploring-relationships",
+    "href": "notebooks/lab_2.html#part-6-exploring-relationships",
+    "title": "Lab 2: Exploratory Data Analysis of Diabetes Patient Records",
+    "section": "Part 6: Exploring relationships",
+    "text": "Part 6: Exploring relationships\n6.1 [Code + Discuss] Plot how blood glucose varies with hour of day (for example the median and IQR per hour). Should you use all records or only some of them for this plot? Explain, with reference to Part 3.\nYour interpretation:\n6.2 [Code + Discuss] For each pre-meal glucose reading, find the Regular insulin taken in the preceding few hours. Choose the time window and justify it using how quickly Regular insulin acts. Plot glucose against this recent dose and compute the correlation.\nYour interpretation:\n6.3 [Discuss] Does the relationship you found in 6.2 show that insulin raises glucose, lowers it, or neither? Think about who takes larger doses and when: patients adjust their doses based on their glucose readings. What does this mean for interpreting correlations in observational data?\nYour answer:\n6.4 [Code + Discuss] Compare glucose readings after more-than-usual exercise (code 70) and more-than-usual meal (code 67) events with readings on days without such events. How many of these events are there? Is the sample large enough to support a conclusion?\nYour interpretation:\n6.5 [Code + Discuss] Compute the correlation matrix of the daily table. Then compute the same correlations within individual patients for a few patients with plenty of data. Do the pooled correlations agree with the within-patient ones? If not, explain how pooling across patients could create, hide or reverse a relationship.\nYour interpretation:\n6.6 [Discuss] Summarize the three most interesting relationships you found. For each one, say how confident you are that it is real and not an artefact of how the data was recorded or cleaned.\nYour answer:"
+  },
+  {
+    "objectID": "notebooks/lab_2.html#part-7-from-eda-to-modelling",
+    "href": "notebooks/lab_2.html#part-7-from-eda-to-modelling",
+    "title": "Lab 2: Exploratory Data Analysis of Diabetes Patient Records",
+    "section": "Part 7: From EDA to modelling",
+    "text": "Part 7: From EDA to modelling\nYou don’t build a model in this lab. Instead, use what you’ve learned to plan one, and connect it to the bias–variance tradeoff from the lecture.\n7.1 [Discuss] Define a concrete prediction task, for example “predict whether the next pre-meal glucose reading will be below 70 mg/dL”. State the target exactly, and list features that would be available at the moment of prediction. Which tempting features would cause leakage?\nYour answer:\n7.2 [Code + Discuss] For the task in 7.1, compute the class balance (the fraction of positive cases). What does it imply for using accuracy as the evaluation metric, and what would you use instead?\nYour interpretation:\n7.3 [Discuss] Compare three ways of splitting the data into training and test sets: random rows, by patient, and by time (earlier days for training, later days for testing). Which one matches each of these use cases: (a) a model for new patients, (b) a model for future days of known patients? What goes wrong with a random-row split?\nYour answer:\n7.4 [Discuss] One option is a separate model per patient; another is a single global model for everyone. Using the records-per-patient numbers from Part 1, discuss each option in terms of bias and variance. Is there a middle ground?\nYour answer:\n7.5 [Discuss] What simple baseline would any model have to beat for your task? Describe how you would compute it.\nYour answer:"
+  },
+  {
+    "objectID": "notebooks/lab_2.html#part-8-reflection",
+    "href": "notebooks/lab_2.html#part-8-reflection",
+    "title": "Lab 2: Exploratory Data Analysis of Diabetes Patient Records",
+    "section": "Part 8: Reflection",
+    "text": "Part 8: Reflection\n8.1 [Discuss] List the three most important data-quality issues you found in this dataset, and how each one would affect a model if it were ignored.\nYour answer:\n8.2 [Discuss] If you could give the people collecting this data three recommendations to make it more useful for analysis, what would they be?\nYour answer:"
+  },
+  {
+    "objectID": "days/day-5.html#observe",
+    "href": "days/day-5.html#observe",
+    "title": "Look Before You Leap",
+    "section": "Observe",
+    "text": "Observe\n🖥️ Lab 2 - Bias, Variance & Exploring Your Data",
+    "crumbs": [
+      "Daily Materials",
+      "Day 5"
+    ]
+  },
+  {
+    "objectID": "days/day-5.html#experience",
+    "href": "days/day-5.html#experience",
+    "title": "Look Before You Leap",
+    "section": "Experience",
+    "text": "Experience",
+    "crumbs": [
+      "Daily Materials",
+      "Day 5"
+    ]
+  },
+  {
+    "objectID": "days/day-5.html#experiment",
+    "href": "days/day-5.html#experiment",
+    "title": "Look Before You Leap",
+    "section": "Experiment",
+    "text": "Experiment\n💻 Lab 2 notebook: EDA of diabetes patient records (download and open in Jupyter)\n💻 Demo app workspaces ⚖️ Bias–Variance Tradeoff and 🔍 Exploratory Data Analysis: run streamlit run demo_app/app.py from the course repository\n\nBack to course schedule ⏎",
+    "crumbs": [
+      "Daily Materials",
+      "Day 5"
     ]
   }
 ]

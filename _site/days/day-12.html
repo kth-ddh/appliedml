@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Supervised Learning – Applied Machine Learning and Data Mining</title>
+<title>You Shall Know a Word by the Company It Keeps – Applied Machine Learning and Data Mining</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -81,8 +81,8 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
-<meta property="og:title" content="Supervised Learning – Applied Machine Learning and Data Mining">
-<meta property="og:description" content="Regressions, Decision Trees etc.">
+<meta property="og:title" content="You Shall Know a Word by the Company It Keeps – Applied Machine Learning and Data Mining">
+<meta property="og:description" content="NLP and embeddings">
 <meta property="og:site_name" content="Applied Machine Learning and Data Mining">
 </head>
 
@@ -428,7 +428,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../days/day-9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Day 0</span></a>
+ <span class="menu-text">Day 9</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -467,7 +467,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a></li>
+  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a>
+  <ul class="collapse">
+  <li><a href="#foundations" id="toc-foundations" class="nav-link" data-scroll-target="#foundations">Foundations</a></li>
+  <li><a href="#applications-in-clinical-medicine" id="toc-applications-in-clinical-medicine" class="nav-link" data-scroll-target="#applications-in-clinical-medicine">Applications in clinical medicine</a></li>
+  <li><a href="#applications-in-sports-and-physiology" id="toc-applications-in-sports-and-physiology" class="nav-link" data-scroll-target="#applications-in-sports-and-physiology">Applications in sports and physiology</a></li>
+  </ul></li>
   <li><a href="#observe" id="toc-observe" class="nav-link" data-scroll-target="#observe">Observe</a></li>
   <li><a href="#experience" id="toc-experience" class="nav-link" data-scroll-target="#experience">Experience</a></li>
   <li><a href="#experiment" id="toc-experiment" class="nav-link" data-scroll-target="#experiment">Experiment</a></li>
@@ -480,8 +485,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../days/day-0.html">Daily Materials</a></li><li class="breadcrumb-item"><a href="../days/day-12.html">Day 12</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Supervised Learning</h1>
-<p class="subtitle lead">Regressions, Decision Trees etc.</p>
+<h1 class="title">You Shall Know a Word by the Company It Keeps</h1>
+<p class="subtitle lead">NLP and embeddings</p>
 </div>
 
 
@@ -501,17 +506,36 @@ ul.task-list li input[type="checkbox"] {
 <section id="prepare" class="level2">
 <h2 class="anchored" data-anchor-id="prepare">Prepare</h2>
 <p>📖 Read the following:</p>
+<section id="foundations" class="level3">
+<h3 class="anchored" data-anchor-id="foundations">Foundations</h3>
 <ol type="1">
-<li><p>Emily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. <a href="https://doi.org/10.1145/3442188.3445922">On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜</a>. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.</p></li>
-<li><p>Gebru, T., &amp; Torres, Émile P. (2024). <a href="https://doi.org/10.5210/fm.v29i4.13636">The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence</a>. <em>First Monday</em>, <em>29</em>(4).</p></li>
-<li><p>Zuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: <a href="https://ssrn.com/abstract=3809169" class="uri">https://ssrn.com/abstract=3809169</a></p></li>
-<li><p>Zuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: <a href="https://ssrn.com/abstract=2594754" class="uri">https://ssrn.com/abstract=2594754</a></p></li>
-<li><p><a href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics">UNESCO Ethics of Artificial Intelligence</a></p></li>
+<li><p>The chapter on <a href="https://d2l.ai/chapter_natural-language-processing-pretraining/index.html">Encoders, Embeddings and Retrieval</a> in <a href="https://d2l.ai/index.html">Dive Into Deep Learning</a>.</p></li>
+<li><p>Z. S. Harris (1954). “<a href="https://doi.org/10.1080/00437956.1954.11659520">Distributional Structure</a>.” <em>WORD</em>, 10(2–3), 146–162. <em>The linguistic idea behind every embedding: words that appear in similar contexts have similar meanings.</em></p></li>
+<li><p>Y. Bengio, R. Ducharme, P. Vincent and C. Jauvin (2003). “<a href="https://www.jmlr.org/papers/v3/bengio03a.html">A Neural Probabilistic Language Model</a>.” <em>Journal of Machine Learning Research</em>, 3, 1137–1155. <em>Learns word vectors and a language model together: the ancestor of modern neural NLP.</em></p></li>
+<li><p>T. Mikolov, K. Chen, G. Corrado and J. Dean (2013). “<a href="https://arxiv.org/abs/1301.3781">Efficient Estimation of Word Representations in Vector Space</a>.” <em>arXiv:1301.3781</em>. <em>word2vec: fast, simple models that learn vectors where king − man + woman ≈ queen.</em></p></li>
+<li><p>T. Mikolov, I. Sutskever, K. Chen, G. Corrado and J. Dean (2013). “<a href="https://arxiv.org/abs/1310.4546">Distributed Representations of Words and Phrases and their Compositionality</a>.” <em>Advances in Neural Information Processing Systems 26 (NeurIPS 2013)</em>. <em>Negative sampling and phrase vectors: the tricks that made word2vec practical.</em></p></li>
+<li><p>J. Pennington, R. Socher and C. Manning (2014). “<a href="https://doi.org/10.3115/v1/D14-1162">GloVe: Global Vectors for Word Representation</a>.” <em>Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)</em>, pp.&nbsp;1532–1543. <em>Embeddings learned from global word co-occurrence counts.</em></p></li>
+<li><p>T. Bolukbasi, K.-W. Chang, J. Zou, V. Saligrama and A. Kalai (2016). “<a href="https://arxiv.org/abs/1607.06520">Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings</a>.” <em>Advances in Neural Information Processing Systems 29 (NeurIPS 2016)</em>. <em>Embeddings absorb the biases of their training text, which links back to the ethics lecture.</em></p></li>
 </ol>
+</section>
+<section id="applications-in-clinical-medicine" class="level3">
+<h3 class="anchored" data-anchor-id="applications-in-clinical-medicine">Applications in clinical medicine</h3>
+<ol start="8" type="1">
+<li><p>E. Choi et al.&nbsp;(2016). “<a href="https://doi.org/10.1145/2939672.2939823">Multi-layer Representation Learning for Medical Concepts</a>.” <em>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</em>, pp.&nbsp;1495–1504. <em>Med2Vec: embeddings of diagnosis and procedure codes learned from patient visits.</em></p></li>
+<li><p>A. L. Beam et al.&nbsp;(2020). “<a href="https://arxiv.org/abs/1804.01486">Clinical Concept Embeddings Learned from Massive Sources of Multimodal Medical Data</a>.” <em>Pacific Symposium on Biocomputing</em>, 25, 295–306. <em>cui2vec: embeddings for 108,000 medical concepts, learned from insurance claims, clinical notes and journal articles.</em></p></li>
+</ol>
+</section>
+<section id="applications-in-sports-and-physiology" class="level3">
+<h3 class="anchored" data-anchor-id="applications-in-sports-and-physiology">Applications in sports and physiology</h3>
+<ol start="10" type="1">
+<li><p>M. A. Alcorn (2018). “<a href="https://www.sloansportsconference.com/research-papers/batter-pitcher-2vec-statistic-free-talent-modeling-with-neural-player-embeddings">(batter|pitcher)2vec: Statistic-Free Talent Modeling With Neural Player Embeddings</a>.” <em>MIT Sloan Sports Analytics Conference</em>. <em>word2vec applied to baseball: players become vectors learned from at-bat outcomes.</em></p></li>
+<li><p>A. C. Miller and L. Bornn (2017). “<a href="https://www.sloansportsconference.com/research-papers/possession-sketches-mapping-nba-strategies">Possession Sketches: Mapping NBA Strategies</a>.” <em>MIT Sloan Sports Analytics Conference</em>. <em>Treats player movements as a vocabulary of “actions” and uses topic modelling (LDA) to discover team strategies.</em></p></li>
+</ol>
+</section>
 </section>
 <section id="observe" class="level2">
 <h2 class="anchored" data-anchor-id="observe">Observe</h2>
-<p>🖥️ <a href="../slides/aiintro.html">Lecture 1 - An Introduction</a></p>
+<p>🖥️ <a href="../slides/cnn_rnn_embeddings.html">Lecture 12 - CNNs, RNNs, LSTMs and Word Embeddings</a></p>
 </section>
 <section id="experience" class="level2">
 <h2 class="anchored" data-anchor-id="experience">Experience</h2>

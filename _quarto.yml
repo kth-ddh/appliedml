@@ -1,5 +1,10 @@
 project:
   type: website
+  render:
+    - "*.qmd"
+    - "!notebooks/"
+  resources:
+    - "notebooks/*.ipynb"
 
 website:
   page-navigation: true
@@ -73,7 +78,7 @@ website:
           - href: days/day-8.qmd
             text: "Day 8"
           - href: days/day-9.qmd
-            text: "Day 0"
+            text: "Day 9"
           - href: days/day-10.qmd
             text: "Day 10"
           - href: days/day-11.qmd

@@ -1,6 +1,6 @@
 ---
-title: "Supervised Learning"
-subtitle: "Regressions, Decision Trees etc."
+title: "Remembering the Past"
+subtitle: "RNNs, LSTMs and gradient descent optimization"
 editor: visual
 ---
 
@@ -8,19 +8,44 @@ editor: visual
 
 📖 Read the following:
 
-1.  Emily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. [On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜](https://doi.org/10.1145/3442188.3445922). In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT '21). Association for Computing Machinery, New York, NY, USA, 610–623.
+### Foundations
 
-2.  Gebru, T., & Torres, Émile P. (2024). [The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence](https://doi.org/10.5210/fm.v29i4.13636). *First Monday*, *29*(4).
+1.  The chapters on [Sequence Models](https://d2l.ai/chapter_recurrent-neural-networks/index.html) and [Optimization Algorithms](https://d2l.ai/chapter_optimization/index.html) in [Dive Into Deep Learning](https://d2l.ai/index.html).
 
-3.  Zuboff, Shoshana, "Caveat Usor: Surveillance Capitalism as Epistemic Inequality," in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: <https://ssrn.com/abstract=3809169>
+2.  Y. Bengio, P. Simard and P. Frasconi (1994). "[Learning long-term dependencies with gradient descent is difficult](https://doi.org/10.1109/72.279181)." *IEEE Transactions on Neural Networks*, 5(2), 157–166.
+    *Why gradients vanish or explode when you train recurrent networks over long sequences.*
 
-4.  Zuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: <https://ssrn.com/abstract=2594754>
+3.  S. Hochreiter and J. Schmidhuber (1997). "[Long Short-Term Memory](https://doi.org/10.1162/neco.1997.9.8.1735)." *Neural Computation*, 9(8), 1735–1780.
+    *The LSTM: gated memory cells that keep gradients flowing over long time spans.*
 
-5.  [UNESCO Ethics of Artificial Intelligence](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics)
+4.  K. Cho et al. (2014). "[Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation](https://doi.org/10.3115/v1/D14-1179)." *Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)*, pp. 1724–1734.
+    *Introduces the encoder–decoder architecture and the GRU, a simpler gated unit.*
+
+5.  D. P. Kingma and J. Ba (2015). "[Adam: A Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)." *International Conference on Learning Representations (ICLR 2015)*.
+    *The default optimizer for most deep learning today.*
+
+6.  S. Ruder (2016). "[An overview of gradient descent optimization algorithms](https://arxiv.org/abs/1609.04747)." *arXiv:1609.04747*.
+    *A readable tour of momentum, Adagrad, RMSprop, Adam and related methods.*
+
+### Applications in clinical medicine
+
+7.  Z. C. Lipton, D. C. Kale, C. Elkan and R. Wetzel (2016). "[Learning to Diagnose with LSTM Recurrent Neural Networks](https://arxiv.org/abs/1511.03677)." *International Conference on Learning Representations (ICLR 2016)*.
+    *LSTMs read irregular intensive-care time series to predict diagnoses.*
+
+8.  N. Tomašev et al. (2019). "[A clinically applicable approach to continuous prediction of future acute kidney injury](https://doi.org/10.1038/s41586-019-1390-1)." *Nature*, 572(7767), 116–119.
+    *A recurrent model on electronic health records predicts kidney injury up to 48 hours ahead.*
+
+### Applications in sports and physiology
+
+9.  F. J. Ordóñez and D. Roggen (2016). "[Deep Convolutional and LSTM Recurrent Neural Networks for Multimodal Wearable Activity Recognition](https://doi.org/10.3390/s16010115)." *Sensors*, 16(1), 115.
+    *DeepConvLSTM: recognizes human activities from wearable sensor streams.*
+
+10. S. Zheng, Y. Yue and J. Hobbs (2016). "[Generating Long-term Trajectories Using Deep Hierarchical Networks](https://papers.nips.cc/paper_files/paper/2016/hash/fe8c15fed5f808006ce95eddb7366e35-Abstract.html)." *Advances in Neural Information Processing Systems 29 (NeurIPS 2016)*.
+    *Recurrent networks learn to generate realistic basketball player movements from tracking data.*
 
 ## Observe
 
-🖥️ [Lecture 1 - An Introduction](/slides/aiintro.html)
+🖥️ [Lecture 11 - CNNs, RNNs, LSTMs and Word Embeddings](/slides/cnn_rnn_embeddings.html)
 
 ## Experience
 

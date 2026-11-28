@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Lab 2: Exploratory Data Analysis of Diabetes Patient Records – Applied Machine Learning and Data Mining</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-113d8cf5c44035c6e14d31e0bd8a0d9e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-be2f49a7f026f1a892f75689eb5d9aac.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-113d8cf5c44035c6e14d31e0bd8a0d9e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="Lab 2: Exploratory Data Analysis of Diabetes Patient Records – Applied Machine Learning and Data Mining">
+<meta property="og:description" content="Course Page for CM1001, CM2007 and CM2011 at KTH Royal Institute of Technology">
+<meta property="og:site_name" content="Applied Machine Learning and Data Mining">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Lab 2: Exploratory Data Analysis of Diabetes Patient Records</li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-center sidebar-header">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../images/KTH_logo_RGB_bla.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../images/KTH_logo_RGB_bla.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      <div class="sidebar-tools-main">
+    <a href="https://github.com/kth-ddh/appliedml/" title="GitHub organization" class="quarto-navigation-tool px-1" aria-label="GitHub organization"><i class="bi bi-github"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Course information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course-organization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Organization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course-prerequisites.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prerequisites</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Teaching team</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schedule</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course-faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Computing</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../computing-access.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Access</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../offline-content.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Offline Slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../computing-troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ML Flow</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Daily Materials</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../days/day-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Day 0</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../days/day-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Day 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../days/day-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Day 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../days/day-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Day 3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../days/day-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Day 4</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../days/day-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Day 5</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../days/day-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Day 6</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../days/day-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Day 7</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../days/day-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Day 8</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../days/day-9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Day 0</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../days/day-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Day 10</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../days/day-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Day 11</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../days/day-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Day 12</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../days/day-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Day 13</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#learning-goals" id="toc-learning-goals" class="nav-link active" data-scroll-target="#learning-goals">Learning goals</a></li>
+  <li><a href="#the-dataset" id="toc-the-dataset" class="nav-link" data-scroll-target="#the-dataset">The dataset</a>
+  <ul class="collapse">
+  <li><a href="#getting-the-data" id="toc-getting-the-data" class="nav-link" data-scroll-target="#getting-the-data">Getting the data</a></li>
+  </ul></li>
+  <li><a href="#part-1-loading-the-data" id="toc-part-1-loading-the-data" class="nav-link" data-scroll-target="#part-1-loading-the-data">Part 1: Loading the data</a></li>
+  <li><a href="#part-2-first-look" id="toc-part-2-first-look" class="nav-link" data-scroll-target="#part-2-first-look">Part 2: First look</a></li>
+  <li><a href="#part-3-cleaning" id="toc-part-3-cleaning" class="nav-link" data-scroll-target="#part-3-cleaning">Part 3: Cleaning</a></li>
+  <li><a href="#part-4-missing-values" id="toc-part-4-missing-values" class="nav-link" data-scroll-target="#part-4-missing-values">Part 4: Missing values</a></li>
+  <li><a href="#part-5-summarizing-distributions" id="toc-part-5-summarizing-distributions" class="nav-link" data-scroll-target="#part-5-summarizing-distributions">Part 5: Summarizing distributions</a></li>
+  <li><a href="#part-6-exploring-relationships" id="toc-part-6-exploring-relationships" class="nav-link" data-scroll-target="#part-6-exploring-relationships">Part 6: Exploring relationships</a></li>
+  <li><a href="#part-7-from-eda-to-modelling" id="toc-part-7-from-eda-to-modelling" class="nav-link" data-scroll-target="#part-7-from-eda-to-modelling">Part 7: From EDA to modelling</a></li>
+  <li><a href="#part-8-reflection" id="toc-part-8-reflection" class="nav-link" data-scroll-target="#part-8-reflection">Part 8: Reflection</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.dev/kth-ddh/appliedml/blob/main/notebooks/lab_2.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kth-ddh/appliedml/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Lab 2: Exploratory Data Analysis of Diabetes Patient Records</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>In this lab you explore a <strong>real, messy medical dataset</strong> from start to finish: load it, clean it, investigate missing values, summarize distributions and look for relationships, then think about how your findings would shape a predictive model.</p>
+<p><strong>There is no starter code and no solutions.</strong> Each question says what kind of answer it needs:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tag</th>
+<th style="text-align: left;">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>[Code]</strong></td>
+<td style="text-align: left;">Write code in the empty cell below the question.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>[Discuss]</strong></td>
+<td style="text-align: left;">Write a short answer (a few sentences) in the answer cell below.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>[Code + Discuss]</strong></td>
+<td style="text-align: left;">Write code, then interpret the result in words.</td>
+</tr>
+</tbody>
+</table>
+<p>Add extra cells whenever you need them. Explain your reasoning: in EDA, <em>why</em> you made a choice matters as much as the result.</p>
+<section id="learning-goals" class="level3">
+<h3 class="anchored" data-anchor-id="learning-goals">Learning goals</h3>
+<p>By the end of this lab you should be able to:</p>
+<ol type="1">
+<li>Load and combine raw data files into a tidy table, and recognize long vs wide formats.</li>
+<li>Find and fix data-quality problems: unparseable values, duplicates, implausible measurements, mixed sources.</li>
+<li>Reveal <strong>hidden missingness</strong> and reason about whether it is MCAR, MAR or MNAR.</li>
+<li>Compare imputation strategies and explain when each is safe.</li>
+<li>Summarize distributions with robust and non-robust statistics, and treat outliers with domain knowledge.</li>
+<li>Explore relationships while watching out for confounding and pooled-vs-within-group differences.</li>
+<li>Turn EDA findings into decisions about a modelling task: target, features, splitting and baselines.</li>
+</ol>
+<p>This lab builds on the lecture <em>Bias, Variance &amp; Exploring Your Data</em>. The EDA workspace in the course demo app (<code>streamlit run demo_app/app.py</code>) shows the same techniques on a simpler dataset.</p>
+</section>
+<section id="the-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="the-dataset">The dataset</h2>
+<p><strong>Diabetes</strong> (AIM ’94), UCI Machine Learning Repository: <a href="https://archive.ics.uci.edu/dataset/34/diabetes" class="uri">https://archive.ics.uci.edu/dataset/34/diabetes</a></p>
+<blockquote class="blockquote">
+<p>Kahn, M. <em>Diabetes</em> [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5T59G Licensed under Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+</blockquote>
+<p>The data are records from <strong>70 patients</strong> with diabetes, collected from two sources:</p>
+<ul>
+<li>an <strong>automatic electronic recording device</strong> with an internal clock, giving realistic timestamps, and</li>
+<li><strong>paper records</strong>, which only recorded “logical” time slots. These were assigned fixed times: breakfast <strong>08:00</strong>, lunch <strong>12:00</strong>, dinner <strong>18:00</strong> and bedtime <strong>22:00</strong>.</li>
+</ul>
+<p>Each patient has one file. Every line in a file is one record with <strong>four tab-separated fields</strong>:</p>
+<ol type="1">
+<li>Date, in <code>MM-DD-YYYY</code> format</li>
+<li>Time, in <code>XX:YY</code> format</li>
+<li>Code: what kind of record this is (table below)</li>
+<li>Value: the number associated with the record</li>
+</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Code</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Code</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">33</td>
+<td style="text-align: left;">Regular insulin dose</td>
+<td style="text-align: left;">62</td>
+<td style="text-align: left;">Pre-supper blood glucose measurement</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">34</td>
+<td style="text-align: left;">NPH insulin dose</td>
+<td style="text-align: left;">63</td>
+<td style="text-align: left;">Post-supper blood glucose measurement</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">35</td>
+<td style="text-align: left;">UltraLente insulin dose</td>
+<td style="text-align: left;">64</td>
+<td style="text-align: left;">Pre-snack blood glucose measurement</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">48</td>
+<td style="text-align: left;">Unspecified blood glucose measurement</td>
+<td style="text-align: left;">65</td>
+<td style="text-align: left;">Hypoglycemic symptoms</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">57</td>
+<td style="text-align: left;">Unspecified blood glucose measurement</td>
+<td style="text-align: left;">66</td>
+<td style="text-align: left;">Typical meal ingestion</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">58</td>
+<td style="text-align: left;">Pre-breakfast blood glucose measurement</td>
+<td style="text-align: left;">67</td>
+<td style="text-align: left;">More-than-usual meal ingestion</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">59</td>
+<td style="text-align: left;">Post-breakfast blood glucose measurement</td>
+<td style="text-align: left;">68</td>
+<td style="text-align: left;">Less-than-usual meal ingestion</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">60</td>
+<td style="text-align: left;">Pre-lunch blood glucose measurement</td>
+<td style="text-align: left;">69</td>
+<td style="text-align: left;">Typical exercise activity</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">61</td>
+<td style="text-align: left;">Post-lunch blood glucose measurement</td>
+<td style="text-align: left;">70</td>
+<td style="text-align: left;">More-than-usual exercise activity</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">71</td>
+<td style="text-align: left;">Less-than-usual exercise activity</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">72</td>
+<td style="text-align: left;">Unspecified special event</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Some domain background.</strong> Blood glucose is measured in mg/dL. Regular insulin is fast-acting, NPH is intermediate-acting, and UltraLente is long-acting: they differ in how soon they start working and how long the effect lasts. Readings that are too low (<strong>hypoglycemia</strong>) are dangerous in the short term, and readings that are persistently too high (<strong>hyperglycemia</strong>) are harmful in the long term. Many clinical guidelines use about 70 mg/dL as the threshold for hypoglycemia. Look up reasonable ranges yourself when a question asks for them, and say where your numbers come from.</p>
+<section id="getting-the-data" class="level3">
+<h3 class="anchored" data-anchor-id="getting-the-data">Getting the data</h3>
+<p>Download <code>diabetes-data.tar.Z</code> from the dataset page and extract it. It uses the old Unix <em>compress</em> format: <code>tar</code> on macOS and Linux can usually extract it directly, and on Windows you can use 7-Zip. The archive contains the 70 patient files (<code>data-01</code> to <code>data-70</code>) and some documentation files. <strong>Read the documentation first.</strong></p>
+<p>The dataset is a folder of raw text files rather than a single ready-made table, so plan to read the files yourself.</p>
+</section>
+</section>
+<section id="part-1-loading-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="part-1-loading-the-data">Part 1: Loading the data</h2>
+<p><strong>1.1 [Code]</strong> Write a function that reads <strong>one</strong> patient file into a DataFrame with the columns <code>date</code>, <code>time</code>, <code>code</code> and <code>value</code>, and adds a <code>patient_id</code> column taken from the file name. Use it to read all 70 files and combine them into a single DataFrame. Read every column as text for now: you will convert the types in Part 2.</p>
+<p><strong>1.2 [Code + Discuss]</strong> How many records are there in total? How many records does each patient have (minimum, median, maximum)? Plot the distribution of records per patient. What does the spread tell you about how much each patient will influence any analysis of the pooled data?</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>1.3 [Discuss]</strong> What is one row of this table: a patient, a day, a measurement, or an event? Is the table in <em>long</em> or <em>wide</em> format? The dataset page says the data has <strong>no missing values</strong>. In what sense is that true, and in what sense is it misleading?</p>
+<p><em>Your answer:</em></p>
+</section>
+<section id="part-2-first-look" class="level2">
+<h2 class="anchored" data-anchor-id="part-2-first-look">Part 2: First look</h2>
+<p><strong>2.1 [Code]</strong> Try converting <code>code</code> and <code>value</code> to numbers. Which entries fail to convert? List the distinct values that cause problems and how often each occurs.</p>
+<p><strong>2.2 [Code + Discuss]</strong> Make a frequency table of <code>code</code>. Which record types are most and least common? Are there any codes that are <strong>not</strong> in the documented list?</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>2.3 [Code + Discuss]</strong> Combine <code>date</code> and <code>time</code> into a single timestamp column. How many rows fail to parse? Inspect the failures. What kinds of problems do you find (for example impossible dates or malformed times)?</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>2.4 [Code]</strong> What is the overall date range of the data? What is the range for each patient? Plot the number of days covered per patient.</p>
+<p><strong>2.5 [Discuss]</strong> Group the codes into a small number of categories (for example <em>insulin</em>, <em>glucose measurement</em> and <em>event</em>) and add a <code>category</code> column (do this in code too). For event records such as meals or exercise, what does the <code>value</code> field seem to contain? Should those values be analysed together with insulin doses and glucose readings?</p>
+<p><em>Your answer:</em></p>
+</section>
+<section id="part-3-cleaning" class="level2">
+<h2 class="anchored" data-anchor-id="part-3-cleaning">Part 3: Cleaning</h2>
+<p><strong>3.1 [Discuss]</strong> For each kind of problem value you found in 2.1 and 2.3, decide whether to <strong>fix</strong> it, <strong>set it to missing</strong>, or <strong>drop the row</strong>. Justify each decision. Then implement your decisions in code.</p>
+<p><em>Your answer:</em></p>
+<p><strong>3.2 [Code + Discuss]</strong> Check for <strong>exact duplicate</strong> rows. Then check for <strong>conflicting records</strong>: the same patient, timestamp and code, but different values. How many of each are there? What could explain them, and how will you handle them?</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>3.3 [Code + Discuss]</strong> Look at the blood-glucose readings (codes 48 and 57–64). Are there values that are physically implausible, such as 0 or extremely high numbers? Choose plausibility limits, say where they come from, and count how many readings fall outside them.</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>3.4 [Code + Discuss]</strong> Paper records use the fixed times 08:00, 12:00, 18:00 and 22:00. For each patient, compute the fraction of records at exactly one of these times. Plot it. Which patients look paper-recorded, which look electronic, and which are mixed? Add a column describing the likely recording source.</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>3.5 [Discuss]</strong> How could the mix of paper and electronic records <strong>bias</strong> an analysis of how glucose changes over the day? Suggest at least one way to handle this.</p>
+<p><em>Your answer:</em></p>
+<p><strong>3.6 [Discuss]</strong> Write a <strong>cleaning log</strong>: a numbered list of every cleaning step, how many rows it affected, and why you did it. Keep the raw combined DataFrame untouched and apply your steps to a copy.</p>
+<p><em>Your answer:</em></p>
+</section>
+<section id="part-4-missing-values" class="level2">
+<h2 class="anchored" data-anchor-id="part-4-missing-values">Part 4: Missing values</h2>
+<p>The dataset page says there are no missing values. Once you look at the data per patient and per day, that turns out not to be the whole story.</p>
+<p><strong>4.1 [Code]</strong> Reshape the data into a <strong>daily table</strong>: one row per patient per day, with columns for pre-breakfast, pre-lunch and pre-supper glucose, and the total daily dose of each insulin type. Decide what to do when a patient has several readings of the same type on one day, and explain your choice in a comment.</p>
+<p><strong>4.2 [Code + Discuss]</strong> What percentage of each column in the daily table is missing? Visualize the missingness for a few patients (for example as a days × columns map). Describe any patterns you see.</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>4.3 [Code + Discuss]</strong> Is missingness related to <strong>which patient</strong> it is, the <strong>day of the week</strong>, or the <strong>recording source</strong> from 3.4? Compute and plot the evidence.</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>4.4 [Discuss]</strong> Take pre-lunch glucose. Give a concrete, realistic mechanism that would make its missingness <strong>MCAR</strong>, one that would make it <strong>MAR</strong>, and one that would make it <strong>MNAR</strong>. Which seems most plausible here, and why? (Hint: when might a patient be more likely to measure their glucose?)</p>
+<p><em>Your answer:</em></p>
+<p><strong>4.5 [Code + Discuss]</strong> Pick one glucose column from the daily table and compare at least three ways of handling its missing values: dropping rows, imputing with a <strong>global</strong> median, imputing with <strong>each patient’s own</strong> median, and filling from neighbouring days of the same patient (for example interpolation). Compare the resulting distributions and summary statistics (mean, median, standard deviation).</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>4.6 [Discuss]</strong> Suppose you later build a model to predict hypoglycemia. Which of the strategies in 4.5 would you use, and why? What would go wrong if your imputation used information from <strong>later days</strong> or from <strong>patients in the test set</strong>?</p>
+<p><em>Your answer:</em></p>
+</section>
+<section id="part-5-summarizing-distributions" class="level2">
+<h2 class="anchored" data-anchor-id="part-5-summarizing-distributions">Part 5: Summarizing distributions</h2>
+<p><strong>5.1 [Code]</strong> Make a table of summary statistics (count, mean, median, standard deviation, IQR and skewness) for blood glucose, first overall and then separately for each measurement code from 58 to 64.</p>
+<p><strong>5.2 [Code + Discuss]</strong> Plot histograms of blood glucose: overall, and pre-meal vs post-meal. Describe the shape of each (centre, spread, skew, number of peaks). Would a log transform make the distribution easier to work with?</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>5.3 [Code + Discuss]</strong> Apply the IQR rule (<span class="math inline">\(Q_1 - 1.5\cdot\text{IQR}\)</span>, <span class="math inline">\(Q_3 + 1.5\cdot\text{IQR}\)</span>) to the glucose readings. Compare the flagged values with <strong>clinical</strong> thresholds for hypoglycemia and hyperglycemia. Which approach to “outliers” makes more sense for this data, and why might deleting IQR outliers be harmful here?</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>5.4 [Code + Discuss]</strong> Plot the distribution of doses for each insulin type. Are the doses spread continuously, or do they cluster on particular values? Suggest a reason.</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>5.5 [Code + Discuss]</strong> Make box plots of pre-breakfast glucose <strong>per patient</strong>, sorted by median. Then estimate how much of the variation is <strong>between patients</strong> and how much is <strong>within patients</strong>: compare the variance of the patient means with the average within-patient variance.</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>5.6 [Discuss]</strong> What does the between/within split from 5.5 imply about how you should split the data into training and test sets for a predictive model?</p>
+<p><em>Your answer:</em></p>
+</section>
+<section id="part-6-exploring-relationships" class="level2">
+<h2 class="anchored" data-anchor-id="part-6-exploring-relationships">Part 6: Exploring relationships</h2>
+<p><strong>6.1 [Code + Discuss]</strong> Plot how blood glucose varies with <strong>hour of day</strong> (for example the median and IQR per hour). Should you use all records or only some of them for this plot? Explain, with reference to Part 3.</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>6.2 [Code + Discuss]</strong> For each pre-meal glucose reading, find the <strong>Regular insulin</strong> taken in the preceding few hours. Choose the time window and justify it using how quickly Regular insulin acts. Plot glucose against this recent dose and compute the correlation.</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>6.3 [Discuss]</strong> Does the relationship you found in 6.2 show that insulin raises glucose, lowers it, or neither? Think about <strong>who</strong> takes larger doses and <strong>when</strong>: patients adjust their doses based on their glucose readings. What does this mean for interpreting correlations in observational data?</p>
+<p><em>Your answer:</em></p>
+<p><strong>6.4 [Code + Discuss]</strong> Compare glucose readings after <em>more-than-usual exercise</em> (code 70) and <em>more-than-usual meal</em> (code 67) events with readings on days without such events. How many of these events are there? Is the sample large enough to support a conclusion?</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>6.5 [Code + Discuss]</strong> Compute the correlation matrix of the daily table. Then compute the same correlations <strong>within individual patients</strong> for a few patients with plenty of data. Do the pooled correlations agree with the within-patient ones? If not, explain how pooling across patients could create, hide or reverse a relationship.</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>6.6 [Discuss]</strong> Summarize the three most interesting relationships you found. For each one, say how confident you are that it is real and not an artefact of how the data was recorded or cleaned.</p>
+<p><em>Your answer:</em></p>
+</section>
+<section id="part-7-from-eda-to-modelling" class="level2">
+<h2 class="anchored" data-anchor-id="part-7-from-eda-to-modelling">Part 7: From EDA to modelling</h2>
+<p>You don’t build a model in this lab. Instead, use what you’ve learned to plan one, and connect it to the bias–variance tradeoff from the lecture.</p>
+<p><strong>7.1 [Discuss]</strong> Define a concrete prediction task, for example <em>“predict whether the next pre-meal glucose reading will be below 70 mg/dL”</em>. State the target exactly, and list features that would be available <strong>at the moment of prediction</strong>. Which tempting features would cause <strong>leakage</strong>?</p>
+<p><em>Your answer:</em></p>
+<p><strong>7.2 [Code + Discuss]</strong> For the task in 7.1, compute the class balance (the fraction of positive cases). What does it imply for using accuracy as the evaluation metric, and what would you use instead?</p>
+<p><em>Your interpretation:</em></p>
+<p><strong>7.3 [Discuss]</strong> Compare three ways of splitting the data into training and test sets: random rows, by patient, and by time (earlier days for training, later days for testing). Which one matches each of these use cases: (a) a model for <strong>new patients</strong>, (b) a model for <strong>future days of known patients</strong>? What goes wrong with a random-row split?</p>
+<p><em>Your answer:</em></p>
+<p><strong>7.4 [Discuss]</strong> One option is a separate model per patient; another is a single global model for everyone. Using the records-per-patient numbers from Part 1, discuss each option in terms of <strong>bias</strong> and <strong>variance</strong>. Is there a middle ground?</p>
+<p><em>Your answer:</em></p>
+<p><strong>7.5 [Discuss]</strong> What simple <strong>baseline</strong> would any model have to beat for your task? Describe how you would compute it.</p>
+<p><em>Your answer:</em></p>
+</section>
+<section id="part-8-reflection" class="level2">
+<h2 class="anchored" data-anchor-id="part-8-reflection">Part 8: Reflection</h2>
+<p><strong>8.1 [Discuss]</strong> List the three most important data-quality issues you found in this dataset, and how each one would affect a model if it were ignored.</p>
+<p><em>Your answer:</em></p>
+<p><strong>8.2 [Discuss]</strong> If you could give the people collecting this data three recommendations to make it more useful for analysis, what would they be?</p>
+<p><em>Your answer:</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/kth-ddh\.github\.io\/appliedml\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© Copyright 2026, Jayanth Raghothama.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/kth-ddh/appliedml/blob/main/notebooks/lab_2.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kth-ddh/appliedml/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>This page is built with <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -36,6 +36,30 @@ from core_logic.svm_engine import (
     fit_svm_model,
     plot_svm_boundary
 )
+from core_logic.bias_variance_engine import (
+    sample_dataset,
+    plot_fit_with_mse,
+    plot_realizations_and_decomposition,
+    decomposition_vs_complexity,
+    plot_decomposition_vs_complexity,
+    plot_learning_curves
+)
+from core_logic.eda_engine import (
+    generate_messy_dataset,
+    clean_dataset,
+    imputation_summary,
+    iqr_fences,
+    plot_category_cleanup,
+    plot_missing_values,
+    plot_imputation_comparison,
+    plot_distribution,
+    plot_skew_comparison,
+    plot_outliers_iqr,
+    plot_correlation_heatmap,
+    plot_scatter_relation,
+    plot_box_by_category,
+    plot_anscombe
+)
 from core_logic.model_evaluation_engine import (
     generate_split_data,
     plot_split_partitions,
@@ -100,6 +124,8 @@ mode = st.sidebar.selectbox(
     [
         "🤖 K-Nearest Neighbors (KNN)",
         "📈 Regression & Regularization (L1/L2)",
+        "⚖️ Bias–Variance Tradeoff",
+        "🔍 Exploratory Data Analysis",
         "🌳 Decision Trees (Classification/Regression)",
         "📊 Logistic Regression",
         "🛡️ Support Vector Machines (SVM)",
@@ -614,6 +640,170 @@ elif mode == "📈 ROC-AUC Curves":
         * **Red Operating Dot**: Displays the exact True Positive Rate and False Positive Rate at your chosen probability threshold of `{threshold:.2f}`.
         """)
         st.markdown("<div class='info-card'><b>AUC Property</b>: The AUC is equal to the probability that a randomly chosen positive instance is ranked higher by the classifier than a randomly chosen negative instance. It is completely independent of the classification threshold!</div>", unsafe_allow_html=True)
+
+# ==========================================
+# WORKSPACE: BIAS-VARIANCE TRADEOFF
+# ==========================================
+elif mode == "⚖️ Bias–Variance Tradeoff":
+    st.header("⚖️ Bias–Variance Tradeoff Explorer")
+    st.markdown("""
+    The expected test error of a model splits into three parts: **Error = Bias² + Variance + Noise**.
+    Because this demo knows the true function, it can train the same model on many independent
+    training sets and measure each part directly.
+    * **Bias²**: how far the *average* fitted curve is from the truth (systematic error, underfitting).
+    * **Variance**: how much the fitted curve changes from one training set to the next (overfitting).
+    * **Noise**: randomness in the data itself. No model can remove it.
+    """)
+
+    st.sidebar.header("Model")
+    bv_degree = st.sidebar.slider("Polynomial Degree (Complexity)", 0, 10, 3)
+    st.sidebar.header("Data")
+    bv_noise = st.sidebar.slider("Noise level (σ)", 0.05, 0.60, 0.25, 0.05)
+    bv_n = st.sidebar.slider("Training points per dataset", 15, 100, 30, 5)
+    bv_datasets = st.sidebar.slider("Number of training sets simulated", 20, 200, 100, 20)
+
+    @st.cache_data(show_spinner="Training models on many datasets...")
+    def _tradeoff(noise, n_samples, n_datasets):
+        return decomposition_vs_complexity(range(0, 11), n_datasets=n_datasets, n_samples=n_samples, noise=noise)
+
+    tab1, tab2, tab3 = st.tabs(["One training set", "Many training sets", "Complexity & data size"])
+
+    with tab1:
+        X_tr, y_tr = sample_dataset(bv_n, bv_noise, seed=1)
+        X_te, y_te = sample_dataset(bv_n, bv_noise, seed=2)
+        st.plotly_chart(plot_fit_with_mse(X_tr, y_tr, bv_degree, X_te, y_te), use_container_width=True)
+        st.markdown("<div class='info-card'><b>Train vs test</b>: raise the degree and watch the training error "
+                    "fall towards zero while the test error eventually climbs. One training set can't tell you "
+                    "<i>why</i>; the next tab can.</div>", unsafe_allow_html=True)
+
+    with tab2:
+        fig_real = plot_realizations_and_decomposition(bv_degree, n_datasets=bv_datasets, n_samples=bv_n,
+                                                       noise=bv_noise)
+        fig_real.update_layout(height=750)
+        st.plotly_chart(fig_real, use_container_width=True)
+        st.markdown("<div class='info-card'><b>Reading the plot</b>: tightly bunched curves that miss the dashed "
+                    "truth mean <b>high bias</b>. Curves that hug the truth on average but scatter wildly mean "
+                    "<b>high variance</b>.</div>", unsafe_allow_html=True)
+
+    with tab3:
+        result = _tradeoff(bv_noise, bv_n, bv_datasets)
+        st.plotly_chart(plot_decomposition_vs_complexity(result, current_degree=bv_degree), use_container_width=True)
+        best = result["degrees"][int(np.argmin(result["error"]))]
+        st.markdown(f"Best degree for this noise level and data size: **{best}**. "
+                    "Try more training points: the variance curve flattens and the best degree moves right.")
+        if st.checkbox("Show learning curves (slower)"):
+            st.plotly_chart(plot_learning_curves(noise=bv_noise), use_container_width=True)
+
+# ==========================================
+# WORKSPACE: EXPLORATORY DATA ANALYSIS
+# ==========================================
+elif mode == "🔍 Exploratory Data Analysis":
+    st.header("🔍 Exploratory Data Analysis Workbench")
+    st.markdown("""
+    Work through a messy dataset of **apartment listings** the way you would at the start of a real project:
+    **clean** it, find out **where and why values are missing**, compare **imputation** strategies, then
+    **summarize distributions** and **explore relations**. The data is synthetic and deliberately flawed.
+    """)
+
+    st.sidebar.header("Dataset")
+    eda_seed = st.sidebar.number_input("Random seed (new seed = new dataset)", 0, 9999, 42, 1)
+    eda_n = st.sidebar.slider("Number of listings", 100, 1000, 300, 50)
+    apply_cleaning = st.sidebar.checkbox("Apply cleaning steps", value=True,
+                                         help="Standardize labels, drop duplicates, set impossible values to missing.")
+
+    eda_raw = generate_messy_dataset(n_samples=eda_n, seed=int(eda_seed))
+    eda_clean, eda_log = clean_dataset(eda_raw)
+    eda_df = eda_clean if apply_cleaning else eda_raw
+    numeric_cols = [c for c in eda_df.select_dtypes("number").columns]
+
+    t_clean, t_missing, t_impute, t_dist, t_rel = st.tabs(
+        ["🧹 Cleaning", "🕳️ Missing values", "🩹 Imputation", "📊 Distributions", "🔗 Relations"])
+
+    with t_clean:
+        st.subheader("First look")
+        st.dataframe(eda_raw.head(10), use_container_width=True)
+        col1, col2 = st.columns([3, 2])
+        with col1:
+            st.plotly_chart(plot_category_cleanup(eda_raw, eda_clean), use_container_width=True)
+        with col2:
+            st.markdown("**What cleaning changed**")
+            st.markdown("\n".join(f"- {line}" for line in eda_log))
+            st.markdown("**Summary statistics** (currently " + ("cleaned" if apply_cleaning else "raw") + " data)")
+            st.dataframe(eda_df.describe().round(1), use_container_width=True)
+        st.markdown("<div class='info-card'><b>Try this</b>: untick <i>Apply cleaning steps</i> and look at the "
+                    "minimum and maximum of <code>area_m2</code> and <code>age_years</code>. Which values are "
+                    "impossible?</div>", unsafe_allow_html=True)
+
+    with t_missing:
+        st.plotly_chart(plot_missing_values(eda_df), use_container_width=True)
+        miss_by = eda_df.assign(_m=eda_df["age_years"].isna()).groupby(
+            eda_df["district"].str.strip().str.title())["_m"].mean().mul(100).round(1)
+        st.markdown("**% of `age_years` missing, by district**")
+        st.bar_chart(miss_by)
+        st.markdown("""
+        * `area_m2` is missing **completely at random** (MCAR): no pattern.
+        * `age_years` is missing **at random** (MAR): far more often in one district, as the chart shows.
+        * `floor` is missing **not at random** (MNAR): sellers on high floors tend to leave it blank, so the
+          missingness depends on the hidden value itself. You can't see this in the data alone.
+        """)
+
+    with t_impute:
+        col1, col2 = st.columns([1, 3])
+        with col1:
+            imp_col = st.selectbox("Column to impute", ["age_years", "area_m2", "floor"])
+            imp_strats = st.multiselect("Strategies to compare", ["mean", "median", "knn"],
+                                        default=["mean", "median", "knn"])
+            imp_k = st.slider("KNN: number of neighbours (k)", 1, 25, 5)
+        with col2:
+            if imp_strats:
+                st.plotly_chart(plot_imputation_comparison(eda_df, imp_col, tuple(imp_strats), n_neighbors=imp_k),
+                                use_container_width=True)
+                st.dataframe(imputation_summary(eda_df, imp_col, tuple(imp_strats), n_neighbors=imp_k),
+                             use_container_width=True)
+            else:
+                st.info("Pick at least one strategy.")
+        st.markdown("<div class='info-card'><b>What to notice</b>: mean and median imputation pile every gap onto "
+                    "one value, so the standard deviation shrinks. KNN borrows values from similar rows and keeps "
+                    "the shape. In a real project, fit any imputer on the <b>training split only</b>.</div>",
+                    unsafe_allow_html=True)
+
+    with t_dist:
+        col1, col2 = st.columns([1, 3])
+        with col1:
+            dist_col = st.selectbox("Variable", numeric_cols, index=numeric_cols.index("price_kSEK"))
+            show_log = st.checkbox("Compare with log transform")
+            iqr_k = st.slider("IQR fence multiplier (k)", 0.5, 3.0, 1.5, 0.25,
+                              help="Outliers are values below Q1 − k·IQR or above Q3 + k·IQR.")
+        with col2:
+            st.plotly_chart(plot_distribution(eda_df, dist_col), use_container_width=True)
+            if show_log:
+                st.plotly_chart(plot_skew_comparison(eda_df, dist_col), use_container_width=True)
+            st.plotly_chart(plot_outliers_iqr(eda_df, dist_col, k=iqr_k), use_container_width=True)
+        lo, hi = iqr_fences(eda_df[dist_col].dropna(), iqr_k)
+        st.markdown(f"Fences for `{dist_col}` with k = {iqr_k}: **{lo:,.1f}** to **{hi:,.1f}**. "
+                    "A flagged value is a prompt to investigate, not an automatic delete.")
+
+    with t_rel:
+        st.plotly_chart(plot_correlation_heatmap(eda_df), use_container_width=True)
+        col1, col2, col3 = st.columns(3)
+        with col1:
+            rel_x = st.selectbox("x-axis", numeric_cols, index=numeric_cols.index("area_m2"))
+        with col2:
+            rel_y = st.selectbox("y-axis", numeric_cols, index=numeric_cols.index("price_kSEK"))
+        with col3:
+            rel_color = st.selectbox("Colour by", ["(none)", "district", "balcony", "rooms"])
+        if rel_x == rel_y:
+            st.info("Pick two different variables.")
+        else:
+            st.plotly_chart(plot_scatter_relation(eda_df, rel_x, rel_y, None if rel_color == "(none)" else rel_color),
+                            use_container_width=True)
+        box_num = st.selectbox("Box plot: numeric variable by district", numeric_cols,
+                               index=numeric_cols.index("price_kSEK"))
+        st.plotly_chart(plot_box_by_category(eda_df, box_num, "district"), use_container_width=True)
+        with st.expander("Why you should always plot: Anscombe's quartet"):
+            st.plotly_chart(plot_anscombe(), use_container_width=True)
+            st.markdown("Four datasets with the same mean, variance, correlation and regression line, "
+                        "and four completely different stories.")
 
 st.sidebar.markdown("""
 <div style='text-align: center; color: gray; font-size: 0.8em;'>

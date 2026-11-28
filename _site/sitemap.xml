@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/slides/supervised_learning.html</loc>
-    <lastmod>2026-11-25T08:26:13.007Z</lastmod>
+    <lastmod>2026-11-27T14:00:20.000Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/slides/transformers.html</loc>
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/slides/bias_variance.html</loc>
-    <lastmod>2026-06-08T06:07:08.423Z</lastmod>
+    <lastmod>2026-11-28T13:45:53.415Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/slides/unsupervised.html</loc>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/index.html</loc>
-    <lastmod>2026-11-25T09:38:37.229Z</lastmod>
+    <lastmod>2026-11-28T14:56:53.623Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/computing-access.html</loc>
@@ -142,7 +142,7 @@
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-3.html</loc>
-    <lastmod>2026-11-25T08:38:11.389Z</lastmod>
+    <lastmod>2026-11-28T14:54:06.244Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-2.html</loc>
@@ -154,42 +154,46 @@
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-4.html</loc>
-    <lastmod>2026-11-25T09:16:23.804Z</lastmod>
+    <lastmod>2026-11-28T14:54:06.269Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-6.html</loc>
-    <lastmod>2026-11-26T11:44:54.376Z</lastmod>
+    <lastmod>2026-11-28T14:57:04.857Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-5.html</loc>
-    <lastmod>2026-11-26T11:44:54.363Z</lastmod>
+    <lastmod>2026-11-28T14:57:04.857Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-8.html</loc>
-    <lastmod>2026-11-26T11:44:54.389Z</lastmod>
+    <lastmod>2026-11-28T14:57:04.857Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-13.html</loc>
-    <lastmod>2026-11-26T11:45:58.040Z</lastmod>
+    <lastmod>2026-11-28T14:57:04.858Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-10.html</loc>
-    <lastmod>2026-11-26T11:44:44.490Z</lastmod>
+    <lastmod>2026-11-28T14:57:04.857Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-11.html</loc>
-    <lastmod>2026-11-26T11:45:58.028Z</lastmod>
+    <lastmod>2026-11-28T14:57:04.858Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-12.html</loc>
-    <lastmod>2026-11-26T11:45:58.044Z</lastmod>
+    <lastmod>2026-11-28T14:57:04.858Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-9.html</loc>
-    <lastmod>2026-11-26T11:44:54.393Z</lastmod>
+    <lastmod>2026-11-28T14:54:06.388Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-7.html</loc>
-    <lastmod>2026-11-26T11:44:54.380Z</lastmod>
+    <lastmod>2026-11-28T14:57:04.857Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/notebooks/lab_2.html</loc>
+    <lastmod>2026-11-28T14:07:08.883Z</lastmod>
   </url>
 </urlset>

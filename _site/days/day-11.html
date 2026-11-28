@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Supervised Learning – Applied Machine Learning and Data Mining</title>
+<title>Remembering the Past – Applied Machine Learning and Data Mining</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -81,8 +81,8 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
-<meta property="og:title" content="Supervised Learning – Applied Machine Learning and Data Mining">
-<meta property="og:description" content="Regressions, Decision Trees etc.">
+<meta property="og:title" content="Remembering the Past – Applied Machine Learning and Data Mining">
+<meta property="og:description" content="RNNs, LSTMs and gradient descent optimization">
 <meta property="og:site_name" content="Applied Machine Learning and Data Mining">
 </head>
 
@@ -428,7 +428,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../days/day-9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Day 0</span></a>
+ <span class="menu-text">Day 9</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -467,7 +467,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a></li>
+  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a>
+  <ul class="collapse">
+  <li><a href="#foundations" id="toc-foundations" class="nav-link" data-scroll-target="#foundations">Foundations</a></li>
+  <li><a href="#applications-in-clinical-medicine" id="toc-applications-in-clinical-medicine" class="nav-link" data-scroll-target="#applications-in-clinical-medicine">Applications in clinical medicine</a></li>
+  <li><a href="#applications-in-sports-and-physiology" id="toc-applications-in-sports-and-physiology" class="nav-link" data-scroll-target="#applications-in-sports-and-physiology">Applications in sports and physiology</a></li>
+  </ul></li>
   <li><a href="#observe" id="toc-observe" class="nav-link" data-scroll-target="#observe">Observe</a></li>
   <li><a href="#experience" id="toc-experience" class="nav-link" data-scroll-target="#experience">Experience</a></li>
   <li><a href="#experiment" id="toc-experiment" class="nav-link" data-scroll-target="#experiment">Experiment</a></li>
@@ -480,8 +485,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../days/day-0.html">Daily Materials</a></li><li class="breadcrumb-item"><a href="../days/day-11.html">Day 11</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Supervised Learning</h1>
-<p class="subtitle lead">Regressions, Decision Trees etc.</p>
+<h1 class="title">Remembering the Past</h1>
+<p class="subtitle lead">RNNs, LSTMs and gradient descent optimization</p>
 </div>
 
 
@@ -501,17 +506,35 @@ ul.task-list li input[type="checkbox"] {
 <section id="prepare" class="level2">
 <h2 class="anchored" data-anchor-id="prepare">Prepare</h2>
 <p>📖 Read the following:</p>
+<section id="foundations" class="level3">
+<h3 class="anchored" data-anchor-id="foundations">Foundations</h3>
 <ol type="1">
-<li><p>Emily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. <a href="https://doi.org/10.1145/3442188.3445922">On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜</a>. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.</p></li>
-<li><p>Gebru, T., &amp; Torres, Émile P. (2024). <a href="https://doi.org/10.5210/fm.v29i4.13636">The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence</a>. <em>First Monday</em>, <em>29</em>(4).</p></li>
-<li><p>Zuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: <a href="https://ssrn.com/abstract=3809169" class="uri">https://ssrn.com/abstract=3809169</a></p></li>
-<li><p>Zuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: <a href="https://ssrn.com/abstract=2594754" class="uri">https://ssrn.com/abstract=2594754</a></p></li>
-<li><p><a href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics">UNESCO Ethics of Artificial Intelligence</a></p></li>
+<li><p>The chapters on <a href="https://d2l.ai/chapter_recurrent-neural-networks/index.html">Sequence Models</a> and <a href="https://d2l.ai/chapter_optimization/index.html">Optimization Algorithms</a> in <a href="https://d2l.ai/index.html">Dive Into Deep Learning</a>.</p></li>
+<li><p>Y. Bengio, P. Simard and P. Frasconi (1994). “<a href="https://doi.org/10.1109/72.279181">Learning long-term dependencies with gradient descent is difficult</a>.” <em>IEEE Transactions on Neural Networks</em>, 5(2), 157–166. <em>Why gradients vanish or explode when you train recurrent networks over long sequences.</em></p></li>
+<li><p>S. Hochreiter and J. Schmidhuber (1997). “<a href="https://doi.org/10.1162/neco.1997.9.8.1735">Long Short-Term Memory</a>.” <em>Neural Computation</em>, 9(8), 1735–1780. <em>The LSTM: gated memory cells that keep gradients flowing over long time spans.</em></p></li>
+<li><p>K. Cho et al.&nbsp;(2014). “<a href="https://doi.org/10.3115/v1/D14-1179">Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation</a>.” <em>Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)</em>, pp.&nbsp;1724–1734. <em>Introduces the encoder–decoder architecture and the GRU, a simpler gated unit.</em></p></li>
+<li><p>D. P. Kingma and J. Ba (2015). “<a href="https://arxiv.org/abs/1412.6980">Adam: A Method for Stochastic Optimization</a>.” <em>International Conference on Learning Representations (ICLR 2015)</em>. <em>The default optimizer for most deep learning today.</em></p></li>
+<li><p>S. Ruder (2016). “<a href="https://arxiv.org/abs/1609.04747">An overview of gradient descent optimization algorithms</a>.” <em>arXiv:1609.04747</em>. <em>A readable tour of momentum, Adagrad, RMSprop, Adam and related methods.</em></p></li>
 </ol>
+</section>
+<section id="applications-in-clinical-medicine" class="level3">
+<h3 class="anchored" data-anchor-id="applications-in-clinical-medicine">Applications in clinical medicine</h3>
+<ol start="7" type="1">
+<li><p>Z. C. Lipton, D. C. Kale, C. Elkan and R. Wetzel (2016). “<a href="https://arxiv.org/abs/1511.03677">Learning to Diagnose with LSTM Recurrent Neural Networks</a>.” <em>International Conference on Learning Representations (ICLR 2016)</em>. <em>LSTMs read irregular intensive-care time series to predict diagnoses.</em></p></li>
+<li><p>N. Tomašev et al.&nbsp;(2019). “<a href="https://doi.org/10.1038/s41586-019-1390-1">A clinically applicable approach to continuous prediction of future acute kidney injury</a>.” <em>Nature</em>, 572(7767), 116–119. <em>A recurrent model on electronic health records predicts kidney injury up to 48 hours ahead.</em></p></li>
+</ol>
+</section>
+<section id="applications-in-sports-and-physiology" class="level3">
+<h3 class="anchored" data-anchor-id="applications-in-sports-and-physiology">Applications in sports and physiology</h3>
+<ol start="9" type="1">
+<li><p>F. J. Ordóñez and D. Roggen (2016). “<a href="https://doi.org/10.3390/s16010115">Deep Convolutional and LSTM Recurrent Neural Networks for Multimodal Wearable Activity Recognition</a>.” <em>Sensors</em>, 16(1), 115. <em>DeepConvLSTM: recognizes human activities from wearable sensor streams.</em></p></li>
+<li><p>S. Zheng, Y. Yue and J. Hobbs (2016). “<a href="https://papers.nips.cc/paper_files/paper/2016/hash/fe8c15fed5f808006ce95eddb7366e35-Abstract.html">Generating Long-term Trajectories Using Deep Hierarchical Networks</a>.” <em>Advances in Neural Information Processing Systems 29 (NeurIPS 2016)</em>. <em>Recurrent networks learn to generate realistic basketball player movements from tracking data.</em></p></li>
+</ol>
+</section>
 </section>
 <section id="observe" class="level2">
 <h2 class="anchored" data-anchor-id="observe">Observe</h2>
-<p>🖥️ <a href="../slides/aiintro.html">Lecture 1 - An Introduction</a></p>
+<p>🖥️ <a href="../slides/cnn_rnn_embeddings.html">Lecture 11 - CNNs, RNNs, LSTMs and Word Embeddings</a></p>
 </section>
 <section id="experience" class="level2">
 <h2 class="anchored" data-anchor-id="experience">Experience</h2>

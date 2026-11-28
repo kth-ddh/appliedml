@@ -97,7 +97,7 @@ def plot_logistic_boundary(X, y, model, C=1.0, penalty="l2"):
     
     fig.update_layout(
         title=dict(
-            text=f"<b>Logistic Regression Decision Boundary</b><br><span style='font-size:12px;color:gray'>Accuracy: {score:.3f} | C={C} | Penalty={penalty.upper()}</span>",
+            text=f"<b>Logistic Regression Decision Boundary</b><br><span style='font-size:12px;color:gray'>Train accuracy: {score:.3f} | C={C} | Penalty={penalty.upper()}</span>",
             font=dict(size=16)
         ),
         xaxis=dict(title="Feature 1 (X₁)", gridcolor='#E5E7EB'),
@@ -106,5 +106,30 @@ def plot_logistic_boundary(X, y, model, C=1.0, penalty="l2"):
         paper_bgcolor='white',
         hovermode='closest',
         legend=dict(yanchor="top", y=0.99, xanchor="left", x=0.01, bgcolor='rgba(255,255,255,0.8)')
+    )
+    return fig
+
+def plot_sigmoid():
+    """
+    Plots the sigmoid function sigma(z) = 1 / (1 + e^-z), marking the 0.5 decision threshold.
+    z is the linear score w^T x + b (the log-odds).
+    """
+    z = np.linspace(-8, 8, 400)
+    p = 1 / (1 + np.exp(-z))
+
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=z, y=p, mode='lines', name='σ(z)', line=dict(color='#4F46E5', width=4)))
+    fig.add_hline(y=0.5, line=dict(color='#6B7280', dash='dash'),
+                  annotation_text="threshold p = 0.5", annotation_position="top left")
+    fig.add_vline(x=0, line=dict(color='#6B7280', dash='dot'),
+                  annotation_text="z = 0 (decision boundary)", annotation_position="bottom right")
+    fig.add_annotation(x=5, y=0.9, text="predict class 1", showarrow=False, font=dict(color='#4F46E5', size=14))
+    fig.add_annotation(x=-5, y=0.1, text="predict class 0", showarrow=False, font=dict(color='#EF4444', size=14))
+    fig.update_layout(
+        title=dict(text="<b>The Sigmoid Function</b><br><span style='font-size:12px;color:gray'>Squashes any linear score z = βᵀx + β₀ into a probability</span>",
+                   font=dict(size=16)),
+        xaxis=dict(title="Linear score z = βᵀx + β₀ (log-odds)", gridcolor='#E5E7EB'),
+        yaxis=dict(title="p = σ(z)", gridcolor='#E5E7EB', range=[-0.05, 1.05]),
+        plot_bgcolor='white', paper_bgcolor='white', showlegend=False,
     )
     return fig

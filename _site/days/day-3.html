@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Supervised Learning – Applied Machine Learning and Data Mining</title>
+<title>Setting Up Your Workbench – Applied Machine Learning and Data Mining</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -81,8 +81,8 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
-<meta property="og:title" content="Supervised Learning – Applied Machine Learning and Data Mining">
-<meta property="og:description" content="Regressions, Decision Trees etc.">
+<meta property="og:title" content="Setting Up Your Workbench – Applied Machine Learning and Data Mining">
+<meta property="og:description" content="Lab 1: a reproducible development environment">
 <meta property="og:site_name" content="Applied Machine Learning and Data Mining">
 </head>
 
@@ -428,7 +428,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../days/day-9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Day 0</span></a>
+ <span class="menu-text">Day 9</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -467,7 +467,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a></li>
+  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a>
+  <ul class="collapse">
+  <li><a href="#foundations" id="toc-foundations" class="nav-link" data-scroll-target="#foundations">Foundations</a></li>
+  <li><a href="#applications-in-clinical-medicine" id="toc-applications-in-clinical-medicine" class="nav-link" data-scroll-target="#applications-in-clinical-medicine">Applications in clinical medicine</a></li>
+  <li><a href="#applications-in-sports-and-physiology" id="toc-applications-in-sports-and-physiology" class="nav-link" data-scroll-target="#applications-in-sports-and-physiology">Applications in sports and physiology</a></li>
+  </ul></li>
   <li><a href="#observe" id="toc-observe" class="nav-link" data-scroll-target="#observe">Observe</a></li>
   <li><a href="#experience" id="toc-experience" class="nav-link" data-scroll-target="#experience">Experience</a></li>
   <li><a href="#experiment" id="toc-experiment" class="nav-link" data-scroll-target="#experiment">Experiment</a></li>
@@ -480,8 +485,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../days/day-0.html">Daily Materials</a></li><li class="breadcrumb-item"><a href="../days/day-3.html">Day 3</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Supervised Learning</h1>
-<p class="subtitle lead">Regressions, Decision Trees etc.</p>
+<h1 class="title">Setting Up Your Workbench</h1>
+<p class="subtitle lead">Lab 1: a reproducible development environment</p>
 </div>
 
 
@@ -501,17 +506,33 @@ ul.task-list li input[type="checkbox"] {
 <section id="prepare" class="level2">
 <h2 class="anchored" data-anchor-id="prepare">Prepare</h2>
 <p>📖 Read the following:</p>
+<section id="foundations" class="level3">
+<h3 class="anchored" data-anchor-id="foundations">Foundations</h3>
 <ol type="1">
-<li><p>Emily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. <a href="https://doi.org/10.1145/3442188.3445922">On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜</a>. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.</p></li>
-<li><p>Gebru, T., &amp; Torres, Émile P. (2024). <a href="https://doi.org/10.5210/fm.v29i4.13636">The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence</a>. <em>First Monday</em>, <em>29</em>(4).</p></li>
-<li><p>Zuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: <a href="https://ssrn.com/abstract=3809169" class="uri">https://ssrn.com/abstract=3809169</a></p></li>
-<li><p>Zuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: <a href="https://ssrn.com/abstract=2594754" class="uri">https://ssrn.com/abstract=2594754</a></p></li>
-<li><p><a href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics">UNESCO Ethics of Artificial Intelligence</a></p></li>
+<li><p>G. Wilson et al.&nbsp;(2014). “<a href="https://doi.org/10.1371/journal.pbio.1001745">Best Practices for Scientific Computing</a>.” <em>PLoS Biology</em>, 12(1), e1001745. <em>Version control, automation, testing and documentation: the habits that make code trustworthy.</em></p></li>
+<li><p>G. Wilson et al.&nbsp;(2017). “<a href="https://doi.org/10.1371/journal.pcbi.1005510">Good enough practices in scientific computing</a>.” <em>PLoS Computational Biology</em>, 13(6), e1005510. <em>A shorter, more pragmatic follow-up: the minimum every project should do.</em></p></li>
+<li><p>G. K. Sandve, A. Nekrutenko, J. Taylor and E. Hovig (2013). “<a href="https://doi.org/10.1371/journal.pcbi.1003285">Ten Simple Rules for Reproducible Computational Research</a>.” <em>PLoS Computational Biology</em>, 9(10), e1003285. <em>Record every step, version everything, and avoid manual data manipulation.</em></p></li>
+<li><p>J. F. Pimentel, L. Murta, V. Braganholo and J. Freire (2019). “<a href="https://doi.org/10.1109/MSR.2019.00077">A Large-Scale Study About Quality and Reproducibility of Jupyter Notebooks</a>.” <em>2019 IEEE/ACM 16th International Conference on Mining Software Repositories (MSR)</em>, pp.&nbsp;507–517. <em>Analysed over a million notebooks on GitHub and found that few re-run with the same results. Read it before you trust a notebook.</em></p></li>
 </ol>
+</section>
+<section id="applications-in-clinical-medicine" class="level3">
+<h3 class="anchored" data-anchor-id="applications-in-clinical-medicine">Applications in clinical medicine</h3>
+<ol start="5" type="1">
+<li><p>M. B. A. McDermott et al.&nbsp;(2021). “<a href="https://doi.org/10.1126/scitranslmed.abb1655">Reproducibility in machine learning for health research: Still a ways to go</a>.” <em>Science Translational Medicine</em>, 13(586), eabb1655. <em>Compares reproducibility in machine learning for health with other ML fields, and finds that health lags behind on sharing code and data.</em></p></li>
+<li><p>M. Roberts et al.&nbsp;(2021). “<a href="https://doi.org/10.1038/s42256-021-00307-0">Common pitfalls and recommendations for using machine learning to detect and prognosticate for COVID-19 using chest radiographs and CT scans</a>.” <em>Nature Machine Intelligence</em>, 3(3), 199–217. <em>A review of hundreds of COVID-19 models that concludes almost none were fit for clinical use, often because of undocumented data and methods.</em></p></li>
+</ol>
+</section>
+<section id="applications-in-sports-and-physiology" class="level3">
+<h3 class="anchored" data-anchor-id="applications-in-sports-and-physiology">Applications in sports and physiology</h3>
+<ol start="7" type="1">
+<li><p>A. L. Goldberger et al.&nbsp;(2000). “<a href="https://doi.org/10.1161/01.CIR.101.23.e215">PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiologic Signals</a>.” <em>Circulation</em>, 101(23), e215–e220. <em>The open repository behind much physiological machine-learning research: a model for sharing data together with the tools to read it.</em></p></li>
+<li><p>A. R. Caldwell et al.&nbsp;(2020). “<a href="https://doi.org/10.1007/s40279-019-01227-1">Moving Sport and Exercise Science Forward: A Call for the Adoption of More Transparent Research Practices</a>.” <em>Sports Medicine</em>, 50(3), 449–459. <em>Pre-registration, open data and open code in sport science: why they matter and how to start.</em></p></li>
+</ol>
+</section>
 </section>
 <section id="observe" class="level2">
 <h2 class="anchored" data-anchor-id="observe">Observe</h2>
-<p>🖥️ <a href="../slides/aiintro.html">Lecture 1 - An Introduction</a></p>
+<p>🖥️ <a href="../slides/lab1.html">Lab 1 - Setup your dev environment</a></p>
 </section>
 <section id="experience" class="level2">
 <h2 class="anchored" data-anchor-id="experience">Experience</h2>

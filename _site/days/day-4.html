@@ -82,7 +82,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <meta property="og:title" content="Supervised Learning – Applied Machine Learning and Data Mining">
-<meta property="og:description" content="Regressions, Decision Trees etc.">
+<meta property="og:description" content="Regression, regularization and decision trees">
 <meta property="og:site_name" content="Applied Machine Learning and Data Mining">
 </head>
 
@@ -428,7 +428,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../days/day-9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Day 0</span></a>
+ <span class="menu-text">Day 9</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -467,7 +467,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a></li>
+  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a>
+  <ul class="collapse">
+  <li><a href="#foundations" id="toc-foundations" class="nav-link" data-scroll-target="#foundations">Foundations</a></li>
+  <li><a href="#applications-in-clinical-medicine" id="toc-applications-in-clinical-medicine" class="nav-link" data-scroll-target="#applications-in-clinical-medicine">Applications in clinical medicine</a></li>
+  <li><a href="#applications-in-sports-and-physiology" id="toc-applications-in-sports-and-physiology" class="nav-link" data-scroll-target="#applications-in-sports-and-physiology">Applications in sports and physiology</a></li>
+  </ul></li>
   <li><a href="#observe" id="toc-observe" class="nav-link" data-scroll-target="#observe">Observe</a></li>
   <li><a href="#experience" id="toc-experience" class="nav-link" data-scroll-target="#experience">Experience</a></li>
   <li><a href="#experiment" id="toc-experiment" class="nav-link" data-scroll-target="#experiment">Experiment</a></li>
@@ -481,7 +486,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../days/day-0.html">Daily Materials</a></li><li class="breadcrumb-item"><a href="../days/day-4.html">Day 4</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Supervised Learning</h1>
-<p class="subtitle lead">Regressions, Decision Trees etc.</p>
+<p class="subtitle lead">Regression, regularization and decision trees</p>
 </div>
 
 
@@ -501,17 +506,35 @@ ul.task-list li input[type="checkbox"] {
 <section id="prepare" class="level2">
 <h2 class="anchored" data-anchor-id="prepare">Prepare</h2>
 <p>📖 Read the following:</p>
+<section id="foundations" class="level3">
+<h3 class="anchored" data-anchor-id="foundations">Foundations</h3>
 <ol type="1">
-<li><p>Emily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. <a href="https://doi.org/10.1145/3442188.3445922">On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜</a>. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.</p></li>
-<li><p>Gebru, T., &amp; Torres, Émile P. (2024). <a href="https://doi.org/10.5210/fm.v29i4.13636">The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence</a>. <em>First Monday</em>, <em>29</em>(4).</p></li>
-<li><p>Zuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: <a href="https://ssrn.com/abstract=3809169" class="uri">https://ssrn.com/abstract=3809169</a></p></li>
-<li><p>Zuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: <a href="https://ssrn.com/abstract=2594754" class="uri">https://ssrn.com/abstract=2594754</a></p></li>
-<li><p><a href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics">UNESCO Ethics of Artificial Intelligence</a></p></li>
+<li><p>Chapters 3 (Linear Regression), 4 (Classification), 6 (Linear Model Selection and Regularization), 8 (Tree-Based Methods) and 9 (Support Vector Machines) of <a href="https://www.statlearning.com/">An Introduction to Statistical Learning</a>.</p></li>
+<li><p>A. E. Hoerl and R. W. Kennard (1970). “<a href="https://doi.org/10.1080/00401706.1970.10488634">Ridge Regression: Biased Estimation for Nonorthogonal Problems</a>.” <em>Technometrics</em>, 12(1), 55–67. <em>The original L2 penalty: accept a little bias to make coefficients far more stable.</em></p></li>
+<li><p>R. Tibshirani (1996). “<a href="https://doi.org/10.1111/j.2517-6161.1996.tb02080.x">Regression Shrinkage and Selection via the Lasso</a>.” <em>Journal of the Royal Statistical Society: Series B</em>, 58(1), 267–288. <em>Introduces the L1 penalty, which shrinks coefficients and sets some exactly to zero.</em></p></li>
+<li><p>H. Zou and T. Hastie (2005). “<a href="https://doi.org/10.1111/j.1467-9868.2005.00503.x">Regularization and Variable Selection via the Elastic Net</a>.” <em>Journal of the Royal Statistical Society: Series B</em>, 67(2), 301–320. <em>Combines ridge and lasso to handle groups of correlated features.</em></p></li>
+<li><p>J. R. Quinlan (1986). “<a href="https://doi.org/10.1007/BF00116251">Induction of Decision Trees</a>.” <em>Machine Learning</em>, 1(1), 81–106. <em>The ID3 algorithm: growing a tree by repeatedly choosing the split with the largest information gain.</em></p></li>
+<li><p>C. Cortes and V. Vapnik (1995). “<a href="https://doi.org/10.1007/BF00994018">Support-Vector Networks</a>.” <em>Machine Learning</em>, 20(3), 273–297. <em>The soft-margin SVM and the kernel trick.</em></p></li>
 </ol>
+</section>
+<section id="applications-in-clinical-medicine" class="level3">
+<h3 class="anchored" data-anchor-id="applications-in-clinical-medicine">Applications in clinical medicine</h3>
+<ol start="7" type="1">
+<li><p>P. W. F. Wilson et al.&nbsp;(1998). “<a href="https://doi.org/10.1161/01.CIR.97.18.1837">Prediction of Coronary Heart Disease Using Risk Factor Categories</a>.” <em>Circulation</em>, 97(18), 1837–1847. <em>The Framingham risk score: a regression model that has shaped clinical practice for decades.</em></p></li>
+<li><p>E. Christodoulou et al.&nbsp;(2019). “<a href="https://doi.org/10.1016/j.jclinepi.2019.02.004">A systematic review shows no performance benefit of machine learning over logistic regression for clinical prediction models</a>.” <em>Journal of Clinical Epidemiology</em>, 110, 12–22. <em>When studies compare fairly, plain logistic regression often matches more complex models on clinical data.</em></p></li>
+</ol>
+</section>
+<section id="applications-in-sports-and-physiology" class="level3">
+<h3 class="anchored" data-anchor-id="applications-in-sports-and-physiology">Applications in sports and physiology</h3>
+<ol start="9" type="1">
+<li><p>H. Tanaka, K. D. Monahan and D. R. Seals (2001). “<a href="https://doi.org/10.1016/S0735-1097(00)01054-8">Age-predicted maximal heart rate revisited</a>.” <em>Journal of the American College of Cardiology</em>, 37(1), 153–156. <em>A meta-analysis that replaced “220 − age” with a better-fitting regression line, HRmax = 208 − 0.7 × age.</em></p></li>
+<li><p>A. Rossi et al.&nbsp;(2018). “<a href="https://doi.org/10.1371/journal.pone.0201264">Effective injury forecasting in soccer with GPS training data and machine learning</a>.” <em>PLOS ONE</em>, 13(7), e0201264. <em>Uses decision trees on GPS training-load data to forecast player injuries, with interpretable rules coaches can act on.</em></p></li>
+</ol>
+</section>
 </section>
 <section id="observe" class="level2">
 <h2 class="anchored" data-anchor-id="observe">Observe</h2>
-<p>🖥️ <a href="../slides/aiintro.html">Lecture 1 - An Introduction</a></p>
+<p>🖥️ <a href="../slides/supervised_learning.html">Lecture 4 - Supervised Learning</a></p>
 </section>
 <section id="experience" class="level2">
 <h2 class="anchored" data-anchor-id="experience">Experience</h2>

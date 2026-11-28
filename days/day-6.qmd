@@ -1,6 +1,6 @@
 ---
-title: "Do Androids dream of electric sheep?"
-subtitle: "An introduction to the field"
+title: "Finding Structure, Combining Strength"
+subtitle: "Unsupervised learning and ensembles"
 editor: visual
 ---
 
@@ -8,17 +8,49 @@ editor: visual
 
 📖 Read the following:
 
-1.  A. Halevy, P. Norvig and F. Pereira, "[The Unreasonable Effectiveness of Data,](https://dl.acm.org/doi/10.1109/MIS.2009.36)" in *IEEE Intelligent Systems*, vol. 24, no. 2, pp. 8-12, March-April 2009, doi: 10.1109/MIS.2009.36.
+### Foundations
 
-2.  [Exploratory Data Analysis](https://r4ds.had.co.nz/exploratory-data-analysis.html) and [EDA with Python](https://jakevdp.github.io/PythonDataScienceHandbook/03.00-introduction-to-pandas.html)
+1.  Chapter 12 (Unsupervised Learning) and Section 8.2 (Bagging, Random Forests, Boosting) of [An Introduction to Statistical Learning](https://www.statlearning.com/).
 
-3.  [Chapter 1](https://hastie.su.domains/ISLP/ISLP_website.pdf.download.html) of [An Introduction to Statistical Learning](https://www.statlearning.com/)
+2.  K. Pearson (1901). "[On lines and planes of closest fit to systems of points in space](https://doi.org/10.1080/14786440109462720)." *The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science*, 2(11), 559–572.
+    *The origin of principal component analysis.*
 
-4.  [Chapter 1](https://d2l.ai/chapter_introduction/index.html) of [Dive Into Deep Learning](https://d2l.ai/index.html)
+3.  S. P. Lloyd (1982). "[Least squares quantization in PCM](https://doi.org/10.1109/TIT.1982.1056489)." *IEEE Transactions on Information Theory*, 28(2), 129–137.
+    *The algorithm behind k-means: alternate between assigning points to centres and moving each centre to the mean of its points.*
+
+4.  L. Breiman (1996). "[Bagging Predictors](https://doi.org/10.1007/BF00058655)." *Machine Learning*, 24(2), 123–140.
+    *Averaging models trained on bootstrap samples reduces variance.*
+
+5.  L. Breiman (2001). "[Random Forests](https://doi.org/10.1023/A:1010933404324)." *Machine Learning*, 45(1), 5–32.
+    *Bagging plus random feature selection: one of the most reliable off-the-shelf models.*
+
+6.  Y. Freund and R. E. Schapire (1997). "[A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting](https://doi.org/10.1006/jcss.1997.1504)." *Journal of Computer and System Sciences*, 55(1), 119–139.
+    *AdaBoost: build an ensemble one model at a time, each focusing on the previous models' mistakes.*
+
+7.  T. Chen and C. Guestrin (2016). "[XGBoost: A Scalable Tree Boosting System](https://doi.org/10.1145/2939672.2939785)." *Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*, pp. 785–794.
+    *The gradient-boosting library that dominates competitions on tabular data.*
+
+### Applications in clinical medicine
+
+8.  C. W. Seymour et al. (2019). "[Derivation, Validation, and Potential Treatment Implications of Novel Clinical Phenotypes for Sepsis](https://doi.org/10.1001/jama.2019.5791)." *JAMA*, 321(20), 2003–2017.
+    *Clustering of routine clinical data reveals four sepsis phenotypes with different outcomes and treatment responses.*
+
+9.  M. M. Churpek et al. (2016). "[Multicenter Comparison of Machine Learning Methods and Conventional Regression for Predicting Clinical Deterioration on the Wards](https://doi.org/10.1097/CCM.0000000000001571)." *Critical Care Medicine*, 44(2), 368–374.
+    *Random forests and gradient boosting outperform logistic regression for predicting which ward patients will deteriorate.*
+
+### Applications in sports and physiology
+
+10. A. Bialkowski et al. (2014). "[Large-Scale Analysis of Soccer Matches Using Spatiotemporal Tracking Data](https://doi.org/10.1109/ICDM.2014.133)." *2014 IEEE International Conference on Data Mining*, pp. 725–730.
+    *Unsupervised discovery of player roles and team formations from tracking data.*
+
+11. A. López-Valenciano et al. (2018). "[A Preventive Model for Muscle Injuries: A Novel Approach based on Learning Algorithms](https://doi.org/10.1249/MSS.0000000000001535)." *Medicine & Science in Sports & Exercise*, 50(5), 915–927.
+    *Ensemble methods applied to screening data to identify athletes at risk of muscle injury.*
 
 ## Observe
 
-🖥️ [Lecture 1 - An Introduction](/slides/aiintro.html)
+🖥️ [Lecture 6 - Unsupervised Learning](/slides/unsupervised.html)
+
+🖥️ [Lecture 6 - Decision Trees and Ensembles](/slides/ensembles.html)
 
 ## Experience
 

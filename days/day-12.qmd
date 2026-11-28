@@ -1,6 +1,6 @@
 ---
-title: "Supervised Learning"
-subtitle: "Regressions, Decision Trees etc."
+title: "You Shall Know a Word by the Company It Keeps"
+subtitle: "NLP and embeddings"
 editor: visual
 ---
 
@@ -8,19 +8,47 @@ editor: visual
 
 📖 Read the following:
 
-1.  Emily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. [On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜](https://doi.org/10.1145/3442188.3445922). In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT '21). Association for Computing Machinery, New York, NY, USA, 610–623.
+### Foundations
 
-2.  Gebru, T., & Torres, Émile P. (2024). [The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence](https://doi.org/10.5210/fm.v29i4.13636). *First Monday*, *29*(4).
+1.  The chapter on [Encoders, Embeddings and Retrieval](https://d2l.ai/chapter_natural-language-processing-pretraining/index.html) in [Dive Into Deep Learning](https://d2l.ai/index.html).
 
-3.  Zuboff, Shoshana, "Caveat Usor: Surveillance Capitalism as Epistemic Inequality," in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: <https://ssrn.com/abstract=3809169>
+2.  Z. S. Harris (1954). "[Distributional Structure](https://doi.org/10.1080/00437956.1954.11659520)." *WORD*, 10(2–3), 146–162.
+    *The linguistic idea behind every embedding: words that appear in similar contexts have similar meanings.*
 
-4.  Zuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: <https://ssrn.com/abstract=2594754>
+3.  Y. Bengio, R. Ducharme, P. Vincent and C. Jauvin (2003). "[A Neural Probabilistic Language Model](https://www.jmlr.org/papers/v3/bengio03a.html)." *Journal of Machine Learning Research*, 3, 1137–1155.
+    *Learns word vectors and a language model together: the ancestor of modern neural NLP.*
 
-5.  [UNESCO Ethics of Artificial Intelligence](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics)
+4.  T. Mikolov, K. Chen, G. Corrado and J. Dean (2013). "[Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/abs/1301.3781)." *arXiv:1301.3781*.
+    *word2vec: fast, simple models that learn vectors where king − man + woman ≈ queen.*
+
+5.  T. Mikolov, I. Sutskever, K. Chen, G. Corrado and J. Dean (2013). "[Distributed Representations of Words and Phrases and their Compositionality](https://arxiv.org/abs/1310.4546)." *Advances in Neural Information Processing Systems 26 (NeurIPS 2013)*.
+    *Negative sampling and phrase vectors: the tricks that made word2vec practical.*
+
+6.  J. Pennington, R. Socher and C. Manning (2014). "[GloVe: Global Vectors for Word Representation](https://doi.org/10.3115/v1/D14-1162)." *Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)*, pp. 1532–1543.
+    *Embeddings learned from global word co-occurrence counts.*
+
+7.  T. Bolukbasi, K.-W. Chang, J. Zou, V. Saligrama and A. Kalai (2016). "[Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings](https://arxiv.org/abs/1607.06520)." *Advances in Neural Information Processing Systems 29 (NeurIPS 2016)*.
+    *Embeddings absorb the biases of their training text, which links back to the ethics lecture.*
+
+### Applications in clinical medicine
+
+8.  E. Choi et al. (2016). "[Multi-layer Representation Learning for Medical Concepts](https://doi.org/10.1145/2939672.2939823)." *Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*, pp. 1495–1504.
+    *Med2Vec: embeddings of diagnosis and procedure codes learned from patient visits.*
+
+9.  A. L. Beam et al. (2020). "[Clinical Concept Embeddings Learned from Massive Sources of Multimodal Medical Data](https://arxiv.org/abs/1804.01486)." *Pacific Symposium on Biocomputing*, 25, 295–306.
+    *cui2vec: embeddings for 108,000 medical concepts, learned from insurance claims, clinical notes and journal articles.*
+
+### Applications in sports and physiology
+
+10. M. A. Alcorn (2018). "[(batter|pitcher)2vec: Statistic-Free Talent Modeling With Neural Player Embeddings](https://www.sloansportsconference.com/research-papers/batter-pitcher-2vec-statistic-free-talent-modeling-with-neural-player-embeddings)." *MIT Sloan Sports Analytics Conference*.
+    *word2vec applied to baseball: players become vectors learned from at-bat outcomes.*
+
+11. A. C. Miller and L. Bornn (2017). "[Possession Sketches: Mapping NBA Strategies](https://www.sloansportsconference.com/research-papers/possession-sketches-mapping-nba-strategies)." *MIT Sloan Sports Analytics Conference*.
+    *Treats player movements as a vocabulary of "actions" and uses topic modelling (LDA) to discover team strategies.*
 
 ## Observe
 
-🖥️ [Lecture 1 - An Introduction](/slides/aiintro.html)
+🖥️ [Lecture 12 - CNNs, RNNs, LSTMs and Word Embeddings](/slides/cnn_rnn_embeddings.html)
 
 ## Experience
 

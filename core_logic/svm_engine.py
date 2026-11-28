@@ -36,10 +36,15 @@ def fit_svm_model(X, y, kernel="linear", C=1.0, gamma="scale", degree=3):
     model.fit(X, y)
     return model
 
-def plot_svm_boundary(X, y, model, highlight_support_vectors=True, kernel="linear", C=1.0, gamma="scale", degree=3):
+def plot_svm_boundary(X, y, model, highlight_support_vectors=True, kernel="linear", C=1.0, gamma="scale", degree=3,
+                      show_margins=False):
     """
     Computes dense predictions and renders the SVM decision boundary with contour overlays
     and circular support vector markers.
+
+    With show_margins=True, the boundary is drawn from the SVM's own decision function
+    (f(x) = 0, solid) together with the margin edges (f(x) = ±1, dotted), instead of the
+    P = 0.5 line from the Platt-scaled probabilities.
     """
     x_min, x_max = X[:, 0].min() - 0.5, X[:, 0].max() + 0.5
     y_min, y_max = X[:, 1].min() - 0.5, X[:, 1].max() + 0.5
@@ -68,16 +73,43 @@ def plot_svm_boundary(X, y, model, highlight_support_vectors=True, kernel="linea
         hoverinfo='skip'
     ))
     
-    # Hard threshold margin boundary line
-    fig.add_trace(go.Contour(
-        x=np.linspace(x_min, x_max, 150),
-        y=np.linspace(y_min, y_max, 150),
-        z=Z,
-        showscale=False,
-        contours=dict(start=0.5, end=0.5, coloring='none'),
-        line=dict(color='black', width=2, dash='dash'),
-        hoverinfo='skip'
-    ))
+    if show_margins:
+        D = model.decision_function(grid_points).reshape(xx.shape)
+        # Decision boundary f(x) = 0
+        fig.add_trace(go.Contour(
+            x=np.linspace(x_min, x_max, 150),
+            y=np.linspace(y_min, y_max, 150),
+            z=D,
+            showscale=False,
+            contours=dict(start=0, end=0, coloring='none'),
+            line=dict(color='black', width=3),
+            name='Decision boundary f(x) = 0',
+            showlegend=True,
+            hoverinfo='skip'
+        ))
+        # Margin edges f(x) = -1 and f(x) = +1
+        fig.add_trace(go.Contour(
+            x=np.linspace(x_min, x_max, 150),
+            y=np.linspace(y_min, y_max, 150),
+            z=D,
+            showscale=False,
+            contours=dict(start=-1, end=1, size=2, coloring='none'),
+            line=dict(color='black', width=2, dash='dot'),
+            name='Margin f(x) = ±1',
+            showlegend=True,
+            hoverinfo='skip'
+        ))
+    else:
+        # Hard threshold margin boundary line
+        fig.add_trace(go.Contour(
+            x=np.linspace(x_min, x_max, 150),
+            y=np.linspace(y_min, y_max, 150),
+            z=Z,
+            showscale=False,
+            contours=dict(start=0.5, end=0.5, coloring='none'),
+            line=dict(color='black', width=2, dash='dash'),
+            hoverinfo='skip'
+        ))
     
     # Scatter training data points
     unique_classes = np.unique(y)
@@ -124,7 +156,7 @@ def plot_svm_boundary(X, y, model, highlight_support_vectors=True, kernel="linea
         
     fig.update_layout(
         title=dict(
-            text=f"<b>Support Vector Machine Boundary</b><br><span style='font-size:12px;color:gray'>Accuracy: {score:.3f} | {hyperparams_str}</span>",
+            text=f"<b>Support Vector Machine Boundary</b><br><span style='font-size:12px;color:gray'>Train accuracy: {score:.3f} | {hyperparams_str}</span>",
             font=dict(size=16)
         ),
         xaxis=dict(title="Feature 1 (X₁)", gridcolor='#E5E7EB'),
