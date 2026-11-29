@@ -49,6 +49,8 @@ editor: visual
 
 ## Experience
 
+🎛️ [Demo app](/demo-app.html) workspaces *📈 Regression & Regularization*, *📊 Logistic Regression*, *🛡️ Support Vector Machines* and *🌳 Decision Trees*
+
 ## Experiment
 
 ::: {style="font-size: 0.875em;"}

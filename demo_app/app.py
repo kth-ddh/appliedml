@@ -63,14 +63,26 @@ from core_logic.eda_engine import (
 from core_logic.model_evaluation_engine import (
     generate_split_data,
     plot_split_partitions,
-    fit_metrics_model,
-    compute_metrics,
+    plot_split_model_selection,
+    plot_split_variability,
+    plot_kfold_folds,
+    plot_cv_fold_scores,
+    plot_cv_schemes,
+    plot_group_leakage,
+    plot_leakage_feature_selection,
+    plot_selection_optimism,
+    generate_imbalanced_data,
+    fit_heldout_model,
+    threshold_metrics,
     plot_confusion_matrix,
     plot_pr_tradeoff_curve,
-    plot_kfold_folds,
-    generate_roc_data,
-    plot_roc_curve
+    plot_ppv_vs_prevalence,
+    plot_threshold_costs,
+    plot_roc_curve,
+    plot_roc_vs_pr_imbalance,
+    plot_calibration,
 )
+from sklearn.metrics import average_precision_score
 
 # Set page configuration with a premium look
 st.set_page_config(
@@ -122,17 +134,18 @@ st.sidebar.markdown("### 🛠️ Workspace Selection")
 mode = st.sidebar.selectbox(
     "Choose an algorithm or tool to explore:",
     [
-        "🤖 K-Nearest Neighbors (KNN)",
-        "📈 Regression & Regularization (L1/L2)",
-        "⚖️ Bias–Variance Tradeoff",
-        "🔍 Exploratory Data Analysis",
-        "🌳 Decision Trees (Classification/Regression)",
-        "📊 Logistic Regression",
-        "🛡️ Support Vector Machines (SVM)",
-        "📊 Train / Val / Test Splits",
-        "🎯 Precision & Recall Explorer",
-        "🔄 K-Fold Cross-Validation",
-        "📈 ROC-AUC Curves"
+        # Foundations, then in the order of the lectures
+        "📊 Train / Val / Test Splits",                       # Day 3: lab 1
+        "🤖 K-Nearest Neighbors (KNN)",                        # Day 3: lab 1
+        "📈 Regression & Regularization (L1/L2)",              # Day 4: supervised learning
+        "📊 Logistic Regression",                              # Day 4
+        "🛡️ Support Vector Machines (SVM)",                    # Day 4
+        "🌳 Decision Trees (Classification/Regression)",       # Day 4 (and day 6: ensembles)
+        "⚖️ Bias–Variance Tradeoff",                           # Day 5: bias-variance & EDA
+        "🔍 Exploratory Data Analysis",                        # Day 5
+        "🔄 K-Fold Cross-Validation",                          # Day 7: model evaluation
+        "🎯 Precision & Recall Explorer",                      # Day 7
+        "📈 ROC-AUC Curves",                                   # Day 7
     ]
 )
 
@@ -476,170 +489,225 @@ elif mode == "🛡️ Support Vector Machines (SVM)":
         st.markdown("<div class='info-card'><b>Maximum Margin</b>: An SVM is unique because moving points *outside* the support vector boundary does not affect the decision line at all! Only the support vectors influence the fit.</div>", unsafe_allow_html=True)
 
 # ==========================================
-# WORKSPACE 6: TRAIN / VAL / TEST SPLITS
+# WORKSPACE: TRAIN / VAL / TEST SPLITS
 # ==========================================
 elif mode == "📊 Train / Val / Test Splits":
-    st.header("📊 Dataset Partitions Explorer")
-    st.markdown("""
-    Explore how datasets are divided into **Training**, **Validation**, and **Testing** subsets.
-    * **Training Set**: Used to fit model parameters ($\beta$ weights, tree structures, etc.).
-    * **Validation Set**: Used to evaluate hyperparameters ($K$ neighbors, tree depth, regularization $\\alpha$, SVM kernels). It guides model selection and prevents overfitting to train data.
-    * **Test Set**: Completely isolated during development. Evaluates the selected model's true final generalization capability.
+    st.header("📊 Train, Validation and Test Splits")
+    st.markdown(r"""
+    Each subset has one job:
+    * **Training set**: fits the model's parameters (coefficients, tree splits, neighbours).
+    * **Validation set**: compares models and chooses hyperparameters (here, $k$ in k-NN).
+    * **Test set**: estimates the performance of the *final* model, **once**, at the very end.
     """)
 
-    # Sidebar inputs
     st.sidebar.header("Partition Proportions")
-    train_p = st.sidebar.slider("Training Proportion", 0.40, 0.90, 0.60, 0.05)
-    
-    # Validation proportions must respect (1.0 - train_p) leaving at least 5% for test
+    train_p = st.sidebar.slider("Training proportion", 0.40, 0.90, 0.60, 0.05)
     max_val_p = float(np.round(0.95 - train_p, 2))
-    val_p = st.sidebar.slider("Validation Proportion", 0.05, max_val_p, min(0.20, max_val_p), 0.05)
-    
+    val_p = st.sidebar.slider("Validation proportion", 0.05, max_val_p, min(0.20, max_val_p), 0.05)
     test_p = float(np.round(1.0 - train_p - val_p, 2))
-    
-    st.sidebar.markdown(f"""
-    **Current Split Split Ratios**:
-    * **Train**: `{train_p*100:.0f}%`
-    * **Validation**: `{val_p*100:.0f}%`
-    * **Test**: `{test_p*100:.0f}%`
-    """)
+    split_seed = st.sidebar.number_input("Shuffle seed (a different random split)", 0, 999, 42)
+    st.sidebar.markdown(f"**Train** `{train_p:.0%}` · **Validation** `{val_p:.0%}` · **Test** `{test_p:.0%}`")
 
-    # Generate and plot Splits
     X_raw, y_raw = generate_split_data(n_samples=250)
-    fig_splits = plot_split_partitions(X_raw, y_raw, train_p=train_p, val_p=val_p, test_p=test_p)
+    tab_split, tab_select, tab_luck = st.tabs(["The split", "Choosing a model", "How lucky is one split?"])
 
-    col1, col2 = st.columns([3, 1])
-    with col1:
-        st.plotly_chart(fig_splits, use_container_width=True)
-    with col2:
-        st.markdown(f"""
-        ### 📊 Split Distribution
-        * **Total dataset samples**: `250`
-        * **Training Count**: `{int(250*train_p)}`
-        * **Validation Count**: `{int(250*val_p)}`
-        * **Testing Count**: `{int(250*test_p)}`
-        """)
-        st.markdown("<div class='info-card'><b>Leakage Alert</b>: Never look at or evaluate on your Test set until model selection is 100% complete! Doing so results in <b>data leakage</b>, giving an overly optimistic estimate of your model's real-world capability.</div>", unsafe_allow_html=True)
+    with tab_split:
+        st.plotly_chart(plot_split_partitions(X_raw, y_raw, train_p=train_p, val_p=val_p, test_p=test_p,
+                                              seed=int(split_seed)), use_container_width=True)
+        st.markdown("<div class='info-card'><b>Rule</b>: the test points must play no part in building the model: "
+                    "not in fitting, not in choosing hyperparameters, not in scaling or feature selection.</div>",
+                    unsafe_allow_html=True)
 
-# ==========================================
-# WORKSPACE 7: PRECISION & RECALL EXPLORER
-# ==========================================
-elif mode == "🎯 Precision & Recall Explorer":
-    st.header("🎯 Precision & Recall Threshold Explorer")
-    st.markdown("""
-    Explore the fundamental trade-off between **Precision** and **Recall** by shifting the classification probability threshold.
-    * **Precision**: *Of all positive predictions, how many were actually positive?* (Minimizes False Positives, e.g. spam detection).
-    * **Recall (Sensitivity)**: *Of all actual positive samples, how many did we find?* (Minimizes False Negatives, e.g. medical diagnosis).
-    * **F1 Score**: The harmonic mean of Precision and Recall, providing a balanced metric for imbalanced classes.
-    """)
+    with tab_select:
+        fig_sel, info = plot_split_model_selection(X_raw, y_raw, train_p=train_p, val_p=val_p, seed=int(split_seed))
+        st.plotly_chart(fig_sel, use_container_width=True)
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Training accuracy (chosen k)", f"{info['train_acc']:.2f}")
+        c2.metric("Best validation accuracy", f"{info['val_acc']:.2f}")
+        c3.metric("Test accuracy (reported)", f"{info['test_acc']:.2f}")
+        st.markdown("<div class='info-card'><b>Why the test score differs</b>: the best validation score was "
+                    "<i>selected</i> as the maximum of 40 noisy numbers, so it tends to be optimistic. The test set, "
+                    "untouched during the choice, gives the honest estimate. Change the seed to see both move.</div>",
+                    unsafe_allow_html=True)
 
-    # Sidebar inputs
-    st.sidebar.header("Threshold Parameters")
-    threshold = st.sidebar.slider("Classification Threshold", min_value=0.01, max_value=0.99, value=0.50, step=0.01)
-    
-    st.sidebar.header("Dataset Options")
-    noise = st.sidebar.slider("Dataset Noise Level", min_value=0.05, max_value=0.80, value=0.25, step=0.05)
-
-    # Generate, Scale, Fit
-    X_raw, y_raw = generate_logistic_data(dataset_type="moons", n_samples=300, noise=noise)
-    scaler = StandardScaler()
-    X_cls = scaler.fit_transform(X_raw)
-    
-    model, y_probs = fit_metrics_model(X_cls, y_raw)
-    tp, fp, tn, fn, precision, recall, f1 = compute_metrics(y_raw, y_probs, threshold)
-
-    # Plots
-    fig_matrix = plot_confusion_matrix(tp, fp, tn, fn)
-    fig_pr = plot_pr_tradeoff_curve(y_raw, y_probs, threshold)
-
-    # Render layout
-    col1, col2 = st.columns(2)
-    with col1:
-        st.plotly_chart(fig_pr, use_container_width=True)
-    with col2:
-        st.plotly_chart(fig_matrix, use_container_width=True)
-        
-    # Metrics breakdown columns below
-    m_col1, m_col2, m_col3 = st.columns(3)
-    with m_col1:
-        st.metric("🎯 Precision (TP / TP+FP)", f"{precision:.3f}", help="Precision = True Positives / (True Positives + False Positives). Low threshold = High False Positives = Low Precision.")
-    with m_col2:
-        st.metric("🩺 Recall (Sensitivity) (TP / TP+FN)", f"{recall:.3f}", help="Recall = True Positives / (True Positives + False Negatives). High threshold = High False Negatives = Low Recall.")
-    with m_col3:
-        st.metric("⚖️ F1 Score (Harmonic Mean)", f"{f1:.3f}", help="F1 = 2 * (Precision * Recall) / (Precision + Recall). Balance score.")
-        
-    st.markdown("<div class='info-card'><b>The Trade-off</b>: Notice that as you **increase the threshold**, Recall falls because you become more conservative (predicting fewer positives), but Precision generally rises. Finding the optimal threshold depends on the cost associated with False Positives versus False Negatives.</div>", unsafe_allow_html=True)
+    with tab_luck:
+        @st.cache_data(show_spinner="Repeating the split hundreds of times...")
+        def _split_variability():
+            return plot_split_variability()
+        st.plotly_chart(_split_variability(), use_container_width=True)
+        st.markdown("<div class='info-card'><b>Small data, big luck</b>: with 120 patients, one 70/30 split can "
+                    "report almost anything. Cross-validation averages over folds and is far more stable "
+                    "(next workspace).</div>", unsafe_allow_html=True)
 
 # ==========================================
-# WORKSPACE 8: K-FOLD CROSS-VALIDATION
+# WORKSPACE: K-FOLD CROSS-VALIDATION
 # ==========================================
 elif mode == "🔄 K-Fold Cross-Validation":
-    st.header("🔄 K-Fold Cross-Validation Workspace")
-    st.markdown("""
-    Explore how **K-Fold Cross-Validation** provides a robust, low-variance evaluation of model generalization.
-    * Instead of relying on a single static train/validation partition (which might suffer from splitting luck), we split the dataset into $K$ equally-sized folds.
-    * We train $K$ separate times: in each iteration, we train on $K-1$ folds and validate on the remaining single fold.
-    * The final performance score is the **average** of these $K$ separate validation results.
+    st.header("🔄 K-Fold Cross-Validation")
+    st.markdown(r"""
+    Cut the data into $K$ folds. Train on $K-1$ folds, score the remaining one, repeat $K$ times, and average.
+    Every sample is used for validation exactly once. *How* the folds are cut matters as much as $K$.
     """)
 
-    # Sidebar inputs
     st.sidebar.header("CV Parameters")
-    n_splits = st.sidebar.slider("Number of splits (K Folds)", min_value=2, max_value=10, value=5)
+    n_splits = st.sidebar.slider("Number of folds (K)", min_value=2, max_value=10, value=5)
+    cv_seed = st.sidebar.number_input("Shuffle seed", 0, 999, 0)
 
-    # Plot visual partition block
-    fig_cv = plot_kfold_folds(n_splits=n_splits)
-    
-    col1, col2 = st.columns([3, 1])
-    with col1:
-        st.plotly_chart(fig_cv, use_container_width=True)
-    with col2:
-        st.markdown(f"""
-        ### 🔄 K-Fold Analysis
-        * **Number of splits (K)**: `{n_splits}`
-        * **Total Iterations**: `{n_splits}` separate training runs.
-        * **Validation partition size**: `{100/n_splits:.1f}%` of the dataset per fold.
-        """)
-        st.markdown("<div class='info-card'><b>Why use K-Fold?</b>: While computationally more expensive (you must train the model $K$ times), it ensures every single data sample is used for validation exactly once, giving a highly reliable, low-variance performance estimate.</div>", unsafe_allow_html=True)
+    tab_folds, tab_scores, tab_schemes, tab_leak = st.tabs(
+        ["The folds", "Scores per fold", "Group, stratified & time splits", "Leakage"])
+
+    with tab_folds:
+        st.plotly_chart(plot_kfold_folds(n_splits=n_splits), use_container_width=True)
+        st.markdown(f"Each validation fold holds **{100 / n_splits:.0f}%** of the data; each model trains on "
+                    f"**{100 * (n_splits - 1) / n_splits:.0f}%**. {n_splits} models are trained, then thrown away: "
+                    "the final model is refitted on all the data.")
+
+    with tab_scores:
+        fig_cvs, scores = plot_cv_fold_scores(n_splits=n_splits, seed=int(cv_seed))
+        st.plotly_chart(fig_cvs, use_container_width=True)
+        st.markdown(f"Fold scores range from **{scores.min():.2f}** to **{scores.max():.2f}**. Any one of them alone "
+                    "would be a single-split estimate; the average is what you report, with its spread.")
+
+    with tab_schemes:
+        st.plotly_chart(plot_cv_schemes(n_splits=5), use_container_width=True)
+        st.markdown("""
+| Your data | Use |
+|---|---|
+| Independent samples | K-fold (shuffled) |
+| Rare positive class | Stratified K-fold |
+| Several samples per patient / athlete / hospital | Group K-fold |
+| Ordered in time | Time-series split |
+""")
+
+    with tab_leak:
+        @st.cache_data(show_spinner="Running cross-validation many times...")
+        def _leakage(which):
+            return {"group": plot_group_leakage, "selection": plot_leakage_feature_selection,
+                    "tuning": plot_selection_optimism}[which]()
+        demo = st.radio("Leakage demo", ["Several recordings per athlete", "Feature selection before CV",
+                                         "Tuning and reporting on the same folds"], horizontal=True)
+        key = {"Several recordings per athlete": "group", "Feature selection before CV": "selection",
+               "Tuning and reporting on the same folds": "tuning"}[demo]
+        st.plotly_chart(_leakage(key), use_container_width=True)
+        st.markdown({
+            "group": "Shuffled folds put the same athlete in training and validation; the model recognises the person. "
+                     "Only **GroupKFold** matches performance on new athletes.",
+            "selection": "The labels are random, yet picking features with all the labels first reports high accuracy. "
+                         "Put every learned step **inside a pipeline** so it is refitted in each fold.",
+            "tuning": "The best of many configurations looks better than chance even on random labels. "
+                      "**Nested cross-validation** reports the honest number.",
+        }[key])
 
 # ==========================================
-# WORKSPACE 9: ROC-AUC CURVES
+# WORKSPACE: PRECISION & RECALL
+# ==========================================
+elif mode == "🎯 Precision & Recall Explorer":
+    st.header("🎯 Confusion Matrix, Precision & Recall")
+    st.markdown("""
+    A logistic regression is trained on 60% of the data and **every number below is computed on the held-out 40%**.
+    Move the threshold to trade false negatives for false positives, and the prevalence to see what
+    rare positives do to accuracy and precision.
+    """)
+
+    st.sidebar.header("Threshold")
+    threshold = st.sidebar.slider("Classification threshold", min_value=0.01, max_value=0.99, value=0.50, step=0.01)
+    st.sidebar.header("Data")
+    prevalence = st.sidebar.slider("Prevalence (fraction positive)", 0.02, 0.50, 0.30, 0.01)
+    pr_sep = st.sidebar.slider("Class separation", 0.3, 2.5, 1.0, 0.1)
+
+    X_raw, y_raw = generate_imbalanced_data(n_samples=2000, prevalence=prevalence, class_sep=pr_sep)
+    _, y_test, p_test = fit_heldout_model(X_raw, y_raw)
+    mt = threshold_metrics(y_test, p_test, threshold)
+
+    tab_cm, tab_base, tab_cost = st.tabs(["Threshold & metrics", "What a positive result means", "Choosing the threshold"])
+
+    with tab_cm:
+        col1, col2 = st.columns(2)
+        with col1:
+            st.plotly_chart(plot_pr_tradeoff_curve(y_test, p_test, threshold), use_container_width=True)
+        with col2:
+            st.plotly_chart(plot_confusion_matrix(mt["tp"], mt["fp"], mt["tn"], mt["fn"]), use_container_width=True)
+        fmt = lambda v: "n/a" if np.isnan(v) else f"{v:.3f}"
+        r1 = st.columns(4)
+        r1[0].metric("Accuracy", fmt(mt["accuracy"]))
+        r1[1].metric("Sensitivity / recall", fmt(mt["sensitivity"]), help="TP / (TP + FN)")
+        r1[2].metric("Specificity", fmt(mt["specificity"]), help="TN / (TN + FP)")
+        r1[3].metric("Precision / PPV", fmt(mt["precision"]), help="TP / (TP + FP)")
+        r2 = st.columns(4)
+        r2[0].metric("NPV", fmt(mt["npv"]), help="TN / (TN + FN)")
+        r2[1].metric("F1", fmt(mt["f1"]))
+        r2[2].metric("Balanced accuracy", fmt(mt["balanced_accuracy"]))
+        r2[3].metric("MCC", fmt(mt["mcc"]))
+        st.markdown(f"<div class='info-card'><b>Accuracy paradox</b>: a model that always predicts 'negative' would "
+                    f"score {1 - y_test.mean():.1%} accuracy on this test set. Lower the prevalence and compare that "
+                    f"with the sensitivity and precision above.</div>", unsafe_allow_html=True)
+
+    with tab_base:
+        c1, c2 = st.columns(2)
+        b_sens = c1.slider("Test sensitivity", 0.50, 0.99, 0.90, 0.01)
+        b_spec = c2.slider("Test specificity", 0.50, 0.99, 0.95, 0.01)
+        st.plotly_chart(plot_ppv_vs_prevalence(sens=b_sens, spec=b_spec), use_container_width=True)
+        st.markdown("Bayes' rule: when the condition is rare, the false positives from the large healthy group "
+                    "outnumber the true positives, even for a good test.")
+
+    with tab_cost:
+        ratio = st.slider("A missed case (FN) costs this many false alarms (FP)", 1, 20, 10)
+        st.plotly_chart(plot_threshold_costs(costs=((1, 1), (1, ratio))), use_container_width=True)
+        st.markdown(f"With calibrated probabilities the cost-minimising threshold is "
+                    f"$t^* = c_{{FP}} / (c_{{FP}} + c_{{FN}}) = 1/{1 + ratio} \\approx {1 / (1 + ratio):.2f}$. "
+                    "Choose it on validation data, never on the test set.")
+
+# ==========================================
+# WORKSPACE: ROC & PR CURVES
 # ==========================================
 elif mode == "📈 ROC-AUC Curves":
-    st.header("📈 ROC-AUC Curves Workspace")
-    st.markdown("""
-    Explore the **Receiver Operating Characteristic (ROC)** curve and its **Area Under the Curve (AUC)** score.
-    * **ROC Curve**: Plots the **True Positive Rate (TPR / Sensitivity)** against the **False Positive Rate (FPR / 1-Specificity)** across *all* possible probability thresholds.
-    * **AUC Score**: Measures the model's capacity to distinguish between classes. 
-      * $\\text{AUC} = 1.0$: Perfect classifier.
-      * $\\text{AUC} = 0.5$: Random guessing (represented by the diagonal dashed line).
+    st.header("📈 ROC, Precision–Recall and Calibration")
+    st.markdown(r"""
+    * **ROC curve**: true positive rate against false positive rate, over every threshold.
+    * **AUC**: the probability that a random positive gets a higher score than a random negative. $0.5$ is guessing, $1.0$ is perfect.
+    * All curves are computed on a **held-out** test set.
     """)
 
-    # Sidebar inputs
-    st.sidebar.header("Classification Complexity")
-    class_separation = st.sidebar.slider("Class Separation (Difficulty)", min_value=0.1, max_value=4.0, value=1.5, step=0.1, help="Higher separation = cleaner boundaries = higher AUC.")
-    
-    st.sidebar.header("Threshold Operating Point")
-    threshold = st.sidebar.slider("Classification Threshold", min_value=0.01, max_value=0.99, value=0.50, step=0.01, help="Adjust the threshold to see the operating point move along the ROC curve.")
+    st.sidebar.header("Data")
+    class_separation = st.sidebar.slider("Class separation", min_value=0.1, max_value=3.0, value=0.5, step=0.1,
+                                         help="Higher separation = less overlap = higher AUC.")
+    roc_prev = st.sidebar.slider("Prevalence (fraction positive)", 0.02, 0.50, 0.50, 0.01)
+    st.sidebar.header("Operating Point")
+    threshold = st.sidebar.slider("Classification threshold", min_value=0.01, max_value=0.99, value=0.50, step=0.01)
 
-    # Generate, Scale, Fit, ROC
-    X_raw, y_raw = generate_roc_data(class_separation=class_separation)
-    scaler = StandardScaler()
-    X_cls = scaler.fit_transform(X_raw)
-    
-    model, y_probs = fit_metrics_model(X_cls, y_raw)
-    fig_roc, auc_val = plot_roc_curve(y_raw, y_probs, threshold)
+    X_raw, y_raw = generate_imbalanced_data(n_samples=3000, prevalence=roc_prev, class_sep=class_separation)
+    _, y_test, p_test = fit_heldout_model(X_raw, y_raw)
 
-    col1, col2 = st.columns([3, 1])
-    with col1:
-        st.plotly_chart(fig_roc, use_container_width=True)
-    with col2:
-        st.markdown(f"""
-        ### 📈 ROC-AUC Analysis
-        * **AUC Score**: `{auc_val:.3f}`
-        * **Model Quality**: {"Excellent (Separation is clear)" if auc_val >= 0.9 else "Good (Stable separation)" if auc_val >= 0.8 else "Fair (Moderate overlap)" if auc_val >= 0.6 else "Poor / Random Guessing"}
-        * **Red Operating Dot**: Displays the exact True Positive Rate and False Positive Rate at your chosen probability threshold of `{threshold:.2f}`.
-        """)
-        st.markdown("<div class='info-card'><b>AUC Property</b>: The AUC is equal to the probability that a randomly chosen positive instance is ranked higher by the classifier than a randomly chosen negative instance. It is completely independent of the classification threshold!</div>", unsafe_allow_html=True)
+    tab_roc, tab_imb, tab_cal = st.tabs(["ROC curve", "ROC vs precision–recall", "Calibration"])
+
+    with tab_roc:
+        fig_roc, auc_val = plot_roc_curve(y_test, p_test, threshold)
+        col1, col2 = st.columns([3, 1])
+        with col1:
+            st.plotly_chart(fig_roc, use_container_width=True)
+        with col2:
+            mt = threshold_metrics(y_test, p_test, threshold)
+            st.metric("AUC (test set)", f"{auc_val:.3f}")
+            st.metric("Average precision", f"{average_precision_score(y_test, p_test):.3f}",
+                      help=f"Chance level = prevalence = {y_test.mean():.2f}")
+            st.metric("Sensitivity at threshold", f"{mt['sensitivity']:.3f}")
+            st.metric("False positive rate at threshold", f"{1 - mt['specificity']:.3f}")
+        st.markdown("<div class='info-card'><b>Try this</b>: lower the prevalence. The ROC curve and AUC barely "
+                    "move, but average precision drops sharply. The next tab shows why.</div>", unsafe_allow_html=True)
+
+    with tab_imb:
+        st.plotly_chart(plot_roc_vs_pr_imbalance(sep=class_separation), use_container_width=True)
+        st.markdown("ROC divides by the *true* classes, so it ignores how many negatives there are. Precision divides "
+                    "by the *predicted* positives, so it collapses when positives are rare. Use precision–recall "
+                    "curves when positives are rare and false alarms are costly.")
+
+    with tab_cal:
+        @st.cache_data(show_spinner="Fitting three models...")
+        def _calibration():
+            return plot_calibration()
+        st.plotly_chart(_calibration(), use_container_width=True)
+        st.markdown("Similar AUCs, different probabilities. AUC only checks the **ranking**; calibration checks "
+                    "whether a predicted 70% really happens 70% of the time.")
 
 # ==========================================
 # WORKSPACE: BIAS-VARIANCE TRADEOFF

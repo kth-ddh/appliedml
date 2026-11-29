@@ -54,6 +54,8 @@ editor: visual
 
 ## Experience
 
+🎛️ [Demo app](/demo-app.html) workspace *🌳 Decision Trees*: increase the depth and watch a single tree overfit, which is the problem ensembles solve
+
 ## Experiment
 
 ::: {style="font-size: 0.875em;"}

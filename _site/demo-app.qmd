@@ -1,0 +1,66 @@
+---
+title: "Interactive demo app"
+---
+
+The course has an interactive demo app with one workspace for each topic, from train/test splits to ROC curves. Move the sliders and see how a model, its errors and its evaluation change. The app runs on your own computer.
+
+## Running the app
+
+You only need to do steps 1 and 2 once.
+
+1.  **Get the course repository.** Clone it with git:
+
+    ``` bash
+    git clone https://github.com/kth-ddh/appliedml.git
+    ```
+
+    Or download it from [GitHub](https://github.com/kth-ddh/appliedml/) (**Code → Download ZIP**) and unzip it.
+
+2.  **Create the course environment** with [conda](https://docs.conda.io/) or [mamba](https://mamba.readthedocs.io/). You may already have it from Lab 1. Run this from inside the `appliedml` folder:
+
+    ``` bash
+    conda env create -f environment.yml
+    ```
+
+3.  **Start the app**, also from inside the `appliedml` folder:
+
+    ``` bash
+    conda activate appliedmlcourse
+    streamlit run demo_app/app.py
+    ```
+
+    The app opens in your browser at <http://localhost:8501>. To stop it, press `Ctrl+C` in the terminal.
+
+::: callout-tip
+If you cloned the repository, run `git pull` before each lab to get the latest workspaces.
+:::
+
+::: callout-note
+## Troubleshooting
+
+-   **`streamlit: command not found`**: the environment isn't active. Run `conda activate appliedmlcourse` first.
+-   **`ModuleNotFoundError: No module named 'core_logic'`**: start the app from the `appliedml` folder, not from inside `demo_app`.
+-   **Port 8501 is already in use**: run `streamlit run demo_app/app.py --server.port 8502`.
+:::
+
+## Workspaces
+
+Choose a workspace from the menu in the app's sidebar. The workspaces are listed in the order of the lectures.
+
+| Workspace | What you can explore | Day |
+|----------------------|----------------------------------|:----------:|
+| 📊 Train / Val / Test Splits | What each subset is for, choosing $k$ on the validation set, and how much one random split varies | [3](days/day-3.qmd), [7](days/day-7.qmd) |
+| 🤖 K-Nearest Neighbors | How $k$ shapes the decision boundary | [3](days/day-3.qmd) |
+| 📈 Regression & Regularization | Least squares, loss functions, and ridge, lasso and elastic net shrinkage | [4](days/day-4.qmd) |
+| 📊 Logistic Regression | Decision boundaries and the regularization strength $C$ | [4](days/day-4.qmd) |
+| 🛡️ Support Vector Machines | Kernels, margins and the cost $C$ | [4](days/day-4.qmd) |
+| 🌳 Decision Trees | Depth, splitting criteria, and classification vs regression | [4](days/day-4.qmd), [6](days/day-6.qmd) |
+| ⚖️ Bias–Variance Tradeoff | Bias², variance and noise measured over many training sets; learning curves | [5](days/day-5.qmd) |
+| 🔍 Exploratory Data Analysis | Cleaning, missing values, imputation, distributions and relations | [5](days/day-5.qmd) |
+| 🔄 K-Fold Cross-Validation | Scores per fold; group, stratified and time-series splits; three kinds of leakage | [7](days/day-7.qmd) |
+| 🎯 Precision & Recall | Thresholds, the confusion matrix, all the main metrics, base rates, and choosing a threshold from costs | [7](days/day-7.qmd) |
+| 📈 ROC-AUC Curves | ROC and precision–recall curves under class imbalance, and calibration | [7](days/day-7.qmd) |
+
+::: {style="font-size: 0.875em;"}
+Back to [course schedule](/ "Course schedule") ⏎
+:::

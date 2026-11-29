@@ -49,11 +49,11 @@ editor: visual
 
 ## Experience
 
+🎛️ [Demo app](/demo-app.html) workspaces *⚖️ Bias–Variance Tradeoff* and *🔍 Exploratory Data Analysis*
+
 ## Experiment
 
 💻 [Lab 2 notebook: EDA of diabetes patient records](/notebooks/lab_2.ipynb) (download and open in Jupyter)
-
-💻 Demo app workspaces *⚖️ Bias–Variance Tradeoff* and *🔍 Exploratory Data Analysis*: run `streamlit run demo_app/app.py` from the course repository
 
 ::: {style="font-size: 0.875em;"}
 Back to [course schedule](/ "Course schedule") ⏎

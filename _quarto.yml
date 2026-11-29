@@ -53,6 +53,8 @@ website:
         contents:
           - href: computing-access.qmd
             text: Access
+          - href: demo-app.qmd
+            text: Demo App
           - href: offline-content.qmd
             text: Offline Slides
           - href: computing-troubleshooting.qmd

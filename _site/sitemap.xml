@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/slides/ensembles.html</loc>
-    <lastmod>2026-09-10T07:20:30.146Z</lastmod>
+    <lastmod>2026-11-28T21:03:43.977Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/slides/bias_variance.html</loc>
@@ -34,11 +34,11 @@
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/slides/unsupervised.html</loc>
-    <lastmod>2026-05-12T12:58:41.648Z</lastmod>
+    <lastmod>2026-11-28T20:54:00.920Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/index.html</loc>
-    <lastmod>2026-11-28T14:56:53.623Z</lastmod>
+    <lastmod>2026-11-29T10:52:22.322Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/computing-access.html</loc>
@@ -94,7 +94,7 @@
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/slides/model_evaluation.html</loc>
-    <lastmod>2026-06-07T14:06:49.045Z</lastmod>
+    <lastmod>2026-11-29T10:03:10.180Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/slides/cnn_rnn_embeddings.html</loc>
@@ -142,7 +142,7 @@
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-3.html</loc>
-    <lastmod>2026-11-28T14:54:06.244Z</lastmod>
+    <lastmod>2026-11-29T10:52:29.619Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-2.html</loc>
@@ -154,15 +154,15 @@
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-4.html</loc>
-    <lastmod>2026-11-28T14:54:06.269Z</lastmod>
+    <lastmod>2026-11-29T10:52:29.620Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-6.html</loc>
-    <lastmod>2026-11-28T14:57:04.857Z</lastmod>
+    <lastmod>2026-11-29T10:52:29.620Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-5.html</loc>
-    <lastmod>2026-11-28T14:57:04.857Z</lastmod>
+    <lastmod>2026-11-29T10:52:29.620Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-8.html</loc>
@@ -190,10 +190,14 @@
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/days/day-7.html</loc>
-    <lastmod>2026-11-28T14:57:04.857Z</lastmod>
+    <lastmod>2026-11-29T10:52:29.620Z</lastmod>
   </url>
   <url>
     <loc>https://kth-ddh.github.io/appliedml/notebooks/lab_2.html</loc>
     <lastmod>2026-11-28T14:07:08.883Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kth-ddh.github.io/appliedml/demo-app.html</loc>
+    <lastmod>2026-11-29T10:49:07.266Z</lastmod>
   </url>
 </urlset>

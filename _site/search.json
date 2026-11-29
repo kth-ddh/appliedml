@@ -170,7 +170,7 @@
     "href": "index.html",
     "title": "Applied Machine Learning and Data Mining",
     "section": "",
-    "text": "This page contains an outline of the topics, content, and experiments for the semester. Note that this schedule will be updated as the semester progresses, with all changes documented here. Note that assignment deadlines are NOT listed here.\n\n\n\n\n\n\n\n\n\n\n\n\n\nDay\nDate\nTopic\nPrepare\nObserve\nExperience\nExperiment\n\n\n\n\n0\nTBD\nCourse Preparation\n📖\n\n\n\n\n\n1\nWed, Jan 13\nIntroduction\n📖\n🖥️\n\n\n\n\n2\nTue, Jan 19\nEthics\n📖\n🖥️\n\n\n\n\n3\nWed, Jan 20\nCM1001: Lab 1 - Setup your dev environment\n📖\n🖥️\n\n\n\n\n\nThu, Jan 21\nCM2007 and CM2011: Setup your dev environment\n📖\n🖥️\n\n\n\n\n4\nTue, Jan 26\nSupervised Learning - Regression, Regularization, Decision Trees\n📖\n🖥️\n\n\n\n\n5\nWed, Jan 27\nCM1001: Lab 2 - Data Mining, Bias and Variance\n📖\n🖥️\n\n📓\n\n\n\nThu, Jan 28\nCM2007 and CM2011: Lab 2 - Data Mining, Bias and Variance\n📖\n🖥️\n\n📓\n\n\n6\nMon, Feb 1\nUnsupervised Learning and Ensembles\n📖\n🖥️ 🖥️\n\n\n\n\n7\nTue, Feb 2\nCM1001: Lab 3 - Modeling and Errors\n📖\n🖥️\n\n\n\n\n\nFri, Feb 5\nCM2007 and CM2011: Lab 3 - Modeling and Errors\n📖\n🖥️\n\n\n\n\n8\nTue, Feb 9\nDeep Learning and Gradient Descent\n📖\n🖥️\n\n\n\n\n9\nWed, Feb 10\nCM1001: Lab 4 - MLOps\n📖\n\n\n\n\n\n\nFri, Feb 12\nCM2007 and CM2011: Lab 4 - MLOps and MLSpace\n📖\n\n\n\n\n\n10\nTue, Feb 16\nCNNs and Double Descent\n📖\n🖥️ 🖥️\n\n\n\n\n11\nThu, Feb 18\nRNNs and LSTMs, Gradient Descent Optimization\n📖\n🖥️\n\n\n\n\n12\nTue, Feb 23\nNLP and Embeddings\n📖\n🖥️\n\n\n\n\n13\nThu, Feb 25\nTransformers and LLMs\n📖\n🖥️",
+    "text": "This page contains an outline of the topics, content, and experiments for the semester. Note that this schedule will be updated as the semester progresses, with all changes documented here. Note that assignment deadlines are NOT listed here.\n🎛️ The interactive demo app has a workspace for each topic, and runs on your own computer. The 🎛️ links in the Experience column point to the workspaces for that day.\n\n\n\n\n\n\n\n\n\n\n\n\n\nDay\nDate\nTopic\nPrepare\nObserve\nExperience\nExperiment\n\n\n\n\n0\nTBD\nCourse Preparation\n📖\n\n\n\n\n\n1\nWed, Jan 13\nIntroduction\n📖\n🖥️\n\n\n\n\n2\nTue, Jan 19\nEthics\n📖\n🖥️\n\n\n\n\n3\nWed, Jan 20\nCM1001: Lab 1 - Setup your dev environment\n📖\n🖥️\n🎛️\n\n\n\n\nThu, Jan 21\nCM2007 and CM2011: Setup your dev environment\n📖\n🖥️\n🎛️\n\n\n\n4\nTue, Jan 26\nSupervised Learning - Regression, Regularization, Decision Trees\n📖\n🖥️\n🎛️\n\n\n\n5\nWed, Jan 27\nCM1001: Lab 2 - Data Mining, Bias and Variance\n📖\n🖥️\n🎛️\n📓\n\n\n\nThu, Jan 28\nCM2007 and CM2011: Lab 2 - Data Mining, Bias and Variance\n📖\n🖥️\n🎛️\n📓\n\n\n6\nMon, Feb 1\nUnsupervised Learning and Ensembles\n📖\n🖥️ 🖥️\n🎛️\n\n\n\n7\nTue, Feb 2\nCM1001: Lab 3 - Modeling and Errors\n📖\n🖥️\n🎛️\n\n\n\n\nFri, Feb 5\nCM2007 and CM2011: Lab 3 - Modeling and Errors\n📖\n🖥️\n🎛️\n\n\n\n8\nTue, Feb 9\nDeep Learning and Gradient Descent\n📖\n🖥️\n\n\n\n\n9\nWed, Feb 10\nCM1001: Lab 4 - MLOps\n📖\n\n\n\n\n\n\nFri, Feb 12\nCM2007 and CM2011: Lab 4 - MLOps and MLSpace\n📖\n\n\n\n\n\n10\nTue, Feb 16\nCNNs and Double Descent\n📖\n🖥️ 🖥️\n\n\n\n\n11\nThu, Feb 18\nRNNs and LSTMs, Gradient Descent Optimization\n📖\n🖥️\n\n\n\n\n12\nTue, Feb 23\nNLP and Embeddings\n📖\n🖥️\n\n\n\n\n13\nThu, Feb 25\nTransformers and LLMs\n📖\n🖥️",
     "crumbs": [
       "Course information",
       "Schedule"
@@ -655,9 +655,9 @@
   {
     "objectID": "slides/model_evaluation.html#k-fold-cross-validation",
     "href": "slides/model_evaluation.html#k-fold-cross-validation",
-    "title": "Model Evaluation: Splits, Metrics, Cross-Validation & ROC-AUC",
+    "title": "Model Evaluation",
     "section": "K-Fold Cross-Validation",
-    "text": "K-Fold Cross-Validation\n\nStep-by-Step Procedure:\n\nPartition the entire dataset into \\(K\\) equally-sized chunks (folds).\nFor \\(i = 1\\) to \\(K\\):\n\nTreat fold \\(i\\) as the Validation Set.\nTreat the remaining \\(K-1\\) folds as the Training Set.\nTrain the model and evaluate validation performance score \\(S_i\\).\n\nAverage the scores to get the final generalization performance: \\[\\bar{S} = \\frac{1}{K} \\sum_{i=1}^{K} S_i\\]\n\nStratified K-Fold: Ensures that each fold contains roughly the same percentage of class labels as the complete dataset (highly recommended for imbalanced datasets)."
+    "text": "K-Fold Cross-Validation\n\nShuffle the data and cut it into \\(K\\) equal folds.\nFor each fold \\(k = 1, \\dots, K\\): train on the other \\(K-1\\) folds, evaluate on fold \\(k\\), and record the score \\(S_k\\).\nReport the average (and the spread) of the \\(K\\) scores:\n\n\\[\\text{CV}_{(K)} = \\frac{1}{K}\\sum_{k=1}^{K} S_k \\qquad\\qquad \\text{SE} \\approx \\frac{\\text{sd}(S_1,\\dots,S_K)}{\\sqrt{K}}\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: every sample is used for validation exactly once and for training \\(K-1\\) times. \\(\\text{CV}_{(K)}\\) is the average score over the \\(K\\) held-out folds; the standard error (SE) gives a rough sense of how much that average would wobble.\nWhat it means for the model: you get a performance estimate that uses all your data, without ever scoring the model on a point it was trained on. The \\(K\\) models are thrown away afterwards; the final model is refitted on all the data with the chosen settings."
   },
   {
     "objectID": "slides/model_evaluation.html#k-fold-splits-visual-grid",
@@ -1865,7 +1865,7 @@
     "href": "days/day-3.html#experience",
     "title": "Setting Up Your Workbench",
     "section": "Experience",
-    "text": "Experience",
+    "text": "Experience\n🎛️ Demo app workspaces 📊 Train / Val / Test Splits and 🤖 K-Nearest Neighbors. This is a good check that your environment works.",
     "crumbs": [
       "Daily Materials",
       "Day 3"
@@ -2030,7 +2030,7 @@
     "href": "days/day-4.html#experience",
     "title": "Supervised Learning",
     "section": "Experience",
-    "text": "Experience",
+    "text": "Experience\n🎛️ Demo app workspaces 📈 Regression & Regularization, 📊 Logistic Regression, 🛡️ Support Vector Machines and 🌳 Decision Trees",
     "crumbs": [
       "Daily Materials",
       "Day 4"
@@ -2085,7 +2085,7 @@
     "href": "days/day-6.html#experience",
     "title": "Finding Structure, Combining Strength",
     "section": "Experience",
-    "text": "Experience",
+    "text": "Experience\n🎛️ Demo app workspace 🌳 Decision Trees: increase the depth and watch a single tree overfit, which is the problem ensembles solve",
     "crumbs": [
       "Daily Materials",
       "Day 6"
@@ -2492,7 +2492,7 @@
     "href": "days/day-7.html#experience",
     "title": "All Models Are Wrong",
     "section": "Experience",
-    "text": "Experience",
+    "text": "Experience\n🎛️ Demo app workspaces 📊 Train / Val / Test Splits, 🔄 K-Fold Cross-Validation, 🎯 Precision & Recall and 📈 ROC-AUC Curves",
     "crumbs": [
       "Daily Materials",
       "Day 7"
@@ -2836,7 +2836,7 @@
     "href": "slides/bias_variance.html#recap-training-error-lies",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "Recap: Training Error Lies",
-    "text": "Recap: Training Error Lies\n\n\n                                                \n\n\nLast lecture: as a model gets more complex, training error keeps falling, but test error falls and then rises. Today: why it rises, and what the test error is made of."
+    "text": "Recap: Training Error Lies\n\n\n                            \n                                            \n\n\nLast lecture: as a model gets more complex, training error keeps falling, but test error falls and then rises. Today: why it rises, and what the test error is made of."
   },
   {
     "objectID": "slides/bias_variance.html#where-does-the-data-come-from",
@@ -2850,28 +2850,28 @@
     "href": "slides/bias_variance.html#a-simple-model",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "A Simple Model",
-    "text": "A Simple Model\n\n\n                                                \n\n\nThe line misses an obvious pattern in the data. Its training error is high."
+    "text": "A Simple Model\n\n\n                            \n                                            \n\n\nThe line misses an obvious pattern in the data. Its training error is high."
   },
   {
     "objectID": "slides/bias_variance.html#a-simple-model-on-unseen-data",
     "href": "slides/bias_variance.html#a-simple-model-on-unseen-data",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "A Simple Model on Unseen Data",
-    "text": "A Simple Model on Unseen Data\n\n\n                                                \n\n\nTest error is high too. The model is underfitting: too simple to capture the relationship between \\(x\\) and \\(y\\)."
+    "text": "A Simple Model on Unseen Data\n\n\n                            \n                                            \n\n\nTest error is high too. The model is underfitting: too simple to capture the relationship between \\(x\\) and \\(y\\)."
   },
   {
     "objectID": "slides/bias_variance.html#a-complex-model",
     "href": "slides/bias_variance.html#a-complex-model",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "A Complex Model",
-    "text": "A Complex Model\n\n\n                                                \n\n\nThe curve passes almost exactly through every training point, so training error is close to zero."
+    "text": "A Complex Model\n\n\n                            \n                                            \n\n\nThe curve passes almost exactly through every training point, so training error is close to zero."
   },
   {
     "objectID": "slides/bias_variance.html#a-complex-model-on-unseen-data",
     "href": "slides/bias_variance.html#a-complex-model-on-unseen-data",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "A Complex Model on Unseen Data",
-    "text": "A Complex Model on Unseen Data\n\n\n                                                \n\n\nOn new points the error is large. The model memorized the noise instead of the trend: it is overfitting."
+    "text": "A Complex Model on Unseen Data\n\n\n                            \n                                            \n\n\nOn new points the error is large. The model memorized the noise instead of the trend: it is overfitting."
   },
   {
     "objectID": "slides/bias_variance.html#underfitting-vs-overfitting",
@@ -2934,42 +2934,42 @@
     "href": "slides/bias_variance.html#a-simple-model-many-training-sets",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "A Simple Model, Many Training Sets",
-    "text": "A Simple Model, Many Training Sets\n\n\n                                                \n\n\nThe lines barely move from one dataset to the next (low variance), but on average they miss the curve (high bias)."
+    "text": "A Simple Model, Many Training Sets\n\n\n                            \n                                            \n\n\nThe lines barely move from one dataset to the next (low variance), but on average they miss the curve (high bias)."
   },
   {
     "objectID": "slides/bias_variance.html#a-complex-model-many-training-sets",
     "href": "slides/bias_variance.html#a-complex-model-many-training-sets",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "A Complex Model, Many Training Sets",
-    "text": "A Complex Model, Many Training Sets\n\n\n                                                \n\n\nOn average the curves follow the truth (low bias), but each one wiggles in its own way (high variance), especially near the edges where data is sparse."
+    "text": "A Complex Model, Many Training Sets\n\n\n                            \n                                            \n\n\nOn average the curves follow the truth (low bias), but each one wiggles in its own way (high variance), especially near the edges where data is sparse."
   },
   {
     "objectID": "slides/bias_variance.html#a-balanced-model-many-training-sets",
     "href": "slides/bias_variance.html#a-balanced-model-many-training-sets",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "A Balanced Model, Many Training Sets",
-    "text": "A Balanced Model, Many Training Sets\n\n\n                                                \n\n\nFlexible enough to follow the curve and stable enough not to chase noise: both bias and variance are small. The error is close to the noise floor."
+    "text": "A Balanced Model, Many Training Sets\n\n\n                            \n                                            \n\n\nFlexible enough to follow the curve and stable enough not to chase noise: both bias and variance are small. The error is close to the noise floor."
   },
   {
     "objectID": "slides/bias_variance.html#the-tradeoff-across-complexity",
     "href": "slides/bias_variance.html#the-tradeoff-across-complexity",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "The Tradeoff Across Complexity",
-    "text": "The Tradeoff Across Complexity\n\n\n                                                \n\n\nAs complexity grows, bias² falls and variance rises. Their sum with the noise is the U-shaped test error. The black crosses are test error measured directly on fresh data, and they land on the sum."
+    "text": "The Tradeoff Across Complexity\n\n\n                            \n                                            \n\n\nAs complexity grows, bias² falls and variance rises. Their sum with the noise is the U-shaped test error. The black crosses are test error measured directly on fresh data, and they land on the sum."
   },
   {
     "objectID": "slides/bias_variance.html#where-does-the-error-come-from",
     "href": "slides/bias_variance.html#where-does-the-error-come-from",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "Where Does the Error Come From?",
-    "text": "Where Does the Error Come From?\n\n\n                                                \n\n\nThe same total error can come from very different places. The cure depends on which part is large."
+    "text": "Where Does the Error Come From?\n\n\n                            \n                                            \n\n\nThe same total error can come from very different places. The cure depends on which part is large."
   },
   {
     "objectID": "slides/bias_variance.html#the-dartboard-picture",
     "href": "slides/bias_variance.html#the-dartboard-picture",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "The Dartboard Picture",
-    "text": "The Dartboard Picture\n\n\n                                                \n\n\nEach dart is one model trained on a different dataset, and the bullseye is the truth. Bias is how far the cluster’s centre is from the bullseye. Variance is how spread out the cluster is."
+    "text": "The Dartboard Picture\n\n\n                            \n                                            \n\n\nEach dart is one model trained on a different dataset, and the bullseye is the truth. Bias is how far the cluster’s centre is from the bullseye. Variance is how spread out the cluster is."
   },
   {
     "objectID": "slides/bias_variance.html#check-your-understanding",
@@ -2990,7 +2990,7 @@
     "href": "slides/bias_variance.html#learning-curves",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "Learning Curves",
-    "text": "Learning Curves\n\n\n                                                \n\n\n\nDegree 1: the curves meet quickly, at a high level. More data won’t help; it needs a more flexible model.\nDegree 12: there’s a big gap that closes as data grows. More data helps a lot."
+    "text": "Learning Curves\n\n\n                            \n                                            \n\n\n\nDegree 1: the curves meet quickly, at a high level. More data won’t help; it needs a more flexible model.\nDegree 12: there’s a big gap that closes as data grows. More data helps a lot."
   },
   {
     "objectID": "slides/bias_variance.html#turning-the-knobs",
@@ -3032,14 +3032,14 @@
     "href": "slides/bias_variance.html#inconsistent-labels",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "Inconsistent Labels",
-    "text": "Inconsistent Labels\n\n\n                                                \n\n\n\n\n\nStandardized district labels: 12 spellings → 4 districts\nDropped 12 duplicated rows\nSet 4 impossible areas and 2 negative ages to missing"
+    "text": "Inconsistent Labels\n\n\n                            \n                                            \n\n\n\n\n\nStandardized district labels: 12 spellings → 4 districts\nDropped 12 duplicated rows\nSet 4 impossible areas and 2 negative ages to missing"
   },
   {
     "objectID": "slides/bias_variance.html#where-is-data-missing",
     "href": "slides/bias_variance.html#where-is-data-missing",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "Where Is Data Missing?",
-    "text": "Where Is Data Missing?\n\n\n                                                \n\n\nMissing values are rarely spread evenly. Look for patterns: in the map, the gaps in age_years cluster in one district."
+    "text": "Where Is Data Missing?\n\n\n                            \n                                            \n\n\nMissing values are rarely spread evenly. Look for patterns: in the map, the gaps in age_years cluster in one district."
   },
   {
     "objectID": "slides/bias_variance.html#why-is-it-missing",
@@ -3060,7 +3060,7 @@
     "href": "slides/bias_variance.html#comparing-imputation-methods",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "Comparing Imputation Methods",
-    "text": "Comparing Imputation Methods\n\n\n                                                \n\n\nMean and median imputation stack every gap onto one value, an artificial spike. KNN fills each gap from similar listings and keeps the shape of the distribution."
+    "text": "Comparing Imputation Methods\n\n\n                            \n                                            \n\n\nMean and median imputation stack every gap onto one value, an artificial spike. KNN fills each gap from similar listings and keeps the shape of the distribution."
   },
   {
     "objectID": "slides/bias_variance.html#imputation-without-leakage",
@@ -3081,21 +3081,21 @@
     "href": "slides/bias_variance.html#look-at-the-shape",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "Look at the Shape",
-    "text": "Look at the Shape\n\n\n                                                \n\n\nPrices have a long right tail: the mean sits to the right of the median. Always plot the distribution, not just its summary numbers."
+    "text": "Look at the Shape\n\n\n                            \n                                            \n\n\nPrices have a long right tail: the mean sits to the right of the median. Always plot the distribution, not just its summary numbers."
   },
   {
     "objectID": "slides/bias_variance.html#taming-skew",
     "href": "slides/bias_variance.html#taming-skew",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "Taming Skew",
-    "text": "Taming Skew\n\n\n                                                \n\n\n\nA log transform turns multiplicative differences (“20% more expensive”) into additive ones, and pulls in the long tail.\nMany models, especially linear ones with squared-error loss, behave better on roughly symmetric targets and features."
+    "text": "Taming Skew\n\n\n                            \n                                            \n\n\n\nA log transform turns multiplicative differences (“20% more expensive”) into additive ones, and pulls in the long tail.\nMany models, especially linear ones with squared-error loss, behave better on roughly symmetric targets and features."
   },
   {
     "objectID": "slides/bias_variance.html#outliers-the-iqr-rule",
     "href": "slides/bias_variance.html#outliers-the-iqr-rule",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "Outliers: The IQR Rule",
-    "text": "Outliers: The IQR Rule\n\\[\\text{outlier if} \\quad x &lt; Q_1 - 1.5\\cdot\\text{IQR} \\quad \\text{or} \\quad x &gt; Q_3 + 1.5\\cdot\\text{IQR}\\]\n\n\n                                                \n\n\n\n\n\nIn plain words\n\n\nWhat the rule does: build “fences” one and a half IQRs beyond the middle half of the data, and flag anything outside them. What it means for the analysis: a flag is a prompt to investigate, not to delete. An outlier can be a typo (fix it), a rare but real case (keep it), or a sign that the data is skewed (transform it)."
+    "text": "Outliers: The IQR Rule\n\\[\\text{outlier if} \\quad x &lt; Q_1 - 1.5\\cdot\\text{IQR} \\quad \\text{or} \\quad x &gt; Q_3 + 1.5\\cdot\\text{IQR}\\]\n\n\n                            \n                                            \n\n\n\n\n\nIn plain words\n\n\nWhat the rule does: build “fences” one and a half IQRs beyond the middle half of the data, and flag anything outside them. What it means for the analysis: a flag is a prompt to investigate, not to delete. An outlier can be a typo (fix it), a rare but real case (keep it), or a sign that the data is skewed (transform it)."
   },
   {
     "objectID": "slides/bias_variance.html#correlation",
@@ -3109,28 +3109,28 @@
     "href": "slides/bias_variance.html#the-correlation-matrix",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "The Correlation Matrix",
-    "text": "The Correlation Matrix\n\n\n                                                \n\n\narea_m2 and rooms are strongly correlated with each other and with price: useful, but partly redundant. floor barely relates to anything."
+    "text": "The Correlation Matrix\n\n\n                            \n                                            \n\n\narea_m2 and rooms are strongly correlated with each other and with price: useful, but partly redundant. floor barely relates to anything."
   },
   {
     "objectID": "slides/bias_variance.html#two-numeric-variables-scatter-plots",
     "href": "slides/bias_variance.html#two-numeric-variables-scatter-plots",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "Two Numeric Variables: Scatter Plots",
-    "text": "Two Numeric Variables: Scatter Plots\n\n\n                                                \n\n\nThe overall trend is strong, but colour reveals more: at the same size, Bromma listings are consistently cheaper. Look for groups, not just one trend line."
+    "text": "Two Numeric Variables: Scatter Plots\n\n\n                            \n                                            \n\n\nThe overall trend is strong, but colour reveals more: at the same size, Bromma listings are consistently cheaper. Look for groups, not just one trend line."
   },
   {
     "objectID": "slides/bias_variance.html#numeric-vs-categorical-box-plots",
     "href": "slides/bias_variance.html#numeric-vs-categorical-box-plots",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "Numeric vs Categorical: Box Plots",
-    "text": "Numeric vs Categorical: Box Plots\n\n\n                                                \n\n\nBox plots compare the centre, spread and outliers of the target across categories at a glance."
+    "text": "Numeric vs Categorical: Box Plots\n\n\n                            \n                                            \n\n\nBox plots compare the centre, spread and outliers of the target across categories at a glance."
   },
   {
     "objectID": "slides/bias_variance.html#always-plot-anscombes-quartet",
     "href": "slides/bias_variance.html#always-plot-anscombes-quartet",
     "title": "Bias, Variance & Exploring Your Data",
     "section": "Always Plot: Anscombe’s Quartet",
-    "text": "Always Plot: Anscombe’s Quartet\n\n\n                                                \n\n\nAll four datasets have the same mean, variance, correlation (\\(r \\approx 0.82\\)) and regression line, but completely different stories: a straight line, a curve, one outlier distorting a line, and one point creating a “correlation” on its own."
+    "text": "Always Plot: Anscombe’s Quartet\n\n\n                            \n                                            \n\n\nAll four datasets have the same mean, variance, correlation (\\(r \\approx 0.82\\)) and regression line, but completely different stories: a straight line, a curve, one outlier distorting a line, and one point creating a “correlation” on its own."
   },
   {
     "objectID": "slides/bias_variance.html#quick-tips",
@@ -3239,7 +3239,7 @@
     "href": "days/day-5.html#experience",
     "title": "Look Before You Leap",
     "section": "Experience",
-    "text": "Experience",
+    "text": "Experience\n🎛️ Demo app workspaces ⚖️ Bias–Variance Tradeoff and 🔍 Exploratory Data Analysis",
     "crumbs": [
       "Daily Materials",
       "Day 5"
@@ -3250,10 +3250,1009 @@
     "href": "days/day-5.html#experiment",
     "title": "Look Before You Leap",
     "section": "Experiment",
-    "text": "Experiment\n💻 Lab 2 notebook: EDA of diabetes patient records (download and open in Jupyter)\n💻 Demo app workspaces ⚖️ Bias–Variance Tradeoff and 🔍 Exploratory Data Analysis: run streamlit run demo_app/app.py from the course repository\n\nBack to course schedule ⏎",
+    "text": "Experiment\n💻 Lab 2 notebook: EDA of diabetes patient records (download and open in Jupyter)\n\nBack to course schedule ⏎",
     "crumbs": [
       "Daily Materials",
       "Day 5"
+    ]
+  },
+  {
+    "objectID": "slides/unsupervised.html#learning-without-labels",
+    "href": "slides/unsupervised.html#learning-without-labels",
+    "title": "Unsupervised Learning",
+    "section": "Learning Without Labels",
+    "text": "Learning Without Labels\n\nIn supervised learning every example comes with an answer \\(y\\). In unsupervised learning we only have the inputs \\(\\mathbf{x}\\).\nThe goal is to find structure in the data:\n\nClustering: which examples naturally group together?\nAnomaly detection: which examples don’t fit?\nDimensionality reduction: what simpler description captures the data?\n\nResults often feed further work: clusters become labels, features or hypotheses to test.\nDeep learning relies heavily on self-supervised learning: large language models learn from unlabelled text before being adapted to labelled tasks.\nThe hard part: with no ground truth, it’s hard to say whether a result is right."
+  },
+  {
+    "objectID": "slides/unsupervised.html#where-its-used",
+    "href": "slides/unsupervised.html#where-its-used",
+    "title": "Unsupervised Learning",
+    "section": "Where It’s Used",
+    "text": "Where It’s Used\n\n\n\n\n\n\n\nArea\nExample\n\n\n\n\nMedicine\npatient subgroups (phenotypes) with different outcomes; unusual lab results or ECG segments\n\n\nSport and physiology\nplayer roles from tracking data; sensor faults or abnormal heart-rate responses in wearables\n\n\nBusiness\ncustomer segmentation; fraud detection\n\n\nScience\ngene-expression clusters; protein families; galaxy morphology\n\n\nMachine learning itself\ncompressing features before supervised learning; pre-training representations"
+  },
+  {
+    "objectID": "slides/unsupervised.html#clustering",
+    "href": "slides/unsupervised.html#clustering",
+    "title": "Unsupervised Learning",
+    "section": "Clustering",
+    "text": "Clustering"
+  },
+  {
+    "objectID": "slides/unsupervised.html#patterns-in-data-have-a-long-history",
+    "href": "slides/unsupervised.html#patterns-in-data-have-a-long-history",
+    "title": "Unsupervised Learning",
+    "section": "Patterns in Data Have a Long History",
+    "text": "Patterns in Data Have a Long History\n\n\n\nLondon, 1854. John Snow mapped cholera deaths. They clustered around one water pump on Broad Street.\n\n\nWorld War II. Bullet holes on returning bombers clustered on the wings and fuselage. Abraham Wald argued that armour belonged where there were no holes, because planes hit there didn’t return. The data you see shapes the patterns you find."
+  },
+  {
+    "objectID": "slides/unsupervised.html#what-is-a-good-clustering",
+    "href": "slides/unsupervised.html#what-is-a-good-clustering",
+    "title": "Unsupervised Learning",
+    "section": "What Is a Good Clustering?",
+    "text": "What Is a Good Clustering?\n\nOrganize the data into groups (clusters) so that there is:\n\nhigh similarity within a cluster\nlow similarity between clusters\n\nIn practice we also want an algorithm that:\n\nscales to large datasets, in time and memory\nhandles the data types we have (numbers, categories, text, …)\nneeds few parameters that require domain knowledge to set\nproduces clusters people can interpret and use"
+  },
+  {
+    "objectID": "slides/unsupervised.html#similarity-is-hard-to-define",
+    "href": "slides/unsupervised.html#similarity-is-hard-to-define",
+    "title": "Unsupervised Learning",
+    "section": "Similarity Is Hard to Define",
+    "text": "Similarity Is Hard to Define\n\n\n\n\n\nWe “know it when we see it”, but an algorithm needs a number.\nAre these two similar? By hair, yes. By species, no.\nEvery clustering algorithm depends on a choice of distance or similarity measure (covered later) and on which features you give it.\nChange the features or the distance and you change the clusters."
+  },
+  {
+    "objectID": "slides/unsupervised.html#families-of-clustering-algorithms",
+    "href": "slides/unsupervised.html#families-of-clustering-algorithms",
+    "title": "Unsupervised Learning",
+    "section": "Families of Clustering Algorithms",
+    "text": "Families of Clustering Algorithms\n\n\n\n\n\n\n\n\nFamily\nIdea\nExamples\n\n\n\n\nCentroid-based\neach cluster is represented by a centre\nk-means, k-medoids\n\n\nHierarchical\nbuild a tree of nested clusters\nagglomerative (bottom-up), divisive (top-down)\n\n\nDensity-based\nclusters are dense regions separated by sparse ones\nDBSCAN, HDBSCAN, OPTICS\n\n\nProbabilistic\neach cluster is a probability distribution\nGaussian mixture models\n\n\nGraph-based\ncut a similarity graph into well-connected parts\nspectral clustering"
+  },
+  {
+    "objectID": "slides/unsupervised.html#k-means-1",
+    "href": "slides/unsupervised.html#k-means-1",
+    "title": "Unsupervised Learning",
+    "section": "k-means",
+    "text": "k-means\n\n\n\n\n\nChoose \\(k\\) cluster centres and assign every point to its nearest centre, placing the centres so that points are as close to them as possible."
+  },
+  {
+    "objectID": "slides/unsupervised.html#the-k-means-objective",
+    "href": "slides/unsupervised.html#the-k-means-objective",
+    "title": "Unsupervised Learning",
+    "section": "The k-means Objective",
+    "text": "The k-means Objective\n\\[J = \\sum_{j=1}^{k} \\sum_{\\mathbf{x}_i \\in C_j} \\big\\|\\mathbf{x}_i - \\boldsymbol{\\mu}_j\\big\\|^2\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: for every point, measure the squared Euclidean distance to the centre \\(\\boldsymbol\\mu_j\\) of the cluster \\(C_j\\) it belongs to, and add these up over all points. This total is called the inertia or within-cluster sum of squares.\nWhat it means for the model: k-means looks for the centres and assignments that make \\(J\\) as small as possible: tight, compact clusters. Finding the true minimum is computationally hard, so k-means uses a quick iterative method that finds a good solution, not necessarily the best one."
+  },
+  {
+    "objectID": "slides/unsupervised.html#the-algorithm",
+    "href": "slides/unsupervised.html#the-algorithm",
+    "title": "Unsupervised Learning",
+    "section": "The Algorithm",
+    "text": "The Algorithm\n\nPick \\(k\\) starting centres (for example, \\(k\\) random data points).\nAssign: give each point to its nearest centre.\nUpdate: move each centre to the mean of the points assigned to it.\nRepeat steps 2–3 until the assignments stop changing.\n\n\n\n\nIn plain words\n\n\nEach step can only lower \\(J\\): assigning to the nearest centre can’t increase any distance, and the mean is the point closest (in squared distance) to a group of points. So the algorithm always converges, usually in a few iterations, but possibly to a local minimum."
+  },
+  {
+    "objectID": "slides/unsupervised.html#k-means-step-by-step",
+    "href": "slides/unsupervised.html#k-means-step-by-step",
+    "title": "Unsupervised Learning",
+    "section": "k-means, Step by Step",
+    "text": "k-means, Step by Step"
+  },
+  {
+    "objectID": "slides/unsupervised.html#strengths-and-weaknesses",
+    "href": "slides/unsupervised.html#strengths-and-weaknesses",
+    "title": "Unsupervised Learning",
+    "section": "Strengths and Weaknesses",
+    "text": "Strengths and Weaknesses\n\n\nStrengths\n\nSimple to understand and implement.\nFast: \\(O(t\\,k\\,n)\\) for \\(n\\) points, \\(k\\) clusters and \\(t\\) iterations. Since \\(k\\) and \\(t\\) are usually small, it is roughly linear in \\(n\\).\nThe most widely used clustering algorithm.\n\n\nWeaknesses\n\nYou must choose \\(k\\).\nThe result depends on the starting centres (local optima).\nNeeds a mean, so it only works directly on numeric data. For categories, k-modes uses the most frequent value instead.\nSensitive to outliers.\nAssumes roughly round, similar-sized clusters."
+  },
+  {
+    "objectID": "slides/unsupervised.html#weakness-starting-centres",
+    "href": "slides/unsupervised.html#weakness-starting-centres",
+    "title": "Unsupervised Learning",
+    "section": "Weakness: Starting Centres",
+    "text": "Weakness: Starting Centres\n\n\n                                                \n\n\nFix: run k-means many times from different starts and keep the lowest inertia (n_init in scikit-learn), and use k-means++, which spreads the starting centres out."
+  },
+  {
+    "objectID": "slides/unsupervised.html#weakness-outliers",
+    "href": "slides/unsupervised.html#weakness-outliers",
+    "title": "Unsupervised Learning",
+    "section": "Weakness: Outliers",
+    "text": "Weakness: Outliers\n\n\n                                                \n\n\nThe squared distance in \\(J\\) lets one extreme point pull a centre towards it. k-medoids, which uses actual data points as centres, is more robust."
+  },
+  {
+    "objectID": "slides/unsupervised.html#weakness-cluster-shape",
+    "href": "slides/unsupervised.html#weakness-cluster-shape",
+    "title": "Unsupervised Learning",
+    "section": "Weakness: Cluster Shape",
+    "text": "Weakness: Cluster Shape"
+  },
+  {
+    "objectID": "slides/unsupervised.html#using-a-k-means-model",
+    "href": "slides/unsupervised.html#using-a-k-means-model",
+    "title": "Unsupervised Learning",
+    "section": "Using a k-means Model",
+    "text": "Using a k-means Model\n\nk-means is for discovering groups, not for predicting a continuous value.\nA new point can be assigned to the cluster with the nearest centre: this is how a fitted model labels new data.\nBut refitting with new data can move the centres and change every cluster, so don’t treat cluster numbers as stable IDs.\nClusters are a hypothesis. Check them against domain knowledge: do the groups mean anything?"
+  },
+  {
+    "objectID": "slides/unsupervised.html#the-silhouette-score",
+    "href": "slides/unsupervised.html#the-silhouette-score",
+    "title": "Unsupervised Learning",
+    "section": "The Silhouette Score",
+    "text": "The Silhouette Score\n\\[s(i) = \\frac{b(i) - a(i)}{\\max\\{a(i),\\, b(i)\\}}\\]\n\\(a(i)\\): average distance from point \\(i\\) to the other points in its own cluster. \\(b(i)\\): average distance from \\(i\\) to the points in the nearest other cluster.\n\n\n\nIn plain words\n\n\nWhat the equation does: compare how close a point is to its own cluster (\\(a\\)) with how close it is to the next-best cluster (\\(b\\)). The result runs from −1 to +1. Near +1, the point sits well inside its cluster. Near 0, it is on a border. Negative, it is probably in the wrong cluster.\nWhat it means for the model: averaging \\(s(i)\\) over all points gives one score for the whole clustering. Unlike inertia, it doesn’t automatically improve as \\(k\\) grows, so it can be used to compare different values of \\(k\\)."
+  },
+  {
+    "objectID": "slides/unsupervised.html#choosing-k-elbow-and-silhouette",
+    "href": "slides/unsupervised.html#choosing-k-elbow-and-silhouette",
+    "title": "Unsupervised Learning",
+    "section": "Choosing k: Elbow and Silhouette",
+    "text": "Choosing k: Elbow and Silhouette\n\n\n                                                \n\n\n\nElbow: inertia always falls as \\(k\\) grows. Look for the point where adding clusters stops helping much.\nSilhouette: pick the \\(k\\) with the highest mean score.\nNeither is a law. Use them alongside what the clusters mean."
+  },
+  {
+    "objectID": "slides/unsupervised.html#silhouette-analysis",
+    "href": "slides/unsupervised.html#silhouette-analysis",
+    "title": "Unsupervised Learning",
+    "section": "Silhouette Analysis",
+    "text": "Silhouette Analysis\n\n\n                                                \n\n\nEach bar is one point. Wide, even clusters with few negative values indicate a good clustering. If labels are available for some data, external measures such as the adjusted Rand index compare clusters with known groups."
+  },
+  {
+    "objectID": "slides/unsupervised.html#agglomerative-clustering",
+    "href": "slides/unsupervised.html#agglomerative-clustering",
+    "title": "Unsupervised Learning",
+    "section": "Agglomerative Clustering",
+    "text": "Agglomerative Clustering\n\n\n\n\n\nStart with every point as its own cluster, then repeatedly merge the two closest clusters until only one is left."
+  },
+  {
+    "objectID": "slides/unsupervised.html#the-algorithm-and-the-dendrogram",
+    "href": "slides/unsupervised.html#the-algorithm-and-the-dendrogram",
+    "title": "Unsupervised Learning",
+    "section": "The Algorithm and the Dendrogram",
+    "text": "The Algorithm and the Dendrogram\n\n\n                                                \n\n\n\nThe dendrogram records every merge. The height of a join is the distance between the two clusters merged.\nIt gives not one clustering but a whole family: cut the tree at any height to get a number of clusters."
+  },
+  {
+    "objectID": "slides/unsupervised.html#what-does-closest-clusters-mean",
+    "href": "slides/unsupervised.html#what-does-closest-clusters-mean",
+    "title": "Unsupervised Learning",
+    "section": "What Does “Closest Clusters” Mean?",
+    "text": "What Does “Closest Clusters” Mean?\n\n\n\n\n\n\n\n\nLinkage\nDistance between clusters \\(A\\) and \\(B\\)\nBehaviour\n\n\n\n\nSingle\n\\(\\min_{a \\in A,\\, b \\in B} d(a, b)\\), the closest pair\nfollows chains; finds odd shapes, sensitive to noise\n\n\nComplete\n\\(\\max_{a \\in A,\\, b \\in B} d(a, b)\\), the farthest pair\ncompact clusters of similar diameter\n\n\nAverage\nmean of \\(d(a,b)\\) over all pairs\na compromise\n\n\nWard\nincrease in within-cluster sum of squares after merging\nround clusters, like k-means"
+  },
+  {
+    "objectID": "slides/unsupervised.html#interpreting-hierarchical-clustering",
+    "href": "slides/unsupervised.html#interpreting-hierarchical-clustering",
+    "title": "Unsupervised Learning",
+    "section": "Interpreting Hierarchical Clustering",
+    "text": "Interpreting Hierarchical Clustering\n\nAdvantages\n\nNo need to choose the number of clusters in advance: decide by cutting the tree.\nThe nested structure often matches how people think about a domain (species → genus → family).\n\nDisadvantages\n\nNeeds all pairwise distances: \\(O(n^2)\\) memory, and at least \\(O(n^2)\\) time. It is impractical for very large \\(n\\).\nMerges are greedy and never undone, so an early mistake stays.\nWhere to cut, and which linkage to use, are subjective choices."
+  },
+  {
+    "objectID": "slides/unsupervised.html#density-based-clustering",
+    "href": "slides/unsupervised.html#density-based-clustering",
+    "title": "Unsupervised Learning",
+    "section": "Density-Based Clustering",
+    "text": "Density-Based Clustering\n\nIdea: clusters are dense regions of points, separated by sparse regions.\nTwo parameters: a radius \\(\\varepsilon\\) (eps) and a minimum number of points MinPts.\nEvery point is one of three types:\n\nCore point: has at least MinPts points (including itself) within distance \\(\\varepsilon\\).\nBorder point: not a core point, but within \\(\\varepsilon\\) of one.\nNoise point: neither. It belongs to no cluster.\n\nA cluster grows from a core point by adding everything reachable through chains of core points."
+  },
+  {
+    "objectID": "slides/unsupervised.html#dbscan-in-action",
+    "href": "slides/unsupervised.html#dbscan-in-action",
+    "title": "Unsupervised Learning",
+    "section": "DBSCAN in Action",
+    "text": "DBSCAN in Action"
+  },
+  {
+    "objectID": "slides/unsupervised.html#how-it-works",
+    "href": "slides/unsupervised.html#how-it-works",
+    "title": "Unsupervised Learning",
+    "section": "How It Works",
+    "text": "How It Works\n\nPick an unvisited point and look at its \\(\\varepsilon\\)-neighbourhood.\nIf it is a core point, start a new cluster. Add every point in its neighbourhood, and keep expanding through any of them that are core points too.\nIf it is not a core point, mark it as noise for now. It may later turn out to be a border point of some cluster.\nRepeat until every point has been visited.\n\nThe number of clusters is discovered, not chosen, and noise points are left out, which makes DBSCAN a simple anomaly detector too."
+  },
+  {
+    "objectID": "slides/unsupervised.html#choosing-eps-the-k-distance-graph",
+    "href": "slides/unsupervised.html#choosing-eps-the-k-distance-graph",
+    "title": "Unsupervised Learning",
+    "section": "Choosing eps: The k-distance Graph",
+    "text": "Choosing eps: The k-distance Graph\n\n\n                                                \n\n\n\nSet \\(k\\) = MinPts. A common starting point is MinPts ≈ 2 × the number of features.\nSort the points by the distance to their \\(k\\)-th nearest neighbour. Where the curve bends sharply upwards, points stop being in dense regions. That distance is a good \\(\\varepsilon\\)."
+  },
+  {
+    "objectID": "slides/unsupervised.html#when-to-use-dbscan",
+    "href": "slides/unsupervised.html#when-to-use-dbscan",
+    "title": "Unsupervised Learning",
+    "section": "When to Use DBSCAN",
+    "text": "When to Use DBSCAN\n\n\nGood for\n\nClusters of arbitrary shape (lidar point clouds, spatial data, satellite images).\nData with noise and outliers, which it labels instead of forcing into clusters.\nWhen you don’t know how many clusters there are.\n\n\nNot good for\n\nClusters of very different density: one \\(\\varepsilon\\) can’t fit them all. HDBSCAN handles this.\nHigh-dimensional data, where distances become less informative.\nWhen you need very stable results: small changes in \\(\\varepsilon\\) or MinPts can change the clustering a lot."
+  },
+  {
+    "objectID": "slides/unsupervised.html#measuring-distance",
+    "href": "slides/unsupervised.html#measuring-distance",
+    "title": "Unsupervised Learning",
+    "section": "Measuring Distance",
+    "text": "Measuring Distance\nFor two points \\(\\mathbf{x}\\) and \\(\\mathbf{y}\\) with \\(n\\) features:\n\n\n\n\n\n\n\n\nMeasure\nFormula\nNotes\n\n\n\n\nEuclidean\n\\(\\sqrt{\\sum_{i}(x_i - y_i)^2}\\)\nstraight-line distance; the default for k-means\n\n\nManhattan\n\\(\\sum_{i}\\lvert x_i - y_i\\rvert\\)\ndistance along a grid of streets; less affected by one large difference\n\n\nMinkowski\n\\(\\left(\\sum_{i}\\lvert x_i - y_i\\rvert^p\\right)^{1/p}\\)\n\\(p = 1\\) is Manhattan, \\(p = 2\\) is Euclidean, \\(p \\to \\infty\\) is the largest single difference\n\n\nCosine similarity\n\\(\\dfrac{\\mathbf{x}\\cdot\\mathbf{y}}{\\lVert\\mathbf{x}\\rVert\\,\\lVert\\mathbf{y}\\rVert} = \\cos\\theta\\)\ncompares direction, ignoring length; common for text and embeddings\n\n\nJaccard similarity\n\\(\\dfrac{\\lvert A \\cap B\\rvert}{\\lvert A \\cup B\\rvert}\\)\nfor sets: shared items divided by all items"
+  },
+  {
+    "objectID": "slides/unsupervised.html#manhattan-vs-euclidean",
+    "href": "slides/unsupervised.html#manhattan-vs-euclidean",
+    "title": "Unsupervised Learning",
+    "section": "Manhattan vs Euclidean",
+    "text": "Manhattan vs Euclidean\n\n\n\nOn a city grid, the red, blue and yellow routes all have the same Manhattan distance. The Euclidean distance is the diagonal “as the crow flies”."
+  },
+  {
+    "objectID": "slides/unsupervised.html#cosine-and-jaccard",
+    "href": "slides/unsupervised.html#cosine-and-jaccard",
+    "title": "Unsupervised Learning",
+    "section": "Cosine and Jaccard",
+    "text": "Cosine and Jaccard\n\n\n\nCosine: the angle \\(\\theta\\) between two vectors. Two documents using the same words in the same proportions point the same way, even if one is much longer.\n\n\nJaccard (intersection over union): the overlap of two sets relative to everything in either, for example shared symptoms between patients or shared items in shopping baskets."
+  },
+  {
+    "objectID": "slides/unsupervised.html#many-measures-for-many-data-types",
+    "href": "slides/unsupervised.html#many-measures-for-many-data-types",
+    "title": "Unsupervised Learning",
+    "section": "Many Measures for Many Data Types",
+    "text": "Many Measures for Many Data Types\n\n\n\n\n\nStrings: Levenshtein (edits needed) or Hamming (differing positions).\nDistributions: Jensen–Shannon, chi-square.\nCorrelated features: Mahalanobis (used again in anomaly detection).\nRankings: Spearman.\nOr define your own, based on what “similar” means in your domain.\nWhatever you choose, scale your features: a feature measured in thousands will dominate one measured in fractions."
+  },
+  {
+    "objectID": "slides/unsupervised.html#the-curse-of-dimensionality",
+    "href": "slides/unsupervised.html#the-curse-of-dimensionality",
+    "title": "Unsupervised Learning",
+    "section": "The Curse of Dimensionality",
+    "text": "The Curse of Dimensionality\n\n\n\n\n\n\n                                                \n\n\nAs the number of features grows, data becomes sparse, and a point’s nearest and farthest neighbours end up almost equally far away. Distance-based methods lose their footing."
+  },
+  {
+    "objectID": "slides/unsupervised.html#nearest-neighbours-a-shared-building-block",
+    "href": "slides/unsupervised.html#nearest-neighbours-a-shared-building-block",
+    "title": "Unsupervised Learning",
+    "section": "Nearest Neighbours: a Shared Building Block",
+    "text": "Nearest Neighbours: a Shared Building Block\n\n\n\n\n\nThe k-nearest-neighbour classifier is supervised (see the supervised-learning lecture), but the neighbour search behind it is used across unsupervised learning:\n\nDBSCAN’s core points and k-distance graph\nk-NN and LOF anomaly scores (next section)\n\nSame caveats everywhere: the choice of \\(k\\), the distance measure, feature scaling, and the curse of dimensionality."
+  },
+  {
+    "objectID": "slides/unsupervised.html#what-is-an-anomaly",
+    "href": "slides/unsupervised.html#what-is-an-anomaly",
+    "title": "Unsupervised Learning",
+    "section": "What Is an Anomaly?",
+    "text": "What Is an Anomaly?\n\nAn outlier is an observation that deviates so much from the others that it seems to have been generated by a different mechanism.\nAnomalies are not the same as noise:\n\nnoise is random variation in a measurement, and should be handled before detection\nanomalies are interesting precisely because they break the pattern of normal data\n\nOutlier detection looks for odd points in the data you have. Novelty detection trains on clean, normal data and flags odd new points.\nApplications: card and insurance fraud, network intrusion, equipment and sensor faults, unusual ECG segments or lab results, irregular athlete biomarkers."
+  },
+  {
+    "objectID": "slides/unsupervised.html#three-kinds-of-anomaly",
+    "href": "slides/unsupervised.html#three-kinds-of-anomaly",
+    "title": "Unsupervised Learning",
+    "section": "Three Kinds of Anomaly",
+    "text": "Three Kinds of Anomaly\n\n\n                                                \n\n\n\nGlobal: far from all other data.\nContextual: normal in general, abnormal in its context (time, place). The features split into contextual (date) and behavioural (temperature) ones.\nCollective: each point looks normal, but the group or sequence doesn’t. Detecting it requires modelling relationships between points."
+  },
+  {
+    "objectID": "slides/unsupervised.html#why-its-hard",
+    "href": "slides/unsupervised.html#why-its-hard",
+    "title": "Unsupervised Learning",
+    "section": "Why It’s Hard",
+    "text": "Why It’s Hard\n\nWhat is normal? It’s hard to describe every kind of normal behaviour, and the border between normal and anomalous is a grey area.\nIt depends on the application: a small deviation can matter in clinical data, while marketing data fluctuates widely.\nNoise blurs the line between normal points and anomalies, and can hide real anomalies.\nLabels are rare: usually you don’t know which points are anomalies, so methods are mostly unsupervised.\nExplanation: a useful detector says why a point is unusual and how unusual it is."
+  },
+  {
+    "objectID": "slides/unsupervised.html#approaches",
+    "href": "slides/unsupervised.html#approaches",
+    "title": "Unsupervised Learning",
+    "section": "Approaches",
+    "text": "Approaches\n\n\n\n\n\n\n\n\nApproach\nAssumption about normal data\nExample methods\n\n\n\n\nStatistical\nfollows a known distribution\nz-scores, Mahalanobis distance, Gaussian mixtures\n\n\nDistance-based\nnormal points have close neighbours\nk-NN distance\n\n\nDensity-based\nnormal points sit in regions as dense as their neighbours’\nLocal Outlier Factor (LOF), DBSCAN noise\n\n\nIsolation-based\nanomalies are few and different, so easy to separate\nIsolation Forest\n\n\nBoundary-based\nnormal data fits inside a learned boundary\nOne-Class SVM\n\n\nReconstruction-based\na compressed representation explains normal data well\nPCA, autoencoders\n\n\n\nWith some labelled anomalies the task becomes supervised classification with extreme class imbalance. With only normal examples it is semi-supervised (novelty) detection."
+  },
+  {
+    "objectID": "slides/unsupervised.html#our-test-data",
+    "href": "slides/unsupervised.html#our-test-data",
+    "title": "Unsupervised Learning",
+    "section": "Our Test Data",
+    "text": "Our Test Data\nThe examples below use a dataset with four known anomalies:\n\nA: a sparse, spread-out cluster of normal points\nD: a small, dense cluster of normal points\nC: a global outlier, far from everything\nP: two outliers close to each other\nL: a local outlier. It is near the dense cluster D, about as far from D’s centre as many of A’s normal points are from A’s centre, but very far for D."
+  },
+  {
+    "objectID": "slides/unsupervised.html#statistical-mahalanobis-distance",
+    "href": "slides/unsupervised.html#statistical-mahalanobis-distance",
+    "title": "Unsupervised Learning",
+    "section": "Statistical: Mahalanobis Distance",
+    "text": "Statistical: Mahalanobis Distance\n\\[D_M(\\mathbf{x}) = \\sqrt{(\\mathbf{x} - \\boldsymbol{\\mu})^{\\top}\\,\\boldsymbol{\\Sigma}^{-1}\\,(\\mathbf{x} - \\boldsymbol{\\mu})}\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: measure how far \\(\\mathbf{x}\\) is from the centre \\(\\boldsymbol\\mu\\) of the data, counting distance in units of the data’s own spread and correlation (the covariance \\(\\boldsymbol\\Sigma\\)). In one dimension it is just the z-score: how many standard deviations from the mean.\nWhat it means for the model: the model of “normal” is a single elliptical blob. That works when normal data really is one Gaussian-like cloud, and fails when normal data has several clusters, as ours does. Use robust estimates of \\(\\boldsymbol\\mu\\) and \\(\\boldsymbol\\Sigma\\), otherwise the outliers distort the very statistics used to find them."
+  },
+  {
+    "objectID": "slides/unsupervised.html#distance-based-k-nn-distance",
+    "href": "slides/unsupervised.html#distance-based-k-nn-distance",
+    "title": "Unsupervised Learning",
+    "section": "Distance-Based: k-NN Distance",
+    "text": "Distance-Based: k-NN Distance\n\\[\\text{score}(\\mathbf{x}) = d\\big(\\mathbf{x},\\ \\mathbf{x}_{(k)}\\big), \\quad \\text{the distance to the } k\\text{-th nearest neighbour}\\]\n\n\n                                                \n\n\nWith \\(k = 1\\) the two P points vouch for each other and look normal. With \\(k = 5\\) they stand out. But L is still missed: by absolute distance it looks like a normal member of the sparse cluster A."
+  },
+  {
+    "objectID": "slides/unsupervised.html#density-based-local-outlier-factor",
+    "href": "slides/unsupervised.html#density-based-local-outlier-factor",
+    "title": "Unsupervised Learning",
+    "section": "Density-Based: Local Outlier Factor",
+    "text": "Density-Based: Local Outlier Factor\n\\[\\text{LOF}_k(\\mathbf{x}) = \\frac{1}{|N_k(\\mathbf{x})|} \\sum_{\\mathbf{o} \\in N_k(\\mathbf{x})} \\frac{\\text{lrd}_k(\\mathbf{o})}{\\text{lrd}_k(\\mathbf{x})}\\]\n\\(N_k(\\mathbf{x})\\): the \\(k\\) nearest neighbours of \\(\\mathbf{x}\\). \\(\\text{lrd}_k\\): the local reachability density, roughly 1 / (average distance to those neighbours).\n\n\n\nIn plain words\n\n\nWhat the equation does: estimate how densely packed the points around \\(\\mathbf{x}\\) are, do the same for each of its neighbours, and take the average ratio. About 1 means \\(\\mathbf{x}\\) is as crowded as its neighbours. Much larger than 1 means \\(\\mathbf{x}\\) sits in a much emptier spot than its neighbours do.\nWhat it means for the model: “normal” is judged locally, relative to each point’s own neighbourhood. A point can be close to others in absolute terms and still be anomalous for its region. That is exactly the case of L."
+  },
+  {
+    "objectID": "slides/unsupervised.html#lof-finds-the-local-outlier",
+    "href": "slides/unsupervised.html#lof-finds-the-local-outlier",
+    "title": "Unsupervised Learning",
+    "section": "LOF Finds the Local Outlier",
+    "text": "LOF Finds the Local Outlier"
+  },
+  {
+    "objectID": "slides/unsupervised.html#isolation-forest",
+    "href": "slides/unsupervised.html#isolation-forest",
+    "title": "Unsupervised Learning",
+    "section": "Isolation Forest",
+    "text": "Isolation Forest\n\n\n                                                \n\n\n\\[s(\\mathbf{x}) = 2^{-\\,\\mathbb{E}[h(\\mathbf{x})] / c(n)}\\]\n\n\n\nIn plain words\n\n\nWhat it does: build many random trees that split the data with random cuts. \\(h(\\mathbf{x})\\) is the number of cuts needed to isolate \\(\\mathbf{x}\\), averaged over trees, and \\(c(n)\\) is the typical number for a sample of size \\(n\\). A short path gives a score near 1, which means anomalous. What it means for the model: no distances or densities are needed, so it is fast and works well with many features. It is one of the most popular detectors in practice."
+  },
+  {
+    "objectID": "slides/unsupervised.html#comparing-detectors",
+    "href": "slides/unsupervised.html#comparing-detectors",
+    "title": "Unsupervised Learning",
+    "section": "Comparing Detectors",
+    "text": "Comparing Detectors\n\n\n                                                \n\n\nThe colour shows the score each method would give to any point in the plane. The single-blob Mahalanobis model ignores the two clusters. k-NN, Isolation Forest and One-Class SVM follow absolute distance. Only LOF adapts to each cluster’s own density."
+  },
+  {
+    "objectID": "slides/unsupervised.html#choosing-a-detector",
+    "href": "slides/unsupervised.html#choosing-a-detector",
+    "title": "Unsupervised Learning",
+    "section": "Choosing a Detector",
+    "text": "Choosing a Detector\n\n\n\n\n\n\n\n\nMethod\nStrengths\nWeaknesses\n\n\n\n\nMahalanobis / z-score\nsimple, fast, interpretable\nassumes one Gaussian-like cloud\n\n\nk-NN distance\nno distributional assumption; gives a degree of outlierness; handles several clusters\n\\(O(n^2)\\) neighbour search; sensitive to \\(k\\); fails with varying density\n\n\nLOF\nhandles clusters of different density\n\\(O(n^2)\\); must choose \\(k\\); scores are hard to compare across datasets\n\n\nIsolation Forest\nfast, scales to many features and large \\(n\\)\nweaker on purely local anomalies\n\n\nOne-Class SVM\nflexible boundary\nsensitive to the kernel and \\(\\nu\\); slow on large data\n\n\nReconstruction (PCA, autoencoder)\nworks on images, signals and other high-dimensional data\nneeds mostly normal training data"
+  },
+  {
+    "objectID": "slides/unsupervised.html#anomalies-by-reconstruction-error",
+    "href": "slides/unsupervised.html#anomalies-by-reconstruction-error",
+    "title": "Unsupervised Learning",
+    "section": "Anomalies by Reconstruction Error",
+    "text": "Anomalies by Reconstruction Error\n\n\n                                                \n\n\nPCA finds the few directions along which the data varies most. Compress each image onto 8 of them and rebuild it. Typical digits rebuild well. Unusually written ones don’t, so the reconstruction error works as an anomaly score. Autoencoders apply the same idea with neural networks."
+  },
+  {
+    "objectID": "slides/unsupervised.html#evaluating-anomaly-detectors",
+    "href": "slides/unsupervised.html#evaluating-anomaly-detectors",
+    "title": "Unsupervised Learning",
+    "section": "Evaluating Anomaly Detectors",
+    "text": "Evaluating Anomaly Detectors\n\nUsually unlabelled: inspect the top-ranked anomalies with a domain expert.\nWith some labels, remember that anomalies are rare:\n\naccuracy is meaningless: “nothing is anomalous” is 99% accurate if 1% are anomalies\nprefer precision at k (of the top \\(k\\) flagged, how many are real?) and average precision\nROC-AUC can look optimistic under heavy imbalance (see the model-evaluation lecture)\n\nA detector is only useful if someone can act on its alerts: too many false alarms and people stop looking."
+  },
+  {
+    "objectID": "slides/unsupervised.html#what-are-we-optimizing",
+    "href": "slides/unsupervised.html#what-are-we-optimizing",
+    "title": "Unsupervised Learning",
+    "section": "What Are We Optimizing?",
+    "text": "What Are We Optimizing?\n\n\n\n\n\nThe success of a model depends on how its data is represented. Representation learning searches for internal features that make the task easier, instead of only tuning a model on fixed inputs."
+  },
+  {
+    "objectID": "slides/unsupervised.html#a-better-space-can-make-a-problem-easy",
+    "href": "slides/unsupervised.html#a-better-space-can-make-a-problem-easy",
+    "title": "Unsupervised Learning",
+    "section": "A Better Space Can Make a Problem Easy",
+    "text": "A Better Space Can Make a Problem Easy\n\n\n\n\n\nTwo rings can’t be separated by a straight line in the original space (left). After mapping each point to its squared coordinates \\((x_1^2, x_2^2)\\), they can (right). Kernels, PCA, embeddings and the hidden layers of neural networks all learn or choose a new space."
+  },
+  {
+    "objectID": "slides/unsupervised.html#images-as-points",
+    "href": "slides/unsupervised.html#images-as-points",
+    "title": "Unsupervised Learning",
+    "section": "Images as Points",
+    "text": "Images as Points\n\n\n                                                \n\n\n\nEach 8 × 8 image is a vector of 64 numbers, one per pixel: a point in 64-dimensional space.\nMost of those dimensions are redundant: neighbouring pixels move together. Can we describe the digits with far fewer numbers?"
+  },
+  {
+    "objectID": "slides/unsupervised.html#principal-component-analysis-pca",
+    "href": "slides/unsupervised.html#principal-component-analysis-pca",
+    "title": "Unsupervised Learning",
+    "section": "Principal Component Analysis (PCA)",
+    "text": "Principal Component Analysis (PCA)\n\n\n                                                \n\n\nPCA finds the directions of greatest variance and projects the data onto them. Here about a third of the dimensions keep 90% of the variance, and even two components separate some digits."
+  },
+  {
+    "objectID": "slides/unsupervised.html#t-sne-a-non-linear-map",
+    "href": "slides/unsupervised.html#t-sne-a-non-linear-map",
+    "title": "Unsupervised Learning",
+    "section": "t-SNE: a Non-Linear Map",
+    "text": "t-SNE: a Non-Linear Map\n\n\n                                                \n\n\n\nt-SNE places points so that neighbours in the original space stay neighbours in 2D. The digits separate without ever seeing a label.\nUse it for visualization only: distances between clusters and cluster sizes in the plot don’t mean much, and the result changes with its settings."
+  },
+  {
+    "objectID": "slides/unsupervised.html#dimensions-meaning-and-interpretation",
+    "href": "slides/unsupervised.html#dimensions-meaning-and-interpretation",
+    "title": "Unsupervised Learning",
+    "section": "Dimensions, Meaning and Interpretation",
+    "text": "Dimensions, Meaning and Interpretation\n\nWord embeddings: words as vectors where direction carries meaning (NLP lecture).\nProtein and molecule spaces: similar structures cluster together, which helps find related proteins or candidate drugs.\nGenomics: single-cell gene-expression data is routinely reduced with PCA and visualized with t-SNE or UMAP to find cell types.\nPhysiology and sport: movement and wearable-sensor data compressed into a few interpretable components (gait patterns, workload).\nThe open question is always interpretation: what does a learned dimension actually represent?"
+  },
+  {
+    "objectID": "slides/unsupervised.html#key-takeaways",
+    "href": "slides/unsupervised.html#key-takeaways",
+    "title": "Unsupervised Learning",
+    "section": "Key Takeaways",
+    "text": "Key Takeaways\n\nUnsupervised learning finds structure without labels: groups and anomalies.\nk-means is fast and simple but needs \\(k\\), depends on its start, dislikes outliers and assumes round clusters. Hierarchical clustering gives a whole tree of clusterings. DBSCAN finds arbitrary shapes and labels noise.\nEvery method rests on a distance or similarity measure. Choose it, and scale your features, deliberately. Distances degrade in high dimensions.\nAnomaly detectors encode different ideas of normal: a single distribution, close neighbours, local density, easy isolation, or good reconstruction. Match the method to the kind of anomaly you expect.\nClusters and anomaly flags are hypotheses. Validate them with domain knowledge."
+  },
+  {
+    "objectID": "slides/unsupervised.html#check-your-understanding",
+    "href": "slides/unsupervised.html#check-your-understanding",
+    "title": "Unsupervised Learning",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nWhy can k-means converge to different answers on the same data, and what are two ways to reduce the problem?\nYour data has two clusters of very different density. Why might DBSCAN struggle, and which method might work better?\nIn our anomaly example, why did k-NN distance miss point L while LOF caught it?\n\n\n\nLloyd’s algorithm only finds a local minimum of the inertia; the start determines which. Use many restarts (n_init) and k-means++ initialization.\nA single eps cannot be dense enough for the dense cluster and loose enough for the sparse one. HDBSCAN (or OPTICS) handles varying density.\nk-NN distance is absolute: L’s distance to its neighbours is similar to normal spacing in the sparse cluster A. LOF compares L’s density with its neighbours’ (in dense cluster D), where L is far emptier."
+  },
+  {
+    "objectID": "slides/ensembles.html#decision-trees-a-recap",
+    "href": "slides/ensembles.html#decision-trees-a-recap",
+    "title": "Decision Trees and Ensembles",
+    "section": "Decision Trees: a Recap",
+    "text": "Decision Trees: a Recap\n\nA tree makes a prediction through a sequence of if–then questions about the features, from the root down to a leaf.\nEach leaf holds a prediction: the majority class (classification) or the average value (regression).\nTraining means choosing which questions to ask, and in which order.\nTrees are popular because they are easy to read, handle both classification and regression, and need no feature scaling.\nLecture 4 introduced the splitting criteria. Here we build a tree by hand, then see why many trees beat one."
+  },
+  {
+    "objectID": "slides/ensembles.html#lets-build-a-tree",
+    "href": "slides/ensembles.html#lets-build-a-tree",
+    "title": "Decision Trees and Ensembles",
+    "section": "Let’s Build a Tree",
+    "text": "Let’s Build a Tree\n\n\n\n\n\nThe classic “play outside?” example: Outlook (one-hot encoded as sunny, overcast, rainy), Temperature (°F), Humidity (%), Wind (yes/no), and the target Play. 14 training days, 14 test days."
+  },
+  {
+    "objectID": "slides/ensembles.html#the-algorithm-cart",
+    "href": "slides/ensembles.html#the-algorithm-cart",
+    "title": "Decision Trees and Ensembles",
+    "section": "The Algorithm (CART)",
+    "text": "The Algorithm (CART)\n\nStart with the whole training set at the root.\nFor every feature and every possible threshold, measure how pure the two resulting groups would be.\nSplit on the best feature and threshold, creating two child nodes.\nRepeat steps 2–3 inside each child until a stopping rule is met: maximum depth, minimum samples per leaf, no further improvement, or a pure node.\nLabel each leaf with its majority class (or its mean, for regression).\n\nThe search is greedy: each split is the best one available at that moment, with no lookahead."
+  },
+  {
+    "objectID": "slides/ensembles.html#measuring-purity",
+    "href": "slides/ensembles.html#measuring-purity",
+    "title": "Decision Trees and Ensembles",
+    "section": "Measuring Purity",
+    "text": "Measuring Purity\n\\[\\text{Gini}(S) = 1 - \\sum_{i=1}^{C} p_i^2 \\qquad\\qquad H(S) = -\\sum_{i=1}^{C} p_i \\log_2 p_i \\qquad\\qquad \\Delta IG = H_{\\text{parent}} - \\sum_{\\text{children}} \\frac{N_{\\text{child}}}{N}\\, H_{\\text{child}}\\]\n\n\n\nIn plain words\n\n\nWhat the equations do: \\(p_i\\) is the fraction of the node’s samples in class \\(i\\). Gini is the chance of mislabelling a random sample if you guessed its label from the node’s class mix. Entropy \\(H\\) is how surprising, on average, a random sample’s class is. Both are 0 for a pure node and largest for an even mix. Information gain is the impurity before a split minus the size-weighted impurity of the children.\nWhat it means for the model: at every node, the tree tries all candidate splits and keeps the one that makes the children purest: the lowest weighted Gini, or the highest information gain."
+  },
+  {
+    "objectID": "slides/ensembles.html#step-1-start-at-the-root",
+    "href": "slides/ensembles.html#step-1-start-at-the-root",
+    "title": "Decision Trees and Ensembles",
+    "section": "Step 1: Start at the Root",
+    "text": "Step 1: Start at the Root\n\n\n\n\n\nAll 14 training samples sit in the root node. Which feature, and which threshold, should the first question use?"
+  },
+  {
+    "objectID": "slides/ensembles.html#step-2-candidate-split-points",
+    "href": "slides/ensembles.html#step-2-candidate-split-points",
+    "title": "Decision Trees and Ensembles",
+    "section": "Step 2: Candidate Split Points",
+    "text": "Step 2: Candidate Split Points\n\n\n\n\n\nFor each feature, sort its values and consider every threshold halfway between adjacent values. For the 0/1 outlook and wind columns that is a single threshold, 0.5."
+  },
+  {
+    "objectID": "slides/ensembles.html#step-3-score-a-split",
+    "href": "slides/ensembles.html#step-3-score-a-split",
+    "title": "Decision Trees and Ensembles",
+    "section": "Step 3: Score a Split",
+    "text": "Step 3: Score a Split\n\n\n\n\n\nSplitting on sunny ≤ 0.5: compute the Gini impurity of each side, then weight each by its share of the samples. The weighted Gini is 0.394."
+  },
+  {
+    "objectID": "slides/ensembles.html#step-3-repeat-for-every-feature-and-threshold",
+    "href": "slides/ensembles.html#step-3-repeat-for-every-feature-and-threshold",
+    "title": "Decision Trees and Ensembles",
+    "section": "Step 3: Repeat for Every Feature and Threshold",
+    "text": "Step 3: Repeat for Every Feature and Threshold\n\n\n\n\n\nThe same calculation for temperature ≤ 73.5 gives a weighted Gini of 0.458, which is worse."
+  },
+  {
+    "objectID": "slides/ensembles.html#step-4-choose-the-best-split",
+    "href": "slides/ensembles.html#step-4-choose-the-best-split",
+    "title": "Decision Trees and Ensembles",
+    "section": "Step 4: Choose the Best Split",
+    "text": "Step 4: Choose the Best Split\n\n\n\n\n\nOf all the candidates, overcast ≤ 0.5 has the lowest weighted Gini (0.357), so it becomes the root question."
+  },
+  {
+    "objectID": "slides/ensembles.html#step-5-create-the-children",
+    "href": "slides/ensembles.html#step-5-create-the-children",
+    "title": "Decision Trees and Ensembles",
+    "section": "Step 5: Create the Children",
+    "text": "Step 5: Create the Children\n\n\n\n\n\nSamples with overcast = 0 go left, and overcast = 1 goes right. The right child is already pure: every overcast day was a “yes”."
+  },
+  {
+    "objectID": "slides/ensembles.html#step-6-recurse",
+    "href": "slides/ensembles.html#step-6-recurse",
+    "title": "Decision Trees and Ensembles",
+    "section": "Step 6: Recurse",
+    "text": "Step 6: Recurse\n\n\n\n\n\nRepeat steps 2–5 inside every impure child, until the stopping rules say stop."
+  },
+  {
+    "objectID": "slides/ensembles.html#the-final-tree",
+    "href": "slides/ensembles.html#the-final-tree",
+    "title": "Decision Trees and Ensembles",
+    "section": "The Final Tree",
+    "text": "The Final Tree"
+  },
+  {
+    "objectID": "slides/ensembles.html#strengths-and-weaknesses-of-a-single-tree",
+    "href": "slides/ensembles.html#strengths-and-weaknesses-of-a-single-tree",
+    "title": "Decision Trees and Ensembles",
+    "section": "Strengths and Weaknesses of a Single Tree",
+    "text": "Strengths and Weaknesses of a Single Tree\n\n\nStrengths\n\nInterpretable: the rules can be read, drawn and checked.\nNo feature scaling needed: each split compares one feature with a threshold.\nCaptures non-linear relationships and interactions.\nGives a measure of feature importance.\n\n\nWeaknesses\n\nOverfits easily: a fully grown tree memorizes the training data.\nUnstable: small changes in the data can produce a completely different tree.\nCan favour the majority class on imbalanced data.\nCan’t extrapolate: predictions are limited to the values seen in the leaves."
+  },
+  {
+    "objectID": "slides/ensembles.html#trees-are-unstable",
+    "href": "slides/ensembles.html#trees-are-unstable",
+    "title": "Decision Trees and Ensembles",
+    "section": "Trees Are Unstable",
+    "text": "Trees Are Unstable\n\n\n                            \n                                            \n\n\nFour bootstrap samples of the same 200 points give four quite different trees. Each tree has low bias but high variance. That instability is exactly what ensembles exploit."
+  },
+  {
+    "objectID": "slides/ensembles.html#the-wisdom-of-crowds",
+    "href": "slides/ensembles.html#the-wisdom-of-crowds",
+    "title": "Decision Trees and Ensembles",
+    "section": "The Wisdom of Crowds",
+    "text": "The Wisdom of Crowds\n\n\n\n\n\n\nCombine many models into one prediction.\nCondorcet’s jury theorem (1785): if each juror is independently right more often than not, a majority verdict becomes more reliable as the jury grows.\nParallel ensembles (bagging, random forests) train their members independently. Sequential ensembles (boosting) train each member to fix the previous ones.\nIt all comes back to the bias–variance trade-off: averaging cuts variance, and sequential correction cuts bias.\nThe members must be diverse: models that make the same mistakes gain nothing by voting."
+  },
+  {
+    "objectID": "slides/ensembles.html#majority-voting",
+    "href": "slides/ensembles.html#majority-voting",
+    "title": "Decision Trees and Ensembles",
+    "section": "Majority Voting",
+    "text": "Majority Voting\n\n\n\n\n\nAssume \\(n\\) classifiers for a binary task, each with error rate \\(\\varepsilon\\) below 0.5 (better than guessing), and independent errors.\n\\[\\varepsilon_{\\text{ens}} = \\sum_{k &gt; n/2}^{n} \\binom{n}{k}\\,\\varepsilon^{k}\\,(1-\\varepsilon)^{n-k}\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: the vote is wrong only if more than half of the classifiers are wrong. \\(\\binom{n}{k}\\varepsilon^k(1-\\varepsilon)^{n-k}\\) is the probability that exactly \\(k\\) of them are wrong, and the sum adds that up for every \\(k\\) above half. What it means for the model: if each member is a little better than chance, the vote is much better than any member."
+  },
+  {
+    "objectID": "slides/ensembles.html#majority-voting-in-numbers",
+    "href": "slides/ensembles.html#majority-voting-in-numbers",
+    "title": "Decision Trees and Ensembles",
+    "section": "Majority Voting in Numbers",
+    "text": "Majority Voting in Numbers\n\n\n                            \n                                            \n\n\nWith members that are each wrong 30% of the time, a vote of 11 is wrong only about 8% of the time, and a vote of 25 under 2%. But only if the members are better than chance and independent."
+  },
+  {
+    "objectID": "slides/ensembles.html#diversity-matters",
+    "href": "slides/ensembles.html#diversity-matters",
+    "title": "Decision Trees and Ensembles",
+    "section": "Diversity Matters",
+    "text": "Diversity Matters\n\n\n                            \n                                            \n\n\nIn practice, models trained on the same data make correlated mistakes. Even modest correlation caps what voting can achieve, so every ensemble method is really a way to create diversity."
+  },
+  {
+    "objectID": "slides/ensembles.html#ways-to-combine-votes",
+    "href": "slides/ensembles.html#ways-to-combine-votes",
+    "title": "Decision Trees and Ensembles",
+    "section": "Ways to Combine Votes",
+    "text": "Ways to Combine Votes\n\n\n\n\n\n\n\nScheme\nHow it works\n\n\n\n\nHard voting\neach model votes for a class; the most votes wins\n\n\nSoft voting\naverage the predicted class probabilities and pick the highest. Usually better, since confident models count for more\n\n\nWeighted voting\ngive better models more weight (as boosting does)\n\n\nAveraging\nfor regression: the (weighted) mean of the predictions\n\n\nLearned combination\ntrain a model to combine the predictions (stacking)"
+  },
+  {
+    "objectID": "slides/ensembles.html#bootstrap-aggregating",
+    "href": "slides/ensembles.html#bootstrap-aggregating",
+    "title": "Decision Trees and Ensembles",
+    "section": "Bootstrap Aggregating",
+    "text": "Bootstrap Aggregating\n\n\n\n\n\nTrain the same algorithm on many bootstrap samples of the data, then vote (classification) or average (regression)."
+  },
+  {
+    "objectID": "slides/ensembles.html#bootstrap-samples",
+    "href": "slides/ensembles.html#bootstrap-samples",
+    "title": "Decision Trees and Ensembles",
+    "section": "Bootstrap Samples",
+    "text": "Bootstrap Samples\n\n\n\n\n\n\\[P(\\text{a given sample is never drawn}) = \\left(1 - \\frac{1}{n}\\right)^{n} \\;\\xrightarrow{\\;n \\to \\infty\\;}\\; e^{-1} \\approx 0.368\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: a bootstrap sample draws \\(n\\) times with replacement from \\(n\\) examples. Each draw misses a given example with probability \\(1 - 1/n\\), so all \\(n\\) draws miss it with probability \\((1-1/n)^n\\), about 37% for large \\(n\\). What it means for the model: each tree sees only about 63% of the distinct examples, so the trees differ. The examples a tree never saw (its out-of-bag samples, in red) form a free test set for that tree."
+  },
+  {
+    "objectID": "slides/ensembles.html#averaging-smooths-away-variance",
+    "href": "slides/ensembles.html#averaging-smooths-away-variance",
+    "title": "Decision Trees and Ensembles",
+    "section": "Averaging Smooths Away Variance",
+    "text": "Averaging Smooths Away Variance\n\n\n                            \n                                            \n\n\nEach fully grown tree chases the noise in its own sample. Their average stays close to the true function. The rounds are independent, so the trees can be trained in parallel."
+  },
+  {
+    "objectID": "slides/ensembles.html#why-averaging-works",
+    "href": "slides/ensembles.html#why-averaging-works",
+    "title": "Decision Trees and Ensembles",
+    "section": "Why Averaging Works",
+    "text": "Why Averaging Works\nFor \\(B\\) models whose predictions each have variance \\(\\sigma^2\\), and pairwise correlation \\(\\rho\\):\n\\[\\text{Var}\\Big(\\frac{1}{B}\\sum_{b=1}^{B} \\hat{f}_b(x)\\Big) = \\rho\\,\\sigma^2 + \\frac{1-\\rho}{B}\\,\\sigma^2\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: the variance of an average has two parts. The second part shrinks towards zero as you add models (\\(B\\) grows). The first part, \\(\\rho\\sigma^2\\), never shrinks: it is the variance the models share because they make similar mistakes.\nWhat it means for the model: bagging can remove variance only up to the correlation between its trees. To go further, make the trees less correlated. That is exactly what random forests do."
+  },
+  {
+    "objectID": "slides/ensembles.html#bagging-vs-boosting-bias-and-variance",
+    "href": "slides/ensembles.html#bagging-vs-boosting-bias-and-variance",
+    "title": "Decision Trees and Ensembles",
+    "section": "Bagging vs Boosting: Bias and Variance",
+    "text": "Bagging vs Boosting: Bias and Variance\n\n\n                            \n                                            \n\n\nThe same experiment as in the bias–variance lecture: train each model on many independent datasets and measure the two error terms. Bagging halves the variance of a deep tree and leaves bias untouched. Boosting turns a high-bias stump into a low-bias model."
+  },
+  {
+    "objectID": "slides/ensembles.html#random-forests-1",
+    "href": "slides/ensembles.html#random-forests-1",
+    "title": "Decision Trees and Ensembles",
+    "section": "Random Forests",
+    "text": "Random Forests\n\nBagging of decision trees, plus one more source of randomness: at every split, the tree may only choose from a random subset of the features.\n\nTypical subset size: \\(\\sqrt{p}\\) features for classification, \\(p/3\\) for regression (out of \\(p\\) features).\n\nThis decorrelates the trees, lowering \\(\\rho\\) in the variance formula: a few dominant features can no longer make every tree look the same.\nEach tree is grown deep, which gives low bias, and the forest averages away the variance.\nPredict by majority vote (classification) or averaging (regression)."
+  },
+  {
+    "objectID": "slides/ensembles.html#out-of-bag-error-a-free-test-set",
+    "href": "slides/ensembles.html#out-of-bag-error-a-free-test-set",
+    "title": "Decision Trees and Ensembles",
+    "section": "Out-of-Bag Error: a Free Test Set",
+    "text": "Out-of-Bag Error: a Free Test Set\n\n\n                            \n                                            \n\n\nEach sample is predicted only by the trees that didn’t train on it. The resulting out-of-bag error closely tracks the true test error, with no separate validation set. Adding trees doesn’t cause overfitting: the error levels off."
+  },
+  {
+    "objectID": "slides/ensembles.html#feature-importance",
+    "href": "slides/ensembles.html#feature-importance",
+    "title": "Decision Trees and Ensembles",
+    "section": "Feature Importance",
+    "text": "Feature Importance\n\n\n                            \n                                            \n\n\n\nImpurity importance: how much each feature’s splits reduced impurity during training. It is fast, but biased towards features with many possible split points.\nPermutation importance: shuffle one feature in held-out data and measure how much accuracy drops. Prefer it when you need a reliable ranking."
+  },
+  {
+    "objectID": "slides/ensembles.html#random-forests-strengths-and-weaknesses",
+    "href": "slides/ensembles.html#random-forests-strengths-and-weaknesses",
+    "title": "Decision Trees and Ensembles",
+    "section": "Random Forests: Strengths and Weaknesses",
+    "text": "Random Forests: Strengths and Weaknesses\n\n\nStrengths\n\nStrong accuracy with little tuning; hard to break.\nMuch less overfitting than a single tree.\nBuilt-in out-of-bag error estimate.\nFeature importance comes almost for free.\nTrees train in parallel.\n\n\nWeaknesses\n\nHundreds of trees are far harder to interpret than one.\nMore memory and slower predictions than a single model.\nCan’t extrapolate beyond the range of the training data (like any tree model).\nUsually beaten by well-tuned gradient boosting on tabular data."
+  },
+  {
+    "objectID": "slides/ensembles.html#boosting-1",
+    "href": "slides/ensembles.html#boosting-1",
+    "title": "Decision Trees and Ensembles",
+    "section": "Boosting",
+    "text": "Boosting\n\n\n\n\n\n\nSequential: each new model is trained to fix the mistakes of the ensemble so far.\nUses weak learners, only slightly better than chance (often stumps or shallow trees).\nBagging reduces variance with independent, diverse models. Boosting reduces bias by continually improving on weaknesses."
+  },
+  {
+    "objectID": "slides/ensembles.html#adaboost",
+    "href": "slides/ensembles.html#adaboost",
+    "title": "Decision Trees and Ensembles",
+    "section": "AdaBoost",
+    "text": "AdaBoost\nFor rounds \\(r = 1, \\dots, R\\), with sample weights \\(w_i\\) (initially all \\(1/n\\)) and labels \\(y_i \\in \\{-1, +1\\}\\):\n\\[\\varepsilon_r = \\sum_{i:\\,h_r(x_i) \\neq y_i} w_i \\qquad \\alpha_r = \\frac{1}{2}\\ln\\frac{1-\\varepsilon_r}{\\varepsilon_r} \\qquad w_i \\leftarrow w_i\\, e^{-\\alpha_r\\, y_i\\, h_r(x_i)} \\qquad H(x) = \\text{sign}\\Big(\\sum_r \\alpha_r h_r(x)\\Big)\\]\n\n\n\nIn plain words\n\n\nWhat the equations do: fit a weak learner \\(h_r\\) to the weighted data and measure its weighted error \\(\\varepsilon_r\\). Its vote weight \\(\\alpha_r\\) is large when the error is small, and zero at 50% error. Then raise the weights of the points it got wrong (because \\(y_i h_r(x_i) = -1\\) there) and lower the rest. The final prediction is the \\(\\alpha\\)-weighted vote of all rounds.\nWhat it means for the model: each new learner is forced to concentrate on the hardest examples, and better learners get a bigger say in the vote."
+  },
+  {
+    "objectID": "slides/ensembles.html#adaboost-round-by-round",
+    "href": "slides/ensembles.html#adaboost-round-by-round",
+    "title": "Decision Trees and Ensembles",
+    "section": "AdaBoost, Round by Round",
+    "text": "AdaBoost, Round by Round\n\n\n                            \n                                            \n\n\nEach stump is a single straight cut, a very weak learner. After every round, the misclassified points grow. Twenty weighted stumps together trace the curved boundary that none could draw alone."
+  },
+  {
+    "objectID": "slides/ensembles.html#gradient-boosting",
+    "href": "slides/ensembles.html#gradient-boosting",
+    "title": "Decision Trees and Ensembles",
+    "section": "Gradient Boosting",
+    "text": "Gradient Boosting\n\\[F_m(x) = F_{m-1}(x) + \\nu\\, h_m(x), \\qquad h_m \\text{ fitted to } r_i = -\\frac{\\partial L\\big(y_i, F_{m-1}(x_i)\\big)}{\\partial F_{m-1}(x_i)}\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: start from a simple prediction. At each step, compute for every example the direction that would most reduce the loss \\(L\\) (the negative gradient). For squared error, that is just the residual \\(y_i - F_{m-1}(x_i)\\), what the model still gets wrong. Fit a small tree \\(h_m\\) to those residuals and add a shrunken copy of it, scaled by the learning rate \\(\\nu\\).\nWhat it means for the model: it is gradient descent, but in the space of functions: each tree is one step downhill. A small \\(\\nu\\) with many trees generalizes better than a few large steps."
+  },
+  {
+    "objectID": "slides/ensembles.html#gradient-boosting-stage-by-stage",
+    "href": "slides/ensembles.html#gradient-boosting-stage-by-stage",
+    "title": "Decision Trees and Ensembles",
+    "section": "Gradient Boosting, Stage by Stage",
+    "text": "Gradient Boosting, Stage by Stage\n\n\n                            \n                                            \n\n\nThe residuals (bottom) shrink as trees are added, while the prediction (top) fills in the shape. Too many trees with too large a learning rate will eventually fit the noise. Use early stopping on a validation set."
+  },
+  {
+    "objectID": "slides/ensembles.html#modern-gradient-boosting-xgboost-and-friends",
+    "href": "slides/ensembles.html#modern-gradient-boosting-xgboost-and-friends",
+    "title": "Decision Trees and Ensembles",
+    "section": "Modern Gradient Boosting: XGBoost and Friends",
+    "text": "Modern Gradient Boosting: XGBoost and Friends\n\nXGBoost, LightGBM, CatBoost and scikit-learn’s HistGradientBoosting are fast, heavily engineered implementations of gradient-boosted trees.\nKey ideas:\n\nan explicit regularized objective: a penalty for each extra leaf and an L2 penalty (optionally L1) on the leaf values\nsecond-order (curvature) information to choose splits and leaf values\nshrinkage (learning rate) and row and column subsampling, borrowing randomness from random forests\nhistogram-based split finding and parallel construction within each tree\n\nStill the default choice for tabular data, where they often beat deep neural networks.\nWe return to the gradient descent behind them in the deep-learning lecture."
+  },
+  {
+    "objectID": "slides/ensembles.html#bagging-vs-boosting",
+    "href": "slides/ensembles.html#bagging-vs-boosting",
+    "title": "Decision Trees and Ensembles",
+    "section": "Bagging vs Boosting",
+    "text": "Bagging vs Boosting\n\n\n\n\n\n\n\n\n\nBagging / Random forest\nBoosting\n\n\n\n\nMembers trained\nindependently, in parallel\none after another\n\n\nBase learners\nstrong, low-bias, high-variance (deep trees)\nweak, high-bias (stumps, shallow trees)\n\n\nData each member sees\na bootstrap sample\nreweighted data (AdaBoost) or residuals (gradient boosting)\n\n\nCombination\nequal-weight vote or average\nweighted sum\n\n\nMainly reduces\nvariance\nbias\n\n\nOverfitting with more members\nno, error levels off\nyes, without early stopping or shrinkage\n\n\nTuning effort\nlow\nhigher (learning rate, depth, number of trees)"
+  },
+  {
+    "objectID": "slides/ensembles.html#stacking-1",
+    "href": "slides/ensembles.html#stacking-1",
+    "title": "Decision Trees and Ensembles",
+    "section": "Stacking",
+    "text": "Stacking\n\n\n\n\n\n\nTrain different kinds of base learners (for example a forest, an SVM and k-NN) on the same data.\nTrain a meta-learner (often logistic regression) to combine their predictions.\nThe meta-learner must be trained on out-of-fold predictions, made on data each base learner didn’t train on. Otherwise it learns to trust whichever model overfits the most."
+  },
+  {
+    "objectID": "slides/ensembles.html#same-data-different-ensembles",
+    "href": "slides/ensembles.html#same-data-different-ensembles",
+    "title": "Decision Trees and Ensembles",
+    "section": "Same Data, Different Ensembles",
+    "text": "Same Data, Different Ensembles"
+  },
+  {
+    "objectID": "slides/ensembles.html#on-real-clinical-data",
+    "href": "slides/ensembles.html#on-real-clinical-data",
+    "title": "Decision Trees and Ensembles",
+    "section": "On Real Clinical Data",
+    "text": "On Real Clinical Data\n\n\n                            \n                                            \n\n\nEvery ensemble beats the single tree by a wide margin. But on this dataset, a well-regularized logistic regression is as good as any of them. Always compare against a simple baseline (see the day-4 reading by Christodoulou et al.)."
+  },
+  {
+    "objectID": "slides/ensembles.html#key-takeaways",
+    "href": "slides/ensembles.html#key-takeaways",
+    "title": "Decision Trees and Ensembles",
+    "section": "Key Takeaways",
+    "text": "Key Takeaways\n\nA single decision tree is interpretable but unstable: low bias, high variance.\nEnsembles work when their members are better than chance and diverse. Correlated errors limit the gain.\nBagging averages models trained on bootstrap samples to cut variance. Random forests add random feature subsets to decorrelate the trees, and give free out-of-bag error and feature importance.\nBoosting trains weak learners in sequence, each fixing the last, to cut bias. Gradient-boosted trees (XGBoost, LightGBM) are the workhorse for tabular data.\nStacking learns how to combine different models, using out-of-fold predictions.\nMore complex isn’t automatically better: compare against simple baselines."
+  },
+  {
+    "objectID": "slides/ensembles.html#check-your-understanding",
+    "href": "slides/ensembles.html#check-your-understanding",
+    "title": "Decision Trees and Ensembles",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nWhy does bagging help a deep decision tree much more than it helps linear regression?\nA random forest’s trees are highly correlated. What happens to the benefit of adding more trees, and which setting would you change?\nWhy does AdaBoost’s vote weight \\(\\alpha_r\\) become zero when a learner’s weighted error is 0.5?\nWhy must a stacking meta-learner be trained on out-of-fold predictions?\n\n\n\nBagging reduces variance; deep trees have high variance (unstable), linear regression has low variance, so averaging bootstrap fits changes little.\nThe variance floor rho*sigma^2 dominates, so more trees barely help. Reduce max_features (the size of the random feature subset) to decorrelate them.\nalpha = 0.5 ln((1 - 0.5) / 0.5) = 0.5 ln 1 = 0: a learner no better than chance gets no say in the vote.\nPredictions on the base learners’ own training data are over-optimistic; the meta-learner would learn to trust whichever model overfits most. Out-of-fold predictions mimic performance on new data."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#what-are-we-trying-to-measure",
+    "href": "slides/model_evaluation.html#what-are-we-trying-to-measure",
+    "title": "Model Evaluation",
+    "section": "What Are We Trying to Measure?",
+    "text": "What Are We Trying to Measure?\n\nWe train on data we have, but we care about data we don’t have yet: the next patient, the next season, the next hospital.\nWe want the generalization error: the expected error on new data from the same population.\nTraining error is optimistic: a flexible model can drive it to zero (Lecture 5: overfitting). Evaluation means estimating the generalization error honestly, with its uncertainty.\n\nThree questions run through this lecture:\n\nWhich data do we evaluate on? (splits, cross-validation, leakage)\nWhich number do we report? (metrics for classification and regression)\nHow sure are we? (variability, confidence intervals, baselines)"
+  },
+  {
+    "objectID": "slides/model_evaluation.html#the-golden-rule",
+    "href": "slides/model_evaluation.html#the-golden-rule",
+    "title": "Model Evaluation",
+    "section": "The Golden Rule",
+    "text": "The Golden Rule\n\n\n\nData used for evaluation must play no part in building the model.\n\n\nNot in fitting the parameters, not in choosing hyperparameters, not in choosing features, not in scaling, not in imputing missing values, not in deciding when to stop.\n\n\n\nEvery way of breaking this rule makes the reported performance too good. The rest of this lecture is about the many subtle ways it gets broken, and how to avoid them."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#train-validation-and-test",
+    "href": "slides/model_evaluation.html#train-validation-and-test",
+    "title": "Model Evaluation",
+    "section": "Train, Validation and Test",
+    "text": "Train, Validation and Test\n\n\n\n\n\n\n\n\nSet\nUsed for\nTouched\n\n\n\n\nTraining\nFitting the model’s parameters (coefficients, tree splits, weights)\nConstantly\n\n\nValidation\nComparing models and choosing hyperparameters (\\(k\\), depth, \\(\\lambda\\))\nMany times during development\n\n\nTest\nEstimating the performance of the final, chosen model\nOnce, at the very end\n\n\n\n\nTune on the test set and it has helped make decisions: its score is no longer independent, and it is optimistic.\nTypical proportions: 60/20/20 or 70/15/15. With small datasets (common in medicine and sport), cross-validation replaces the fixed validation set."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#a-random-split",
+    "href": "slides/model_evaluation.html#a-random-split",
+    "title": "Model Evaluation",
+    "section": "A Random Split",
+    "text": "A Random Split"
+  },
+  {
+    "objectID": "slides/model_evaluation.html#one-split-is-a-noisy-estimate",
+    "href": "slides/model_evaluation.html#one-split-is-a-noisy-estimate",
+    "title": "Model Evaluation",
+    "section": "One Split Is a Noisy Estimate",
+    "text": "One Split Is a Noisy Estimate\n\n\n                                                \n\n\nWith 120 patients, a single 70/30 split can report anything from mediocre to near-perfect, by luck of which patients land in the test set. Averaging over folds gives a much more stable estimate."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#the-folds",
+    "href": "slides/model_evaluation.html#the-folds",
+    "title": "Model Evaluation",
+    "section": "The Folds",
+    "text": "The Folds"
+  },
+  {
+    "objectID": "slides/model_evaluation.html#choosing-k",
+    "href": "slides/model_evaluation.html#choosing-k",
+    "title": "Model Evaluation",
+    "section": "Choosing \\(K\\)",
+    "text": "Choosing \\(K\\)\n\n\\(K = 5\\) or \\(10\\) is the usual choice and a good default.\nSmall \\(K\\) (e.g. 2): each model trains on only half the data, so the estimate is pessimistic (biased upward in error).\nLarge \\(K\\) (leave-one-out, \\(K = n\\)): each model trains on almost all the data, so the estimate is nearly unbiased, but the \\(n\\) models are almost identical, so the estimate has high variance, and it costs \\(n\\) fits.\nRepeated K-fold (run K-fold several times with different shuffles) reduces the luck of a single partition.\nThis is the bias–variance trade-off again, applied to the estimate rather than the model (ISL, Chapter 5)."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#which-samples-go-together",
+    "href": "slides/model_evaluation.html#which-samples-go-together",
+    "title": "Model Evaluation",
+    "section": "Which Samples Go Together?",
+    "text": "Which Samples Go Together?"
+  },
+  {
+    "objectID": "slides/model_evaluation.html#picking-a-splitting-scheme",
+    "href": "slides/model_evaluation.html#picking-a-splitting-scheme",
+    "title": "Model Evaluation",
+    "section": "Picking a Splitting Scheme",
+    "text": "Picking a Splitting Scheme\n\n\n\n\n\n\n\n\nYour data\nScheme\nWhy\n\n\n\n\nIndependent samples, balanced classes\nK-fold (shuffled)\nThe default\n\n\nRare positive class\nStratified K-fold\nEvery fold has the same class mix; no fold without positives\n\n\nSeveral samples per patient, athlete, hospital\nGroup K-fold\nAll of a person’s samples are on the same side of the split\n\n\nData ordered in time (seasons, follow-up visits)\nTime-series split\nAlways train on the past, validate on the future\n\n\n\nThe rule: split the data the same way the model will meet new data in deployment. If the model will be used on new patients, the validation fold must contain patients the model has never seen."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#leakage-between-recordings-of-the-same-person",
+    "href": "slides/model_evaluation.html#leakage-between-recordings-of-the-same-person",
+    "title": "Model Evaluation",
+    "section": "Leakage Between Recordings of the Same Person",
+    "text": "Leakage Between Recordings of the Same Person\n\n\n                                                \n\n\nShuffling individual recordings puts the same athlete in both training and validation, so the model can recognise who it is rather than whether they have the condition. Only the subject-wise estimate matches performance on new people (Saeb et al., 2017)."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#leakage-from-preprocessing",
+    "href": "slides/model_evaluation.html#leakage-from-preprocessing",
+    "title": "Model Evaluation",
+    "section": "Leakage From Preprocessing",
+    "text": "Leakage From Preprocessing\n\n\n                                                \n\n\nThe labels are pure coin flips, yet the wrong procedure reports high accuracy. Choosing the “best” features with all the labels has already peeked at the validation folds (Hastie et al., Elements of Statistical Learning, §7.10.2)."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#put-every-learned-step-inside-the-pipeline",
+    "href": "slides/model_evaluation.html#put-every-learned-step-inside-the-pipeline",
+    "title": "Model Evaluation",
+    "section": "Put Every Learned Step Inside the Pipeline",
+    "text": "Put Every Learned Step Inside the Pipeline\nAnything that learns from data must be fitted on the training folds only, then applied to the validation fold:\n\nscaling (means, standard deviations), imputation (means, k-NN neighbours), feature selection, PCA, target encoding, oversampling (SMOTE)\n\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.model_selection import cross_val_score, GroupKFold\n\npipe = make_pipeline(SimpleImputer(), StandardScaler(), SelectKBest(k=20), LogisticRegression())\nscores = cross_val_score(pipe, X, y, groups=patient_id, cv=GroupKFold(5))\ncross_val_score refits the whole pipeline inside every fold, so no statistic is ever computed on the held-out data."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#other-ways-the-future-leaks-in",
+    "href": "slides/model_evaluation.html#other-ways-the-future-leaks-in",
+    "title": "Model Evaluation",
+    "section": "Other Ways the Future Leaks In",
+    "text": "Other Ways the Future Leaks In\n\nTarget leakage: a feature that is only known after the outcome, or is caused by it (e.g. “antibiotics prescribed” when predicting infection; “minutes played” when predicting injury that day).\nTemporal leakage: random splits of time-ordered data let the model use tomorrow to predict today.\nSite leakage: a pneumonia model learned which hospital an X-ray came from, a proxy for disease prevalence, and lost accuracy at new hospitals (Zech et al., 2018).\nDuplicates: the same image or record, possibly lightly edited, in both training and test sets.\n\nA useful habit (Kaufman et al., 2012): when a result looks too good, ask which feature is doing the work and whether it would really be available at prediction time."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#tuning-on-the-same-folds-is-optimistic",
+    "href": "slides/model_evaluation.html#tuning-on-the-same-folds-is-optimistic",
+    "title": "Model Evaluation",
+    "section": "Tuning on the Same Folds Is Optimistic",
+    "text": "Tuning on the Same Folds Is Optimistic\n\n\n                                                \n\n\nEach extra configuration is another lottery ticket. The best cross-validation score among many is biased upward, even when no model can do better than chance (Varma & Simon, 2006)."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#nested-cross-validation",
+    "href": "slides/model_evaluation.html#nested-cross-validation",
+    "title": "Model Evaluation",
+    "section": "Nested Cross-Validation",
+    "text": "Nested Cross-Validation\n\nInner loop: inside each outer training set, run cross-validation to choose the hyperparameters.\nOuter loop: score the chosen model on the outer fold, which played no part in the choice.\nThe outer average estimates the performance of the whole procedure, tuning included.\n\ninner = GridSearchCV(pipe, param_grid, cv=StratifiedKFold(5))           # chooses hyperparameters\nouter_scores = cross_val_score(inner, X, y, cv=StratifiedKFold(5))      # evaluates the choice\n\nUse nested CV (or a separate test set) to report performance. Use the inner search alone to pick the final settings, then refit on all the data."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#a-complete-workflow",
+    "href": "slides/model_evaluation.html#a-complete-workflow",
+    "title": "Model Evaluation",
+    "section": "A Complete Workflow",
+    "text": "A Complete Workflow\n\nDecide what “new data” means in deployment (new patients? new season? new hospital?) and choose the split accordingly.\nIf data allows, lock away a test set (or an external cohort) before looking at anything.\nOn the remaining data, build a pipeline that contains every learned preprocessing step.\nCompare models and tune hyperparameters with cross-validation, including simple baselines.\nRefit the chosen pipeline on all development data.\nEvaluate once on the test set, and report the result with its uncertainty."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#the-confusion-matrix",
+    "href": "slides/model_evaluation.html#the-confusion-matrix",
+    "title": "Model Evaluation",
+    "section": "The Confusion Matrix",
+    "text": "The Confusion Matrix\n\n\n\n\n\n\n\n\n\nPredicted negative\nPredicted positive\n\n\n\n\nActually negative\nTrue negative (TN)\nFalse positive (FP) — false alarm, type I error\n\n\nActually positive\nFalse negative (FN) — missed case, type II error\nTrue positive (TP)\n\n\n\n\nEvery classification metric is a ratio of these four counts.\nWhich error is worse depends on the problem. Missing a tumour (FN) and flagging a healthy patient for biopsy (FP) have very different costs.\nMost classifiers output a score or probability; the counts depend on the threshold we choose."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#from-score-to-decision",
+    "href": "slides/model_evaluation.html#from-score-to-decision",
+    "title": "Model Evaluation",
+    "section": "From Score to Decision",
+    "text": "From Score to Decision"
+  },
+  {
+    "objectID": "slides/model_evaluation.html#the-core-ratios",
+    "href": "slides/model_evaluation.html#the-core-ratios",
+    "title": "Model Evaluation",
+    "section": "The Core Ratios",
+    "text": "The Core Ratios\n\\[\\text{Sensitivity} = \\text{Recall} = \\text{TPR} = \\frac{TP}{TP + FN} \\qquad \\text{Specificity} = \\frac{TN}{TN + FP} \\qquad \\text{FPR} = 1 - \\text{Specificity}\\]\n\\[\\text{Precision} = \\text{PPV} = \\frac{TP}{TP + FP} \\qquad \\text{NPV} = \\frac{TN}{TN + FN} \\qquad \\text{Accuracy} = \\frac{TP + TN}{TP + TN + FP + FN}\\]\n\n\n\nIn plain words\n\n\nWhat the equations do: sensitivity and specificity divide by the true class: of the people who are sick, how many did we catch; of the healthy, how many did we clear. Precision (PPV) and NPV divide by the predicted class: of the people we flagged, how many are really sick.\nWhat it means for the model: sensitivity and specificity describe the model itself. PPV and NPV describe what a prediction means to the person receiving it, and they change with how common the condition is."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#combining-precision-and-recall",
+    "href": "slides/model_evaluation.html#combining-precision-and-recall",
+    "title": "Model Evaluation",
+    "section": "Combining Precision and Recall",
+    "text": "Combining Precision and Recall\n\\[F_1 = 2\\,\\frac{\\text{Precision}\\cdot\\text{Recall}}{\\text{Precision} + \\text{Recall}} \\qquad\\qquad \\text{Balanced accuracy} = \\frac{\\text{Sensitivity} + \\text{Specificity}}{2}\\]\n\\[\\text{MCC} = \\frac{TP\\cdot TN - FP\\cdot FN}{\\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}}\\]\n\n\n\nIn plain words\n\n\nWhat the equations do: \\(F_1\\) is the harmonic mean, which is dragged down by the smaller of the two: precision 1.0 with recall 0.1 gives \\(F_1 = 0.18\\), not 0.55. Balanced accuracy averages performance on each class, so the majority class cannot dominate. The Matthews correlation coefficient (MCC) uses all four cells and runs from −1 (always wrong) through 0 (no better than chance) to +1 (perfect).\nWhat it means for the model: single-number summaries are convenient for comparing models, but each hides a choice about which errors matter. \\(F_1\\) ignores true negatives entirely."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#the-accuracy-paradox",
+    "href": "slides/model_evaluation.html#the-accuracy-paradox",
+    "title": "Model Evaluation",
+    "section": "The Accuracy Paradox",
+    "text": "The Accuracy Paradox\n\n\n                                                \n\n\nA model that never predicts the disease is 97% accurate and completely useless. With imbalanced classes, report sensitivity, specificity, precision, or balanced accuracy and MCC, not accuracy alone."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#what-does-a-positive-result-mean",
+    "href": "slides/model_evaluation.html#what-does-a-positive-result-mean",
+    "title": "Model Evaluation",
+    "section": "What Does a Positive Result Mean?",
+    "text": "What Does a Positive Result Mean?\n\\[\\text{PPV} = P(\\text{disease} \\mid +) = \\frac{\\text{Sens} \\cdot \\pi}{\\text{Sens}\\cdot \\pi + (1 - \\text{Spec})(1 - \\pi)}\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: this is Bayes’ rule. \\(\\pi\\) is the prevalence. The numerator counts true positives; the denominator counts everyone who tests positive, true or false. When \\(\\pi\\) is tiny, the false positives from the large healthy group swamp the true ones.\nWhat it means for the model: the same model can be useful in a specialist clinic and misleading in population screening. Always evaluate on data with the prevalence of the intended setting."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#the-base-rate-effect",
+    "href": "slides/model_evaluation.html#the-base-rate-effect",
+    "title": "Model Evaluation",
+    "section": "The Base-Rate Effect",
+    "text": "The Base-Rate Effect"
+  },
+  {
+    "objectID": "slides/model_evaluation.html#precision-and-recall-across-thresholds",
+    "href": "slides/model_evaluation.html#precision-and-recall-across-thresholds",
+    "title": "Model Evaluation",
+    "section": "Precision and Recall Across Thresholds",
+    "text": "Precision and Recall Across Thresholds\n\n\n                                                \n\n\nComputed on a held-out test set. Raising the threshold makes the model more conservative: precision rises, recall falls."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#choosing-the-threshold",
+    "href": "slides/model_evaluation.html#choosing-the-threshold",
+    "title": "Model Evaluation",
+    "section": "Choosing the Threshold",
+    "text": "Choosing the Threshold\nThe default threshold of 0.5 is arbitrary. If a false positive costs \\(c_{FP}\\) and a false negative costs \\(c_{FN}\\), and the probabilities are calibrated, the cost-minimising rule is to predict positive when\n\\[p(\\text{positive} \\mid x) \\;&gt;\\; t^* = \\frac{c_{FP}}{c_{FP} + c_{FN}}\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: calling a case positive costs \\(c_{FP}\\) if we are wrong, which happens with probability \\(1-p\\). Calling it negative costs \\(c_{FN}\\) with probability \\(p\\). Predict positive when the expected cost of doing so is smaller: \\((1-p)\\,c_{FP} &lt; p\\,c_{FN}\\).\nWhat it means for the model: if missing a case is 10 times worse than a false alarm, flag anyone with a predicted risk above \\(1/11 \\approx 0.09\\). The threshold is a clinical decision, made after training; choose it on validation data, not the test set."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#costs-move-the-best-threshold",
+    "href": "slides/model_evaluation.html#costs-move-the-best-threshold",
+    "title": "Model Evaluation",
+    "section": "Costs Move the Best Threshold",
+    "text": "Costs Move the Best Threshold"
+  },
+  {
+    "objectID": "slides/model_evaluation.html#more-than-two-classes",
+    "href": "slides/model_evaluation.html#more-than-two-classes",
+    "title": "Model Evaluation",
+    "section": "More Than Two Classes",
+    "text": "More Than Two Classes\n\nCompute precision, recall and \\(F_1\\) per class (that class vs all others), then average:\n\nMacro average: plain mean over classes. Every class counts equally, so rare classes matter.\nWeighted average: mean weighted by class size. Dominated by common classes.\nMicro average: pool all the TP, FP, FN counts first. For single-label problems, micro-\\(F_1\\) equals accuracy.\n\nAlways look at the full \\(C \\times C\\) confusion matrix: it shows which classes are confused (e.g. sleep stages N1 vs N2, or similar exercise types)."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#the-roc-curve",
+    "href": "slides/model_evaluation.html#the-roc-curve",
+    "title": "Model Evaluation",
+    "section": "The ROC Curve",
+    "text": "The ROC Curve\n\nSweep the threshold from high to low. At each threshold, plot the true positive rate (sensitivity) against the false positive rate (1 − specificity).\nThe curve runs from \\((0, 0)\\) (call nobody positive) to \\((1, 1)\\) (call everybody positive).\nThe diagonal is a model that guesses at random; the top-left corner is perfection."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#area-under-the-roc-curve",
+    "href": "slides/model_evaluation.html#area-under-the-roc-curve",
+    "title": "Model Evaluation",
+    "section": "Area Under the ROC Curve",
+    "text": "Area Under the ROC Curve\n\\[\\text{AUC} = P\\big(\\text{score}(x^+) &gt; \\text{score}(x^-)\\big)\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: pick one random positive and one random negative case. AUC is the probability that the model gives the positive case the higher score. It only depends on the ranking of the scores, not on any threshold.\nWhat it means for the model: AUC = 0.5 is coin-flipping, 1.0 is perfect separation. An AUC of 0.8 means the model ranks a random sick–healthy pair correctly 80% of the time, which says nothing about whether its probabilities are right or which threshold to use."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#separation-drives-auc",
+    "href": "slides/model_evaluation.html#separation-drives-auc",
+    "title": "Model Evaluation",
+    "section": "Separation Drives AUC",
+    "text": "Separation Drives AUC"
+  },
+  {
+    "objectID": "slides/model_evaluation.html#roc-curves-hide-rare-class-problems",
+    "href": "slides/model_evaluation.html#roc-curves-hide-rare-class-problems",
+    "title": "Model Evaluation",
+    "section": "ROC Curves Hide Rare-Class Problems",
+    "text": "ROC Curves Hide Rare-Class Problems"
+  },
+  {
+    "objectID": "slides/model_evaluation.html#roc-or-precisionrecall",
+    "href": "slides/model_evaluation.html#roc-or-precisionrecall",
+    "title": "Model Evaluation",
+    "section": "ROC or Precision–Recall?",
+    "text": "ROC or Precision–Recall?\n\nThe ROC curve divides by the true classes, so it does not change with prevalence. That is a strength (it describes the model) and a weakness (it hides what happens when positives are rare).\nAt 1% prevalence, an FPR of 5% means five false alarms for every real case. The ROC curve still looks fine; the precision–recall curve shows the problem (Saito & Rehmsmeier, 2015).\nAverage precision (AP) summarises the PR curve. Its chance level is the prevalence, not 0.5.\nUse ROC/AUC to compare how well models rank cases; use PR curves when positives are rare and false alarms are costly."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#association-is-not-prediction",
+    "href": "slides/model_evaluation.html#association-is-not-prediction",
+    "title": "Model Evaluation",
+    "section": "Association Is Not Prediction",
+    "text": "Association Is Not Prediction\n\nA risk factor can be strongly associated with injury (a large odds ratio, a tiny p-value) and still predict it poorly.\nBahr (2016) reviewed screening tests in sports medicine: even well-established risk factors give score distributions that overlap heavily between athletes who are later injured and those who are not, so the tests cannot pick out which athletes will be injured.\nStatistical significance tells you the distributions differ. AUC, sensitivity and specificity tell you whether you can tell individuals apart."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#calibration",
+    "href": "slides/model_evaluation.html#calibration",
+    "title": "Model Evaluation",
+    "section": "Calibration",
+    "text": "Calibration"
+  },
+  {
+    "objectID": "slides/model_evaluation.html#do-the-probabilities-mean-what-they-say",
+    "href": "slides/model_evaluation.html#do-the-probabilities-mean-what-they-say",
+    "title": "Model Evaluation",
+    "section": "Do the Probabilities Mean What They Say?",
+    "text": "Do the Probabilities Mean What They Say?\n\\[\\text{Brier score} = \\frac{1}{n}\\sum_{i=1}^{n} \\big(\\hat p_i - y_i\\big)^2\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: for every case, square the gap between the predicted probability and what happened (1 or 0), then average. A confident correct prediction scores near 0; a confident wrong one scores near 1.\nWhat it means for the model: a model can rank cases well (high AUC) and still be badly calibrated: when it says 70%, the event happens 90% or 40% of the time. Calibration matters whenever someone acts on the probability itself (risk scores, cost-based thresholds). Poor calibration can be fixed after training with Platt scaling or isotonic regression, fitted on validation data."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#regression-metrics",
+    "href": "slides/model_evaluation.html#regression-metrics",
+    "title": "Model Evaluation",
+    "section": "Regression Metrics",
+    "text": "Regression Metrics\n\\[\\text{MAE} = \\frac{1}{n}\\sum_i |y_i - \\hat y_i| \\qquad \\text{RMSE} = \\sqrt{\\frac{1}{n}\\sum_i (y_i - \\hat y_i)^2} \\qquad R^2 = 1 - \\frac{\\sum_i (y_i - \\hat y_i)^2}{\\sum_i (y_i - \\bar y)^2}\\]\n\n\n\nIn plain words\n\n\nWhat the equations do: MAE is the average size of the error, in the units of the target. RMSE squares errors before averaging, so large errors count much more. \\(R^2\\) compares the model’s squared error with that of always predicting the mean: 1 is perfect, 0 is no better than the mean, and it can go negative on test data.\nWhat it means for the model: report errors in units people understand (ml/kg/min, mmHg, minutes). Compare them with the measurement error of the target itself: a model cannot be more accurate than the instrument that produced the labels (Atkinson & Nevill, 1998)."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#mae-rmse-and-r2-in-practice",
+    "href": "slides/model_evaluation.html#mae-rmse-and-r2-in-practice",
+    "title": "Model Evaluation",
+    "section": "MAE, RMSE and \\(R^2\\) in Practice",
+    "text": "MAE, RMSE and \\(R^2\\) in Practice"
+  },
+  {
+    "objectID": "slides/model_evaluation.html#how-sure-are-we",
+    "href": "slides/model_evaluation.html#how-sure-are-we",
+    "title": "Model Evaluation",
+    "section": "How Sure Are We?",
+    "text": "How Sure Are We?\n\n\n                                                \n\n\nResample the test set with replacement, recompute the metric each time, and read off the middle 95%. Model B really is better (it uses one more genuine risk factor), yet with 120 test patients the interval for the gap includes zero."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#always-compare-with-a-baseline",
+    "href": "slides/model_evaluation.html#always-compare-with-a-baseline",
+    "title": "Model Evaluation",
+    "section": "Always Compare With a Baseline",
+    "text": "Always Compare With a Baseline\n\nTrivial baseline: always predict the majority class or the mean (DummyClassifier, DummyRegressor). Any model must beat this clearly.\nSimple baseline: logistic or linear regression on a few established predictors. In clinical prediction, complex models often do not beat it (Christodoulou et al., 2019; Lecture 6’s breast-cancer comparison).\nExisting practice: the clinical score or coach’s judgement the model is meant to replace.\nReport the gain over the baseline with its uncertainty, not just the model’s own score."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#reporting-honestly",
+    "href": "slides/model_evaluation.html#reporting-honestly",
+    "title": "Model Evaluation",
+    "section": "Reporting Honestly",
+    "text": "Reporting Honestly\nInspired by the TRIPOD statement (Collins et al., 2015):\n\nDescribe the data: source, dates, inclusion criteria, prevalence, missing values.\nDescribe the validation: how the data was split (by patient? by time? by site?), whether tuning was nested, whether a test set was held out.\nReport discrimination (AUC, sensitivity/specificity at a stated threshold) and calibration.\nGive confidence intervals, and compare with a baseline.\nBest of all: test on an external dataset (another hospital, another team, a later season)."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#key-takeaways",
+    "href": "slides/model_evaluation.html#key-takeaways",
+    "title": "Model Evaluation",
+    "section": "Key Takeaways",
+    "text": "Key Takeaways\n\nTraining error is optimistic. Estimate performance on data the model never touched, in any way.\nCross-validation gives stable estimates from limited data. Split by patient, group or time to match how the model will be used.\nPut every learned preprocessing step inside the pipeline; tune with nested CV or a separate validation set.\nAccuracy misleads with imbalanced classes. Use sensitivity, specificity, precision, balanced accuracy, MCC.\nThe threshold is a decision based on costs; PPV depends on prevalence.\nAUC measures ranking; PR curves expose rare-class problems; calibration checks the probabilities.\nReport uncertainty and compare with a baseline."
+  },
+  {
+    "objectID": "slides/model_evaluation.html#check-your-understanding",
+    "href": "slides/model_evaluation.html#check-your-understanding",
+    "title": "Model Evaluation",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nYou have 3 heart-rate recordings from each of 50 athletes. Why does shuffled K-fold give an optimistic estimate, and what should you use instead?\nA colleague standardises all features, then runs 10-fold cross-validation. Is the estimate biased? What about selecting the 20 best features first?\nA screening model has sensitivity 90% and specificity 95%. In a population where 1 in 1,000 has the disease, roughly what fraction of positive results are true?\nModel A has AUC 0.85, model B has AUC 0.83, measured on 150 test patients. What would you need before claiming A is better?\n\n\n\nRecordings from the same athlete are correlated; with shuffled folds the same athlete appears in training and validation, so the model can recognise the person. Use GroupKFold with athlete ID as the group.\nStandardising on all data leaks only means and variances; the bias is usually small, but it is still leakage and should be in the pipeline. Selecting features using the labels on all data is serious leakage and can produce high accuracy on pure noise.\nPPV = 0.9 × 0.001 / (0.9 × 0.001 + 0.05 × 0.999) ≈ 0.018, about 2%. Almost all positives are false alarms.\nA confidence interval for the difference (bootstrap the test set, or use DeLong’s test); with 150 patients a 0.02 gap is very likely within noise. Also check calibration and performance at the clinically relevant threshold."
+  },
+  {
+    "objectID": "demo-app.html",
+    "href": "demo-app.html",
+    "title": "Interactive demo app",
+    "section": "",
+    "text": "The course has an interactive demo app with one workspace for each topic, from train/test splits to ROC curves. Move the sliders and see how a model, its errors and its evaluation change. The app runs on your own computer.",
+    "crumbs": [
+      "Computing",
+      "Demo App"
+    ]
+  },
+  {
+    "objectID": "demo-app.html#running-the-app",
+    "href": "demo-app.html#running-the-app",
+    "title": "Interactive demo app",
+    "section": "Running the app",
+    "text": "Running the app\nYou only need to do steps 1 and 2 once.\n\nGet the course repository. Clone it with git:\ngit clone https://github.com/kth-ddh/appliedml.git\nOr download it from GitHub (Code → Download ZIP) and unzip it.\nCreate the course environment with conda or mamba. Run this from inside the appliedml folder:\nconda env create -f environment.yml\nStart the app, also from inside the appliedml folder:\nconda activate appliedmlcourse\nstreamlit run demo_app/app.py\nThe app opens in your browser at http://localhost:8501. To stop it, press Ctrl+C in the terminal.\n\n\n\n\n\n\n\nTip\n\n\n\nIf you cloned the repository, run git pull before each lab to get the latest workspaces.\n\n\n\n\n\n\n\n\nNoteTroubleshooting\n\n\n\n\nstreamlit: command not found: the environment isn’t active. Run conda activate appliedmlcourse first.\nModuleNotFoundError: No module named 'core_logic': start the app from the appliedml folder, not from inside demo_app.\nPort 8501 is already in use: run streamlit run demo_app/app.py --server.port 8502.",
+    "crumbs": [
+      "Computing",
+      "Demo App"
+    ]
+  },
+  {
+    "objectID": "demo-app.html#workspaces",
+    "href": "demo-app.html#workspaces",
+    "title": "Interactive demo app",
+    "section": "Workspaces",
+    "text": "Workspaces\nChoose a workspace from the menu in the app’s sidebar. The workspaces are listed in the order of the lectures.\n\n\n\nWorkspace\nWhat you can explore\nDay\n\n\n\n\n📊 Train / Val / Test Splits\nWhat each subset is for, choosing \\(k\\) on the validation set, and how much one random split varies\n3, 7\n\n\n🤖 K-Nearest Neighbors\nHow \\(k\\) shapes the decision boundary\n3\n\n\n📈 Regression & Regularization\nLeast squares, loss functions, and ridge, lasso and elastic net shrinkage\n4\n\n\n📊 Logistic Regression\nDecision boundaries and the regularization strength \\(C\\)\n4\n\n\n🛡️ Support Vector Machines\nKernels, margins and the cost \\(C\\)\n4\n\n\n🌳 Decision Trees\nDepth, splitting criteria, and classification vs regression\n4, 6\n\n\n⚖️ Bias–Variance Tradeoff\nBias², variance and noise measured over many training sets; learning curves\n5\n\n\n🔍 Exploratory Data Analysis\nCleaning, missing values, imputation, distributions and relations\n5\n\n\n🔄 K-Fold Cross-Validation\nScores per fold; group, stratified and time-series splits; three kinds of leakage\n7\n\n\n🎯 Precision & Recall\nThresholds, the confusion matrix, all the main metrics, base rates, and choosing a threshold from costs\n7\n\n\n📈 ROC-AUC Curves\nROC and precision–recall curves under class imbalance, and calibration\n7\n\n\n\n\nBack to course schedule ⏎",
+    "crumbs": [
+      "Computing",
+      "Demo App"
     ]
   }
 ]

@@ -1,662 +1,432 @@
 ---
-title: "Presentation Title"
-author: "Author"
-format: 
+title: "Decision Trees and Ensembles"
+subtitle: "Voting, bagging, random forests, boosting and stacking"
+author: "Jayanth Raghothama"
+format:
   revealjs:
     slide-number: c/t
     width: 1600
     height: 900
+    html-math-method: mathjax
     logo: img/logo.png
-    footer: "Organization"
-    incremental: true
+    footer: "Applied Machine Learning - CM1001 / CM2007 / CM2011"
+    incremental: false
     theme: [simple]
+jupyter: python3
+execute:
+  cache: true
+  keep-ipynb: false
+  echo: false
+  warning: false
+  message: false
 ---
 
-# Decision Trees, Ensembles
+```{python}
+# Shared setup: the plots in this deck come from core_logic.
+# The cache only re-runs a cell when its text changes. After editing core_logic,
+# render with `quarto render ensembles.qmd --cache-refresh`.
+import sys
+import os
+import warnings
+warnings.filterwarnings("ignore")
+sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))
 
-# Jayanth Raghothama
+from core_logic.ensemble_engine import (
+    plot_majority_vote, plot_correlation_effect, plot_tree_instability, plot_bagging_regression,
+    plot_bias_variance_of_ensembles, plot_oob_error, plot_adaboost_rounds, plot_gradient_boosting_stages,
+    plot_ensemble_boundaries, plot_breast_cancer_comparison, plot_feature_importance,
+)
 
-------------------------------------------------------------------------
+def sized(fig, width=1200, height=560):
+    fig.update_layout(width=width, height=height)
+    return fig
+```
 
 # Decision Trees
 
-------------------------------------------------------------------------
+## Decision Trees: a Recap
 
-# Trees
+- A tree makes a prediction through a sequence of **if–then questions** about the features, from the **root** down to a **leaf**.
+- Each leaf holds a prediction: the majority class (classification) or the average value (regression).
+- **Training** means choosing which questions to ask, and in which order.
+- Trees are popular because they are easy to read, handle both classification and regression, and need no feature scaling.
+- Lecture 4 introduced the splitting criteria. Here we build a tree by hand, then see why **many** trees beat one.
 
-Widely used algorithms for supervised machine learning.
+## Let's Build a Tree
 
-Popular for their ease of interpretation and large range of applications.
+![](img/Ensembles_0.png){fig-align="center" height="560"}
 
-Work for both regression and classification problems.
+The classic "play outside?" example: **Outlook** (one-hot encoded as sunny, overcast, rainy), **Temperature** (°F), **Humidity** (%), **Wind** (yes/no), and the target **Play**. 14 training days, 14 test days.
 
-A Decision Tree consists of a series of sequential decisions, or decision nodes, on some data set's features. The resulting flow-like structure is navigated via conditional control statements, or if-then rules, which split each decision node into two or more subnodes. Leaf nodes, also known as terminal nodes, represent prediction outputs for the model.
+## The Algorithm (CART)
 
-To train a Decision Tree from data means to figure out the order in which the decisions should be assembled from the root to the leaves. New data may then be passed from the top down until reaching a leaf node, representing a prediction for that data point.
+1. Start with the whole training set at the root.
+2. For every feature and every possible threshold, measure how **pure** the two resulting groups would be.
+3. Split on the best feature and threshold, creating two child nodes.
+4. Repeat steps 2–3 inside each child until a **stopping rule** is met: maximum depth, minimum samples per leaf, no further improvement, or a pure node.
+5. Label each leaf with its majority class (or its mean, for regression).
 
-------------------------------------------------------------------------
+The search is **greedy**: each split is the best one available *at that moment*, with no lookahead.
 
-![](img/Ensembles_0.png)
+## Measuring Purity
 
-# Lets build a tree
+$$\text{Gini}(S) = 1 - \sum_{i=1}^{C} p_i^2 \qquad\qquad H(S) = -\sum_{i=1}^{C} p_i \log_2 p_i \qquad\qquad \Delta IG = H_{\text{parent}} - \sum_{\text{children}} \frac{N_{\text{child}}}{N}\, H_{\text{child}}$$
 
-Common example
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equations do:** $p_i$ is the fraction of the node's samples in class $i$. **Gini** is the chance of mislabelling a random sample if you guessed its label from the node's class mix. **Entropy** $H$ is how surprising, on average, a random sample's class is. Both are 0 for a pure node and largest for an even mix. **Information gain** is the impurity before a split minus the size-weighted impurity of the children.
 
-Columns: ‘Outlook’ (already one-hot encoded to sunny, overcast, rainy), ‘Temperature’ (in Fahrenheit), ‘Humidity’ (in %), ‘Wind’ (yes/no), and ‘Play’ (target feature)
+**What it means for the model:** at every node, the tree tries all candidate splits and keeps the one that makes the children purest: the lowest weighted Gini, or the highest information gain.
+:::
 
-------------------------------------------------------------------------
+## Step 1: Start at the Root
 
-# Algorithm
+![](img/Ensembles_4.png){fig-align="center" height="590"}
 
-Start with the entire dataset at the root node.
+All 14 training samples sit in the root node. Which feature, and which threshold, should the first question use?
 
-Select the best feature to split the data (based on measures like Gini impurity or Entropy).
+## Step 2: Candidate Split Points
 
-Create child nodes for each possible value of the selected feature.
+![](img/Ensembles_5.png){fig-align="center" height="560"}
 
-Repeat steps 2–3 for each child node until a stopping criterion is met (e.g., maximum depth reached, minimum samples per leaf, or pure leaf nodes).
+For each feature, sort its values and consider every threshold halfway between adjacent values. For the 0/1 outlook and wind columns that is a single threshold, 0.5.
 
-Assign the majority class to each leaf node.
+## Step 3: Score a Split
 
-------------------------------------------------------------------------
+![](img/Ensembles_6.png){fig-align="center" height="620"}
 
-![](img/Ensembles_1.png)
+Splitting on **sunny ≤ 0.5**: compute the Gini impurity of each side, then weight each by its share of the samples. The weighted Gini is **0.394**.
 
-# Gini Impurity
+## Step 3: Repeat for Every Feature and Threshold
 
-Gini impurity is the probability of incorrectly classifying random data point in the dataset if it were labeled based on the class distribution of the dataset.
+![](img/Ensembles_7.png){fig-align="center" height="620"}
 
-If dataset S, is pure—i.e. belonging to one class then, its impurity is zero. This is denoted by the following formula:
+The same calculation for **temperature ≤ 73.5** gives a weighted Gini of **0.458**, which is worse.
 
-C is the number of classes, and p(i) is the probability of randomly picking an element of class I
+## Step 4: Choose the Best Split
 
-A high Gini corresponds to a heterogeneous population (similar sample amounts from each class) while a low Gini indicates a homogeneous population (i.e. it is composed mainly of a single class)
+![](img/Ensembles_8.png){fig-align="center" height="590"}
 
-------------------------------------------------------------------------
+Of all the candidates, **overcast ≤ 0.5** has the lowest weighted Gini (**0.357**), so it becomes the root question.
 
-![](img/Ensembles_2.png)
+## Step 5: Create the Children
 
-# Entropy
+![](img/Ensembles_9.png){fig-align="center" height="620"}
 
-Entropy measures the amount of information of some variable or event. We'll make use of it to identify regions consisting of a large number of similar (pure) or dissimilar (impure) elements.
+Samples with overcast = 0 go left, and overcast = 1 goes right. The right child is already pure: every overcast day was a "yes".
 
-Given a certain set of events that occur with probabilities (p1,p2,…,pn) the total entropy  *H*  can be written as the negative sum of weighted probabilities
+## Step 6: Recurse
 
-*H* =0 only if all but one of the  *pi* ​ are zero, this one having the value of 1. Thus the entropy vanishes only when there is no uncertainty in the outcome, meaning that the sample is completely unsurprising.
+![](img/Ensembles_10.png){fig-align="center" height="660"}
 
-*H*  is maximum when all the  *pi* ​ are equal. This is the most uncertain, or 'impure', situation.
+Repeat steps 2–5 inside every impure child, until the stopping rules say stop.
 
-Any change towards the equalization of the probabilities (p1,p2,…,pn)  increases H *H* .
+## The Final Tree
 
-------------------------------------------------------------------------
+![](img/Ensembles_11.png){fig-align="center" height="640"}
 
-![](img/Ensembles_3.png)
+## Strengths and Weaknesses of a Single Tree
 
-# Information Gain
+::: {.columns}
+::: {.column width="50%"}
+**Strengths**
 
-The idea is to subtract from the entropy of our data before the split the entropy of each possible partition thereafter.
+- **Interpretable:** the rules can be read, drawn and checked.
+- **No feature scaling** needed: each split compares one feature with a threshold.
+- Captures **non-linear** relationships and interactions.
+- Gives a measure of **feature importance**.
+:::
+::: {.column width="50%"}
+**Weaknesses**
 
-We then select the split that yields the largest reduction in entropy, or equivalently, the largest increase in information.
+- **Overfits** easily: a fully grown tree memorizes the training data.
+- **Unstable:** small changes in the data can produce a completely different tree.
+- Can favour the majority class on **imbalanced** data.
+- **Can't extrapolate:** predictions are limited to the values seen in the leaves.
+:::
+:::
 
-ID3/CART: a recursive procedure that starts from the root node of the tree and iterates top-down on all non-leaf branches in a greedy manner, calculating at each depth the difference in entropy
+## Trees Are Unstable
 
-------------------------------------------------------------------------
+```{python}
+sized(plot_tree_instability(), 1450, 450)
+```
 
-# ID3/CART
-
-Calculate the entropy associated to every feature of the data set.
-
-Partition the data set into subsets using different features and cutoff values. For each, compute the information gain Δ *IG*  as the difference in entropy before and after the split using the formula above. For the total entropy of all children nodes after the split, use the weighted average taking into account  *N* child​, i.e. how many of the  *N*  samples end up on each child branch.
-
-Identify the partition that leads to the maximum information gain. Create a decision node on that feature and split value.
-
-When no further splits can be done on a subset, create a leaf node and label it with the most common class of the data points within it if doing classification or with the average value if doing regression.
-
-Recurse on all subsets. Recursion stops if after a split all elements in a child node are of the same type. Additional stopping conditions may be imposed, such as requiring a minimum number of samples per leaf to continue splitting, or finishing when the trained tree has reached a given maximum depth.
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_4.png)
-
-# Step 1:
-
-Starting with the root node containing all 14 training samples, we will figure out the best way feature and the best point to split the data to start building the tree.
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_5.png)
-
-# Step 2
-
-For each feature: a. Sort the feature values.
-
-b\. Consider all possible thresholds between adjacent values as potential split points.
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_6.png)
-
-# Step 3
-
-For each potential split point:
-
-a\. Calculate the impurity (e.g, Gini impurity/IG) of the current node.
-
-b\. Calculate the weighted average of impurities.
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_7.png)
-
-# Step 3: for a diff feature
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_8.png)
-
-# Step 4
-
-Choose the lowest Gini impurity
-
-Or highest IG
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_9.png)
-
-# Step 5
-
-- Create two child nodes based on the chosen feature and split point:
-  - Left child: samples with feature value \<= split point
-  - Right child: samples with feature value \> split point
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_10.png)
-
-# Step 6
-
-- Recurse steps 2-5 for each child node
-- Can add topping criterion:
-  - Max depth
-  - Max samples per leaf node
-  - Min impurity decrease
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_11.png)
-
-# Final tree
-
-------------------------------------------------------------------------
-
-# Pros and Cons
-
-- **Pros:**
-  - **Interpretability** : Easy to understand and visualize the decision-making process.
-  - **No Feature Scaling** : Can handle both numerical and categorical data without normalization.
-  - **Handles Non-linear Relationships** : Can capture complex patterns in the data.
-  - **Feature Importance** : Provides a clear indication of which features are most important for prediction.
-- Cons:
-  - **Overfitting** : Prone to creating overly complex trees that don’t generalize well, especially with small datasets.
-  - **Instability** : Small changes in the data can result in a completely different tree being generated.
-  - **Biased with Imbalanced Datasets** : Can be biased towards dominant classes.
-  - **Inability to Extrapolate** : Cannot make predictions beyond the range of the training data.
-
-------------------------------------------------------------------------
+Four bootstrap samples of the same 200 points give four quite different trees. Each tree has low bias but **high variance**. That instability is exactly what ensembles exploit.
 
 # Ensembles
 
-------------------------------------------------------------------------
+## The Wisdom of Crowds
 
-# Collective Wisdom
+::: {.columns}
+::: {.column width="45%"}
+![](img/Ensembles_12.png){height="250"}
 
-Many is better than one
+![](img/Ensembles_13.png){height="270"}
+:::
+::: {.column width="55%"}
+- **Combine many models** into one prediction.
+- **Condorcet's jury theorem (1785):** if each juror is independently right more often than not, a majority verdict becomes more reliable as the jury grows.
+- **Parallel** ensembles (bagging, random forests) train their members independently. **Sequential** ensembles (boosting) train each member to fix the previous ones.
+- It all comes back to the **bias–variance trade-off**: averaging cuts variance, and sequential correction cuts bias.
+- The members must be **diverse**: models that make the same mistakes gain nothing by voting.
+:::
+:::
 
-All comes down to bias-variance tradeoff
+## Majority Voting
 
-Many different ways to classify ensemble techniques and models
+![](img/Ensembles_14.png){fig-align="center" height="300"}
 
-Research suggests that, in general, the greater diversity among combined models, the more accurate the resulting ensemble model.
+Assume $n$ classifiers for a binary task, each with error rate $\varepsilon$ **below 0.5** (better than guessing), and **independent** errors.
 
-Ensemble learning can thus address regression problems such as overfitting without trading away model bias.
+$$\varepsilon_{\text{ens}} = \sum_{k > n/2}^{n} \binom{n}{k}\,\varepsilon^{k}\,(1-\varepsilon)^{n-k}$$
 
-Condorcet’s Jury Theorem - 1785
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** the vote is wrong only if **more than half** of the classifiers are wrong. $\binom{n}{k}\varepsilon^k(1-\varepsilon)^{n-k}$ is the probability that exactly $k$ of them are wrong, and the sum adds that up for every $k$ above half. **What it means for the model:** if each member is a little better than chance, the vote is much better than any member.
+:::
 
-------------------------------------------------------------------------
+## Majority Voting in Numbers
 
-![](img/Ensembles_12.png)
+```{python}
+sized(plot_majority_vote(), 1150, 580)
+```
 
-------------------------------------------------------------------------
+With members that are each wrong 30% of the time, a vote of 11 is wrong only about 8% of the time, and a vote of 25 under 2%. But only if the members are **better than chance and independent**.
 
-![](img/Ensembles_13.png)
+## Diversity Matters
 
-------------------------------------------------------------------------
+```{python}
+sized(plot_correlation_effect(), 1150, 580)
+```
 
-![](img/Ensembles_14.png)
+In practice, models trained on the same data make **correlated** mistakes. Even modest correlation caps what voting can achieve, so every ensemble method is really a way to create **diversity**.
 
-------------------------------------------------------------------------
+## Ways to Combine Votes
 
-# Majority Voting
-
-Simplest of ensemble methods
-
-Assume *n* independent classifiers with a base error 𝜀
-
-Independent means errors are uncorrelated
-
-Assume a simple binary classification task
-
-Assume 𝜀 is better than random guessing, i.e. \> 0.5
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_15.png)
-
-------------------------------------------------------------------------
-
-# Voting Schemes
-
-**Hard Voting (Majority/Plurality Voting):**  Each model casts a vote for a class, and the class with the highest number of votes (the majority) is selected as the final prediction.
-
-**Soft Voting (Weighted Probabilities):**  Each model provides a probability for each class. The probabilities are averaged, and the class with the highest average probability is chosen. This often outperforms hard voting by favoring models with higher confidence.
-
-**Weighted Voting:**  A variation of both hard and soft voting where each classifier is assigned a weight based on its performance (e.g., accuracy). Models with higher expertise have a greater influence on the final result.
-
-**Regression Voting:**  For regression tasks, the voting ensemble calculates the average (or weighted average) of the numerical predictions from all base models.
-
-**Veto Voting:**  A more specialized, strict voting rule where a single classifier can potentially override the majority if, for example, a specific high-precision model flags a high-confidence error.
-
-------------------------------------------------------------------------
-
-# Bagging (Bootstrap Aggregating)
-
-![](img/Ensembles_16.png)
-
-------------------------------------------------------------------------
+| Scheme | How it works |
+|:--|:--|
+| **Hard voting** | each model votes for a class; the most votes wins |
+| **Soft voting** | average the predicted class probabilities and pick the highest. Usually better, since confident models count for more |
+| **Weighted voting** | give better models more weight (as boosting does) |
+| **Averaging** | for regression: the (weighted) mean of the predictions |
+| **Learned combination** | train a model to combine the predictions (stacking) |
 
 # Bagging
 
-Say a training dataset contains n samples
+## Bootstrap Aggregating
 
-Bootstrap resampling copies n data instances from that set into a new subsample dataset with some initial instances appearing more than once and others excluded entirely
+![](img/Ensembles_16.png){fig-align="center" height="560"}
 
-Repeating this process x times produces x iterations of the original dataset, each containing n samples from the initial set
+Train the **same algorithm** on many **bootstrap samples** of the data, then vote (classification) or average (regression).
 
-Each iteration of the initial set is then used to train a separate base learner with the same learning algorithm
+## Bootstrap Samples
 
-Great opportunity for model parallelism
+![](img/Ensembles_17.png){fig-align="center" height="400"}
 
-Eg: Random Forest
+$$P(\text{a given sample is never drawn}) = \left(1 - \frac{1}{n}\right)^{n} \;\xrightarrow{\;n \to \infty\;}\; e^{-1} \approx 0.368$$
 
-------------------------------------------------------------------------
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** a bootstrap sample draws $n$ times *with replacement* from $n$ examples. Each draw misses a given example with probability $1 - 1/n$, so all $n$ draws miss it with probability $(1-1/n)^n$, about 37% for large $n$. **What it means for the model:** each tree sees only about 63% of the distinct examples, so the trees differ. The examples a tree never saw (its **out-of-bag** samples, in red) form a free test set for that tree.
+:::
 
-- Note that not all bootstrap samples have all examples from the training set
-- Some have repeated examples
-- Some are missing
-- So:
-  - A classifier trained on Bootstrap 1 will be good at classifying X3, X7 and X10
-  - And so on ….
+## Averaging Smooths Away Variance
 
-![](img/Ensembles_17.png)
+```{python}
+sized(plot_bagging_regression(), 1450, 560)
+```
 
-------------------------------------------------------------------------
+Each fully grown tree chases the noise in its own sample. Their average stays close to the true function. The rounds are independent, so the trees can be trained **in parallel**.
 
-No dependency between bootstrap rounds
+## Why Averaging Works
 
-Parallelise!
+For $B$ models whose predictions each have variance $\sigma^2$, and pairwise correlation $\rho$:
 
-![](img/Ensembles_18.png)
+$$\text{Var}\Big(\frac{1}{B}\sum_{b=1}^{B} \hat{f}_b(x)\Big) = \rho\,\sigma^2 + \frac{1-\rho}{B}\,\sigma^2$$
 
-------------------------------------------------------------------------
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** the variance of an average has two parts. The second part shrinks towards zero as you add models ($B$ grows). The first part, $\rho\sigma^2$, never shrinks: it is the variance the models share because they make similar mistakes.
 
-![](img/Ensembles_19.png)
+**What it means for the model:** bagging can remove variance only up to the correlation between its trees. To go further, make the trees **less correlated**. That is exactly what random forests do.
+:::
 
-------------------------------------------------------------------------
+## Bagging vs Boosting: Bias and Variance
 
-# Why does it work?
+```{python}
+sized(plot_bias_variance_of_ensembles(), 1250, 480)
+```
 
-Averages over high variance models
-
-Ask yourself: how much do the predictions vary if we fit models using the same algorithm
-
-If the predictions differ a lot, we have high variance
-
-If the predictions don’t, we have low variance
-
-Ensembles are good at intrinsically trading off bias and variance
-
-![](img/Ensembles_20.png)
-
-------------------------------------------------------------------------
-
-# Bias Variance Tradeoff
-
-------------------------------------------------------------------------
-
-# Bias Vs Variance
-
-**What is bias?**
-
-Bias is the difference between the average prediction of our model and the correct value which we are trying to predict. Model with high bias pays very little attention to the training data and oversimplifies the model. It always leads to high error on training and test data.
-
-**What is variance?**
-
-Variance is the variability of model prediction for a given data point or a value which tells us spread of our data. Model with high variance pays a lot of attention to training data and does not generalize on the data which it hasn’t seen before. As a result, such models perform very well on training data but has high error rates on test data.
-
-------------------------------------------------------------------------
-
-The bias–variance tradeoff describes the relationship between a model's complexity, the accuracy of its predictions, and how well it can make predictions on previously unseen data that were not used to train the model. In general, as we increase the number of tunable parameters in a model, it becomes more flexible, and can better fit a training data set. It is said to have lower error, or bias. However, for more flexible models, there will tend to be greater variance to the model fit each time we take a set of samples to create a new training data set. It is said that there is greater variance in the model's estimated parameters.
-
-------------------------------------------------------------------------
-
-The bias error is an error from erroneous assumptions in the learning algorithm. High bias can cause an algorithm to miss the relevant relations between features and target outputs (underfitting).
-
-The variance is an error from sensitivity to small fluctuations in the training set. High variance may result from an algorithm modeling the random noise in the training data (overfitting).
-
-------------------------------------------------------------------------
-
-# Bias
-
-Variance
-
-Underfit
-
-High error in both training and test set
-
-Consistently and predictably wrong on all datasets
-
-Overfit
-
-Low error in training set, high error in test sets
-
-High variability in predictions on different datasets: may be good in some, terribly wrong in others
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_21.png)
-
-# A simple model
-
-Our simple model isn’t the best at modeling the relationship - clearly there's information in the data that it's failing to capture.
-
-We'll measure the performance of our model by looking at the mean-squared error of its output and the true values. Our model is close to some of the training points, but overall there's definitely room for improvement.
-
-The error on the training data is important for model tuning, but what we really care about is how it performs on data we haven't seen before, called test data. So let's check that out as well.
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_22.png)
-
-# Low complexity and underfitting
-
-In this case, we say that our model is underfitting the data: our model is so simple that it fails to adequately capture the relationships in the data. The high test error is a direct result of the lack of complexity of our model.
-
-An underfit model is one that is too simple to accurately capture the relationships between its features X and label Y.
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_23.png)
-
-# A complex model
-
-Our previous model performed poorly because it was too simple. Let's get as complex as we can - let's train a model that predicts every point in our training data perfectly.
-
-Great! Now our training error is zero.
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_24.png)
-
-# High complexity and overfitting
-
-Unsurprisingly, our model is too complicated. We say that it overfits the data. Instead of learning the true trends underlying our dataset, it memorized noise and, as a result, the model is not generalizable to datasets beyond its training data.
-
-Overfitting refers to the case when a model is so specific to the data on which it was trained that it is no longer applicable to different datasets.
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_25.png)
-
-# Test Error Decomposition
-
-In the general case, mean-squared error can be decomposed into three components: error due to bias, error to to variance, and error due to noise.Error=Bias2+Variance+Noise
-
-We can’t do much about the noise, but we can tradeoff bias and variance
-
-![](img/Ensembles_26.png)
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_27.png)
-
-# Bias
-
-Bias represents the difference between the average prediction and the true value
-
-The term  *E* \[ *f* ​( *x* )\] is a tricky one. It refers to the average prediction after the model has been trained over several independent datasets. We can think of the bias as measuring a  *systematic*  error in prediction.
-
-For underfit models, majority of the error comes from bias
-
-![](img/Ensembles_28.png)
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_29.png)
-
-# Variance
-
-variance measures how much, on average, predictions vary for a given data point
-
-As you can see in the bottom plot, predictions from overfit (high-complexity) models show a lot more error from variance than from bias. It’s easy to imagine that any unseen data points will be predicted with high error.
-
-![](img/Ensembles_30.png)
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_31.png)
-
-# Finding a balance
-
-Work to find a happy medium between a model that is so basic it fails to learn meaningful patterns in our data, and one that is so complex it fails to generalize to unseen data .
-
-We don’t want an underfit model, but we don’t want an overfit model either. We want something in between - something with enough complexity to learn learn the generalizable patterns in our data.
-
-By trading some bias for variance (i.e. increasing the complexity of our model), and without going overboard, we can find a balanced model for our dataset.
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_32.png)
-
-# Bias Variance Trade off
-
-Across our range of model complexities, we can see the relationship between bias and variance in prediction errors manifests itself as a U-shaped curve detailing the trade off between bias and variance.
-
-You can experiment with this, train too deep DTs and you will have high variance, whereas simple regressions will have high bias
-
-------------------------------------------------------------------------
-
-# Why does bagging work?
-
-Averages over high variance models
-
-Ask yourself: how much do the predictions vary if we fit models using the same algorithm
-
-If the predictions differ a lot, we have high variance
-
-If the predictions don’t, we have low variance
-
-Ensembles are good at intrinsically trading off bias and variance
-
-![](img/Ensembles_33.png)
-
-------------------------------------------------------------------------
-
-# Boosting
-
-- Sequential, as opposed to bagging and stacking which are parallel
-- Weak learners, as opposed to base learners
-- Each weak learner is only slightly better than random
-- Like bagging:
-  - [Boosting trains a learner on some initial dataset, ]{style="color:#161616"} [ *d* ]{style="color:#161616"} [. ]{style="color:#161616"}
-  - [The resultant learner is typically weak, misclassifying many samples in the dataset. ]{style="color:#161616"}
-  - [Much like bagging, boosting then samples instances from the initial dataset to create a new dataset (]{style="color:#161616"} [ *d* ]{style="color:#161616"} [ *2* ]{style="color:#161616"} [). ]{style="color:#161616"}
-  - [Unlike bagging, however, boosting prioritizes misclassified data instances from the first model or learner. A new learner is trained on this new dataset ]{style="color:#161616"} [ *d* ]{style="color:#161616"} [ *2* ]{style="color:#161616"} [. ]{style="color:#161616"}
-  - [Then a third dataset (]{style="color:#161616"} [ *d* ]{style="color:#161616"} [ *3* ]{style="color:#161616"} [) is then compiled from ]{style="color:#161616"} [ *d* ]{style="color:#161616"} [ *1* ]{style="color:#161616"} [ and ]{style="color:#161616"} [ *d* ]{style="color:#161616"} [ *2* ]{style="color:#161616"} [, prioritizes the second learner’s misclassified samples and instances in which ]{style="color:#161616"} [ *d* ]{style="color:#161616"} [ *1* ]{style="color:#161616"} [ and ]{style="color:#161616"} [ *d* ]{style="color:#161616"} [ *2* ]{style="color:#161616"} [ disagree. ]{style="color:#161616"}
-  - [The process repeats ]{style="color:#161616"} [ *n* ]{style="color:#161616"} [ times to produce ]{style="color:#161616"} [ *n* ]{style="color:#161616"} [ learners. Boosting then combines and weights the all the learners together to produce final predictions]{style="color:#161616"}
-
-------------------------------------------------------------------------
-
-# Boosting vs Bagging
-
-Differs mainly in:
-
-How weights are updated
-
-How classifiers are combined
-
-Bagging reduces variance by creating independent diverse models
-
-Boosting reduces bias by continually improving on weaknesses
-
-------------------------------------------------------------------------
-
-# General Boosting Algorithm
-
-- Initialize a weight vector with uniform weights
-  - All training samples are given the same weight
-- Loop:
-  - Apply a weak learner (slightly better than random) to weighted training examples
-  - Instead of original training set, draw bootstrap samples with weighted probability
-  - Increase weight for misclassified examples
-- Weighted majority voting on training classifiers
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_34.png)
-
-------------------------------------------------------------------------
-
-# Two main, most popular algorithms
-
-Adaptive boosting (AdaBoost) weights model errors. That is, when creating a new iteration of a dataset for training the next learner, AdaBoost adds weights to the previous learner’s misclassified samples, causing the next learner to prioritize those misclassified samples.
-
-Gradient boosting uses residual errors when training new learners. Rather than weight misclassified samples, gradient boosting uses residual errors from a previous model to set target predictions for the next model. In this way, it attempts to close the gap of error left by one model.
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_35.png)
-
-Alpha is estimator weight
-
-R is rth round, for example I
-
-Assumes binary classification
-
-Weighted majority voting
-
-If error is large, alpha is small,
-
-And because of the negative
-
-exponent, larger the weight
-
-And vice-versa
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_36.png)
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_37.png)
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_38.png)
-
-------------------------------------------------------------------------
-
-![](img/Ensembles_39.png)
-
-------------------------------------------------------------------------
-
-# One model to rule them all - XGBoost
-
-Extreme Gradient Boosted Decision Trees
-
-We will cover this after we cover gradient descent in neural networks
-
-Calculate the residuals/gradient of the error, and train the next tree on this error
-
-Adds L1 regularization to its objective function, to control tree complexity and overfitting
-
-Can tune learning rate
-
-Random feature sampling
-
-Tree pruning: prunes branches where gain is below a threshold
-
-Parallelization
-
-------------------------------------------------------------------------
-
-# Boosting is more popular
-
-- Pros:
-  - Works well on heterogeneous datasets
-  - Can handle high-dimensional data, is an alternative to dimensionality reduction (PCA)
-  - Can handle classification and regression, very flexible in applications
-  - XGBoost most popular for most tabular data
-- Cons
-  - Computationally expensive, since it is sequential and not parallel
-  - Prone to overfitting, needs regularization
-  - Less interpretable, due to the complex ensemble structure, hard to understand relationship between predictors and outcomes
-
-------------------------------------------------------------------------
+The same experiment as in the bias–variance lecture: train each model on many independent datasets and measure the two error terms. **Bagging** halves the variance of a deep tree and leaves bias untouched. **Boosting** turns a high-bias stump into a low-bias model.
 
 # Random Forests
 
-- Bagging (Bootstrap aggregating) applied to Decision Trees
-- Produce different bootstraps, as usual
-- Fit a decision tree on each bootstrap, but:
-  - For every sample:
-    - For every split, use a random subset of the features
-- What this does:
-  - Trees are different from each other
-  - Each tree might produce the same prediction for a test example, but with completely different paths
-  - Use majority voting, or another nuanced weighted voting for final result
-  - Trees are different in where they make mistakes
+## Random Forests
 
-------------------------------------------------------------------------
+- **Bagging of decision trees, plus one more source of randomness:** at **every split**, the tree may only choose from a **random subset of the features**.
+  - Typical subset size: $\sqrt{p}$ features for classification, $p/3$ for regression (out of $p$ features).
+- This **decorrelates** the trees, lowering $\rho$ in the variance formula: a few dominant features can no longer make every tree look the same.
+- Each tree is grown deep, which gives low bias, and the forest averages away the variance.
+- Predict by majority vote (classification) or averaging (regression).
 
-# Pros and Cons
+## Out-of-Bag Error: a Free Test Set
 
-- Pros:
-  - Reduced risk of overfitting, but need a large number of trees in the forest
-  - Provides flexibility: Since random forest can handle both regression and classification tasks with a high degree of accuracy, it is a popular method among data scientists. Feature bagging also makes the random forest classifier an effective tool for estimating missing values as it maintains accuracy when a portion of the data is missing.
-  - Easy to determine feature importance: Random forest makes it easy to evaluate variable importance, or contribution, to the model.
-- Cons:
-  - Time-consuming process: Since random forest algorithms can handle large data sets, they can be provide more accurate predictions, but can be slow to process data as they are computing data for each individual decision tree.
-  - Requires more resources: Since random forests process larger data sets, they’ll require more resources to store that data.
-  - More complex: The prediction of a single decision tree is easier to interpret when compared to a forest of them.
+```{python}
+sized(plot_oob_error(), 1150, 520)
+```
 
-------------------------------------------------------------------------
+Each sample is predicted only by the trees that **didn't** train on it. The resulting **out-of-bag error** closely tracks the true test error, with no separate validation set. Adding trees doesn't cause overfitting: the error levels off.
+
+## Feature Importance
+
+```{python}
+sized(plot_feature_importance(), 1400, 540)
+```
+
+- **Impurity importance:** how much each feature's splits reduced impurity during training. It is fast, but biased towards features with many possible split points.
+- **Permutation importance:** shuffle one feature in held-out data and measure how much accuracy drops. Prefer it when you need a reliable ranking.
+
+## Random Forests: Strengths and Weaknesses
+
+::: {.columns}
+::: {.column width="50%"}
+**Strengths**
+
+- Strong accuracy with **little tuning**; hard to break.
+- Much less overfitting than a single tree.
+- Built-in **out-of-bag** error estimate.
+- Feature importance comes almost for free.
+- Trees train **in parallel**.
+:::
+::: {.column width="50%"}
+**Weaknesses**
+
+- Hundreds of trees are far harder to **interpret** than one.
+- More **memory** and slower predictions than a single model.
+- Can't extrapolate beyond the range of the training data (like any tree model).
+- Usually beaten by well-tuned **gradient boosting** on tabular data.
+:::
+:::
+
+# Boosting
+
+## Boosting
+
+![](img/Ensembles_34.png){fig-align="center" height="480"}
+
+- **Sequential:** each new model is trained to fix the mistakes of the ensemble so far.
+- Uses **weak learners**, only slightly better than chance (often stumps or shallow trees).
+- Bagging reduces **variance** with independent, diverse models. Boosting reduces **bias** by continually improving on weaknesses.
+
+## AdaBoost
+
+For rounds $r = 1, \dots, R$, with sample weights $w_i$ (initially all $1/n$) and labels $y_i \in \{-1, +1\}$:
+
+$$\varepsilon_r = \sum_{i:\,h_r(x_i) \neq y_i} w_i \qquad \alpha_r = \frac{1}{2}\ln\frac{1-\varepsilon_r}{\varepsilon_r} \qquad w_i \leftarrow w_i\, e^{-\alpha_r\, y_i\, h_r(x_i)} \qquad H(x) = \text{sign}\Big(\sum_r \alpha_r h_r(x)\Big)$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equations do:** fit a weak learner $h_r$ to the weighted data and measure its weighted error $\varepsilon_r$. Its vote weight $\alpha_r$ is large when the error is small, and zero at 50% error. Then **raise the weights of the points it got wrong** (because $y_i h_r(x_i) = -1$ there) and lower the rest. The final prediction is the $\alpha$-weighted vote of all rounds.
+
+**What it means for the model:** each new learner is forced to concentrate on the hardest examples, and better learners get a bigger say in the vote.
+:::
+
+## AdaBoost, Round by Round
+
+```{python}
+sized(plot_adaboost_rounds(), 1450, 470)
+```
+
+Each stump is a single straight cut, a very weak learner. After every round, the misclassified points grow. Twenty weighted stumps together trace the curved boundary that none could draw alone.
+
+## Gradient Boosting
+
+$$F_m(x) = F_{m-1}(x) + \nu\, h_m(x), \qquad h_m \text{ fitted to } r_i = -\frac{\partial L\big(y_i, F_{m-1}(x_i)\big)}{\partial F_{m-1}(x_i)}$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** start from a simple prediction. At each step, compute for every example the direction that would most reduce the loss $L$ (the negative gradient). For squared error, that is just the **residual** $y_i - F_{m-1}(x_i)$, what the model still gets wrong. Fit a small tree $h_m$ to those residuals and add a shrunken copy of it, scaled by the **learning rate** $\nu$.
+
+**What it means for the model:** it is gradient descent, but in the space of functions: each tree is one step downhill. A small $\nu$ with many trees generalizes better than a few large steps.
+:::
+
+## Gradient Boosting, Stage by Stage
+
+```{python}
+sized(plot_gradient_boosting_stages(), 1450, 620)
+```
+
+The residuals (bottom) shrink as trees are added, while the prediction (top) fills in the shape. Too many trees with too large a learning rate will eventually fit the noise. Use early stopping on a validation set.
+
+## Modern Gradient Boosting: XGBoost and Friends
+
+- **XGBoost**, **LightGBM**, **CatBoost** and scikit-learn's `HistGradientBoosting` are fast, heavily engineered implementations of gradient-boosted trees.
+- Key ideas:
+  - an explicit **regularized objective**: a penalty for each extra leaf and an L2 penalty (optionally L1) on the leaf values
+  - **second-order** (curvature) information to choose splits and leaf values
+  - **shrinkage** (learning rate) and **row and column subsampling**, borrowing randomness from random forests
+  - **histogram-based** split finding and parallel construction within each tree
+- Still the **default choice for tabular data**, where they often beat deep neural networks.
+- We return to the gradient descent behind them in the deep-learning lecture.
+
+## Bagging vs Boosting
+
+| | Bagging / Random forest | Boosting |
+|:--|:--|:--|
+| **Members trained** | independently, in parallel | one after another |
+| **Base learners** | strong, low-bias, high-variance (deep trees) | weak, high-bias (stumps, shallow trees) |
+| **Data each member sees** | a bootstrap sample | reweighted data (AdaBoost) or residuals (gradient boosting) |
+| **Combination** | equal-weight vote or average | weighted sum |
+| **Mainly reduces** | variance | bias |
+| **Overfitting with more members** | no, error levels off | yes, without early stopping or shrinkage |
+| **Tuning effort** | low | higher (learning rate, depth, number of trees) |
 
 # Stacking
 
-A heterogenous parallel method that exemplifies what is known as meta-learning
+## Stacking
 
-Stacking specifically trains several base learners from the same dataset using a different training algorithm for each learner
+![](img/Ensembles_40.png){fig-align="center" height="440"}
 
-Each base learner makes predictions on an unseen dataset
+- Train **different kinds** of base learners (for example a forest, an SVM and k-NN) on the same data.
+- Train a **meta-learner** (often logistic regression) to combine their predictions.
+- The meta-learner must be trained on **out-of-fold** predictions, made on data each base learner didn't train on. Otherwise it learns to trust whichever model overfits the most.
 
-These first model predictions are then compiled and used to train a final model, being the meta-model
+# Putting It Together
 
-------------------------------------------------------------------------
+## Same Data, Different Ensembles
 
-![](img/Ensembles_40.png)
+```{python}
+sized(plot_ensemble_boundaries(), 1400, 720)
+```
 
-------------------------------------------------------------------------
+## On Real Clinical Data
 
-# More detailed slides with math on canvas
+```{python}
+sized(plot_breast_cancer_comparison(), 1150, 520)
+```
+
+Every ensemble beats the single tree by a wide margin. But on this dataset, a well-regularized **logistic regression** is as good as any of them. Always compare against a simple baseline (see the day-4 reading by Christodoulou et al.).
+
+## Key Takeaways
+
+1. A single **decision tree** is interpretable but unstable: low bias, high variance.
+2. **Ensembles** work when their members are better than chance and **diverse**. Correlated errors limit the gain.
+3. **Bagging** averages models trained on bootstrap samples to cut **variance**. **Random forests** add random feature subsets to decorrelate the trees, and give free out-of-bag error and feature importance.
+4. **Boosting** trains weak learners in sequence, each fixing the last, to cut **bias**. Gradient-boosted trees (XGBoost, LightGBM) are the workhorse for tabular data.
+5. **Stacking** learns how to combine different models, using out-of-fold predictions.
+6. More complex isn't automatically better: compare against simple baselines.
+
+## Check Your Understanding
+
+1. Why does bagging help a deep decision tree much more than it helps linear regression?
+2. A random forest's trees are highly correlated. What happens to the benefit of adding more trees, and which setting would you change?
+3. Why does AdaBoost's vote weight $\alpha_r$ become zero when a learner's weighted error is 0.5?
+4. Why must a stacking meta-learner be trained on out-of-fold predictions?
+
+::: {.notes}
+1. Bagging reduces variance; deep trees have high variance (unstable), linear regression has low variance, so averaging bootstrap fits changes little.
+2. The variance floor rho*sigma^2 dominates, so more trees barely help. Reduce max_features (the size of the random feature subset) to decorrelate them.
+3. alpha = 0.5 ln((1 - 0.5) / 0.5) = 0.5 ln 1 = 0: a learner no better than chance gets no say in the vote.
+4. Predictions on the base learners' own training data are over-optimistic; the meta-learner would learn to trust whichever model overfits most. Out-of-fold predictions mimic performance on new data.
+:::

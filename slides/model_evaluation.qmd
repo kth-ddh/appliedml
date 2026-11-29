@@ -1,189 +1,457 @@
 ---
-title: "Model Evaluation: Splits, Metrics, Cross-Validation & ROC-AUC"
-author: "Applied Machine Learning Course"
-format: 
+title: "Model Evaluation"
+subtitle: "Splits, cross-validation, metrics and honest reporting"
+author: "Jayanth Raghothama"
+format:
   revealjs:
     slide-number: c/t
     width: 1600
     height: 900
+    html-math-method: mathjax
     logo: img/logo.png
-    footer: "Model Evaluation & Metrics - CM1001 / CM2007 / 2011"
-    incremental: true
+    footer: "Applied Machine Learning - CM1001 / CM2007 / CM2011"
+    incremental: false
     theme: [simple]
+jupyter: python3
+execute:
+  cache: true
+  keep-ipynb: false
+  echo: false
+  warning: false
+  message: false
 ---
 
-# Part 1: Train, Validation, and Test Sets
-
-------------------------------------------------------------------------
-
-## Why Partition Data?
-
-- **Crucial Principle**: A model that memorizes training data will score 100% accuracy on it but fail completely on new, unseen data (overfitting).
-- To accurately assess how a model *generalizes*, we must evaluate it on data it was never trained on.
-- **The Traditional Partition**:
-  - **Training Set**: Used to fit model parameters ($\beta$ coefficients, tree splitting boundaries).
-  - **Test Set**: Isolated completely during development. Used *only once* at the end of project lifecycle to compute final, unbiased generalization accuracy.
-
-------------------------------------------------------------------------
-
-## The Role of the Validation Set
-
-- **The Problem**: If we fit models on Train, and tune hyperparameters (e.g. $K$ neighbors, tree depth, regularization strength $\alpha$) by evaluating on the **Test** set, we overfit to the test set!
-- **The Solution**: Split dataset into **three** sets:
-  - **Train Set** (\~60%): Fit model coefficients.
-  - **Validation Set** (\~20%): Evaluate different hyperparameters to select the best model.
-  - **Test Set** (\~20%): Run final evaluation on the selected model.
-- **Data Leakage**: Never train on validation or test sets. Never use the test set for hyperparameter tuning.
-
-------------------------------------------------------------------------
-
-## Visualizing Partition splits
-
 ```{python}
-#| echo: false
-#| warning: false
-#| message: false
+# Shared setup: the plots in this deck come from core_logic.
+# The cache only re-runs a cell when its text changes. After editing core_logic,
+# render with `quarto render model_evaluation.qmd --cache-refresh`.
 import sys
 import os
+import warnings
+warnings.filterwarnings("ignore")
 sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))
 
-from core_logic.model_evaluation_engine import generate_split_data, plot_split_partitions
+from core_logic.model_evaluation_engine import (
+    generate_split_data, plot_split_partitions, plot_kfold_folds, plot_pr_tradeoff_curve, plot_roc_curve,
+    heldout_scores, plot_split_variability, plot_cv_schemes, plot_leakage_feature_selection,
+    plot_group_leakage, plot_selection_optimism, plot_score_threshold, plot_accuracy_paradox,
+    plot_ppv_vs_prevalence, plot_threshold_costs, plot_roc_separation, plot_roc_vs_pr_imbalance,
+    plot_calibration, plot_regression_metrics, plot_bootstrap_comparison,
+)
 
-X, y = generate_split_data(n_samples=250, seed=42)
-fig = plot_split_partitions(X, y, train_p=0.6, val_p=0.2, test_p=0.2)
-fig.update_layout(width=1100, height=520)
-fig
+def sized(fig, width=1200, height=560):
+    fig.update_layout(width=width, height=height)
+    return fig
 ```
 
-------------------------------------------------------------------------
+# Why Evaluation Matters
 
-# Part 2: Precision and Recall including F1 Score
+## What Are We Trying to Measure?
 
-------------------------------------------------------------------------
+- We train on data we **have**, but we care about data we **don't have yet**: the next patient, the next season, the next hospital.
+- We want the **generalization error**: the expected error on new data from the same population.
+- **Training error is optimistic**: a flexible model can drive it to zero (Lecture 5: overfitting). Evaluation means estimating the generalization error *honestly*, with its uncertainty.
 
-## Classification Outcomes
+**Three questions run through this lecture:**
 
-- Binary classification outcomes are mapped in a **Confusion Matrix**:
+1. *Which data* do we evaluate on? (splits, cross-validation, leakage)
+2. *Which number* do we report? (metrics for classification and regression)
+3. *How sure* are we? (variability, confidence intervals, baselines)
 
-|                       | Predicted Negative (0) | Predicted Positive (1) |
-|-----------------------|:----------------------:|:----------------------:|
-| **True Negative (0)** |   True Negative (TN)   |  False Positive (FP)   |
-| **True Positive (1)** |  False Negative (FN)   |   True Positive (TP)   |
+## The Golden Rule
 
-- **Type I Error (False Positive)**: Predict Positive, is actually Negative. (e.g., Spam Filter filters a crucial email).
-- **Type II Error (False Negative)**: Predict Negative, is actually Positive. (e.g., Cancer screening misses a tumor).
+::: {.callout-important appearance="simple" icon="false"}
+## Data used for evaluation must play no part in building the model.
+Not in fitting the parameters, not in choosing hyperparameters, not in choosing features, not in scaling, not in imputing missing values, not in deciding when to stop.
+:::
 
-------------------------------------------------------------------------
+Every way of breaking this rule makes the reported performance **too good**. The rest of this lecture is about the many subtle ways it gets broken, and how to avoid them.
 
-## Precision, Recall & F1 Score Math
+# Splitting the Data
 
-- **Precision**: What fraction of our positive predictions were correct? $$\text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}}$$
-- **Recall (Sensitivity)**: What fraction of actual positives did we locate? $$\text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}}$$
-- **F1 Score**: The **harmonic mean** of Precision and Recall. Unlike the standard average, it penalizes extreme imbalances (e.g. if Precision is 1.0 and Recall is 0.0, F1 is 0.0): $$F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}$$
+## Train, Validation and Test
 
-------------------------------------------------------------------------
+| Set | Used for | Touched |
+|---|---|---|
+| **Training** | Fitting the model's parameters (coefficients, tree splits, weights) | Constantly |
+| **Validation** | Comparing models and choosing hyperparameters ($k$, depth, $\lambda$) | Many times during development |
+| **Test** | Estimating the performance of the **final**, chosen model | **Once**, at the very end |
 
-## The Threshold Trade-off
+- Tune on the test set and it has helped make decisions: its score is no longer independent, and it is optimistic.
+- Typical proportions: 60/20/20 or 70/15/15. With small datasets (common in medicine and sport), **cross-validation** replaces the fixed validation set.
+
+## A Random Split
 
 ```{python}
-#| echo: false
-#| warning: false
-#| message: false
-from core_logic.model_evaluation_engine import generate_logistic_data, fit_metrics_model, plot_pr_tradeoff_curve
-from sklearn.preprocessing import StandardScaler
-
-X_raw, y_cls = generate_logistic_data(dataset_type="moons", n_samples=300, noise=0.2, seed=42)
-scaler = StandardScaler()
-X_cls = scaler.fit_transform(X_raw)
-
-model, y_probs = fit_metrics_model(X_cls, y_cls)
-fig_pr = plot_pr_tradeoff_curve(y_cls, y_probs, current_threshold=0.50)
-fig_pr.update_layout(width=1100, height=520)
-fig_pr
+X_split, y_split = generate_split_data(n_samples=250, seed=42)
+sized(plot_split_partitions(X_split, y_split, train_p=0.6, val_p=0.2, test_p=0.2), 1100, 600)
 ```
 
-------------------------------------------------------------------------
+## One Split Is a Noisy Estimate
 
-# Part 3: Cross-Validation
+```{python}
+sized(plot_split_variability(), 1200, 560)
+```
 
-------------------------------------------------------------------------
+With 120 patients, a single 70/30 split can report anything from mediocre to near-perfect, by luck of which patients land in the test set. Averaging over folds gives a much more stable estimate.
 
-## Limitations of Single Splits
-
-- Relying on a single Train/Validation split introduces **sampling bias**:
-  - If the split happens to be "lucky", the validation score is overly optimistic.
-  - If it's "unlucky", it is pessimistic.
-  - For small datasets, splitting leaves too few samples for both training and validation.
-- **The Solution**: **K-Fold Cross-Validation** provides a robust, low-variance evaluation.
-
-------------------------------------------------------------------------
+# Cross-Validation
 
 ## K-Fold Cross-Validation
 
-- **Step-by-Step Procedure**:
-  1.  Partition the entire dataset into $K$ equally-sized chunks (folds).
-  2.  For $i = 1$ to $K$:
-      - Treat fold $i$ as the Validation Set.
-      - Treat the remaining $K-1$ folds as the Training Set.
-      - Train the model and evaluate validation performance score $S_i$.
-  3.  Average the scores to get the final generalization performance: $$\bar{S} = \frac{1}{K} \sum_{i=1}^{K} S_i$$
-- **Stratified K-Fold**: Ensures that each fold contains roughly the same percentage of class labels as the complete dataset (highly recommended for imbalanced datasets).
+1. Shuffle the data and cut it into $K$ equal **folds**.
+2. For each fold $k = 1, \dots, K$: train on the other $K-1$ folds, evaluate on fold $k$, and record the score $S_k$.
+3. Report the average (and the spread) of the $K$ scores:
 
-------------------------------------------------------------------------
+$$\text{CV}_{(K)} = \frac{1}{K}\sum_{k=1}^{K} S_k \qquad\qquad \text{SE} \approx \frac{\text{sd}(S_1,\dots,S_K)}{\sqrt{K}}$$
 
-## K-Fold Splits Visual Grid
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** every sample is used for validation exactly once and for training $K-1$ times. $\text{CV}_{(K)}$ is the average score over the $K$ held-out folds; the standard error (SE) gives a rough sense of how much that average would wobble.
 
-```{python}
-#| echo: false
-#| warning: false
-#| message: false
-from core_logic.model_evaluation_engine import plot_kfold_folds
+**What it means for the model:** you get a performance estimate that uses all your data, without ever scoring the model on a point it was trained on. The $K$ models are thrown away afterwards; the final model is refitted on all the data with the chosen settings.
+:::
 
-fig_cv = plot_kfold_folds(n_splits=5)
-fig_cv.update_layout(width=1100, height=450)
-fig_cv
-```
-
-------------------------------------------------------------------------
-
-# Part 4: ROC-AUC Curves
-
-------------------------------------------------------------------------
-
-## ROC Curve Intuition
-
-- **Receiver Operating Characteristic (ROC)**: Plots the model's classification tradeoff across *all* thresholds:
-  - **Y-Axis**: True Positive Rate (TPR) / Recall / Sensitivity: $$\text{TPR} = \frac{\text{TP}}{\text{TP} + \text{FN}}$$
-  - **X-Axis**: False Positive Rate (FPR) / 1-Specificity: $$\text{FPR} = \frac{\text{FP}}{\text{TN} + \text{FP}}$$
-- Shifting the classification threshold moves the red operating point along the curve from $(0,0)$ to $(1,1)$.
-
-------------------------------------------------------------------------
-
-## ROC-AUC Curve Visualizer
+## The Folds
 
 ```{python}
-#| echo: false
-#| warning: false
-#| message: false
-from core_logic.model_evaluation_engine import generate_roc_data, fit_metrics_model, plot_roc_curve
-from sklearn.preprocessing import StandardScaler
-
-X_raw, y_roc = generate_roc_data(class_separation=1.5, seed=42)
-scaler = StandardScaler()
-X_cls = scaler.fit_transform(X_raw)
-
-model, y_probs = fit_metrics_model(X_cls, y_roc)
-fig_roc, auc_val = plot_roc_curve(y_roc, y_probs, current_threshold=0.50)
-fig_roc.update_layout(width=1100, height=520)
-fig_roc
+sized(plot_kfold_folds(n_splits=5), 1200, 450)
 ```
 
-------------------------------------------------------------------------
+## Choosing $K$
 
-## Area Under the Curve (AUC)
+- **$K = 5$ or $10$** is the usual choice and a good default.
+- **Small $K$ (e.g. 2):** each model trains on only half the data, so the estimate is **pessimistic** (biased upward in error).
+- **Large $K$ (leave-one-out, $K = n$):** each model trains on almost all the data, so the estimate is nearly unbiased, but the $n$ models are almost identical, so the estimate has **high variance**, and it costs $n$ fits.
+- **Repeated K-fold** (run K-fold several times with different shuffles) reduces the luck of a single partition.
+- This is the bias–variance trade-off again, applied to the *estimate* rather than the model (ISL, Chapter 5).
 
-- **AUC Score**: Measures the probability that the classifier will rank a randomly chosen positive instance higher than a randomly chosen negative instance.
-- **Interpretation**:
-  - **AUC = 1.0**: Perfect classifier. Complete separation of class probability distributions.
-  - **AUC = 0.5**: Random guessing. Class distributions overlap perfectly.
-- **Why use ROC-AUC?**: It evaluates classifier ranking capability *independent* of any single classification threshold! Highly robust to class imbalance.
+## Which Samples Go Together?
+
+```{python}
+sized(plot_cv_schemes(), 1400, 720)
+```
+
+## Picking a Splitting Scheme
+
+| Your data | Scheme | Why |
+|---|---|---|
+| Independent samples, balanced classes | K-fold (shuffled) | The default |
+| Rare positive class | **Stratified** K-fold | Every fold has the same class mix; no fold without positives |
+| Several samples per patient, athlete, hospital | **Group** K-fold | All of a person's samples are on the same side of the split |
+| Data ordered in time (seasons, follow-up visits) | **Time-series** split | Always train on the past, validate on the future |
+
+The rule: **split the data the same way the model will meet new data in deployment.** If the model will be used on *new patients*, the validation fold must contain patients the model has never seen.
+
+## Leakage Between Recordings of the Same Person
+
+```{python}
+sized(plot_group_leakage(), 1200, 560)
+```
+
+Shuffling individual recordings puts the same athlete in both training and validation, so the model can recognise *who* it is rather than *whether* they have the condition. Only the subject-wise estimate matches performance on new people (Saeb et al., 2017).
+
+## Leakage From Preprocessing
+
+```{python}
+sized(plot_leakage_feature_selection(), 1200, 560)
+```
+
+The labels are pure coin flips, yet the wrong procedure reports high accuracy. Choosing the "best" features with all the labels has already peeked at the validation folds (Hastie et al., *Elements of Statistical Learning*, §7.10.2).
+
+## Put Every Learned Step Inside the Pipeline
+
+Anything that **learns from data** must be fitted on the training folds only, then applied to the validation fold:
+
+- scaling (means, standard deviations), imputation (means, k-NN neighbours), feature selection, PCA, target encoding, oversampling (SMOTE)
+
+```python
+from sklearn.pipeline import make_pipeline
+from sklearn.model_selection import cross_val_score, GroupKFold
+
+pipe = make_pipeline(SimpleImputer(), StandardScaler(), SelectKBest(k=20), LogisticRegression())
+scores = cross_val_score(pipe, X, y, groups=patient_id, cv=GroupKFold(5))
+```
+
+`cross_val_score` refits the **whole pipeline** inside every fold, so no statistic is ever computed on the held-out data.
+
+## Other Ways the Future Leaks In
+
+- **Target leakage:** a feature that is only known *after* the outcome, or is caused by it (e.g. "antibiotics prescribed" when predicting infection; "minutes played" when predicting injury that day).
+- **Temporal leakage:** random splits of time-ordered data let the model use tomorrow to predict today.
+- **Site leakage:** a pneumonia model learned which hospital an X-ray came from, a proxy for disease prevalence, and lost accuracy at new hospitals (Zech et al., 2018).
+- **Duplicates:** the same image or record, possibly lightly edited, in both training and test sets.
+
+A useful habit (Kaufman et al., 2012): when a result looks **too good**, ask which feature is doing the work and whether it would really be available at prediction time.
+
+## Tuning on the Same Folds Is Optimistic
+
+```{python}
+sized(plot_selection_optimism(), 1200, 560)
+```
+
+Each extra configuration is another lottery ticket. The *best* cross-validation score among many is biased upward, even when no model can do better than chance (Varma & Simon, 2006).
+
+## Nested Cross-Validation
+
+- **Inner loop:** inside each outer training set, run cross-validation to choose the hyperparameters.
+- **Outer loop:** score the chosen model on the outer fold, which played no part in the choice.
+- The outer average estimates the performance of the **whole procedure**, tuning included.
+
+```python
+inner = GridSearchCV(pipe, param_grid, cv=StratifiedKFold(5))           # chooses hyperparameters
+outer_scores = cross_val_score(inner, X, y, cv=StratifiedKFold(5))      # evaluates the choice
+```
+
+- Use nested CV (or a separate test set) to **report** performance. Use the inner search alone to **pick** the final settings, then refit on all the data.
+
+## A Complete Workflow
+
+1. Decide what "new data" means in deployment (new patients? new season? new hospital?) and choose the split accordingly.
+2. If data allows, lock away a **test set** (or an external cohort) before looking at anything.
+3. On the remaining data, build a **pipeline** that contains every learned preprocessing step.
+4. Compare models and tune hyperparameters with cross-validation, including **simple baselines**.
+5. Refit the chosen pipeline on all development data.
+6. Evaluate **once** on the test set, and report the result with its uncertainty.
+
+# Classification Metrics
+
+## The Confusion Matrix
+
+|  | **Predicted negative** | **Predicted positive** |
+|---|:---:|:---:|
+| **Actually negative** | True negative (TN) | False positive (FP) — *false alarm*, type I error |
+| **Actually positive** | False negative (FN) — *missed case*, type II error | True positive (TP) |
+
+- Every classification metric is a ratio of these four counts.
+- Which error is worse depends on the problem. Missing a tumour (FN) and flagging a healthy patient for biopsy (FP) have very different costs.
+- Most classifiers output a **score** or probability; the counts depend on the **threshold** we choose.
+
+## From Score to Decision
+
+```{python}
+sized(plot_score_threshold(), 1400, 560)
+```
+
+## The Core Ratios
+
+$$\text{Sensitivity} = \text{Recall} = \text{TPR} = \frac{TP}{TP + FN} \qquad \text{Specificity} = \frac{TN}{TN + FP} \qquad \text{FPR} = 1 - \text{Specificity}$$
+
+$$\text{Precision} = \text{PPV} = \frac{TP}{TP + FP} \qquad \text{NPV} = \frac{TN}{TN + FN} \qquad \text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equations do:** sensitivity and specificity divide by the **true** class: of the people who are sick, how many did we catch; of the healthy, how many did we clear. Precision (PPV) and NPV divide by the **predicted** class: of the people we flagged, how many are really sick.
+
+**What it means for the model:** sensitivity and specificity describe the model itself. PPV and NPV describe what a prediction *means* to the person receiving it, and they change with how common the condition is.
+:::
+
+## Combining Precision and Recall
+
+$$F_1 = 2\,\frac{\text{Precision}\cdot\text{Recall}}{\text{Precision} + \text{Recall}} \qquad\qquad \text{Balanced accuracy} = \frac{\text{Sensitivity} + \text{Specificity}}{2}$$
+
+$$\text{MCC} = \frac{TP\cdot TN - FP\cdot FN}{\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}}$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equations do:** $F_1$ is the *harmonic* mean, which is dragged down by the smaller of the two: precision 1.0 with recall 0.1 gives $F_1 = 0.18$, not 0.55. Balanced accuracy averages performance on each class, so the majority class cannot dominate. The Matthews correlation coefficient (MCC) uses all four cells and runs from −1 (always wrong) through 0 (no better than chance) to +1 (perfect).
+
+**What it means for the model:** single-number summaries are convenient for comparing models, but each hides a choice about which errors matter. $F_1$ ignores true negatives entirely.
+:::
+
+## The Accuracy Paradox
+
+```{python}
+sized(plot_accuracy_paradox(), 1300, 560)
+```
+
+A model that never predicts the disease is 97% accurate and completely useless. With imbalanced classes, report sensitivity, specificity, precision, or balanced accuracy and MCC, not accuracy alone.
+
+## What Does a Positive Result Mean?
+
+$$\text{PPV} = P(\text{disease} \mid +) = \frac{\text{Sens} \cdot \pi}{\text{Sens}\cdot \pi + (1 - \text{Spec})(1 - \pi)}$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** this is Bayes' rule. $\pi$ is the prevalence. The numerator counts true positives; the denominator counts everyone who tests positive, true or false. When $\pi$ is tiny, the false positives from the large healthy group swamp the true ones.
+
+**What it means for the model:** the same model can be useful in a specialist clinic and misleading in population screening. Always evaluate on data with the prevalence of the intended setting.
+:::
+
+## The Base-Rate Effect
+
+```{python}
+sized(plot_ppv_vs_prevalence(), 1200, 580)
+```
+
+## Precision and Recall Across Thresholds
+
+```{python}
+y_te, p_te = heldout_scores(seed=0)
+sized(plot_pr_tradeoff_curve(y_te, p_te, current_threshold=0.5), 1200, 560)
+```
+
+Computed on a **held-out** test set. Raising the threshold makes the model more conservative: precision rises, recall falls.
+
+## Choosing the Threshold
+
+The default threshold of 0.5 is arbitrary. If a false positive costs $c_{FP}$ and a false negative costs $c_{FN}$, and the probabilities are calibrated, the cost-minimising rule is to predict positive when
+
+$$p(\text{positive} \mid x) \;>\; t^* = \frac{c_{FP}}{c_{FP} + c_{FN}}$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** calling a case positive costs $c_{FP}$ if we are wrong, which happens with probability $1-p$. Calling it negative costs $c_{FN}$ with probability $p$. Predict positive when the expected cost of doing so is smaller: $(1-p)\,c_{FP} < p\,c_{FN}$.
+
+**What it means for the model:** if missing a case is 10 times worse than a false alarm, flag anyone with a predicted risk above $1/11 \approx 0.09$. The threshold is a *clinical* decision, made after training; choose it on validation data, not the test set.
+:::
+
+## Costs Move the Best Threshold
+
+```{python}
+sized(plot_threshold_costs(), 1200, 560)
+```
+
+## More Than Two Classes
+
+- Compute precision, recall and $F_1$ **per class** (that class vs all others), then average:
+  - **Macro average:** plain mean over classes. Every class counts equally, so rare classes matter.
+  - **Weighted average:** mean weighted by class size. Dominated by common classes.
+  - **Micro average:** pool all the TP, FP, FN counts first. For single-label problems, micro-$F_1$ equals accuracy.
+- Always look at the full $C \times C$ confusion matrix: it shows *which* classes are confused (e.g. sleep stages N1 vs N2, or similar exercise types).
+
+# ROC and Precision–Recall Curves
+
+## The ROC Curve
+
+- Sweep the threshold from high to low. At each threshold, plot the **true positive rate** (sensitivity) against the **false positive rate** (1 − specificity).
+- The curve runs from $(0, 0)$ (call nobody positive) to $(1, 1)$ (call everybody positive).
+- The diagonal is a model that guesses at random; the top-left corner is perfection.
+
+```{python}
+fig_roc, _ = plot_roc_curve(y_te, p_te, current_threshold=0.5)
+sized(fig_roc, 1000, 470)
+```
+
+## Area Under the ROC Curve
+
+$$\text{AUC} = P\big(\text{score}(x^+) > \text{score}(x^-)\big)$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** pick one random positive and one random negative case. AUC is the probability that the model gives the positive case the higher score. It only depends on the **ranking** of the scores, not on any threshold.
+
+**What it means for the model:** AUC = 0.5 is coin-flipping, 1.0 is perfect separation. An AUC of 0.8 means the model ranks a random sick–healthy pair correctly 80% of the time, which says nothing about whether its probabilities are right or which threshold to use.
+:::
+
+## Separation Drives AUC
+
+```{python}
+sized(plot_roc_separation(), 1400, 720)
+```
+
+## ROC Curves Hide Rare-Class Problems
+
+```{python}
+sized(plot_roc_vs_pr_imbalance(), 1400, 620)
+```
+
+## ROC or Precision–Recall?
+
+- The ROC curve divides by the *true* classes, so it **does not change with prevalence**. That is a strength (it describes the model) and a weakness (it hides what happens when positives are rare).
+- At 1% prevalence, an FPR of 5% means five false alarms for every real case. The ROC curve still looks fine; the precision–recall curve shows the problem (Saito & Rehmsmeier, 2015).
+- **Average precision (AP)** summarises the PR curve. Its chance level is the prevalence, not 0.5.
+- Use ROC/AUC to compare how well models rank cases; use PR curves when positives are rare and false alarms are costly.
+
+## Association Is Not Prediction
+
+- A risk factor can be strongly associated with injury (a large odds ratio, a tiny p-value) and still predict it poorly.
+- Bahr (2016) reviewed screening tests in sports medicine: even well-established risk factors give score distributions that overlap heavily between athletes who are later injured and those who are not, so the tests cannot pick out *which* athletes will be injured.
+- Statistical significance tells you the distributions **differ**. AUC, sensitivity and specificity tell you whether you can **tell individuals apart**.
+
+# Beyond Discrimination
+
+## Calibration
+
+```{python}
+sized(plot_calibration(), 1400, 620)
+```
+
+## Do the Probabilities Mean What They Say?
+
+$$\text{Brier score} = \frac{1}{n}\sum_{i=1}^{n} \big(\hat p_i - y_i\big)^2$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** for every case, square the gap between the predicted probability and what happened (1 or 0), then average. A confident correct prediction scores near 0; a confident wrong one scores near 1.
+
+**What it means for the model:** a model can rank cases well (high AUC) and still be badly **calibrated**: when it says 70%, the event happens 90% or 40% of the time. Calibration matters whenever someone acts on the probability itself (risk scores, cost-based thresholds). Poor calibration can be fixed after training with Platt scaling or isotonic regression, fitted on validation data.
+:::
+
+## Regression Metrics
+
+$$\text{MAE} = \frac{1}{n}\sum_i |y_i - \hat y_i| \qquad \text{RMSE} = \sqrt{\frac{1}{n}\sum_i (y_i - \hat y_i)^2} \qquad R^2 = 1 - \frac{\sum_i (y_i - \hat y_i)^2}{\sum_i (y_i - \bar y)^2}$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equations do:** MAE is the average size of the error, in the units of the target. RMSE squares errors before averaging, so large errors count much more. $R^2$ compares the model's squared error with that of always predicting the mean: 1 is perfect, 0 is no better than the mean, and it can go negative on test data.
+
+**What it means for the model:** report errors in **units people understand** (ml/kg/min, mmHg, minutes). Compare them with the **measurement error** of the target itself: a model cannot be more accurate than the instrument that produced the labels (Atkinson & Nevill, 1998).
+:::
+
+## MAE, RMSE and $R^2$ in Practice
+
+```{python}
+sized(plot_regression_metrics(), 1400, 580)
+```
+
+## How Sure Are We?
+
+```{python}
+sized(plot_bootstrap_comparison(), 1400, 580)
+```
+
+Resample the test set with replacement, recompute the metric each time, and read off the middle 95%. Model B really is better (it uses one more genuine risk factor), yet with 120 test patients the interval for the gap includes zero.
+
+## Always Compare With a Baseline
+
+- **Trivial baseline:** always predict the majority class or the mean (`DummyClassifier`, `DummyRegressor`). Any model must beat this clearly.
+- **Simple baseline:** logistic or linear regression on a few established predictors. In clinical prediction, complex models often do not beat it (Christodoulou et al., 2019; Lecture 6's breast-cancer comparison).
+- **Existing practice:** the clinical score or coach's judgement the model is meant to replace.
+- Report the gain over the baseline **with its uncertainty**, not just the model's own score.
+
+# Wrap-Up
+
+## Reporting Honestly
+
+Inspired by the TRIPOD statement (Collins et al., 2015):
+
+- Describe the **data**: source, dates, inclusion criteria, prevalence, missing values.
+- Describe the **validation**: how the data was split (by patient? by time? by site?), whether tuning was nested, whether a test set was held out.
+- Report **discrimination** (AUC, sensitivity/specificity at a stated threshold) **and calibration**.
+- Give **confidence intervals**, and compare with a **baseline**.
+- Best of all: test on an **external** dataset (another hospital, another team, a later season).
+
+## Key Takeaways
+
+1. Training error is optimistic. Estimate performance on data the model **never touched**, in any way.
+2. **Cross-validation** gives stable estimates from limited data. Split by **patient, group or time** to match how the model will be used.
+3. Put every learned preprocessing step **inside the pipeline**; tune with **nested** CV or a separate validation set.
+4. Accuracy misleads with imbalanced classes. Use sensitivity, specificity, precision, balanced accuracy, MCC.
+5. The **threshold** is a decision based on costs; **PPV depends on prevalence**.
+6. AUC measures ranking; PR curves expose rare-class problems; **calibration** checks the probabilities.
+7. Report **uncertainty** and compare with a **baseline**.
+
+## Check Your Understanding
+
+1. You have 3 heart-rate recordings from each of 50 athletes. Why does shuffled K-fold give an optimistic estimate, and what should you use instead?
+2. A colleague standardises all features, then runs 10-fold cross-validation. Is the estimate biased? What about selecting the 20 best features first?
+3. A screening model has sensitivity 90% and specificity 95%. In a population where 1 in 1,000 has the disease, roughly what fraction of positive results are true?
+4. Model A has AUC 0.85, model B has AUC 0.83, measured on 150 test patients. What would you need before claiming A is better?
+
+::: {.notes}
+1. Recordings from the same athlete are correlated; with shuffled folds the same athlete appears in training and validation, so the model can recognise the person. Use GroupKFold with athlete ID as the group.
+2. Standardising on all data leaks only means and variances; the bias is usually small, but it is still leakage and should be in the pipeline. Selecting features using the labels on all data is serious leakage and can produce high accuracy on pure noise.
+3. PPV = 0.9 × 0.001 / (0.9 × 0.001 + 0.05 × 0.999) ≈ 0.018, about 2%. Almost all positives are false alarms.
+4. A confidence interval for the difference (bootstrap the test set, or use DeLong's test); with 150 patients a 0.02 gap is very likely within noise. Also check calibration and performance at the clinically relevant threshold.
+:::
