@@ -16,6 +16,8 @@ editor: visual
 
 4.  [Chapter 1](https://d2l.ai/chapter_introduction/index.html) of [Dive Into Deep Learning](https://d2l.ai/index.html)
 
+5.  [The Bitter Lesson](https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf) by Rich Sutton
+
 ## Observe
 
 🖥️ [Lecture 1 - An Introduction](/slides/aiintro.html)
