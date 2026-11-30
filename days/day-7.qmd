@@ -53,6 +53,8 @@ editor: visual
 
 ## Experiment
 
+📓 [Day 7 exercises: model evaluation](/notebooks/day07_model_evaluation.ipynb) (download, or open from the `notebooks/` folder of the course repository; see the [demo app page](/demo-app.html) for setup)
+
 ::: {style="font-size: 0.875em;"}
 Back to [course schedule](/ "Course schedule") ⏎
 :::

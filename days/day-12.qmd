@@ -48,11 +48,15 @@ editor: visual
 
 ## Observe
 
-🖥️ [Lecture 12 - CNNs, RNNs, LSTMs and Word Embeddings](/slides/cnn_rnn_embeddings.html)
+🖥️ [Lecture 12 - Information Retrieval, NLP and Word Embeddings](/slides/ir_nlp.html)
 
 ## Experience
 
+🎛️ [Demo app](/demo-app.html) workspace *📚 Retrieval & Embeddings*: type your own search query, explore tf-idf, and train skip-gram embeddings with different windows.
+
 ## Experiment
+
+📓 [Day 12 exercises: retrieval and word embeddings](/notebooks/day12_ir_embeddings.ipynb) (download, or open from the `notebooks/` folder of the course repository; see the [demo app page](/demo-app.html) for setup)
 
 ::: {style="font-size: 0.875em;"}
 Back to [course schedule](/ "Course schedule") ⏎

@@ -16,7 +16,7 @@ You only need to do steps 1 and 2 once.
 
     Or download it from [GitHub](https://github.com/kth-ddh/appliedml/) (**Code → Download ZIP**) and unzip it.
 
-2.  **Create the course environment** with [conda](https://docs.conda.io/) or [mamba](https://mamba.readthedocs.io/). Run this from inside the `appliedml` folder:
+2.  **Create the course environment** with [conda](https://docs.conda.io/). Run this from inside the `appliedml` folder:
 
     ``` bash
     conda env create -f environment.yml
@@ -38,9 +38,9 @@ If you cloned the repository, run `git pull` before each lab to get the latest w
 ::: callout-note
 ## Troubleshooting
 
--   **`streamlit: command not found`**: the environment isn't active. Run `conda activate appliedmlcourse` first.
--   **`ModuleNotFoundError: No module named 'core_logic'`**: start the app from the `appliedml` folder, not from inside `demo_app`.
--   **Port 8501 is already in use**: run `streamlit run demo_app/app.py --server.port 8502`.
+- **`streamlit: command not found`**: the environment isn't active. Run `conda activate appliedmlcourse` first.
+- **`ModuleNotFoundError: No module named 'core_logic'`**: start the app from the `appliedml` folder, not from inside `demo_app`.
+- **Port 8501 is already in use**: run `streamlit run demo_app/app.py --server.port 8502`.
 :::
 
 ## Workspaces
@@ -48,8 +48,9 @@ If you cloned the repository, run `git pull` before each lab to get the latest w
 Choose a workspace from the menu in the app's sidebar. The workspaces are listed in the order of the lectures.
 
 | Workspace | What you can explore | Day |
-|----------------------|----------------------------------|:----------:|
+|----------------------|---------------------------------|:----------------:|
 | 📊 Train / Val / Test Splits | What each subset is for, choosing $k$ on the validation set, and how much one random split varies | [3](days/day-3.qmd), [7](days/day-7.qmd) |
+| 🤝 Fairness & Bias | Error rates per patient group, measurement bias, label bias, reweighing and group thresholds | [2](days/day-2.qmd) |
 | 🤖 K-Nearest Neighbors | How $k$ shapes the decision boundary | [3](days/day-3.qmd) |
 | 📈 Regression & Regularization | Least squares, loss functions, and ridge, lasso and elastic net shrinkage | [4](days/day-4.qmd) |
 | 📊 Logistic Regression | Decision boundaries and the regularization strength $C$ | [4](days/day-4.qmd) |
@@ -60,6 +61,12 @@ Choose a workspace from the menu in the app's sidebar. The workspaces are listed
 | 🔄 K-Fold Cross-Validation | Scores per fold; group, stratified and time-series splits; three kinds of leakage | [7](days/day-7.qmd) |
 | 🎯 Precision & Recall | Thresholds, the confusion matrix, all the main metrics, base rates, and choosing a threshold from costs | [7](days/day-7.qmd) |
 | 📈 ROC-AUC Curves | ROC and precision–recall curves under class imbalance, and calibration | [7](days/day-7.qmd) |
+| 🧠 Neural Networks | Train a small MLP on circles, moons or XOR; activation functions; gradient descent and learning rates | [8](days/day-8.qmd) |
+| 📡 Model Monitoring & Drift | A deployed model under dataset shift: discrimination, calibration and a drift alarm | [9](days/day-9.qmd) |
+| 🔲 CNNs & Double Descent | Double descent, convolution step by step, filters, pooling, transposed convolution | [10](days/day-10.qmd) |
+| 🔁 RNNs & Time Series | Gradients through time, LSTM forecasting vs baselines, heart rate from power, optimisers | [11](days/day-11.qmd) |
+| 📚 Retrieval & Embeddings | Your own search queries, tf-idf, skip-gram embeddings with different windows and sizes | [12](days/day-12.qmd) |
+| 🤖 Attention & Transformers | Attention step by step, temperature, positional encodings, byte-pair tokenisation | [13](days/day-13.qmd) |
 
 ::: {style="font-size: 0.875em;"}
 Back to [course schedule](/ "Course schedule") ⏎

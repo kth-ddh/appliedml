@@ -1,770 +1,533 @@
 ---
 title: "Architectures for Deep Learning"
+subtitle: "Neurons, multilayer perceptrons, gradient descent and backpropagation"
 author: "Jayanth Raghothama"
-format: 
+format:
   revealjs:
     slide-number: c/t
     width: 1600
     height: 900
+    html-math-method: mathjax
     logo: img/logo.png
-    footer: "Organization"
-    incremental: true
+    footer: "Applied Machine Learning - CM1001 / CM2007 / CM2011"
+    incremental: false
     theme: [simple]
+jupyter: python3
+execute:
+  cache: true
+  keep-ipynb: false
+  echo: false
+  warning: false
+  message: false
 ---
 
-------------------------------------------------------------------------
+```{python}
+# Shared setup: the plots in this deck come from core_logic.
+# The cache only re-runs a cell when its text changes. After editing core_logic,
+# render with `quarto render architectures.qmd --cache-refresh`.
+import sys
+import os
+import warnings
+warnings.filterwarnings("ignore")
+sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))
 
-# Architectures for Deep Learning
+from core_logic.neural_network_engine import (
+    plot_activation_functions, plot_perceptron_learning, plot_xor, plot_network_diagram,
+    plot_hidden_units_capacity, plot_universal_approximation, plot_gradient_descent_1d,
+    plot_gradient_descent_2d, plot_batch_size_comparison, plot_backprop_example, plot_gradient_check,
+    plot_vanishing_gradients, plot_digit_inputs, plot_digits_training, plot_overfitting_network,
+    plot_first_layer_weights, count_parameters,
+)
 
-# Jayanth Raghothama
+def md_table(header, rows):
+    out = "| " + " | ".join(header) + " |\n|" + "---|" * len(header) + "\n"
+    out += "\n".join("| " + " | ".join(str(c) for c in r) + " |" for r in rows)
+    print(out)
 
-------------------------------------------------------------------------
+def sized(fig, width=1200, height=560):
+    fig.update_layout(width=width, height=height)
+    return fig
+```
 
-# Why do we call them architectures?
+# Why "Architectures"?
 
-- Machine Learning (so far) is based on:
-  - Statistical (think regression)
-  - Probabilistic (Bayesian, not covered in the course)
-  - Differentiable (Neural Nets)
-- Deep learning is built on **neurons**
-- Sub-fields of deep learning are different ways of connecting, computing over neurons
+## Where We Are
 
-------------------------------------------------------------------------
+- So far: models with a fixed form. Linear and logistic regression, $k$-NN, SVMs, trees and ensembles.
+- **Deep learning** builds models out of many simple, differentiable units called **neurons**, and learns all their parameters together from data.
+- The **architecture** is how the neurons are wired: which units talk to which, and which weights are shared. Each architecture builds in an assumption about the data.
 
-# Architectures – Simplified
+## Architectures Covered in This Course
 
-Neuron (A simple binary classfier)
+::: {style="font-size: 0.72em;"}
+| Architecture | Wiring | Assumes | Typical data | Lecture |
+|---|---|---|---|---|
+| **Multilayer perceptron (MLP)** | Every unit connected to every unit in the next layer | Nothing about structure | Tabular features | **Today** |
+| **Convolutional network (CNN)** | Small filters shared across positions | Nearby inputs are related; patterns can appear anywhere | Images, signals | Day 10 |
+| **Recurrent network (RNN, LSTM)** | Units feed back into themselves over time | Order matters; memory of the past | Sequences, time series | Day 11 |
+| **Transformer** | Every position attends to every other position | Relations between all elements matter | Text, and now almost everything | Day 13 |
+| **Graph neural network (GNN)** | Units pass messages along the edges of a graph | Structure is a network | Molecules, social and road networks | — |
+:::
 
-Multilayer Perceptron/ANN (Fully connected feed forward NN)
+Generative models such as autoencoders, GANs and diffusion models are built from these same pieces.
 
-Convolutional Neural Network (Regularized Multilayer Perceptron)
+## Today
 
-Recurrent Neural Network (Multilayer Perceptron with cycles and irregular connections)
+1. **From neurons to perceptrons:** what a single artificial neuron computes, and how it learns.
+2. **Multilayer perceptrons:** why we need hidden layers, and what they can represent.
+3. **Gradient descent:** how to find good weights when there are thousands of them.
+4. **Backpropagation:** how to compute the gradient efficiently.
+5. **Training in practice:** the training loop, overfitting, and sensible defaults.
 
-GANs (Any two of the above working against each other, going out of fashion)
+The same ideas, neurons trained by gradient descent with backpropagation, underlie every architecture in the table.
 
-Transformers (Each transformer is a 3-layer NN with attention). Transformer models are similar to Neural nets, except instead of layering neurons, each node in a transformer is a neural net.
+# From Neurons to Perceptrons
 
-GNNs (graph neural nets, neurons connected as irregular graphs)
+## The McCulloch–Pitts Neuron (1943)
 
-------------------------------------------------------------------------
+![](img/ArchitecturesforDeepLearning_2026_0.png){fig-align="center" height="480"}
 
-# Today
+$$y = \begin{cases} 1 & \text{if } \sum_{k=1}^{n} x_k > \Theta \text{ and the inhibitory input } i = 0 \\ 0 & \text{otherwise} \end{cases}$$
 
-Neuron
+## A Threshold Unit
 
-ANN – MLP
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** the inputs $x_k$ are binary (on or off). The neuron counts how many are on and **fires** ($y = 1$) if the count exceeds the threshold $\Theta$, unless an inhibitory input vetoes it. With the right threshold it computes AND, OR or NOT.
 
-Gradient Descent
+**What it means for the model:** a neuron is a simple yes/no decision on a weighted sum. But McCulloch and Pitts set the threshold **by hand**. There is no learning yet, much as $k$ in $k$-NN or $k$-means has to be chosen.
+:::
 
-Backpropogation
+- Inputs and outputs are binary; all inputs count equally.
+- The question for the next 15 years: can a machine **learn** the weights and threshold from examples?
 
-------------------------------------------------------------------------
+## Rosenblatt's Perceptron (1958)
 
-# Next four lectures
+:::: {.columns}
+::: {.column width="62%"}
+![](img/ArchitecturesforDeepLearning_2026_3.png){height="330"}
 
-- Neurons, Multilayer Perceptrons, Backpropogation
-  - Basically: What is a neural network, what does it learn, and how does it learn
-- CNNs, RNNs, Gradient Descent
-  - Applied to Image classification and NLP
-- Information Retrieval
-  - Basis for LLMs
-- Autoencoders and Transformers
-  - Current State-of-the-art, making nearly everything except RL redundant
+**Prediction:** $\displaystyle \hat y = \text{step}\Big(\sum_{i=1}^{n} w_i x_i + b\Big)$
 
-------------------------------------------------------------------------
+**Learning rule:** $\displaystyle w_i \leftarrow w_i + \eta\,(y - \hat y)\,x_i$
+:::
+::: {.column width="38%"}
+![](img/ArchitecturesforDeepLearning_2026_2.jpg){height="380"}
 
-# McCulloch and Pitts Neuron Model
+The Mark I Perceptron, a machine that learned its weights in hardware.
+:::
+::::
 
-------------------------------------------------------------------------
+## Weights, Bias and a Learning Rule
 
-![](img/ArchitecturesforDeepLearning_2026_0.png)
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equations do:** each input gets a real-valued **weight** $w_i$ (how much it matters), and the **bias** $b$ replaces the threshold: "$\sum w_i x_i \ge \theta$" is the same as "$\sum w_i x_i - \theta \ge 0$", so $b = -\theta$. The learning rule only acts on mistakes. If the neuron said 0 but the answer was 1, each weight moves by $\eta\, x_i$ towards making the sum larger; if it said 1 but the answer was 0, the weights move the other way. $\eta$ is the **learning rate**.
 
-------------------------------------------------------------------------
+**What it means for the model:** the perceptron is a **linear classifier**. The weights define a line (a plane, in more dimensions), and the learning rule moves it until the training points fall on the correct sides. If the classes can be separated by a line, the rule is guaranteed to find one.
+:::
 
-Given the input *x* = \[ *x₁, x₂, x₃,* … *, xₙ* \]ᵀ, the inhibitory input *i* and
+## The Perceptron Learning
 
-the threshold Θ, the output *y* is computed as follows
+```{python}
+sized(plot_perceptron_learning(), 1400, 520)
+```
 
-![](img/ArchitecturesforDeepLearning_2026_1.png)
+## Step Functions Are Brittle
 
-------------------------------------------------------------------------
+- A one-input perceptron recommends a movie if the critics' rating $x$ is above 0.5: $\hat y = \text{step}(x - 0.5)$.
+- A rating of 0.51 gives a definite **yes**, 0.49 a definite **no**. There is no sense of "almost".
+- Worse for learning: the step function is **flat** everywhere except at the jump. A small change in a weight usually changes nothing in the output, so there is no signal about which direction improves things.
+- The fix is a **smooth** activation such as the sigmoid, $\sigma(z) = 1 / (1 + e^{-z})$. Its output changes gradually, and it has a slope everywhere.
 
-# An Artificial Neuron – A Mathematical Model
+## ADALINE: Learning From a Smooth Error (1960)
 
-McCulloch & Pitts’ neuron model can be defined by the following rules :
+![](img/ArchitecturesforDeepLearning_2026_4.png){fig-align="center" height="500"}
 
-It has a binary output *y* ∈ {0, 1}, where *y* =1 indicates that the neuron fires and *y* =0 that it is at rest.
+Widrow and Hoff measured the error **before** the threshold, on the continuous output $z = \mathbf{w}^\top\mathbf{x} + b$, and minimised $C = \tfrac12\sum (y - z)^2$ by following its slope. This is the seed of **gradient descent**.
 
-It has a number N of excitatory binary inputs *xₖ* ∈ {0, 1}.
+## The First AI Winter: XOR
 
-It has a single inhibitory input *i* . If it is on, the neuron cannot fire.
+```{python}
+sized(plot_xor(), 1450, 560)
+```
 
-It has a threshold value Θ. If the sum of its inputs is larger than this critical value, the neuron fires. Otherwise it stays at rest.
+Minsky and Papert (1969) showed that a single-layer perceptron cannot compute XOR, or any function whose classes no line can separate. Funding and interest collapsed. The fix, **hidden layers**, was known, but nobody knew how to train them until backpropagation spread in the 1980s.
 
-------------------------------------------------------------------------
+# Multilayer Perceptrons
 
-# Neuron
+## A Modern Neuron
 
-Need to set weights and threshold by hand. Not very useful.
+$$a = g\Big(\sum_{i=1}^{n} w_i x_i + b\Big) = g(\mathbf{w}^\top \mathbf{x} + b)$$
 
-Simple, linear, binary classifier
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** take a weighted sum of the inputs plus a bias (exactly linear regression), then pass the result $z$ through a non-linear **activation function** $g$. The output $a$ is the neuron's **activation**.
 
-Similar to learning *k* in k-means, knn etc., need a way to “learn” weights and thresholds and biases
+**What it means for the model:** one neuron with a sigmoid activation is logistic regression. The power comes from connecting many of them, and the activation function decides how well the network can learn.
+:::
 
-------------------------------------------------------------------------
+## Activation Functions
 
-# Frank Rosenblatt’s Perceptron
+```{python}
+sized(plot_activation_functions(), 1450, 620)
+```
 
-It is a learning algorithm that can “learn” the weights from the data.
+## Why the Non-Linearity Matters
 
-Also built a machine that can compute these weights, also very useful
+Without an activation function, two layers collapse into one:
 
-![](img/ArchitecturesforDeepLearning_2026_2.jpg)
+$$\mathbf{W}^{(2)}\big(\mathbf{W}^{(1)}\mathbf{x} + \mathbf{b}^{(1)}\big) + \mathbf{b}^{(2)} = \underbrace{\mathbf{W}^{(2)}\mathbf{W}^{(1)}}_{\mathbf{W}'}\,\mathbf{x} + \underbrace{\mathbf{W}^{(2)}\mathbf{b}^{(1)} + \mathbf{b}^{(2)}}_{\mathbf{b}'}$$
 
-![](img/ArchitecturesforDeepLearning_2026_3.png)
+- However many linear layers you stack, the result is still a **linear model**.
+- A non-linear $g$ between layers lets each layer bend the space, so the next layer can draw straight lines in a curved representation, as in the XOR example.
+- **ReLU**, $g(z) = \max(0, z)$, is the default for hidden layers today: cheap, and its slope is 1 for every positive input, so learning signals pass through unchanged.
 
-------------------------------------------------------------------------
+## The Multilayer Perceptron
 
-# Widrow and Hoffs ADALINE
+```{python}
+sized(plot_network_diagram((3, 5, 5, 2)), 1100, 470)
+```
 
-Nicely differentiable neuron model
+$$\mathbf{a}^{(l)} = g\big(\mathbf{W}^{(l)}\,\mathbf{a}^{(l-1)} + \mathbf{b}^{(l)}\big), \qquad \mathbf{a}^{(0)} = \mathbf{x}$$
 
-If Rosenblatt’s perceptron provides the foundation for neural networks, ADALINE provides the foundation for gradient descent, essentially automated learning and optimization
+**Fully connected:** every unit feeds every unit in the next layer. **Feed-forward:** information flows one way, from input to output.
 
-------------------------------------------------------------------------
+## A Network Is a Function
 
-![](img/ArchitecturesforDeepLearning_2026_4.png)
+For a 2–2–1 network with ReLU hidden units and a sigmoid output:
 
-------------------------------------------------------------------------
+$$f(x_1, x_2) = \sigma\Big(w^{(2)}_1\,\text{ReLU}\big(w^{(1)}_{11}x_1 + w^{(1)}_{12}x_2\big) + w^{(2)}_2\,\text{ReLU}\big(w^{(1)}_{21}x_1 + w^{(1)}_{22}x_2\big)\Big)$$
 
-# Perceptron
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** each hidden unit computes its own weighted sum of the inputs and applies ReLU; the output unit takes a weighted sum of the hidden units and squashes it into a probability. (Biases are left out to keep it short.)
 
-[A Perceptron is an algorithm used for ]{style="color:#1d2129"} [[supervised learning](https://deepai.org/machine-learning-glossary-and-terms/supervised-learning)]{style="color:#1d2129"} [ of binary ]{style="color:#1d2129"} [[classifiers](https://deepai.org/machine-learning-glossary-and-terms/classifier)]{style="color:#1d2129"} [. Binary classifiers decide whether an input, usually represented by a series of ]{style="color:#1d2129"} [[vectors](https://deepai.org/machine-learning-glossary-and-terms/vector)]{style="color:#1d2129"} [, belongs to a specific class.]{style="color:#1d2129"}
+**What it means for the model:** a neural network is just a large, nested function with many adjustable numbers. "Training" means choosing those numbers, here six weights, in a digit classifier thousands, in a language model billions.
+:::
 
-[In short, a perceptron is a single-layer ]{style="color:#1d2129"} [[neural network](https://deepai.org/machine-learning-glossary-and-terms/neural-network)]{style="color:#1d2129"} [. They consist of four main parts including input values, weights and bias, net sum, and an ]{style="color:#1d2129"} [[activation function](https://deepai.org/machine-learning-glossary-and-terms/activation-function)]{style="color:#1d2129"} [.]{style="color:#1d2129"}
+## Output Layers and Loss Functions
 
-------------------------------------------------------------------------
+| Task | Output layer | Loss (cost) for one example |
+|---|---|---|
+| Regression | 1 linear unit | Squared error: $(\hat y - y)^2$ |
+| Binary classification | 1 sigmoid unit: $\hat p = \sigma(z)$ | Binary cross-entropy: $-\big[y\log\hat p + (1-y)\log(1-\hat p)\big]$ |
+| $K$ classes | $K$ softmax units: $\hat p_k = e^{z_k} / \sum_j e^{z_j}$ | Cross-entropy: $-\log \hat p_{\text{true class}}$ |
 
-It overcomes some of the limitations of the M-P neuron by introducing the concept of numerical weights (a measure of importance) for inputs, and a mechanism for learning those weights. Inputs are no longer limited to boolean values like in the case of an M-P neuron, it supports real inputs as well which makes it more useful and generalized.
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equations do:** softmax turns $K$ arbitrary scores into $K$ positive probabilities that sum to 1. Cross-entropy is small when the network gives the true class a high probability, and very large when it is confidently wrong.
 
-![](img/ArchitecturesforDeepLearning_2026_5.png)
+**What it means for the model:** the loss is what training minimises, averaged over the training set: the **cost** $C$. These are the same losses as in linear and logistic regression; a network is a more flexible way of producing $\hat y$.
+:::
 
-------------------------------------------------------------------------
+## More Hidden Units, More Flexibility
 
-![](img/ArchitecturesforDeepLearning_2026_6.png)
+```{python}
+sized(plot_hidden_units_capacity(), 1450, 470)
+```
 
-------------------------------------------------------------------------
+With no hidden layer the network is logistic regression and cannot separate the rings. A few hidden units are enough; many more fit the training data perfectly, and risk overfitting.
 
-# Theta is the bias
+## Universal Approximation
 
-![](img/ArchitecturesforDeepLearning_2026_7.png)
+```{python}
+sized(plot_universal_approximation(), 1450, 520)
+```
 
-------------------------------------------------------------------------
+**Theorem** (Hornik, Stinchcombe & White, 1989): a network with **one** hidden layer and enough units can approximate any continuous function on a bounded region as closely as you like.
 
-# Movie choice based on critics rating
+## So Why Go Deep?
 
-![](img/ArchitecturesforDeepLearning_2026_8.png)
+- The theorem says a suitable network **exists**. It does not say how many units it needs, or whether gradient descent will find the weights.
+- For many real problems, **deep** networks (many layers) need far fewer units than one wide layer, because they build features hierarchically: edges → shapes → objects; sounds → syllables → words.
+- LeCun, Bengio and Hinton (2015) describe deep learning as **representation learning**: each layer transforms the representation from the layer below into a slightly more abstract one, and the features are learned, not designed by hand.
 
-![](img/ArchitecturesforDeepLearning_2026_9.png)
+## Presenting Data to a Network
 
-What would be the decision for a movie with *criticsRating* = 0.51? *Yes!* What would be the decision for a movie with *criticsRating* = 0.49? *No!*
+- Inputs are numbers, one per input unit: pixel brightness, accelerometer readings, lab values, frequency bins of a sound.
+- **Scale** the inputs (e.g. standardise to mean 0, variance 1); gradient descent struggles when features have very different ranges.
+- **Categories** need encoding. One-hot: "Chris" = 0-0-1, "Becky" = 0-1-0. With many categories, networks learn dense **embeddings** instead (Day 12).
+- Example: telling two voices apart from a recording of "hello". Input: the sound's frequency spectrum in 60 bins; one hidden layer of 6 units; 2 outputs (one per speaker).
 
-------------------------------------------------------------------------
-
-# Need something smoother …
-
-![](img/ArchitecturesforDeepLearning_2026_10.png)
-
-------------------------------------------------------------------------
-
-# Remember the AI winter?
-
-Minsky and Pappert (1969): Perceptrons cannot solve x-or problems.
-
-For those who don’t remember x-or, its ok.
-
-Essentially: even Adaline and MP (McCulloch and Pitt/Minsky-Pappert) could solve linear classification problems, problems with a simple boundary:
-
-![](img/ArchitecturesforDeepLearning_2026_11.png)
-
-------------------------------------------------------------------------
-
-# Multilayer Perceptron
-
-Fully connected, feed forward neural network
-
-Fully connected: every neuron is connected to every other neuron in the next layer
-
-Feed forward: unidirectional, information/computation only goes one way
-
-Can solve x-or problems, or non-linear classification boundaries
-
-New Problem: Hard to train
-
-------------------------------------------------------------------------
-
-![](img/ArchitecturesforDeepLearning_2026_12.png)
-
-------------------------------------------------------------------------
-
-- Data is presented to the network in the form of activations in the input layer
-- Random weights at the beginning
-- Examples
-  - Pixel intensity (for pictures)
-  - Molecule concentrations (for artificial nose)
-  - Share prices (for stock market prediction)
-- Data usually requires preprocessing
-  - Analogous to senses in biology
-- How to represent more abstract data, e.g. a name? (Word embeddings?) (more on this in transformers)
-  - Choose a pattern, e.g.
-    - 0-0-1 for “Chris”
-    - 0-1-0 for “Becky”
-
-------------------------------------------------------------------------
-
-# Example: Voice Recognition
-
-- Task: Learn to discriminate between two different voices saying “Hello”
-- Data
-  - Sources
-    - Steve Simpson
-    - David Raubenheimer
-  - Format
-    - Frequency distribution (60 bins)
-    - Analogy: cochlea
-
-![](img/ArchitecturesforDeepLearning_2026_13.png)
-
-------------------------------------------------------------------------
-
-- Network architecture
-  - Feed forward network
-    - 60 input (one for each frequency bin)
-    - 6 hidden
-    - 2 outputs (0-1 for “Steve”, 1-0 for “David”)
-
-![](img/ArchitecturesforDeepLearning_2026_14.png)
-
-------------------------------------------------------------------------
-
-![](img/ArchitecturesforDeepLearning_2026_15.png)
-
-![](img/ArchitecturesforDeepLearning_2026_16.png)
-
-![](img/ArchitecturesforDeepLearning_2026_17.png)
-
-![](img/ArchitecturesforDeepLearning_2026_18.png)
-
-Presenting the data
-
-------------------------------------------------------------------------
-
-![](img/ArchitecturesforDeepLearning_2026_19.png)
-
-![](img/ArchitecturesforDeepLearning_2026_20.png)
-
-![](img/ArchitecturesforDeepLearning_2026_21.png)
-
-![](img/ArchitecturesforDeepLearning_2026_22.png)
-
-Presenting the data (untrained network)
-
-------------------------------------------------------------------------
-
-![](img/ArchitecturesforDeepLearning_2026_23.png)
-
-![](img/ArchitecturesforDeepLearning_2026_24.png)
-
-![](img/ArchitecturesforDeepLearning_2026_25.png)
-
-![](img/ArchitecturesforDeepLearning_2026_26.png)
-
-Calculate error
-
-0.43 – 0 = 0.43
-
-------------------------------------------------------------------------
-
-![](img/ArchitecturesforDeepLearning_2026_27.png)
-
-![](img/ArchitecturesforDeepLearning_2026_28.png)
-
-![](img/ArchitecturesforDeepLearning_2026_29.png)
-
-![](img/ArchitecturesforDeepLearning_2026_30.png)
-
-Backprop error and adjust weights
-
-0.43 – 0 = 0.43
-
-Cost is SSE:
-
-Large when
-
-network is
-
-untrained
-
-------------------------------------------------------------------------
-
-- Repeat process (sweep) for all training pairs
-  - Present data
-  - Calculate error
-  - Backpropagate error
-  - Adjust weights
-- Repeat process multiple times
-
-![](img/ArchitecturesforDeepLearning_2026_31.png)
-
-------------------------------------------------------------------------
-
-![](img/ArchitecturesforDeepLearning_2026_32.png)
-
-![](img/ArchitecturesforDeepLearning_2026_33.png)
-
-![](img/ArchitecturesforDeepLearning_2026_34.png)
-
-![](img/ArchitecturesforDeepLearning_2026_35.png)
-
-Presenting the data (trained network)
-
-Cost is SSE:
-
-Small when
-
-network is
-
-trained
-
-------------------------------------------------------------------------
-
-# Break
-
-------------------------------------------------------------------------
-
-# Recap – How we do it today
-
-![](img/ArchitecturesforDeepLearning_2026_36.png)
-
-------------------------------------------------------------------------
-
-A neuron is a function – a linear combination of weights and functions
-
-With a non-linear function on top
-
-![](img/ArchitecturesforDeepLearning_2026_37.png)
-
-![](img/ArchitecturesforDeepLearning_2026_38.png)
-
-![](img/ArchitecturesforDeepLearning_2026_39.png)
-
-------------------------------------------------------------------------
-
-Fully connected network
-
-![](img/ArchitecturesforDeepLearning_2026_40.png)
-
-![](img/ArchitecturesforDeepLearning_2026_41.png)
-
-------------------------------------------------------------------------
-
-![](img/ArchitecturesforDeepLearning_2026_42.png)
-
-# Training
-
-Why is it hard?
-
-Tweaking the weight in one neuron will ….
-
-This is the problem we are trying to solve
-
-------------------------------------------------------------------------
-
-# Backprop and Gradient Descent– but how do we find the weights?
-
-![](img/ArchitecturesforDeepLearning_2026_43.png)
-
-------------------------------------------------------------------------
-
-Curse of dimensionality …
-
-Left: a 2d square sampled to 10% density requires 10² = 100 points. Right: a 3d cube sampled to 10% density requires 10³ = 1000 points.
-
-Modern networks have millions of weights ….
-
-![](img/ArchitecturesforDeepLearning_2026_44.png)
-
-------------------------------------------------------------------------
-
-![](img/ArchitecturesforDeepLearning_2026_45.png)
-
-------------------------------------------------------------------------
+![](img/ArchitecturesforDeepLearning_2026_14.png){fig-align="center" height="230"}
 
 # Gradient Descent
 
-------------------------------------------------------------------------
+## The "Hello World" of Neural Networks
 
-# Hello World!
+![](img/ArchitecturesforDeepLearning_2026_46.png){fig-align="center" height="520"}
 
-![](img/ArchitecturesforDeepLearning_2026_46.png)
+MNIST: 28 × 28 grey-scale handwritten digits, so 784 inputs, two hidden layers of 16 units and 10 outputs. That is `{python} f"{count_parameters([784, 16, 16, 10]):,}"` weights and biases. *(Images on the next slides: 3Blue1Brown, "Neural networks" series.)*
 
-Lets take the ”Hello World” example of neural networks, and use this to illustrate training
+## Our Version: 8 × 8 Digits
 
-MNIST example – hand written digits, labeled
+```{python}
+sized(plot_digit_inputs(), 1400, 600)
+```
 
-28 by 28 pixel grid, grayscale values between 0.0 and 1.0
+## Measuring How Wrong the Network Is
 
-Activation for each neuron is a weighted sum of activations from previous layers, plus bias, wrapped around by a non-linear function ….
+![](img/ArchitecturesforDeepLearning_2026_50.png){fig-align="center" height="480"}
 
-![](img/ArchitecturesforDeepLearning_2026_47.png)
+With random weights the outputs are "utter trash". The cost of one example adds up how far each output is from its target; the **cost** $C$ averages this over all training examples.
 
-------------------------------------------------------------------------
+## The Cost Is a Function of the Weights
 
-2 hidden layers, 16 neurons each
+![](img/ArchitecturesforDeepLearning_2026_52.png){fig-align="center" height="400"}
 
-13002 weights and biases to adjust
+- The network is a function of its **inputs**, with the weights held fixed.
+- The cost is a function of the **weights**, with the training data held fixed: 13,002 numbers in, one number out.
+- Training = finding the weights that make the cost small.
 
-Usual process: train set, test set
+## Why Not Just Search?
 
-MNIST has tens of thousands of examples
+- **Try every combination?** With only 10 candidate values per weight, 13,002 weights give $10^{13\,002}$ combinations. The number of atoms in the observable universe is about $10^{80}$.
+- **Solve $\partial C / \partial w = 0$ directly**, as for linear regression? The cost of a network is non-convex and has no closed-form solution.
+- **Find the best possible weights?** In general, even training a tiny network to the global optimum is computationally intractable (NP-hard; Blum & Rivest, 1992).
+- So we settle for something much more modest: start somewhere and keep **walking downhill**.
 
-------------------------------------------------------------------------
+## Gradient Descent
 
-# Training
+$$\mathbf{w} \leftarrow \mathbf{w} - \eta\, \nabla C(\mathbf{w}), \qquad \nabla C = \Big(\frac{\partial C}{\partial w_1}, \frac{\partial C}{\partial w_2}, \dots, \frac{\partial C}{\partial w_n}\Big)$$
 
-![](img/ArchitecturesforDeepLearning_2026_48.png)
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** the **gradient** $\nabla C$ is a list with one number per weight: how fast the cost rises if that weight is increased a little. Its negative points in the direction that lowers the cost fastest. Take a step of size $\eta$ (the **learning rate**) in that direction, recompute the gradient, and repeat.
 
-Minimize a cost function – just like every other model
+**What it means for the model:** every weight is adjusted at once, each in proportion to how much it affects the cost. Weights that matter a lot move a lot; weights that barely matter hardly move.
+:::
 
-What input will make the output low?
+## Walking Downhill
 
-Find lower and lower points on the function
+![](img/ArchitecturesforDeepLearning_2026_55.png){fig-align="center" height="600"}
 
-What does the cost function over 13002 parameters look like?
+## Starting Points and Learning Rates
 
-**The** **behavior** \_\_ of the network depends on its weights and biases!!!\_\_
+```{python}
+sized(plot_gradient_descent_1d(), 1450, 600)
+```
 
-------------------------------------------------------------------------
+## Valleys and Momentum
 
-![](img/ArchitecturesforDeepLearning_2026_49.png)
+```{python}
+sized(plot_gradient_descent_2d(), 1150, 620)
+```
 
-Initialize with totally random weights and biases
+## Momentum
 
-Start training
+$$\mathbf{v} \leftarrow \beta\,\mathbf{v} - \eta\,\nabla C(\mathbf{w}), \qquad \mathbf{w} \leftarrow \mathbf{w} + \mathbf{v}$$
 
-Measure the cost – SSE of the difference between expected output and computed output
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equations do:** $\mathbf{v}$ is a running "velocity". Each step keeps a fraction $\beta$ (typically 0.9) of the previous step and adds the new gradient step. Like a ball rolling downhill, it speeds up in directions where the gradient keeps pointing the same way and damps out back-and-forth zig-zags.
 
-![](img/ArchitecturesforDeepLearning_2026_50.png)
+**What it means for the model:** faster, steadier training on long, narrow valleys, which are common in network cost functions. Adaptive methods such as **Adam** go further and give each weight its own effective learning rate (Day 11).
+:::
 
-------------------------------------------------------------------------
+## Mini-Batch and Stochastic Gradient Descent
 
-![](img/ArchitecturesforDeepLearning_2026_51.png)
+$$\nabla C \approx \frac{1}{|B|}\sum_{i \in B} \nabla C_i$$
 
-# Layering Complexity
+- The true gradient averages over **all** training examples. With 60,000 images that is expensive, for a single step.
+- Instead, estimate it from a random **mini-batch** $B$ of, say, 32 examples. Each step is noisy but cheap, so you take many more steps for the same computation.
+- **Stochastic gradient descent (SGD)** originally meant batches of one example (Robbins & Monro, 1951). Today "SGD" usually means mini-batches.
+- An **epoch** is one pass through the whole training set.
 
-Neural network is a function over 13002 weights and biases
+## How Big Should a Batch Be?
 
-Cost function takes in the weights and biases and uses the training examples to compute a “cost”, which is a measure of how badly the network is at classifying those images
+```{python}
+sized(plot_batch_size_comparison(), 1200, 570)
+```
 
-Now we need to minimize this cost function to achieve a low test error
+## Local Minima, Saddle Points and Plateaus
 
-![](img/ArchitecturesforDeepLearning_2026_52.png)
+- Gradient descent finds a point where the slope is zero. In one dimension that might be a poor **local minimum**.
+- In millions of dimensions, a point where the cost curves upward in *every* direction is rare. Most zero-slope points are **saddle points** (up in some directions, down in others) and flat **plateaus**, which slow training rather than trap it (Dauphin et al., 2014).
+- In practice, large networks reach many different minima with similarly low cost. The harder question is which of them **generalise** to new data.
 
-------------------------------------------------------------------------
+# Backpropagation
 
-![](img/ArchitecturesforDeepLearning_2026_53.png)
+## Computing the Gradient
 
-For a complicated cost function, computing the exact minimum isn’t going to work.
+- Gradient descent needs $\partial C / \partial w$ for **every** weight, at every step.
+- Brute force: nudge each weight, rerun the network, see how the cost changes. For 13,002 weights that is 13,002 extra forward passes per step.
+- **Backpropagation** (Rumelhart, Hinton & Williams, 1986) computes all of them with **one** forward pass and **one** backward pass, by applying the chain rule from the output back to the input.
 
-Computing global minima is an NP-Hard problem
+## The Chain Rule
 
-------------------------------------------------------------------------
+:::: {.columns}
+::: {.column width="45%"}
+![](img/ArchitecturesforDeepLearning_2026_60.png){height="520"}
+:::
+::: {.column width="55%"}
+$$\frac{\partial h}{\partial x_1} = \frac{\partial h}{\partial u_1}\frac{\partial u_1}{\partial x_1} + \frac{\partial h}{\partial u_2}\frac{\partial u_2}{\partial x_1}$$
 
-# Instead …
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** if $x_1$ affects $h$ through two paths, via $u_1$ and via $u_2$, then the effect of $x_1$ on $h$ is the sum over paths of the products of the effects along each path.
 
-Start at a random point, and take a ”step” in the direction that lowers your cost.
+**What it means for the model:** a weight early in the network affects the cost through every path to the output. The chain rule adds those paths up, and backpropagation organises the sum so that each piece is computed only once.
+:::
+:::
+::::
 
-Specifically, find the slope of the function where you are
+## Intuition: What Should Change?
 
-If negative, shift right
+![](img/ArchitecturesforDeepLearning_2026_64.png){fig-align="center" height="520"}
 
-If positive, shift left
+The network saw a "2". The "2" output should go **up** a lot; the others should go **down**, each in proportion to how wrong it is.
 
-By following the slope (moving downhill), we approach the minimum
+## Three Ways to Raise One Output
 
-------------------------------------------------------------------------
+![](img/ArchitecturesforDeepLearning_2026_65.png){fig-align="center" height="480"}
 
-# Analogy
+1. Increase the **bias** $b$. 2. Increase the **weights** $w_i$, most for the inputs $a_i$ that are brightest. 3. Change the **previous activations** $a_i$, in proportion to their weights $w_i$. We cannot set activations directly, so this wish is passed back to the layer before.
 
-Ball rolling downhill …
+## Passing the Wishes Backwards
 
-Depending on where you start, you will reach different **local** minima ..
+![](img/ArchitecturesforDeepLearning_2026_70.png){fig-align="center" height="520"}
 
-Remember: finding global minima is impossible (you *may* find it by fluke, but no deterministic method/algo exists)
+Every output neuron has wishes for the previous layer. Add them up, and you get the desired change for each neuron in that layer. Repeat, layer by layer, back to the input: **back**-propagation.
 
-------------------------------------------------------------------------
+## Averaging Over Examples
 
-# Change step size
+![](img/ArchitecturesforDeepLearning_2026_71.png){fig-align="center" height="500"}
 
-Step size should be proportional to the slope
+Each training example wants different nudges. Averaging them over a (mini-)batch gives, up to a constant, the negative gradient used for one gradient descent step.
 
-Small steps where slope is shallow
+## The Backpropagation Equations
 
-Large where it is not
+$$\boldsymbol\delta^{(L)} = \frac{\partial C}{\partial \mathbf{z}^{(L)}}, \qquad \boldsymbol\delta^{(l)} = \big(\mathbf{W}^{(l+1)\top}\boldsymbol\delta^{(l+1)}\big) \odot g'\big(\mathbf{z}^{(l)}\big), \qquad \frac{\partial C}{\partial w^{(l)}_{jk}} = \delta^{(l)}_j\, a^{(l-1)}_k, \qquad \frac{\partial C}{\partial b^{(l)}_j} = \delta^{(l)}_j$$
 
-------------------------------------------------------------------------
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equations do:** $\delta_j$ is the **error signal** at unit $j$: how much the cost would change if that unit's weighted sum $z_j$ changed. Start at the output, where $\delta$ is simply "prediction minus target" for sigmoid or softmax with cross-entropy. Each earlier layer receives the errors of the layer above, weighted by the connecting weights, and scaled by its own activation slope $g'$. The gradient for a weight is then the error at its destination times the activation at its source.
 
-# Our network is a bit more complex though
+**What it means for the model:** one backward sweep gives every gradient. This is why the activation's slope matters so much: every layer multiplies the error signal by $g'$.
+:::
 
-Instead of the slope, ask in which direction you should step in this input space to decrease the output of the function most quickly?
+## Backpropagation by Hand
 
-Multivariate Calculus: We use a vector to represent the direction of steepest ascent ( **gradient** ), essentially *increase the function*
+```{python}
+sized(plot_backprop_example(), 1500, 600)
+```
 
-Negative of the vector is the direction which will *decrease* the function
+## Checking the Gradients
 
-Length of the vector is an indicator for the steepness of the slope (magnitude)
+**Backpropagation gives the same gradients as nudging each weight, in one pass** (a 2–5–3–1 network on 50 points):
 
-Keep iterating
+```{python}
+#| output: asis
+from core_logic.neural_network_engine import gradient_check
+md_table(["Weight", "Backpropagation", "Nudge and measure: (C(w+ε) − C(w−ε)) / 2ε"],
+         [(name, f"{bp:+.8f}", f"{fd:+.8f}") for name, bp, fd in gradient_check()])
+```
 
-This algorithm is called **gradient descent**
+- Frameworks such as PyTorch, TensorFlow and JAX compute these gradients automatically (**automatic differentiation**). Backpropagation is the special case for neural networks.
+- A numerical check like this is how you test a hand-written gradient.
 
-![](img/ArchitecturesforDeepLearning_2026_54.png)
+## Vanishing Gradients
 
-------------------------------------------------------------------------
+```{python}
+sized(plot_vanishing_gradients(), 1150, 560)
+```
 
-![](img/ArchitecturesforDeepLearning_2026_55.png)
+Each sigmoid layer shrinks the backward signal (its slope is at most 0.25), so the first layers of a deep sigmoid network barely learn. ReLU activations, careful weight initialisation, and later normalisation layers and skip connections made deep networks trainable.
 
-------------------------------------------------------------------------
+# Training in Practice
 
-# Learning Rate
+## The Training Loop
 
-![](img/ArchitecturesforDeepLearning_2026_56.png)
+1. **Design** the network: inputs, hidden layers, outputs, activations, loss.
+2. **Initialise** the weights randomly (small, scaled by the number of inputs).
+3. For each epoch, shuffle the training data and split it into mini-batches. For each mini-batch:
+    - **Forward pass:** compute the predictions and the loss.
+    - **Backward pass:** compute the gradient of the loss with backpropagation.
+    - **Update:** move every weight a small step against its gradient.
+4. Track the loss on **validation** data; stop when it no longer improves.
 
-Each step will look like − *η* ∇ *C*
+```python
+for epoch in range(n_epochs):
+    for X_batch, y_batch in batches(X_train, y_train, size=32):
+        loss = loss_fn(model(X_batch), y_batch)   # forward
+        loss.backward()                            # backpropagation
+        optimizer.step(); optimizer.zero_grad()    # gradient descent update
+```
 
-Where *η* \_ \_ is the learning rate, a constant
+## Training a Digit Classifier
 
-Larger rate, bigger steps, you might approach the minimum faster but could also overshoot
+```{python}
+sized(plot_digits_training(), 1400, 560)
+```
 
-------------------------------------------------------------------------
+## What Did the Hidden Units Learn?
 
-# Cute Intuition, but …
+```{python}
+sized(plot_first_layer_weights(), 1400, 480)
+```
 
-NN is a function of 13002 weights
+Nobody told the network which pixel patterns to look for. Each first-layer unit learned its own detector for a stroke or region that helps tell digits apart. They are rarely as neat as we might hope.
 
-Cost function is a function over those weights
+## Networks Overfit Too
 
-Negative gradient will be a vector of the same dimension
+```{python}
+sized(plot_overfitting_network(), 1150, 560)
+```
 
-Signs indicate UP or Down
+The gap between the curves is overfitting. Test accuracy stays around 92%, but the network becomes ever more confidently wrong on the images it gets wrong, so the test loss rises.
 
-Gradient is *third* layer of complexity
+## Fighting Overfitting
 
-------------------------------------------------------------------------
+- Networks have many parameters, so everything from Lecture 5 applies: watch training **and** validation error.
+- **Early stopping:** keep the weights from the epoch with the lowest validation loss.
+- **Weight decay:** add $\lambda \sum w^2$ to the cost, exactly ridge regression's penalty, to keep weights small.
+- **Dropout:** during training, randomly switch off a fraction of the hidden units at each step, so the network cannot rely on any single unit.
+- **More data**, or data augmentation (e.g. shifted or rotated images).
+- Evaluate on a test set the model has never seen, with the splits from Lecture 7.
 
-![](img/ArchitecturesforDeepLearning_2026_57.png)
+## Sensible Defaults for an MLP
 
-# Some are more important than others
+::: {style="font-size: 0.85em;"}
+| Choice | Start with |
+|---|---|
+| Inputs | One unit per (scaled) feature; one-hot or embeddings for categories |
+| Hidden layers | 1–3 layers of 32–256 units; increase only if the model underfits |
+| Hidden activation | ReLU (not sigmoid: vanishing gradients) |
+| Output | Linear (regression), sigmoid (binary), softmax ($K$ classes) |
+| Loss | Squared error, binary cross-entropy, cross-entropy |
+| Optimiser | Adam, or SGD with momentum 0.9; mini-batches of 32–256 |
+| Regularisation | Early stopping on validation loss; weight decay; dropout if needed |
+:::
 
-Negative gradient tells us how to adjust weights and biases, and decrease cost most effectively
+In scikit-learn: `MLPClassifier(hidden_layer_sizes=(64, 64), early_stopping=True)`. For anything larger: PyTorch or Keras.
 
-Problem is to *compute* or *estimate* the value of the gradient
+## MLPs in Medicine and Sport
 
-![](img/ArchitecturesforDeepLearning_2026_58.png)
+- **Activity and energy expenditure:** a small network maps accelerometer features to energy expenditure and activity type (Staudenmayer et al., 2009).
+- **Hospital outcomes:** deep networks on raw electronic health records predict in-hospital mortality, readmission and length of stay (Rajkomar et al., 2018).
+- **A caution for tabular data:** on typical tables of features, gradient-boosted trees still match or beat neural networks, with far less tuning (Grinsztajn, Oyallon & Varoquaux, 2022). Networks shine when the input has structure: images, signals, sequences, text. That is where the next lectures go.
 
-------------------------------------------------------------------------
+# Wrap-Up
 
-# How do we compute the value of the gradient vector?
+## Key Takeaways
 
-------------------------------------------------------------------------
+1. An artificial **neuron** is a weighted sum plus a non-linear activation. One neuron is a linear classifier, like logistic regression.
+2. **Hidden layers** let a network re-represent its inputs; with enough units, an MLP can approximate any continuous function.
+3. Training minimises a **cost** over all weights. **Gradient descent** repeatedly steps against the gradient; **mini-batches** make each step cheap; **momentum** smooths the path.
+4. **Backpropagation** applies the chain rule backwards to get every gradient in one pass. The activation's slope controls how well error signals travel: prefer **ReLU**.
+5. Networks overfit like any flexible model: use validation data, early stopping and regularisation.
 
-# Backpropogation
+## Check Your Understanding
 
-------------------------------------------------------------------------
+1. Why can't a single perceptron learn XOR, and what does a hidden layer change?
+2. What happens to a network with several hidden layers if you remove all the activation functions?
+3. Your training loss jumps around and grows over the epochs. What is the most likely cause, and what would you change?
+4. Why do the first layers of a deep sigmoid network learn much more slowly than the last ones?
 
-![](img/ArchitecturesforDeepLearning_2026_59.png)
-
-------------------------------------------------------------------------
-
-Core mechanism
-
-Fundamental problem: You know the error/cost (target – predictedvalue)
-
-You need to determine, relative to the error, how much the weights should be adjusted
-
-Can do it randomly, incrementally, perturbation etc. Quite inefficient
-
-Use the chain rule – a calculus formula to calculate the Error Gradient!
-
-------------------------------------------------------------------------
-
-# Chain Rule (Gradient Descent)
-
-Negative gradient (slope) of the cost function
-
-Cost function is the average difference between
-
-(untrained) output and desired output
-
-![](img/ArchitecturesforDeepLearning_2026_60.png)
-
-![](img/ArchitecturesforDeepLearning_2026_61.png)
-
-------------------------------------------------------------------------
-
-![](img/ArchitecturesforDeepLearning_2026_62.png)
-
-# In action
-
-How can we adjust the weights and biases to improve the network’s performance on this image?
-
-Nudge weights and biases to improve performance
-
-![](img/ArchitecturesforDeepLearning_2026_63.png)
-
-------------------------------------------------------------------------
-
-![](img/ArchitecturesforDeepLearning_2026_64.png)
-
-We want the digit 2’s neuron to be nudged up, and the rest nudged down
-
-Nudges should be proportional to how wrong each neuron is
-
-Digit 2’s neuron should be nudged up a lot, but digit 9’s neuron is already pretty close to its desired value
-
-In gradient descent, we want the most effective “nudging vector”
-
-![](img/ArchitecturesforDeepLearning_2026_65.png)
-
-------------------------------------------------------------------------
-
-![](img/ArchitecturesforDeepLearning_2026_66.png)
-
-# How do we affect?
-
-Increase the bias
-
-Increase weights
-
-Change activations from the previous layer
-
-![](img/ArchitecturesforDeepLearning_2026_67.png)
-
-------------------------------------------------------------------------
-
-![](img/ArchitecturesforDeepLearning_2026_68.png)
-
-# Activations?
-
-If everything connected to that digit-2 neuron with a positive weight was brighter, and if everything connected with a negative weight was dimmer, that digit-2 neuron would be more active.
-
-![](img/ArchitecturesforDeepLearning_2026_69.png)
-
-------------------------------------------------------------------------
-
-![](img/ArchitecturesforDeepLearning_2026_70.png)
-
-# Other images?
-
-So it worked for one
-
-For other images, you will get competing nudges
-
-The nudge for one neuron (example) gets added to the next example and so on, to find an overall desired change
-
-By adding all these desired changes, you get a list of changes to the previous layer
-
-Recursively apply this to all neurons, and you get the negative gradient
-
-![](img/ArchitecturesforDeepLearning_2026_71.png)
-
-------------------------------------------------------------------------
-
-![](img/ArchitecturesforDeepLearning_2026_72.png)
-
-------------------------------------------------------------------------
-
-Increase bias
-
-Increase weights
-
-Change the activations from the previous layer
-
-![](img/ArchitecturesforDeepLearning_2026_73.png)
-
-------------------------------------------------------------------------
-
-![](img/ArchitecturesforDeepLearning_2026_74.png)
-
-------------------------------------------------------------------------
-
-![](img/ArchitecturesforDeepLearning_2026_75.png)
-
-------------------------------------------------------------------------
-
-Images credit: 3blue1brown
-
-You go through this same backpropagation routine for every other training example, recording how each of them would like to change the weights and biases. Then you average together all those desired changes.
-
-Each training example has its own desire for how the weights and biases should be adjusted, and with what relative strengths. By averaging together the desires of all training examples, we get the final result for how a given weight or bias should be changed in a single **gradient descent** step.
-
-The collection of these averaged nudges to each weight and bias is, loosely speaking, the negative gradient of the cost function! Or at least something proportional to it.
-
-------------------------------------------------------------------------
-
-# Basic Process
-
-Design your network
-
-Initialize random weights
-
-Provide activations to the network – Feed input data
-
-Calculate loss function
-
-Calculate gradient
-
-Update weights – Mini Batches
-
-Iterate
-
-Stop when error doesn’t change
-
-------------------------------------------------------------------------
-
-# Activation Functions
-
-Binary Step
-
-Linear
-
-Sigmoid
-
-TanH
-
-ReLU
-
-SoftMax
-
-------------------------------------------------------------------------
-
-# Design
-
-Input layer: As many nodes as there are features
-
-Output layer: As many nodes as you want predictions or classes
-
-Hidden layers: 5-10 fully connected hidden layers
-
-Activation: Sigmoid for hidden, softmax for output
-
-Use SGD, Momentum
-
-Should work for most problems
-
-More on design in subsequent lectures
-
-------------------------------------------------------------------------
-
-# What questions do you have?
+::: {.notes}
+1. A perceptron's decision boundary is a single line (hyperplane); XOR's classes cannot be separated by one line. A hidden layer re-represents the inputs (e.g. as OR and AND), and in that new space a line separates the classes.
+2. It collapses into a single linear model: the product of the weight matrices is one matrix. It can only draw linear boundaries.
+3. The learning rate is too large: steps overshoot the minimum and diverge. Reduce the learning rate (and/or use momentum or Adam with a smaller step).
+4. Vanishing gradients: backpropagation multiplies the error signal by the activation's slope at every layer; the sigmoid's slope is at most 0.25, so the signal shrinks exponentially towards the input. Use ReLU, good initialisation, normalisation, or skip connections.
+:::

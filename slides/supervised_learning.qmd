@@ -156,11 +156,8 @@ for loss in ["MSE", "MAE"]:
 
 ## Polynomial Feature Expansion
 
-- A straight line can't capture curved relationships.
-- **Trick:** keep the model linear, but expand the input. A single feature $x$ becomes
-  $$\phi(x) = [x, x^2, x^3, \dots, x^d]$$
-- Then fit an ordinary linear model on the new features:
-  $$\hat{y} = \beta_0 + \beta_1 x + \beta_2 x^2 + \dots + \beta_d x^d$$
+- A straight line can't capture curves. **Trick:** keep the model linear, but expand the input, then fit an ordinary linear model on the new features:
+  $$\phi(x) = [x, x^2, \dots, x^d] \quad\Longrightarrow\quad \hat{y} = \beta_0 + \beta_1 x + \beta_2 x^2 + \dots + \beta_d x^d$$
 - The degree $d$ controls **model capacity**: higher $d$ means a more flexible curve.
 
 ::: {.callout-tip appearance="simple" icon="false"}
@@ -205,8 +202,8 @@ fig
 
 - Overfit models tend to have huge weights. **Idea:** penalize large weights directly in the loss:
   $$\text{Loss}(\boldsymbol\beta) = \underbrace{\text{RSS}(\boldsymbol\beta)}_{\text{fit the data}} + \alpha \cdot \underbrace{\text{Penalty}(\boldsymbol\beta)}_{\text{stay simple}}$$
-- $\alpha \ge 0$ is the **regularization strength**: $\alpha = 0$ is plain OLS, and $\alpha \to \infty$ forces all weights to 0.
-- The intercept $\beta_0$ is not penalized, and features **must be standardized** first, otherwise the penalty treats features on different scales unfairly.
+- $\alpha \ge 0$ is the **regularization strength**: $\alpha = 0$ is plain OLS; $\alpha \to \infty$ forces all weights to 0.
+- The intercept $\beta_0$ is not penalized. Features **must be standardized** first, or the penalty is unfair to small-scale features.
 
 ::: {.callout-tip appearance="simple" icon="false"}
 ## In plain words
@@ -263,7 +260,7 @@ $$\text{Loss}_{\text{Lasso}}(\boldsymbol\beta) = \text{RSS}(\boldsymbol\beta) + 
 
 ```{python}
 fig = plot_regularization_geometry()
-fig.update_layout(width=1300, height=440)
+fig.update_layout(width=1300, height=390)
 fig
 ```
 
@@ -286,10 +283,7 @@ Only $X_1, X_2$ (green) truly matter, and the orange features are near-copies of
 
 - Mixes both penalties with a ratio $\rho$ (`l1_ratio` in scikit-learn):
   $$\text{Loss}_{\text{EN}}(\boldsymbol\beta) = \text{RSS}(\boldsymbol\beta) + \alpha \Big[ \rho \sum_j |\beta_j| + \tfrac{1 - \rho}{2} \sum_j \beta_j^2 \Big]$$
-- **Why blend?**
-  - Lasso picks one feature from a correlated group and drops the rest arbitrarily.
-  - Ridge keeps them all, but selects nothing.
-  - ElasticNet keeps correlated features together (Ridge) while still zeroing out useless ones (Lasso).
+- **Why blend?** Lasso picks one feature from a correlated group and drops the rest arbitrarily; Ridge keeps them all but selects nothing. ElasticNet keeps correlated features together (Ridge) while still zeroing out useless ones (Lasso).
 
 ::: {.callout-tip appearance="simple" icon="false"}
 ## In plain words
@@ -329,10 +323,9 @@ scikit-learn scales the RSS term by 1/(2n), so its alpha values aren't directly 
 
 ## From Regression to Classification
 
-- For a yes/no target $y \in \{0, 1\}$, a straight line gives "probabilities" below 0 and above 1.
-- **Fix:** compute the same linear score $z = \beta_0 + \mathbf{x}^T\boldsymbol\beta$, then squash it into $(0, 1)$ with the **sigmoid**:
+- For a yes/no target $y \in \{0, 1\}$, a straight line gives "probabilities" below 0 and above 1. **Fix:** compute the same linear score $z = \beta_0 + \mathbf{x}^T\boldsymbol\beta$, then squash it into $(0, 1)$ with the **sigmoid**:
   $$p(\mathbf{x}) = \sigma(z) = \frac{1}{1 + e^{-z}}$$
-- $z$ is the **log-odds**: $z = \log \frac{p}{1-p}$. Each $\beta_j$ says how much one unit of $x_j$ changes the log-odds.
+- $z = \log \frac{p}{1-p}$ is the **log-odds**: each $\beta_j$ is the change in log-odds per unit of $x_j$.
 
 ::: {.callout-tip appearance="simple" icon="false"}
 ## In plain words
@@ -433,8 +426,7 @@ Solid line: decision boundary $f(\mathbf{x}) = 0$. Dotted lines: the margin edge
 Real data overlaps, so we allow some points to violate the margin. With labels $y_i \in \{-1, +1\}$, the SVM minimizes:
 $$\frac{1}{2}\|\boldsymbol\beta\|^2 + C \sum_{i=1}^n \max\big(0,\; 1 - y_i(\beta_0 + \mathbf{x}_i^T\boldsymbol\beta)\big)$$
 
-- The first term is an **L2 regularizer** that makes the margin wide.
-- The second is the **hinge loss**: zero for points safely outside the margin, growing linearly for violations.
+- The first term is an **L2 regularizer** (a wide margin); the second is the **hinge loss**: zero for points safely outside the margin, growing linearly for violations.
 
 ::: {.callout-tip appearance="simple" icon="false"}
 ## In plain words
@@ -682,6 +674,7 @@ Left: too simple (underfits). Right: unlimited depth splits until every leaf is 
 
 ## Comparing the Models
 
+::: {style="font-size: 0.78em;"}
 | | Linear / Ridge / Lasso | Logistic Regression | SVM | Decision Tree |
 |:--|:--|:--|:--|:--|
 | **Task** | regression | classification | classification (+ regression) | both |
@@ -690,6 +683,7 @@ Left: too simple (underfits). Right: unlimited depth splits until every leaf is 
 | **Complexity knob** | degree, $\alpha$ | $C$ (= $1/\alpha$) | $C$, kernel, $\gamma$ | depth, leaf size, `ccp_alpha` |
 | **Needs scaling?** | yes (if regularized) | yes | yes | no |
 | **Interpretable?** | coefficients | coefficients (log-odds) | hard with kernels | yes, readable rules |
+:::
 
 ## Key Takeaways
 

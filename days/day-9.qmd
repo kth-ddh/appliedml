@@ -43,9 +43,15 @@ editor: visual
 
 ## Observe
 
+🖥️ [Lab 4 - MLOps with MLflow](/slides/mlops.html)
+
 ## Experience
 
+🎛️ [Demo app](/demo-app.html) workspace *📡 Model Monitoring & Drift*: change how the patient population shifts after deployment and watch discrimination, calibration and the drift alarm.
+
 ## Experiment
+
+📓 [Day 9 exercises: MLOps with MLflow](/notebooks/day09_mlops.ipynb) (download, or open from the `notebooks/` folder of the course repository; see the [demo app page](/demo-app.html) for setup)
 
 ::: {style="font-size: 0.875em;"}
 Back to [course schedule](/ "Course schedule") ⏎

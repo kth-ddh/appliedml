@@ -53,12 +53,12 @@ website:
         contents:
           - href: computing-access.qmd
             text: Access
-          - href: demo-app.qmd
-            text: Demo App
           - href: offline-content.qmd
             text: Offline Slides
-          - href: computing-troubleshooting.qmd
-            text: ML Flow
+          - href: demo-app.qmd
+            text: Demo App
+          - href: mlspace.qmd
+            text: MLSpace
       - section: "Daily Materials"
         contents:
           - href: days/day-0.qmd

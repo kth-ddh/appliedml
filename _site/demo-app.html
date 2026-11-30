@@ -70,8 +70,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./offline-content.html" rel="next">
-<link href="./computing-access.html" rel="prev">
+<link href="./mlspace.html" rel="next">
+<link href="./offline-content.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -417,20 +417,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./demo-app.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Demo App</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./offline-content.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Offline Slides</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./computing-troubleshooting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">ML Flow</span></a>
+  <a href="./demo-app.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Demo App</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mlspace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MLSpace</span></a>
   </div>
 </li>
       </ul>
@@ -573,7 +573,7 @@ window.Quarto = {
 <li><p><strong>Get the course repository.</strong> Clone it with git:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/kth-ddh/appliedml.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Or download it from <a href="https://github.com/kth-ddh/appliedml/">GitHub</a> (<strong>Code → Download ZIP</strong>) and unzip it.</p></li>
-<li><p><strong>Create the course environment</strong> with <a href="https://docs.conda.io/">conda</a> or <a href="https://mamba.readthedocs.io/">mamba</a>. Run this from inside the <code>appliedml</code> folder:</p>
+<li><p><strong>Create the course environment</strong> with <a href="https://docs.conda.io/">conda</a>. Run this from inside the <code>appliedml</code> folder:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env create <span class="at">-f</span> environment.yml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p><strong>Start the app</strong>, also from inside the <code>appliedml</code> folder:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate appliedmlcourse</span>
@@ -629,54 +629,89 @@ Tip
 <td style="text-align: center;"><a href="./days/day-3.html">3</a>, <a href="./days/day-7.html">7</a></td>
 </tr>
 <tr class="even">
+<td>🤝 Fairness &amp; Bias</td>
+<td>Error rates per patient group, measurement bias, label bias, reweighing and group thresholds</td>
+<td style="text-align: center;"><a href="./days/day-2.html">2</a></td>
+</tr>
+<tr class="odd">
 <td>🤖 K-Nearest Neighbors</td>
 <td>How <span class="math inline">\(k\)</span> shapes the decision boundary</td>
 <td style="text-align: center;"><a href="./days/day-3.html">3</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>📈 Regression &amp; Regularization</td>
 <td>Least squares, loss functions, and ridge, lasso and elastic net shrinkage</td>
 <td style="text-align: center;"><a href="./days/day-4.html">4</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>📊 Logistic Regression</td>
 <td>Decision boundaries and the regularization strength <span class="math inline">\(C\)</span></td>
 <td style="text-align: center;"><a href="./days/day-4.html">4</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>🛡️ Support Vector Machines</td>
 <td>Kernels, margins and the cost <span class="math inline">\(C\)</span></td>
 <td style="text-align: center;"><a href="./days/day-4.html">4</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>🌳 Decision Trees</td>
 <td>Depth, splitting criteria, and classification vs regression</td>
 <td style="text-align: center;"><a href="./days/day-4.html">4</a>, <a href="./days/day-6.html">6</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>⚖️ Bias–Variance Tradeoff</td>
 <td>Bias², variance and noise measured over many training sets; learning curves</td>
 <td style="text-align: center;"><a href="./days/day-5.html">5</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>🔍 Exploratory Data Analysis</td>
 <td>Cleaning, missing values, imputation, distributions and relations</td>
 <td style="text-align: center;"><a href="./days/day-5.html">5</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>🔄 K-Fold Cross-Validation</td>
 <td>Scores per fold; group, stratified and time-series splits; three kinds of leakage</td>
 <td style="text-align: center;"><a href="./days/day-7.html">7</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>🎯 Precision &amp; Recall</td>
 <td>Thresholds, the confusion matrix, all the main metrics, base rates, and choosing a threshold from costs</td>
 <td style="text-align: center;"><a href="./days/day-7.html">7</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>📈 ROC-AUC Curves</td>
 <td>ROC and precision–recall curves under class imbalance, and calibration</td>
 <td style="text-align: center;"><a href="./days/day-7.html">7</a></td>
+</tr>
+<tr class="odd">
+<td>🧠 Neural Networks</td>
+<td>Train a small MLP on circles, moons or XOR; activation functions; gradient descent and learning rates</td>
+<td style="text-align: center;"><a href="./days/day-8.html">8</a></td>
+</tr>
+<tr class="even">
+<td>📡 Model Monitoring &amp; Drift</td>
+<td>A deployed model under dataset shift: discrimination, calibration and a drift alarm</td>
+<td style="text-align: center;"><a href="./days/day-9.html">9</a></td>
+</tr>
+<tr class="odd">
+<td>🔲 CNNs &amp; Double Descent</td>
+<td>Double descent, convolution step by step, filters, pooling, transposed convolution</td>
+<td style="text-align: center;"><a href="./days/day-10.html">10</a></td>
+</tr>
+<tr class="even">
+<td>🔁 RNNs &amp; Time Series</td>
+<td>Gradients through time, LSTM forecasting vs baselines, heart rate from power, optimisers</td>
+<td style="text-align: center;"><a href="./days/day-11.html">11</a></td>
+</tr>
+<tr class="odd">
+<td>📚 Retrieval &amp; Embeddings</td>
+<td>Your own search queries, tf-idf, skip-gram embeddings with different windows and sizes</td>
+<td style="text-align: center;"><a href="./days/day-12.html">12</a></td>
+</tr>
+<tr class="even">
+<td>🤖 Attention &amp; Transformers</td>
+<td>Attention step by step, temperature, positional encodings, byte-pair tokenisation</td>
+<td style="text-align: center;"><a href="./days/day-13.html">13</a></td>
 </tr>
 </tbody>
 </table>
@@ -1214,13 +1249,13 @@ Tip
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./computing-access.html" class="pagination-link" aria-label="Access">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Access</span>
+      <a href="./offline-content.html" class="pagination-link" aria-label="Offline Slides">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Offline Slides</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./offline-content.html" class="pagination-link" aria-label="Offline Slides">
-        <span class="nav-page-text">Offline Slides</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./mlspace.html" class="pagination-link" aria-label="MLSpace">
+        <span class="nav-page-text">MLSpace</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

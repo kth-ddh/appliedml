@@ -48,6 +48,8 @@ editor: visual
 
 ## Experiment
 
+📓 [Day 3 exercises: k-nearest neighbours](/notebooks/day03_knn.ipynb) (download, or open from the `notebooks/` folder of the course repository; see the [demo app page](/demo-app.html) for setup)
+
 ::: {style="font-size: 0.875em;"}
 Back to [course schedule](/ "Course schedule") ⏎
 :::

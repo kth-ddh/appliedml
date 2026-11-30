@@ -173,8 +173,7 @@ $$y - \hat{f} = \underbrace{(f - \bar{f})}_{\text{fixed}} + \underbrace{(\bar{f}
 
 Square both sides and take the expectation. The three squared terms give $(f - \bar{f})^2$, $\mathbb{E}[(\hat{f} - \bar{f})^2]$ and $\sigma^2$. Every cross term is zero:
 
-- $\mathbb{E}[\bar{f} - \hat{f}] = 0$ by the definition of $\bar{f}$, so $\;2(f - \bar{f})\,\mathbb{E}[\bar{f} - \hat{f}] = 0$.
-- The test point's noise $\varepsilon$ is independent of the training set and has mean 0, so the terms containing $\varepsilon$ vanish.
+- $\mathbb{E}[\bar{f} - \hat{f}] = 0$ by the definition of $\bar{f}$; and the test point's noise $\varepsilon$ is independent of the training set with mean 0, so its cross terms vanish too.
 :::
 
 ::: {.callout-tip appearance="simple" icon="false"}
@@ -341,11 +340,9 @@ display(Markdown(f"{raw.shape[0]} listings and {raw.shape[1]} columns. The targe
 
 ```python
 df.shape            # rows, columns
-df.head()           # a few example rows
 df.info()           # column types and non-missing counts
 df.describe()       # summary statistics for numeric columns
 df.isna().sum()     # missing values per column
-df["district"].value_counts()   # categories and their frequencies
 ```
 
 ```{python}
@@ -397,6 +394,7 @@ The reason data is missing decides which fix is safe. Ask the people who collect
 
 ## Handling Missing Values
 
+::: {style="font-size: 0.8em;"}
 | Strategy | How | Good for | Watch out for |
 |:--|:--|:--|:--|
 | **Drop rows** | remove records with gaps | few gaps, MCAR | throws data away; biased under MAR/MNAR |
@@ -404,6 +402,7 @@ The reason data is missing decides which fix is safe. Ask the people who collect
 | **Mean / median / mode** | fill with a single typical value | quick baseline | shrinks spread, distorts relationships |
 | **Model-based (KNN, iterative)** | predict the gap from other columns | MAR | slower; can still be wrong |
 | **Missing indicator** | add a column "was this missing?" | MNAR, or when missingness itself is informative | more features |
+:::
 
 ## Comparing Imputation Methods
 
@@ -520,6 +519,7 @@ All four datasets have the same mean, variance, correlation ($r \approx 0.82$) a
 
 ## Quick Tips
 
+::: {style="font-size: 0.85em;"}
 1. **Look before you model.** Ten minutes of plots saves days of debugging.
 2. **Split first.** Separate the test set before any cleaning statistics, imputation or scaling are computed.
 3. **Keep the raw data**, and do every transformation in code, so the whole process can be repeated.
@@ -528,6 +528,7 @@ All four datasets have the same mean, variance, correlation ($r \approx 0.82$) a
 6. **Check class balance** for classification. 95% accuracy is meaningless if 95% of rows are one class.
 7. **Question every surprising result.** A spectacular score is more often a bug than a breakthrough.
 8. **Diagnose before you tune:** read the learning curves to decide whether you need more data, more features, or more regularization.
+:::
 
 ## Key Takeaways
 

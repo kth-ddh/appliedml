@@ -1,480 +1,436 @@
 ---
-title: "Presentation Title"
-author: "Author"
-format: 
+title: "Transformers and Large Language Models"
+subtitle: "Attention, the transformer architecture, and how LLMs are trained and used"
+author: "Jayanth Raghothama"
+format:
   revealjs:
     slide-number: c/t
     width: 1600
     height: 900
+    html-math-method: mathjax
     logo: img/logo.png
-    footer: "Organization"
-    incremental: true
+    footer: "Applied Machine Learning - CM1001 / CM2007 / CM2011"
+    incremental: false
     theme: [simple]
+jupyter: python3
+execute:
+  cache: true
+  keep-ipynb: false
+  echo: false
+  warning: false
+  message: false
 ---
 
-------------------------------------------------------------------------
+```{python}
+# Shared setup: the plots in this deck come from core_logic.
+# The cache only re-runs a cell when its text changes. After editing core_logic,
+# render with `quarto render transformers.qmd --cache-refresh`.
+import sys
+import os
+import warnings
+warnings.filterwarnings("ignore")
+sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))
 
-# Transformers and LLMs
+from core_logic.transformer_engine import (
+    plot_attention_steps, plot_pronoun_attention, plot_scaling_by_sqrt_d, plot_positional_encoding, plot_rope,
+    plot_bpe, plot_temperature, plot_parameter_breakdown, plot_attention_cost, plot_scaling_law,
+)
 
-# Jayanth Raghothama
+def md_table(header, rows):
+    out = "| " + " | ".join(header) + " |\n|" + "---|" * len(header) + "\n"
+    out += "\n".join("| " + " | ".join(str(c) for c in r) + " |" for r in rows)
+    print(out)
 
-------------------------------------------------------------------------
+def sized(fig, width=1200, height=560):
+    fig.update_layout(width=width, height=height)
+    return fig
+```
 
-# Recap
+## Today
 
-------------------------------------------------------------------------
+1. **One architecture for everything:** why transformers replaced task-specific designs.
+2. **Inside a GPT:** tokens, embeddings, attention blocks, MLP blocks, and the next-token distribution.
+3. **Attention:** queries, keys and values; masking; multiple heads.
+4. **The transformer architecture:** positions, residual connections, encoders, decoders and cross-attention.
+5. **Training and using LLMs:** pre-training, scaling, instruction tuning, prompting and retrieval; uses and risks in health and sport.
 
-# AI/ML before Transformers – One architecture per task
+*Many figures in this lecture come from 3Blue1Brown ("Neural networks", chapters 5–6) and J. Alammar ("The Illustrated Transformer").*
 
-![](img/Transformers_0.png)
+# One Architecture for Everything
 
-------------------------------------------------------------------------
+## Before: One Architecture per Task
 
-# After – one architecture fits all
+![](img/Transformers_0.png){fig-align="center" height="480"}
 
-![](img/Transformers_1.png)
+CNNs for images (Day 10), LSTMs for sequences and encoder–decoder RNNs for translation (Day 11), specialised stacks for speech. Each needed its own design, tricks and expertise.
 
-------------------------------------------------------------------------
+## After: One Architecture Fits All
 
-# Today
+![](img/Transformers_1.png){fig-align="center" height="480"}
 
-What’s happening within an LLM: High level overview
+Since "Attention Is All You Need" (Vaswani et al., 2017), the same building block handles text, images, audio, protein sequences and sensor data. What changes is how the input is cut into **tokens**.
 
-Attention Mechanism: as engineered
+# Inside a GPT
 
-Transformer Architecture: A deep *ish* dive
+## Generative Pre-trained Transformer
 
-------------------------------------------------------------------------
+![](img/Transformers_3.png){fig-align="center" height="440"}
 
-# A NN can be thought of as matrix multiplications
+- A GPT does one thing: given a sequence of tokens, output a **probability distribution over the next token**.
+- To generate text: sample a token from that distribution, append it, and repeat.
+- Images and audio can be fed in too, once they are cut into pieces and turned into vectors.
 
-![](img/Transformers_2.png)
+## Step 1: Text Becomes Tokens
 
-------------------------------------------------------------------------
+::: {style="font-size: 0.75em;"}
+```{python}
+#| output: asis
+from core_logic.transformer_engine import train_bpe, bpe_tokenize, BPE_CORPUS
+_merges = train_bpe(BPE_CORPUS, 40)
+md_table(["Word", "Tokens after 40 BPE merges on a small sports and medicine vocabulary"],
+         [(w, " \\| ".join(t.replace("_", "") for t in bpe_tokenize(w, _merges) if t != "_"))
+          for w in ["training", "runners", "heartbeat", "cardiologist", "retrained", "restingrate", "tachycardia"]])
+```
+:::
 
-# GPTs: High Level Overview
+- **Byte-pair encoding:** frequent words stay whole, rare words split into known pieces (*To | date | , | the | cle | ve | rest | thinker*).
+- GPT-2 has about 50,000 tokens; recent models 100,000–200,000. A token is roughly ¾ of a word.
 
-------------------------------------------------------------------------
+## Step 2: Every Token Becomes a Vector
 
-# Generative Pretrained Transformer (GPT)
+![](img/Transformers_4.png){fig-align="center" height="520"}
 
-![](img/Transformers_3.png)
+An **embedding matrix** (one learned row per token, Day 12) turns each token into a vector. Words with similar meanings get nearby vectors.
 
-------------------------------------------------------------------------
+## Step 3: Attention Updates Each Vector Using Its Context
 
-# Next word (token) prediction
+- A word's embedding alone cannot capture meaning in context: *"a machine-learning **model**"* and *"a fashion **model**"*; *"the chicken didn't cross the road because **it** was too tired"*.
+- Static embeddings (word2vec, GloVe) give one vector per word. A transformer produces a **contextual embedding**: each token's vector is repeatedly updated using the tokens around it.
+- The **attention block** decides, for every token, which other tokens are relevant and how they should change its vector. Tokens exchange information **only** here.
 
-Given a piece of text (sample), predicts probability distribution of next likely words
+## Step 4: The MLP Block Processes Each Token
 
-Add new prediction to sample: word/token with highest probability
+:::: {.columns}
+::: {.column width="55%"}
+![](img/Transformers_6.png){height="440"}
+:::
+::: {.column width="45%"}
+$$\text{FFN}(\mathbf{x}) = \mathbf{W}_2\,\text{GELU}(\mathbf{W}_1\mathbf{x} + \mathbf{b}_1)$$
 
-Recursively predict new words
+$$\qquad\qquad + \,\mathbf{b}_2$$
 
-Repeat
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** each token's vector goes through a two-layer MLP (Day 8), expanded to about 4× its width and projected back. All tokens are processed **independently**, with the same weights.
 
-For images: split into pieces, or features (from CNNs)
+**What it means for the model:** attention moves information **between** tokens; the MLP transforms the information **within** each token. The MLPs hold about two thirds of the weights, and are thought to store much of the model's factual knowledge.
+:::
+:::
+::::
 
-For voice: frequency distributions
+## Step 5: Repeat, Many Times
 
-------------------------------------------------------------------------
+```{python}
+sized(plot_parameter_breakdown(), 1250, 480)
+```
 
-# First Step: Tokenization
+GPT-2 small stacks 12 attention + MLP layers; GPT-3 stacks 96, with 175 billion parameters (Brown et al., 2020).
 
-Input is broken down into tokens
+## Step 6: From the Last Vector to the Next Token
 
-**To date, the cleverest thinker of all time was ...**
+```{python}
+sized(plot_temperature(), 1400, 520)
+```
 
-The tokenization of this input would be:
-
-**To\| date\|,\| the\|** **cle\|ve\|rest** **\| thinker\| of\| all\| time\| was ...**
-
-------------------------------------------------------------------------
-
-# Every token is assigned a vector
-
-![](img/Transformers_4.png)
-
-------------------------------------------------------------------------
-
-# Attention Block
-
-![](img/Transformers_5.png)
-
-------------------------------------------------------------------------
+The final vector is multiplied by an **unembedding** matrix to give one score (**logit**) per token in the vocabulary; softmax with a **temperature** $T$ turns the scores into probabilities.
 
 # Attention
 
-Encoded vectors pass through the attention block, where they are *updated* \_ \_ based on context
+## Queries, Keys and Values
 
-Every word *attends* to every other word in the input
+$$\mathbf{Q} = \mathbf{X}\mathbf{W}_Q \qquad \mathbf{K} = \mathbf{X}\mathbf{W}_K \qquad \mathbf{V} = \mathbf{X}\mathbf{W}_V$$
 
-The  **Attention Block**  is responsible for figuring out which words in the context are relevant to updating the meanings of other words and how exactly those meanings should be updated.
+$$\text{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{softmax}\Big(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}}\Big)\,\mathbf{V}$$
 
-------------------------------------------------------------------------
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equations do:** each token's vector $\mathbf{x}$ is projected three ways by **learned** matrices. Its **query** says what it is looking for ("are there adjectives describing me?"), its **key** says what it offers ("I am an adjective"), and its **value** is the information it passes on if chosen. Every query is compared with every key (dot products), the scores become weights with softmax, and each token receives the weighted sum of the values.
 
-# Very similar to word embeddings
+**What it means for the model:** the weights $\mathbf{W}_Q, \mathbf{W}_K, \mathbf{W}_V$ are what training learns; $\mathbf{Q}, \mathbf{K}, \mathbf{V}$ are recomputed for every input. Which tokens attend to which is decided by the content, not by fixed positions as in a CNN.
+:::
 
-- Issues with word embedding models, such as GLoVe or Word2vec:
-  - They are static, embed meaning but not context
-  - *The chicken didn’t cross the road because* *it* *was too tired*
-  - What does **it** refer to?
-  - Static word embeddings encode meaning, but not context
-- Intuition:
-  - A representation of the meaning of a word should be different in different contexts
-- Contextual Embeddings:
-  - Each word has a different vector that expresses different meanings depending on its context
-- How to compute contextual embeddings:
-  - Attention Mechanism
+## Attention Resolves Context
 
-------------------------------------------------------------------------
+```{python}
+sized(plot_pronoun_attention(), 1450, 520)
+```
 
-# Multilayer Perceptron – Feed Forward Layer
+## The Attention Pattern
 
-![](img/Transformers_6.png)
+![](img/Transformers_9.png){fig-align="center" height="560"}
 
-------------------------------------------------------------------------
+Columns are queries, rows are keys; each column sums to 1. *Fluffy* and *blue* attend to *creature*, *verdant* to *forest*. (This pattern is shown **before** masking: some weights point to later tokens.)
 
-# In this layer
+## Every Position Predicts Its Next Token
 
-All vectors are processed independently, in parallel
+![](img/Transformers_10.png){fig-align="center" height="500"}
 
-They don’t talk to, or attend to each other
+During training, one sentence gives one prediction **per position**, all computed in parallel. That only works if no position can see the tokens it is supposed to predict.
 
-Positionwise processing (more later)
+## Masking the Future
 
-**Feature Transformation & Processing:**  They follow self-attention, processing each token's representation independently using two linear transformations with a non-linear activation function (like ReLU or GELU) in between.
+![](img/Transformers_11.png){fig-align="center" height="500"}
 
-**Non-Linearity Introduction:**  They allow the model to learn complex, non-linear relationships, which is essential for capturing intricate patterns.
+Before the softmax, scores for later tokens are set to $-\infty$, so their weights become exactly 0. This is **causal** (or masked) self-attention.
 
-**Dimensionality Projection:**  They typically expand the feature dimension (e.g., from 512 to 2048) in the first linear layer and then project it back down in the second, enabling the model to learn more complex representations.
+## Attention in Numbers
 
-**Final Output Generation:**  In the final layer of a Transformer, a fully connected layer transforms the high-level features into output scores (logits) for tasks like classification or token prediction
+```{python}
+sized(plot_attention_steps(), 1500, 500)
+```
 
-------------------------------------------------------------------------
+## Updating the Embeddings
 
-# Rinse and Repeat
+![](img/Transformers_15.png){fig-align="center" height="270"}
 
-![](img/Transformers_7.png)
+![](img/Transformers_16.png){fig-align="center" height="270"}
 
-------------------------------------------------------------------------
+Each token adds the weighted values to its own vector: $\mathbf{E}_i' = \mathbf{E}_i + \sum_j a_{ij}\,\mathbf{V}_j$. *Creature* now carries "fluffy" and "blue".
 
-# Produce Output
+## Why Divide by √d?
 
-Desired output is a probability distribution of words
+```{python}
+sized(plot_scaling_by_sqrt_d(), 1150, 520)
+```
 
-Apply softmax to the final vector
+## Attention as Matrix Multiplication
 
-------------------------------------------------------------------------
+![](img/Transformers_18.png){fig-align="center" height="520"}
 
-# Attention
+All tokens are processed at once with a few matrix products, which is why transformers train so much faster on GPUs than step-by-step RNNs.
 
-------------------------------------------------------------------------
+## Multi-Head Attention
 
-# What do we need?
+![](img/Transformers_17.png){fig-align="center" height="440"}
 
-Change the embedding (vector representation of a token) to attend to other words in the context
+$$\text{head}_i = \text{Attention}(\mathbf{X}\mathbf{W}_Q^{(i)}, \mathbf{X}\mathbf{W}_K^{(i)}, \mathbf{X}\mathbf{W}_V^{(i)})$$
 
-A context window is the maximum number of tokens a model (LLM) can process at a time: 2048 – 4096
+$$\text{MultiHead}(\mathbf{X}) = \text{Concat}(\text{head}_1, \dots, \text{head}_h)\,\mathbf{W}_O$$
 
-An attention block will have a number of heads (8-16), unidirectional or bidirectional (forward only or forward and backward looking)
+## Several Heads, Several Questions
 
-i.e., when processing a token, it can look *the number of heads* in either direction
+![](img/Transformers_19.png){fig-align="center" height="520"}
 
-Every attention block has three tunable (trainable) matrices: Q,K,V
+Each head has its own $\mathbf{W}_Q, \mathbf{W}_K, \mathbf{W}_V$ and can track a different relation (which noun an adjective describes, what a pronoun refers to, the previous token …). GPT-2 small has 12 heads of width 64 per layer; the outputs are concatenated and mixed by $\mathbf{W}_O$.
 
-These matrices are what are learnt during training
+## The Cost of Attention
 
-------------------------------------------------------------------------
+```{python}
+sized(plot_attention_cost(), 1150, 520)
+```
 
-![](img/Transformers_8.png)
+The **context window** is the most tokens a model can attend over at once: 1,024 for GPT-2, 2,048 for GPT-3, and 128,000 or more for recent models.
 
-------------------------------------------------------------------------
+# The Transformer Architecture
 
-# Q, K, V Matrices
+## The Original Transformer
 
-Query: Ask a question, for example, are there any adjectives that describe a noun, in this input sequence
+:::: {.columns}
+::: {.column width="40%"}
+![](img/Transformers_20_architecture.png){height="640"}
+:::
+::: {.column width="60%"}
+Vaswani et al. (2017), built for translation:
 
-Keys: These words could answer the query
+- **Encoder** (left): reads the whole input sentence with **bidirectional** self-attention and produces a contextual vector for every input token.
+- **Decoder** (right): generates the output one token at a time, using **masked** self-attention over what it has generated so far, plus **cross-attention** to the encoder's vectors.
+- Each layer: attention → add & norm → feed-forward → add & norm; $N = 6$ layers each, $d = 512$, 8 heads.
+- Inputs are token embeddings **plus positional encodings**.
+:::
+::::
 
-Value: How much should this embedding be adjusted, to reflect the Keys to the Query
+## Order Matters
 
-------------------------------------------------------------------------
+- Attention compares every token with every other token, but it has no idea **where** they are. Without extra information, *"the monkey ate the banana"* and *"the banana ate the monkey"* look identical.
+- Fix: add a **position** signal to each token's embedding.
 
-# Attention Pattern
+$$PE_{(p,\,2i)} = \sin\!\Big(\frac{p}{10000^{2i/d}}\Big) \qquad PE_{(p,\,2i+1)} = \cos\!\Big(\frac{p}{10000^{2i/d}}\Big)$$
 
-![](img/Transformers_9.png)
+- Learned position embeddings (one learned vector per position, as in GPT-2) work about as well, but cannot go beyond the trained length.
 
-------------------------------------------------------------------------
+## Sinusoidal Positional Encoding
 
-# Parallelize – Remember CBoW
+```{python}
+sized(plot_positional_encoding(), 1450, 560)
+```
 
-Train on every example, or predict every possible word at the same time
+## Relative and Rotary Positions
 
-Prevents information leakage
+```{python}
+sized(plot_rope(), 1450, 560)
+```
 
-Enables efficient parallel training of decoders by forcing the model to predict the next token based only on past context
+$$\mathbf{q}_m = \mathbf{R}_{m\theta}\,\mathbf{W}_Q\mathbf{x}_m, \quad \mathbf{k}_n = \mathbf{R}_{n\theta}\,\mathbf{W}_K\mathbf{x}_n \quad\Rightarrow\quad \mathbf{q}_m^\top\mathbf{k}_n = (\mathbf{W}_Q\mathbf{x}_m)^\top\mathbf{R}_{(n-m)\theta}\,(\mathbf{W}_K\mathbf{x}_n)$$
 
-We don’t want later tokens to affect previous ones
+## Why Relative Position?
 
-![](img/Transformers_10.png)
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equations do:** RoPE (Su et al., 2021) rotates each pair of query and key dimensions by an angle proportional to the token's position. Rotating both, then taking the dot product, leaves only the **difference** of the angles: the score depends on how far apart two tokens are.
 
-------------------------------------------------------------------------
+**What it means for the model:** what usually matters is "the word two positions back", not "the word at position 517". Relative schemes (Shaw et al., 2018, added learned vectors for each distance inside the attention score; RoPE uses rotations) generalise better to long inputs. RoPE is used in most current open LLMs.
+:::
 
-# Masked Self Attention
+## Residual Connections and Layer Normalisation
 
-![](img/Transformers_11.png)
+$$\mathbf{x} \leftarrow \mathbf{x} + \text{Attention}\big(\text{LayerNorm}(\mathbf{x})\big) \qquad\qquad \mathbf{x} \leftarrow \mathbf{x} + \text{FFN}\big(\text{LayerNorm}(\mathbf{x})\big)$$
 
-------------------------------------------------------------------------
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equations do:** each sub-layer **adds** its result to the running vector instead of replacing it: the skip connections of ResNet (Day 10). **Layer normalisation** rescales each token's vector to mean 0 and variance 1 (with learned scale and shift) before the sub-layer.
 
-# First Step
+**What it means for the model:** the vector flowing through the network is a **residual stream** that every layer reads from and writes to. Gradients flow straight through the additions, so stacks of 100 layers train stably. The original transformer normalised *after* the addition ("post-norm"); most modern LLMs normalise *before* it ("pre-norm"), as written here, because it trains more reliably.
+:::
 
-![](img/Transformers_12.png)
+## One Transformer Block
 
-------------------------------------------------------------------------
+```text
+input:  token vectors X (n tokens × d)
+X ← token embeddings + position information
+repeat for each of the L layers:
+    H ← LayerNorm(X)
+    X ← X + MultiHeadAttention(H, causal mask)    # tokens exchange information
+    H ← LayerNorm(X)
+    X ← X + FFN(H)                                # each token processed separately
+logits ← LayerNorm(X) · W_unembed                 # one score per vocabulary token
+P(next token) ← softmax(logits[last position] / T)
+```
 
-# First Step Result
+Everything is matrix multiplication, softmax and normalisation, and every weight is learned by backpropagation and Adam (Days 8 and 11).
 
-![](img/Transformers_13.png)
+## Cross-Attention: Connecting Decoder and Encoder
 
-------------------------------------------------------------------------
+:::: {.columns}
+::: {.column width="55%"}
+![](img/Transformers_33.png){height="420"}
+:::
+::: {.column width="45%"}
+$$\mathbf{Q} = \mathbf{H}_{\text{dec}}\mathbf{W}_Q, \quad \mathbf{K} = \mathbf{H}_{\text{enc}}\mathbf{W}_K, \quad \mathbf{V} = \mathbf{H}_{\text{enc}}\mathbf{W}_V$$
 
-# Second Step: Softmax
+- The **queries** come from the decoder ("which part of the source should I use for the next word?"); the **keys and values** come from the encoder.
+- The two sides need not be the same kind of data: text attending to an image, a transcript attending to audio, a report attending to a sensor recording.
+:::
+::::
 
-![](img/Transformers_14.png)
+## Three Families of Transformers
 
-------------------------------------------------------------------------
+| Family | Attention | Trained to | Good for | Examples |
+|---|---|---|---|---|
+| **Encoder-only** | bidirectional | fill in masked tokens | classification, NER, retrieval, embeddings | BERT (Devlin et al., 2019), clinical BERTs |
+| **Decoder-only** | causal | predict the next token | generation, chat, few-shot tasks | GPT family, Llama, Claude, Gemini |
+| **Encoder–decoder** | both, plus cross-attention | map an input to an output sequence | translation, summarisation, speech recognition | original transformer, T5, Whisper |
 
-# Third Step
+Encoder–decoder designs predate transformers: they come from the RNN sequence-to-sequence models of Day 11.
 
-![](img/Transformers_15.png)
+## The Era of Pre-trained Models
 
-------------------------------------------------------------------------
+![](img/Transformers_36.png){fig-align="center" height="600"}
 
-# Fourth Step
+*Figure: Yang et al. (2023), "Harnessing the Power of LLMs in Practice".*
 
-![](img/Transformers_16.png)
+# Training and Using LLMs
 
-------------------------------------------------------------------------
+## Pre-training: Predict the Next Token
 
-# Multi headed attention
+$$\mathcal{L} = -\frac{1}{T}\sum_{t=1}^{T} \log p_\theta\big(y_t \mid y_{<t}\big)$$
 
-![](img/Transformers_17.png)
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** for every position in every training text, look at the probability the model gave to the token that actually came next, take its log, and average the negatives: the **cross-entropy** of Days 8 and 12. The input is the text shifted by one position, so position $t$ only sees tokens before it ("teacher forcing").
 
-------------------------------------------------------------------------
+**What it means for the model:** no labels are needed: trillions of tokens of text provide the supervision. To predict the next word well, the model has to absorb grammar, facts, and patterns of reasoning present in the text.
+:::
 
-![](img/Transformers_18.png)
+## Generating Text
 
-------------------------------------------------------------------------
+```text
+tokens ← tokenize(prompt)
+repeat until an end token or a length limit:
+    logits ← model(tokens)[last position]
+    p ← softmax(logits / T)
+    next ← sample from p            # or take the most likely token (greedy)
+    tokens ← tokens + [next]
+return detokenize(tokens)
+```
 
-# Everything put together
+- Each new token needs a full pass through the model. A **key–value cache** stores the keys and values of earlier tokens so they are not recomputed.
+- Sampling strategies (temperature, top-$k$, top-$p$) trade reliability for variety.
 
-![](img/Transformers_19.png)
+## Scaling Laws
 
-------------------------------------------------------------------------
+```{python}
+sized(plot_scaling_law(), 1150, 540)
+```
 
-# Deeper Dive
+Loss falls smoothly and predictably with more parameters, data and compute (Kaplan et al., 2020). This predictability is why companies were willing to train ever larger models.
 
-------------------------------------------------------------------------
+## From Language Model to Assistant
 
-# Transformer
+1. **Pre-training** on huge amounts of text: a model that continues text, but does not follow instructions.
+2. **Supervised fine-tuning** on examples of instructions and good answers.
+3. **Reinforcement learning from human feedback (RLHF):** people rank alternative answers; a reward model learns their preferences; the language model is tuned to score highly (Ouyang et al., 2022).
 
-![](img/Transformers_20.png)
+Then, at use time:
 
-------------------------------------------------------------------------
+- **Prompting** and **few-shot** examples in the prompt can teach a new task without changing any weights (Brown et al., 2020).
+- **Retrieval-augmented generation:** search a document collection first (Day 12), then answer from what was found, with citations.
+- **Fine-tuning** a pre-trained model on your own labelled data.
 
-# Encoder
+## Transformers Beyond Text
 
-![](img/Transformers_21.png)
+- **Images:** the Vision Transformer cuts an image into 16 × 16 patches and treats them as tokens.
+- **Audio:** Whisper turns speech spectrograms into text with an encoder–decoder.
+- **Biology:** protein language models and AlphaFold use attention over amino-acid sequences.
+- **Wearables:** foundation models trained on large amounts of heart-rate, activity and sleep data (Narayanswamy et al., 2024), and LLMs that reason over wearable data for sleep and fitness coaching (Cosentino et al., 2024).
+- **Medicine:** Med-PaLM answers medical exam and consumer health questions, with clinicians rating its answers for accuracy and possible harm (Singhal et al., 2023).
 
-------------------------------------------------------------------------
+## Limits and Risks
 
-# Decoder
+- **Hallucination:** fluent, confident, wrong answers, including invented references. Verify, and prefer retrieval with citations for factual work.
+- **Bias:** models absorb the biases of their training data (Days 2 and 12).
+- **Privacy:** prompts containing patient or athlete data may leave your control; check where the model runs and what is stored.
+- **Evaluation:** exam-style benchmarks overstate readiness for real clinical work; evaluate on the task, the population and the workflow you care about (Thirunavukarasu et al., 2023).
+- **Cost:** attention grows with the square of the context length, and large models need substantial compute and energy.
 
-![](img/Transformers_22.png)
+# Wrap-Up
 
-------------------------------------------------------------------------
+## Key Takeaways
 
-# Input Tokenization
+1. A transformer turns tokens into vectors and refines them through repeated **attention** (tokens exchange information) and **MLP** (each token is transformed) blocks, with residual connections and layer normalisation.
+2. **Attention** compares queries with keys to weight values: $\text{softmax}(\mathbf{Q}\mathbf{K}^\top/\sqrt{d_k})\,\mathbf{V}$. **Causal masks** let every position train in parallel; **multiple heads** track different relations.
+3. Attention ignores order, so **positional** information is added: sinusoidal, learned, or rotary (relative).
+4. **Encoder-only**, **decoder-only** and **encoder–decoder** transformers suit understanding, generation and translation-like tasks.
+5. LLMs are **pre-trained** to predict the next token, scale predictably, and become assistants through **instruction tuning and RLHF**. Use them with retrieval, verification and care.
 
-![](img/Transformers_23.png)
+## Check Your Understanding
 
-------------------------------------------------------------------------
+1. In self-attention, what is learned during training: $\mathbf{Q}$, $\mathbf{K}$, $\mathbf{V}$, or something else?
+2. Why does a decoder need a causal mask during training, and why is it not needed in BERT?
+3. Without positional information, what would a transformer make of "the monkey ate the banana" vs "the banana ate the monkey"?
+4. A colleague sets the sampling temperature to 0 for summarising patient notes and 1.5 for generating training-session ideas. Is that sensible?
 
-# Order Matters: Positional Encoding
+::: {.notes}
+1. The projection matrices W_Q, W_K, W_V (and W_O, plus the MLP and embedding weights). Q, K and V are activations computed from the current input.
+2. Training predicts every position's next token in parallel from the true text; without the mask a position could simply look at the next token. BERT is trained to fill in masked-out tokens using context on both sides, so bidirectional attention is the point.
+3. Identical sets of token vectors: attention is permutation-equivariant, so the representations would be the same up to reordering and the meaning (who ate whom) is lost.
+4. Yes: low temperature (near-greedy) gives consistent, conservative output for factual summaries (which still need checking); higher temperature gives more varied suggestions where variety is wanted.
+:::
 
-![](img/Transformers_24.png)
+## Further Reading and Interactive Tools
 
-------------------------------------------------------------------------
-
-# Relative Positional Embeddings
-
-![](img/Transformers_25.png)
-
-------------------------------------------------------------------------
-
-# Relative Positional Encoding
-
-Create a pair-wise embedding matrix of size (T, 2 \* T — 1), where the row-index represents the word we are interested in, and the col-index represents the positional distance from the word (indicated by row-index) to all the other words (indicated by col-index)  **that can be before and after it** .
-
-For example, if we have a sentence \[‘this’, ’is’, ‘awesome’\], then the  **relative positional encoding matrix** \[row-index= 0,:\] will tell us, what is the positional distance from the word at position 1(‘this’) is to all the possible words  **that can come before and after it, i.e.:** \[ **2 words before**  ‘this’, **1 word before**  ‘this’, **0 word before**  ‘this’, **1 word after**  ‘this’ **,** **2 word after**  ‘this **’\]**
-
-Link: [https://medium.com/\@\_init\_/how-self-attention-with-relative-position-representations-works-28173b8c245a](https://medium.com/@_init_/how-self-attention-with-relative-position-representations-works-28173b8c245a)
-
-------------------------------------------------------------------------
-
-# Rotary Positional Embeddings
-
-![](img/Transformers_26.png)
-
-------------------------------------------------------------------------
-
-# Multi Headed Self Attention
-
-![](img/Transformers_27.png)
-
-------------------------------------------------------------------------
-
-# Feed Forward: Transform to each token
-
-![](img/Transformers_28.png)
-
-------------------------------------------------------------------------
-
-# Skip Connections
-
-![](img/Transformers_29.png)
-
-------------------------------------------------------------------------
-
-# Decoder
-
-![](img/Transformers_30.png)
-
-------------------------------------------------------------------------
-
-![](img/Transformers_31.png)
-
-------------------------------------------------------------------------
-
-![](img/Transformers_32.png)
-
-------------------------------------------------------------------------
-
-# Decoder – Cross Attention
-
-![](img/Transformers_33.png)
-
-------------------------------------------------------------------------
-
-# Cross Attention
-
-**Query (Question):** Decoder creates a "query" for each word it's trying to translate. This query is like a question asking,  *"Which part of the English story should I focus on?"*
-
-**Keys and Values (Answers):** Encoder provides "keys" and "values." The keys are like labels that help identify the important parts of the story and the values are the actual content of those parts.
-
-**Matching (Finding the Best Fit):**  Cross-attention mechanism compares the query from the decoder with the keys from the encoder. It calculates how well each query matches each key. This is like finding the best fit between the question and the answers.
-
-**Combining Information (Putting It All Together):** Once the best matches are found, the cross-attention mechanism combines the relevant information from the encoder (values) to help the decoder generate the next word in the translation.
-
-------------------------------------------------------------------------
-
-# Hint
-
-Q, K, V matrices need not be multiplied by the same thing(s)
-
-Can have different languages
-
-Images with text
-
-Audio with text
-
-Etc.
-
-------------------------------------------------------------------------
-
-# Train with cross entropy loss
-
-![](img/Transformers_34.png)
-
-------------------------------------------------------------------------
-
-# Two key hyperparameters
-
-- Context Window: Max token length
-- Tau (Temperature): softmax temperature
-  - Lower temperature means consistent outputs
-  - Higher temperature means varied, more creative outputs
-
-------------------------------------------------------------------------
-
-# Training
-
-The input sequence is converted into Embeddings (with Position Encoding) and fed to the Encoder.
-
-The stack of Encoders processes this and produces an encoded representation of the input sequence.
-
-The target sequence is prepended with a start-of-sentence token, converted into Embeddings (with Position Encoding), and fed to the Decoder.
-
-The stack of Decoders processes this along with the Encoder stack’s encoded representation to produce an encoded representation of the target sequence.
-
-The Output layer converts it into word probabilities and the final output sequence.
-
-The Transformer’s Loss function compares this output sequence with the target sequence from the training data. This loss is used to generate gradients to train the Transformer during back-propagation.
-
-![](img/Transformers_35.png)
-
-------------------------------------------------------------------------
-
-# Inference
-
-The input sequence is converted into Embeddings (with Position Encoding) and fed to the Encoder.
-
-The stack of Encoders processes this and produces an encoded representation of the input sequence.
-
-Instead of the target sequence, we use an empty sequence with only a start-of-sentence token. This is converted into Embeddings (with Position Encoding) and fed to the Decoder.
-
-The stack of Decoders processes this along with the Encoder stack’s encoded representation to produce an encoded representation of the target sequence.
-
-The Output layer converts it into word probabilities and produces an output sequence.
-
-We take the last word of the output sequence as the predicted word. That word is now filled into the second position of our Decoder input sequence, which now contains a start-of-sentence token and the first word.
-
-Go back to step #3. As before, feed the new Decoder sequence into the model. Then take the second word of the output and append it to the Decoder sequence. Repeat this until it predicts an end-of-sentence token. Note that since the Encoder sequence does not change for each iteration, we do not have to repeat steps #1 and #2 each time ( *Thanks to Michal* *Kučírka* \_ for pointing this out\_ ).
-
-------------------------------------------------------------------------
-
-# Final Thoughts
-
-Encoder – Decoder architectures predate Transformers, were first used in RNNs, Seq2seq models
-
-Pros and cons to using only encoders vs encoder-decoder models
-
-Come by many names: Variational Auto Encoders etc.
-
-------------------------------------------------------------------------
-
-![](img/Transformers_36.png)
-
-------------------------------------------------------------------------
-
-# References
-
-<https://lena-voita.github.io/nlp_course/language_modeling.html>
-
-<https://poloclub.github.io/transformer-explainer/>
-
-<https://bbycroft.net/llm>
-
-<https://jalammar.github.io/illustrated-transformer/>
-
-Attention is all you need: <https://arxiv.org/abs/1706.03762>
-
-<https://www.youtube.com/watch?v=rBCqOTEfxvg>
-
-One model to learn them all: <https://arxiv.org/abs/1706.05137>
-
-nanoGPT: <https://github.com/karpathy/nanoGPT>
-
-------------------------------------------------------------------------
-
-# Thank you!
+- J. Alammar, [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)
+- 3Blue1Brown, [Neural networks, chapters 5–6](https://www.3blue1brown.com/topics/neural-networks): GPT and attention
+- B. Bycroft, [LLM Visualization](https://bbycroft.net/llm): a 3-D walk through GPT
+- [Transformer Explainer](https://poloclub.github.io/transformer-explainer/): GPT-2 running in the browser
+- L. Voita, [NLP Course for You](https://lena-voita.github.io/nlp_course.html): language modelling and attention
+- A. Karpathy, [nanoGPT](https://github.com/karpathy/nanoGPT): a GPT in a few hundred lines of PyTorch

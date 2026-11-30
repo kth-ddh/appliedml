@@ -1,0 +1,469 @@
+---
+title: "Convolutional Neural Networks"
+subtitle: "Double descent, convolution, pooling and deconvolution"
+author: "Jayanth Raghothama"
+format:
+  revealjs:
+    slide-number: c/t
+    width: 1600
+    height: 900
+    html-math-method: mathjax
+    logo: img/logo.png
+    footer: "Applied Machine Learning - CM1001 / CM2007 / CM2011"
+    incremental: false
+    theme: [simple]
+jupyter: python3
+execute:
+  cache: true
+  keep-ipynb: false
+  echo: false
+  warning: false
+  message: false
+---
+
+```{python}
+# Shared setup: the plots in this deck come from core_logic.
+# The cache only re-runs a cell when its text changes. After editing core_logic,
+# render with `quarto render cnn.qmd --cache-refresh`.
+import sys
+import os
+import warnings
+warnings.filterwarnings("ignore")
+sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))
+
+from core_logic.cnn_engine import (
+    plot_linear_systems, double_descent_curve, plot_double_descent, plot_interpolating_fits,
+    plot_conv1d_hospital, plot_convolution_step, plot_two_feature_maps, plot_filters_on_photo,
+    plot_translation_equivariance, plot_parameter_counts, plot_max_pooling, plot_transposed_convolution,
+    plot_checkerboard, plot_upsampling_methods, plot_classical_deconvolution, conv_output_size,
+)
+
+def sized(fig, width=1200, height=560):
+    fig.update_layout(width=width, height=height)
+    return fig
+```
+
+## Today
+
+1. **Double descent:** why huge networks don't overfit the way the bias–variance picture predicts.
+2. **Why images are hard** for the networks we have seen so far.
+3. **Convolution:** small filters, slid across the image, with shared weights.
+4. **Pooling and the full CNN:** from pixels to a prediction; what the layers learn; landmark architectures.
+5. **Deconvolution:** undoing a blur, and growing feature maps back to full size (U-Net).
+
+# Double Descent
+
+## A Puzzle
+
+- Lecture 5: as a model gets more flexible, training error falls, but test error eventually rises (**overfitting**). The best model sits at the bottom of a U.
+- Modern networks have **far more parameters than training examples**. A ResNet-50 has about 25 million weights; many medical image datasets have a few thousand images.
+- They can even memorise completely **random labels** (Zhang et al., 2021). By the classical picture they should generalise terribly.
+- Yet trained on real labels, they generalise well. What is going on?
+
+## The Double Descent Curve
+
+![](img/Segue_DD_Design_IR_GDOptimization_0.png){fig-align="center" height="520"}
+
+Past the **interpolation threshold**, where the model can fit the training data exactly, test error can fall a second time (Belkin et al., 2019).
+
+## A Detour Through Linear Equations
+
+```{python}
+sized(plot_linear_systems(), 1450, 600)
+```
+
+## Picking One of Infinitely Many Solutions
+
+$$\hat{\mathbf{w}} = \arg\min_{\mathbf{w}} \|\mathbf{w}\|^2 \;\text{ subject to }\; \mathbf{X}\mathbf{w} = \mathbf{y} \qquad = \lim_{\lambda \to 0}\, \arg\min_{\mathbf{w}} \Big(\|\mathbf{y} - \mathbf{X}\mathbf{w}\|^2 + \lambda\|\mathbf{w}\|^2\Big)$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** when there are more parameters than equations, many weight vectors fit the data perfectly (zero training error). Among them, pick the one with the **smallest weights**. This is exactly ridge regression with a vanishing penalty.
+
+**What it means for the model:** small weights mean a smooth, gentle function. Gradient descent started from small weights finds this minimum-norm solution automatically for linear models, an **implicit regularisation** that nobody asked for.
+:::
+
+## Double Descent, Measured
+
+```{python}
+sized(plot_double_descent(), 1450, 600)
+```
+
+## What the Fits Look Like
+
+```{python}
+sized(plot_interpolating_fits(), 1450, 520)
+```
+
+## Why Does It Happen?
+
+- **At the threshold** ($p \approx n$) there is essentially **one** model that fits every training point, noise included. To pass through all of them it must wiggle wildly, with huge weights (right panel two slides back).
+- **Beyond the threshold** there are infinitely many perfect fits. The training procedure picks the smoothest one, which behaves well **between** the training points.
+- The more parameters, the more room to find a smooth interpolating function, so test error falls again.
+- This does **not** contradict the bias–variance trade-off: it shows that "number of parameters" is a poor measure of complexity once the procedure, not just the model, decides which solution you get.
+
+## Double Descent in Deep Networks
+
+- Nakkiran et al. (2021) found double descent in CNNs and transformers, along three axes:
+  - **model size:** test error peaks when the network is just big enough to fit the training set;
+  - **training time:** test error can rise and then fall again as training continues;
+  - **data size:** near the threshold, *more* data can temporarily make a model worse.
+- The peak is largest with **noisy labels** and **little regularisation**. Well-tuned regularisation (weight decay, data augmentation, early stopping) shrinks it or removes it.
+- Practical lesson: if a model is just big enough to memorise the data, it can be the worst of both worlds. Bigger models with sensible regularisation are often better than "just right" ones.
+
+# Why Images Are Hard
+
+## From Pixels to Predictions
+
+![](img/CNN_RNN_Embeddings_39.png){fig-align="center" height="580"}
+
+## Vision Tasks
+
+:::: {.columns}
+::: {.column width="50%"}
+![](img/CNN_RNN_Embeddings_40.png){height="430"}
+
+**Detection:** where are the objects, and what are they? (YOLO; Redmon et al., 2016)
+:::
+::: {.column width="50%"}
+![](img/CNN_RNN_Embeddings_41.png){height="430"}
+
+**Segmentation:** which pixels belong to which object? (Mask R-CNN; He et al., 2017)
+:::
+::::
+
+## Why Is It Hard for an MLP?
+
+![](img/CNN_RNN_Embeddings_42.png){fig-align="center" height="420"}
+
+- **Size:** a modest 224 × 224 colour image has 150,528 inputs. One fully connected layer of 1,000 units needs 150 million weights.
+- **Invariance:** the same cat under different light, pose and position gives completely different pixel values. An MLP must learn each position separately.
+
+## Before Deep Learning: Hand-Engineered Features
+
+![](img/CNN_RNN_Embeddings_44.png){fig-align="center" height="440"}
+
+Experts designed features (edges, corners, facial keypoints, texture statistics), then fed them to a classifier. This works, but every new problem needs new features, and the features cap how good the classifier can be.
+
+## Inductive Biases
+
+:::: {.columns}
+::: {.column width="45%"}
+![](img/CNN_RNN_Embeddings_46.png){height="520"}
+:::
+::: {.column width="55%"}
+An **inductive bias** is an assumption built into a model, which lets it learn from less data.
+
+- **MLP:** inputs are unrelated; no structure assumed.
+- **CNN:**
+  - **locality:** a pixel is mostly related to its neighbours;
+  - **translation equivariance:** a pattern means the same thing wherever it appears, so the same detector can be reused everywhere;
+  - **hierarchy:** complex patterns are built from simpler ones.
+- **RNN:** order matters (Day 11).
+:::
+::::
+
+# Convolution
+
+## A Hospital Analogy
+
+- A treatment plan for one disease: **3** doses on day 1, **2** on day 2, **1** on day 3. Plan = [3, 2, 1].
+- New patients arrive each day: [1, 2, 3, 4, 5] (1 on Monday, 2 on Tuesday, …).
+- With a one-day plan [3], daily use is simply $3 \times$ arrivals: [3, 6, 9, 12, 15].
+- With the three-day plan, patients who arrived on different days overlap. How much medicine is used each day?
+
+## Convolution Adds Up the Overlaps
+
+```{python}
+sized(plot_conv1d_hospital(), 1300, 560)
+```
+
+## Convolution, Defined
+
+$$(w * x)[t] = \sum_{k} w[k]\; x[t - k] \qquad\qquad (f * g)(t) = \int_{-\infty}^{\infty} f(\tau)\, g(t - \tau)\, d\tau$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equations do:** to get the output at time $t$, look back over the recent inputs $x[t-k]$, weight each one by the **kernel** $w[k]$ (the treatment plan), and add up. Then slide to $t+1$ and repeat. The integral is the same idea for continuous signals.
+
+**What it means for the model:** one small set of weights is reused at every position. In a CNN, the kernel's weights are what the network **learns**. (Strictly, CNN libraries compute cross-correlation, which skips flipping the kernel; since the weights are learned, it makes no difference.)
+:::
+
+## Convolution on an Image
+
+```{python}
+sized(plot_convolution_step(), 1400, 520)
+```
+
+$$S(i, j) = \sum_{m}\sum_{n} K(m, n)\, I(i + m,\, j + n) + b$$
+
+## Sliding the Filter
+
+![](img/CNN_RNN_Embeddings_93.gif){fig-align="center" height="560"}
+
+A 3 × 3 kernel slides over a 5 × 5 input; padding the border keeps the output the same size as the input.
+
+## Many Filters, Many Feature Maps
+
+```{python}
+sized(plot_two_feature_maps(), 1450, 460)
+```
+
+A convolutional layer has many filters, often 32 to 512. Each one produces its own **feature map** (a channel of the output).
+
+## What Filters Can Detect
+
+```{python}
+sized(plot_filters_on_photo(), 1500, 420)
+```
+
+## Weight Sharing
+
+```{python}
+sized(plot_translation_equivariance(), 1300, 420)
+```
+
+- The **same** filter is applied at every position, so a pattern learned in one corner is recognised everywhere.
+- Shift the input, and the feature map shifts with it: convolution is **translation equivariant**.
+
+## Padding, Stride and Output Size
+
+$$O = \Big\lfloor \frac{W - K + 2P}{S} \Big\rfloor + 1$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** $W$ is the input width, $K$ the kernel width, $P$ the **padding** (zeros added around the border) and $S$ the **stride** (how far the filter jumps each step). $O$ is the output width.
+
+**What it means for the model:** without padding every layer trims the border ($6 - 3 + 1 = 4$). "Same" padding, $P = (K-1)/2$, keeps the size. A stride of 2 halves it, a cheap way to shrink feature maps.
+:::
+
+| Input $W$ | Kernel $K$ | Padding $P$ | Stride $S$ | Output $O$ |
+|:---:|:---:|:---:|:---:|:---:|
+| 6 | 3 | 0 | 1 | `{python} conv_output_size(6, 3)` |
+| 28 | 3 | 1 | 1 | `{python} conv_output_size(28, 3, 1)` |
+| 28 | 3 | 1 | 2 | `{python} conv_output_size(28, 3, 1, 2)` |
+| 224 | 7 | 3 | 2 | `{python} conv_output_size(224, 7, 3, 2)` |
+
+## Channels
+
+- A colour image has 3 **input channels** (red, green, blue). A filter spans **all** of them: a 3 × 3 filter on an RGB image has 3 × 3 × 3 = 27 weights, plus a bias.
+- The number of filters sets the number of **output channels**, which become the input channels of the next layer.
+
+$$\text{parameters of a conv layer} = (K \times K \times C_{\text{in}} + 1) \times C_{\text{out}}$$
+
+- First layer on 28 × 28 grey-scale digits, 25 filters of 3 × 3: $(3 \cdot 3 \cdot 1 + 1) \times 25 = 250$ parameters.
+- Second layer, 50 filters of 3 × 3 on those 25 channels: $(3 \cdot 3 \cdot 25 + 1) \times 50 = 11{,}300$ parameters.
+
+## Far Fewer Parameters
+
+```{python}
+sized(plot_parameter_counts(), 1250, 580)
+```
+
+# Pooling and the Full CNN
+
+## Max Pooling
+
+```{python}
+sized(plot_max_pooling(), 1300, 520)
+```
+
+## Why Pooling Works
+
+:::: {.columns}
+::: {.column width="45%"}
+![](img/CNN_RNN_Embeddings_75.jpg){height="380"}
+:::
+::: {.column width="55%"}
+- Subsampling an image rarely changes what is in it: a bird is still a bird at half the resolution.
+- Pooling makes feature maps smaller, so later layers are cheaper, and each later unit "sees" a larger part of the image (its **receptive field** grows).
+- Taking the maximum keeps "the pattern is somewhere here" and discards its exact position: a little **invariance** to small shifts.
+- Many modern networks replace pooling with stride-2 convolutions; the idea is the same.
+:::
+::::
+
+## The Whole Pipeline
+
+![](img/CNN_RNN_Embeddings_98.png){fig-align="center" height="560"}
+
+Convolution → activation (ReLU) → pooling, repeated; then **flatten** the final feature maps into a vector and finish with a fully connected classifier.
+
+## A Small CNN in Code
+
+:::: {.columns}
+::: {.column width="55%"}
+```python
+import torch.nn as nn
+
+model = nn.Sequential(
+    nn.Conv2d(1, 25, kernel_size=3), nn.ReLU(),
+    nn.MaxPool2d(2),
+    nn.Conv2d(25, 50, kernel_size=3), nn.ReLU(),
+    nn.MaxPool2d(2),
+    nn.Flatten(),
+    nn.Linear(50 * 5 * 5, 100), nn.ReLU(),
+    nn.Linear(100, 10),            # softmax is in the loss
+)
+```
+:::
+::: {.column width="45%"}
+::: {style="font-size: 0.8em;"}
+| Layer | Output shape | Parameters |
+|---|---|---:|
+| Input | 1 × 28 × 28 | 0 |
+| Conv 3 × 3, 25 filters | 25 × 26 × 26 | 250 |
+| Max pool 2 × 2 | 25 × 13 × 13 | 0 |
+| Conv 3 × 3, 50 filters | 50 × 11 × 11 | 11,300 |
+| Max pool 2 × 2 | 50 × 5 × 5 | 0 |
+| Flatten | 1,250 | 0 |
+| Dense | 100 | 125,100 |
+| Dense | 10 | 1,010 |
+:::
+:::
+::::
+
+Only the **network structure** and the **input format** (a 3-D tensor instead of a vector) changed compared with an MLP. Training is the same: backpropagation and gradient descent.
+
+## LeNet-5 (1998)
+
+![](img/CNN_RNN_Embeddings_48.png){fig-align="center" height="420"}
+
+LeCun et al. used convolution, pooling ("subsampling") and weight sharing to read handwritten digits on bank cheques. AlexNet (2012) used the same ideas, much bigger, on 1.2 million ImageNet photos and GPUs, and started the deep-learning boom.
+
+## What Do the Layers Learn?
+
+![](img/CNN_RNN_Embeddings_99.png){fig-align="center" height="600"}
+
+## Looking Inside: Layers 1 and 2
+
+![](img/CNN_RNN_Embeddings_60.png){fig-align="center" height="440"}
+
+Zeiler and Fergus (2014) projected what drives each unit back into pixel space (using a **deconvolutional network**, more on that later). Layer 1: edges and colour blobs. Layer 2: corners, curves and simple textures.
+
+## Looking Inside: Layers 3 to 5
+
+![](img/CNN_RNN_Embeddings_61.png){fig-align="center" height="300"}
+
+![](img/CNN_RNN_Embeddings_62.png){fig-align="center" height="330"}
+
+## Going Deeper: Residual Networks
+
+:::: {.columns}
+::: {.column width="45%"}
+![](img/CNN_RNN_Embeddings_110.png){height="500"}
+:::
+::: {.column width="55%"}
+$$\mathbf{y} = F(\mathbf{x}) + \mathbf{x}$$
+
+- Stacking more plain layers eventually made networks **worse**, even on training data, as gradients faded (Lecture 8).
+- A **skip connection** adds a block's input to its output. The block only has to learn the *change* $F(\mathbf{x})$, and gradients flow straight through the "+".
+- ResNets trained with 152 layers and won ImageNet 2015 (He et al., 2016). Skip connections are now everywhere.
+:::
+::::
+
+## Not Just Photographs
+
+- **Sound and physiological signals:** a spectrogram is an image of frequency over time; 1-D convolutions slide along a raw signal. A 1-D CNN classifies 12 heart rhythms from single-lead ECGs (Hannun et al., 2019).
+- **Text:** filters slide over sequences of word embeddings (Day 12).
+- **Board games:** AlphaGo's policy network treats the 19 × 19 Go board as a 48-channel image and uses 13 convolutional layers, with **no pooling**, because every board position matters.
+- **Medicine:** retinal photographs for diabetic retinopathy (Gulshan et al., 2016); skin lesions, with a network pre-trained on ImageNet and fine-tuned (**transfer learning**; Esteva et al., 2017).
+- **Movement science:** markerless pose estimation from video (DeepLabCut; Mathis et al., 2018).
+
+# Deconvolution
+
+## Two Different Things Called "Deconvolution"
+
+| | Classical deconvolution | "Deconvolution" layer in a CNN |
+|---|---|---|
+| Better name | Deconvolution, inverse filtering | **Transposed convolution**, up-convolution |
+| Goal | Undo a **known** blur to recover the original signal | Make a feature map **larger**, with **learned** weights |
+| Inverse of convolution? | Yes (approximately) | No: it reverses the **shape** change, not the values |
+| Used in | Microscopy, astronomy, medical imaging | Segmentation, autoencoders, image generation |
+
+## Classical Deconvolution
+
+```{python}
+sized(plot_classical_deconvolution(), 1500, 430)
+```
+
+$$\hat F(\omega) = \frac{H^*(\omega)}{|H(\omega)|^2 + K}\, G(\omega)$$
+
+## Undoing a Blur
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** blurring is a convolution, and in the frequency domain a convolution is a simple multiplication: $G = H \cdot F$ (blurred = blur × original). So divide by $H$ to undo it. But the blur wipes out some frequencies almost completely ($H \approx 0$), and dividing by nearly zero blows up the noise. The **Wiener filter** adds a small constant $K$ (the noise-to-signal ratio) so those frequencies are damped instead of amplified.
+
+**What it means for the model:** classical deconvolution needs to **know** the blur. Deep networks can now learn deblurring, denoising and image reconstruction (e.g. faster MRI from fewer measurements) directly from examples.
+:::
+
+## Transposed Convolution
+
+```{python}
+sized(plot_transposed_convolution(), 1500, 480)
+```
+
+$$O = (W - 1)\,S - 2P + K$$
+
+## Growing a Feature Map
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What it does:** an ordinary convolution with stride 2 takes a 3 × 3 patch and produces **one** number. A transposed convolution goes the other way: each input number places a scaled copy of the kernel into the output, two pixels apart, and overlapping copies are added. The output size formula is the convolution formula solved for the input.
+
+**What it means for the model:** the kernel weights are learned by backpropagation, like any other filter, so the network learns **how** to fill in detail when it upsamples. The name "transposed" comes from writing convolution as a matrix multiplication: this layer multiplies by the transpose of that matrix. It is also exactly the operation backpropagation uses to send gradients through a convolutional layer.
+:::
+
+## Ways to Upsample
+
+```{python}
+sized(plot_upsampling_methods(), 1500, 420)
+```
+
+- **Nearest neighbour** copies pixels: blocky. **Bilinear** interpolates: smooth but blurry. Neither learns anything.
+- A **transposed convolution** learns its kernel. Initialised with a bilinear kernel it starts as smooth interpolation; training then teaches it to restore task-relevant detail.
+
+## Checkerboard Artefacts
+
+```{python}
+sized(plot_checkerboard(), 1300, 520)
+```
+
+When the kernel size is not divisible by the stride, some output pixels receive more kernel copies than others, leaving a grid pattern. Fixes: use kernel 4 with stride 2, or upsample first (nearest/bilinear) and then apply an ordinary convolution (Odena, Dumoulin & Olah, 2016).
+
+## U-Net: Encoder, Decoder and Skip Connections
+
+![](img/CNN_RNN_Embeddings_111.png){fig-align="center" height="520"}
+
+Ronneberger et al. (2015): the **encoder** (left) shrinks the image with convolution and pooling to capture *what* is there; the **decoder** (right) grows it back with up-convolutions to say *where*; **skip connections** copy fine detail across.
+
+## Where Encoder–Decoders Are Used
+
+- **Medical image segmentation:** outline tumours, organs or cells pixel by pixel. U-Net was designed for microscopy with only a few dozen annotated images, helped by heavy data augmentation.
+- **Denoising and reconstruction:** clean up low-dose CT or accelerated MRI.
+- **Autoencoders:** compress an input to a small code and reconstruct it; useful for anomaly detection and representation learning.
+- **Image generation:** the generators of GANs, and the denoising networks inside diffusion models, are built from the same upsampling blocks, very often as U-Nets.
+
+# Wrap-Up
+
+## Key Takeaways
+
+1. **Double descent:** past the interpolation threshold, bigger models can generalise better, because training picks smooth (small-norm) solutions among the many that fit. The peak is worst with noisy labels and little regularisation.
+2. **Convolution** slides small learned filters over the input. **Locality** and **weight sharing** cut parameters by orders of magnitude and make detectors work anywhere in the image.
+3. **Pooling** (or strided convolution) shrinks feature maps and adds tolerance to small shifts.
+4. Stacked layers learn a **hierarchy**: edges → textures → parts → objects. **Skip connections** make very deep networks trainable.
+5. **Deconvolution** means two things: classically, undoing a known blur; in CNNs, **transposed convolution**, a learned upsampling used in decoders such as U-Net.
+
+## Check Your Understanding
+
+1. A model has exactly as many parameters as training points and fits them perfectly. Why is its test error often the worst of all model sizes?
+2. How many parameters does a convolutional layer with 64 filters of size 5 × 5 have, if its input has 32 channels? Does the answer depend on the image size?
+3. What does a 2 × 2 max-pooling layer with stride 2 do to a 32 × 32 × 64 feature map, and how many weights does it have?
+4. Is a transposed convolution the inverse of a convolution? What does it reverse?
+
+::: {.notes}
+1. At the interpolation threshold there is essentially a single interpolating solution; to pass through every noisy point it must have very large weights and oscillate between points. With more parameters there are many interpolating solutions and the minimum-norm one is smooth.
+2. (5 x 5 x 32 + 1) x 64 = 51,264 parameters. No: the same filters are applied at every position, so the count is independent of image size.
+3. It halves the width and height: 16 x 16 x 64. It has no weights at all.
+4. No. It reverses the change in shape (e.g. 2x2 -> 5x5), not the values. Its kernel is learned. Classical deconvolution (e.g. Wiener filtering) is the one that tries to undo a convolution's effect on the values.
+:::

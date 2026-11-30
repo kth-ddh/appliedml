@@ -175,7 +175,7 @@ Four bootstrap samples of the same 200 points give four quite different trees. E
 
 ## Majority Voting
 
-![](img/Ensembles_14.png){fig-align="center" height="300"}
+![](img/Ensembles_14.png){fig-align="center" height="180"}
 
 Assume $n$ classifiers for a binary task, each with error rate $\varepsilon$ **below 0.5** (better than guessing), and **independent** errors.
 
@@ -222,7 +222,7 @@ Train the **same algorithm** on many **bootstrap samples** of the data, then vot
 
 ## Bootstrap Samples
 
-![](img/Ensembles_17.png){fig-align="center" height="400"}
+![](img/Ensembles_17.png){fig-align="center" height="340"}
 
 $$P(\text{a given sample is never drawn}) = \left(1 - \frac{1}{n}\right)^{n} \;\xrightarrow{\;n \to \infty\;}\; e^{-1} \approx 0.368$$
 
@@ -255,7 +255,7 @@ $$\text{Var}\Big(\frac{1}{B}\sum_{b=1}^{B} \hat{f}_b(x)\Big) = \rho\,\sigma^2 + 
 ## Bagging vs Boosting: Bias and Variance
 
 ```{python}
-sized(plot_bias_variance_of_ensembles(), 1250, 480)
+sized(plot_bias_variance_of_ensembles(), 1250, 420)
 ```
 
 The same experiment as in the bias–variance lecture: train each model on many independent datasets and measure the two error terms. **Bagging** halves the variance of a deep tree and leaves bias untouched. **Boosting** turns a high-bias stump into a low-bias model.
@@ -372,6 +372,7 @@ The residuals (bottom) shrink as trees are added, while the prediction (top) fil
 
 ## Bagging vs Boosting
 
+::: {style="font-size: 0.8em;"}
 | | Bagging / Random forest | Boosting |
 |:--|:--|:--|
 | **Members trained** | independently, in parallel | one after another |
@@ -381,12 +382,13 @@ The residuals (bottom) shrink as trees are added, while the prediction (top) fil
 | **Mainly reduces** | variance | bias |
 | **Overfitting with more members** | no, error levels off | yes, without early stopping or shrinkage |
 | **Tuning effort** | low | higher (learning rate, depth, number of trees) |
+:::
 
 # Stacking
 
 ## Stacking
 
-![](img/Ensembles_40.png){fig-align="center" height="440"}
+![](img/Ensembles_40.png){fig-align="center" height="400"}
 
 - Train **different kinds** of base learners (for example a forest, an SVM and k-NN) on the same data.
 - Train a **meta-learner** (often logistic regression) to combine their predictions.

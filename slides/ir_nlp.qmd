@@ -1,0 +1,437 @@
+---
+title: "Information Retrieval, NLP and Word Embeddings"
+subtitle: "From search engines to word vectors"
+author: "Jayanth Raghothama"
+format:
+  revealjs:
+    slide-number: c/t
+    width: 1600
+    height: 900
+    html-math-method: mathjax
+    logo: img/logo.png
+    footer: "Applied Machine Learning - CM1001 / CM2007 / CM2011"
+    incremental: false
+    theme: [simple]
+jupyter: python3
+execute:
+  cache: true
+  keep-ipynb: false
+  echo: false
+  warning: false
+  message: false
+---
+
+```{python}
+# Shared setup: the plots in this deck come from core_logic.
+# The cache only re-runs a cell when its text changes. After editing core_logic,
+# render with `quarto render ir_nlp.qmd --cache-refresh`.
+import sys
+import os
+import warnings
+warnings.filterwarnings("ignore")
+sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))
+
+from core_logic.nlp_engine import (
+    plot_preprocessing, plot_tfidf_matrix, plot_vector_space, plot_retrieval, train_skipgram,
+    plot_embedding_map, plot_similarity_matrices, plot_cooccurrence_svd, plot_nearest_neighbours,
+)
+
+def md_table(header, rows):
+    out = "| " + " | ".join(header) + " |\n|" + "---|" * len(header) + "\n"
+    out += "\n".join("| " + " | ".join(str(c) for c in r) + " |" for r in rows)
+    print(out)
+
+def sized(fig, width=1200, height=560):
+    fig.update_layout(width=width, height=height)
+    return fig
+```
+
+## Today
+
+1. **Information retrieval:** turning documents into searchable terms.
+2. **The vector space model:** documents and queries as vectors; tf-idf weighting; ranking by cosine similarity; evaluating a search.
+3. **NLP tasks:** what we want to do with text, from classification to named entities.
+4. **Word embeddings:** dense vectors that capture meaning, learned from which words appear together.
+
+## Why Text?
+
+- Most of the world's data is **unstructured**, and much of it is text: web pages, scientific articles, clinical notes, discharge letters, coaching reports, injury logs.
+- Machine learning models need **numbers**. Every text application starts by deciding how to represent text as vectors.
+- Information retrieval (IR) developed the first good answers: the ideas behind every search engine, and behind **retrieval-augmented generation**, where a language model first searches documents and then answers from them.
+- Today's path: from counting words (sparse vectors) to learning word meanings (dense embeddings), which leads straight to transformers (Day 13).
+
+# Information Retrieval
+
+## What Is Information Retrieval?
+
+**Information retrieval** is finding material (usually documents) of an unstructured nature (usually text) that satisfies an information need, from within large collections (Manning, Raghavan & Schütze, *Introduction to Information Retrieval*).
+
+| Component | Question |
+|---|---|
+| **Indexing** | How should documents (and queries) be represented? |
+| **Retrieval and ranking** | How well does each document match the query? |
+| **Evaluation** | Are the returned documents relevant (precision)? Were all relevant documents found (recall)? |
+
+A "document" can be a web page, an email, one paragraph of a long report, or a single clinical note: choosing the unit is part of the design.
+
+## The Indexing Pipeline
+
+![](img/IR_NLP_1.png){fig-align="center" height="560"}
+
+The **inverted index** maps every term to the list of documents that contain it (its *postings*). A query only has to look up a few lists, not scan every document.
+
+## From Text to Terms
+
+```{python}
+#| output: asis
+from core_logic.nlp_engine import preprocess
+_text = "Elite cyclists monitor their power output and heart rate during training."
+_p = preprocess(_text)
+md_table(["Step", "Result"], [("Raw text", _text), ("Tokenise", " · ".join(_p["tokens"])), ("Lower-case", " · ".join(_p["lower"])),
+                              ("Remove stop words", " · ".join(_p["nostop"])), ("Stem", " · ".join(_p["stems"]))])
+```
+
+Each step merges forms that should match, at the risk of merging some that should not.
+
+## Tokenisation Is Harder Than Splitting on Spaces
+
+::: {style="font-size: 0.72em;"}
+| Problem | Examples |
+|---|---|
+| Apostrophes and hyphens | *Finland's*; *Hewlett-Packard*; *state-of-the-art*; *lower-case* vs *lowercase* |
+| Multi-word names | *San Francisco*, *heart rate*, *New York Marathon*: one term or two? |
+| Numbers and codes | *3/20/91*, *20/3/91*, *B-52*, *(800) 234-2333*, ICD-10 code *I21.9* |
+| Languages without spaces | Chinese and Japanese text must be segmented into words |
+| Compounds | German *Lebensversicherungsgesellschaftsangestellter* (life insurance company employee) |
+| Writing direction | Arabic and Hebrew run right to left, but numbers run left to right: <span dir="rtl" lang="ar">استقلت الجزائر في سنة 1962 بعد 132 عاما من الاحتلال الفرنسي</span> |
+:::
+
+The same rules must be applied to the documents **and** to the queries, or they will not match.
+
+## Normalisation and Stop Words
+
+- **Normalisation** maps different forms to one term: *U.S.A.* → *USA*; *anti-discriminatory* → *antidiscriminatory*; *Tübingen*, *Tuebingen* → *tubingen*.
+- **Case folding**: lower-case everything, usually. But *Fed* (the US Federal Reserve) is not *fed*, and *SAIL* is not *sail*.
+- **Synonyms**: expand queries with a thesaurus (*car* = *automobile*), or index both forms. Phonetic codes such as Soundex catch misspelled names.
+- **Stop words** (*the, a, and, to*) carry little meaning and make up a large share of all tokens. Older systems removed them; modern systems usually keep them, because phrases need them: *"to be or not to be"*, *"flights to London"*.
+
+## Stemming and Lemmatisation
+
+:::: {.columns}
+::: {.column width="50%"}
+**Lemmatisation** reduces a word to its dictionary form, using vocabulary and grammar:
+
+*am, are, is* → *be*; *cars, car's* → *car*
+
+**Stemming** chops off suffixes by rule. Porter's algorithm (1980) applies five phases of rules such as:
+
+| Rule | Example |
+|---|---|
+| *sses* → *ss* | *caresses* → *caress* |
+| *ies* → *i* | *ponies* → *poni* |
+| *ational* → *ate* | *relational* → *relate* |
+| *tional* → *tion* | *conditional* → *condition* |
+:::
+::: {.column width="50%"}
+**Does it help?**
+
+- English: mixed. It raises recall but can merge unrelated words (*operative* in dentistry and *operate* both → *oper*), lowering precision.
+- Morphologically rich languages (Finnish, German, Spanish): large gains.
+- Modern language models avoid the choice altogether with **subword tokenisation** (e.g. *running* → *run* + *##ning*): frequent words stay whole, rare words are split into known pieces (Day 13).
+:::
+::::
+
+# The Vector Space Model
+
+## Documents as Vectors
+
+$$\begin{array}{c|cccc} & t_1 & t_2 & \cdots & t_n \\ \hline D_1 & a_{11} & a_{12} & \cdots & a_{1n} \\ D_2 & a_{21} & a_{22} & \cdots & a_{2n} \\ \vdots & & & & \\ D_m & a_{m1} & a_{m2} & \cdots & a_{mn} \\ \hline Q & b_1 & b_2 & \cdots & b_n \end{array}$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the matrix does:** every distinct term in the collection becomes one dimension. Each document is a row: $a_{ij}$ says how important term $j$ is in document $i$ (0 if it does not occur). A query is written the same way, as one more row.
+
+**What it means for the model:** documents and queries now live in the same space, so we can measure how close they are. Word order is thrown away: this is the **bag-of-words** representation.
+:::
+
+## Bag of Words
+
+![](img/CNN_RNN_Embeddings_113.png){fig-align="center" height="230"}
+
+- The simplest weight: 1 if the term occurs, 0 if not (or the raw count).
+- With a realistic vocabulary of 100,000 terms, almost every entry is zero: the vectors are **long and sparse**.
+- Counts alone over-reward common words. *Training* in a sports collection tells you little; *anaemia* tells you a lot.
+
+## tf-idf Weighting
+
+$$w(t, d) = \text{tf}(t, d) \times \log\frac{N}{\text{df}(t)}$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** the **term frequency** $\text{tf}(t, d)$ counts how often term $t$ occurs in document $d$: frequent in this document, probably important for it. The **inverse document frequency** $\log(N/\text{df}(t))$ is large when the term occurs in only a few of the $N$ documents, and zero when it occurs in all of them.
+
+**What it means for the model:** a term gets a high weight when it is frequent in this document **and** rare in the collection, i.e. when it is characteristic of the document. Common variants use $1 + \log \text{tf}$ to dampen repeated words, and normalise each document vector to length 1.
+:::
+
+## A tf-idf Matrix
+
+```{python}
+sized(plot_tfidf_matrix(), 1450, 560)
+```
+
+## Similarity Is an Angle
+
+```{python}
+sized(plot_vector_space(), 1000, 560)
+```
+
+$$\text{sim}(D, Q) = \cos\theta = \frac{\mathbf{d}\cdot\mathbf{q}}{\|\mathbf{d}\|\,\|\mathbf{q}\|} = \frac{\sum_i a_i b_i}{\sqrt{\sum_i a_i^2}\,\sqrt{\sum_i b_i^2}}$$
+
+## Cosine Similarity
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** multiply the two vectors term by term and add up (the dot product), then divide by both lengths. The result is the cosine of the angle between them: 1 if they point the same way, 0 if they share no terms.
+
+**What it means for the model:** a long document is not more similar just because it has more words; only the **proportions** of terms matter. Ranking documents by cosine similarity to the query is the classic vector space retrieval model (Salton, Wong & Yang, 1975).
+:::
+
+## Ranking and Evaluating a Search
+
+```{python}
+sized(plot_retrieval(), 1500, 560)
+```
+
+## Measuring Retrieval Quality
+
+$$\text{Precision} = \frac{|\text{relevant} \cap \text{retrieved}|}{|\text{retrieved}|} \qquad \text{Recall} = \frac{|\text{relevant} \cap \text{retrieved}|}{|\text{relevant}|}$$
+
+- The same precision and recall as in Lecture 7, with "retrieved" playing the role of "predicted positive".
+- For ranked results, compute them for the top $k$ (**precision@k**, **recall@k**). Users rarely look past the first page.
+- **Average precision** summarises a whole ranking: the precision at each position where a relevant document appears, averaged. Its mean over many queries (MAP) is a standard benchmark score.
+- Relevance must be judged by people, which is why test collections are expensive to build.
+
+## Where the Vector Space Model Falls Short
+
+- **Sparse:** one dimension per term; tens of thousands of dimensions, almost all zero.
+- **No synonyms:** *car* and *automobile* are different dimensions with zero overlap. A query for *heart attack* misses *myocardial infarction*.
+- **No word order:** *"dog bites man"* and *"man bites dog"* get the same vector.
+- **No notion of meaning:** *insulin* is exactly as dissimilar to *aspirin* as to *football*.
+
+What we would like instead: **short, dense** vectors in which words with similar meanings are close together. That is what word embeddings provide.
+
+# NLP Tasks
+
+## What Do We Want to Do With Text?
+
+::: {style="font-size: 0.68em;"}
+| Task | Output | Example in medicine or sport |
+|---|---|---|
+| **Text classification** | a label per document | Triage of patient messages; spotting adverse drug events in reports |
+| **Sentiment analysis** | positive, negative, neutral | Fan reactions; patient feedback |
+| **Named entity recognition** | spans labelled with types | Drugs, doses, diagnoses in clinical notes; players and teams in match reports |
+| **Topic modelling** | themes in a collection | Themes in injury reports; NBA strategies from player movements (Miller & Bornn, 2017) |
+| **Retrieval and question answering** | ranked documents, an answer | Searching guidelines and literature |
+| **Summarisation, translation** | new text | Discharge summaries; translated patient information |
+:::
+
+## Named Entity Recognition
+
+![](img/IR_NLP_7.png){fig-align="center" height="500"}
+
+Each span gets a type: organisation, place, person, date, percentage and so on. Look closely: "AI" is tagged as a place and a person, "Tencent" as a person. Even mature tools make errors that matter downstream.
+
+## A Classical Text Pipeline
+
+```python
+from sklearn.pipeline import make_pipeline
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+
+model = make_pipeline(
+    TfidfVectorizer(lowercase=True, stop_words="english", ngram_range=(1, 2), min_df=2),
+    LogisticRegression(max_iter=1000),
+)
+model.fit(train_texts, train_labels)       # e.g. notes labelled "urgent" / "routine"
+model.predict(["sudden chest pain radiating to the left arm"])
+```
+
+- tf-idf features plus a linear model is a fast, strong **baseline** for classification: always try it before a neural network.
+- Word pairs (*bigrams*) recover a little word order: *"not good"*, *"heart rate"*.
+- **Topic models** (LSA: SVD of the tf-idf matrix; LDA: a probabilistic model of topics as word distributions) find themes without labels.
+
+## Tools
+
+| Purpose | Tools |
+|---|---|
+| Classical NLP pipelines (tokenising, tagging, NER, parsing) | spaCy, NLTK, Stanza (Stanford) |
+| Features and classical models | scikit-learn (`CountVectorizer`, `TfidfVectorizer`) |
+| Word embeddings | gensim (word2vec, fastText), pre-trained GloVe vectors |
+| Transformers and pre-trained language models | Hugging Face `transformers` (Day 13) |
+| Search engines | Apache Lucene and the systems built on it (Elasticsearch, Solr) |
+| Clinical text | scispaCy, medspaCy, cTAKES |
+
+# Word Embeddings
+
+## From Sparse to Dense
+
+![](img/IR_NLP_6.png){fig-align="center" height="440"}
+
+An **embedding** maps each word (or image, product, patient code, player…) to a short dense vector, typically 50–1,000 numbers, such that similar things are close together.
+
+## The Distributional Hypothesis
+
+> Words that occur in similar contexts tend to have similar meanings. (Harris, 1954)
+
+> You shall know a word by the company it keeps. (Firth, 1957)
+
+- *"The runner drinks ___ after training"*: whatever fills the gap (water, juice, milk) is probably a drink.
+- So we can learn about meaning **without labels**: running text is its own training signal.
+- Two families of methods:
+  - **count-based:** count which words co-occur, then compress the counts (LSA, GloVe);
+  - **prediction-based:** train a model to predict a word from its neighbours, and keep its weights (word2vec).
+
+## One-Hot vs Learned Vectors
+
+```{python}
+sg = train_skipgram()
+sized(plot_similarity_matrices(sg), 1450, 580)
+```
+
+## What an Embedding Looks Like
+
+![](img/CNN_RNN_Embeddings_114.png){fig-align="center" height="200"}
+
+![](img/CNN_RNN_Embeddings_115.png){fig-align="center" height="300"}
+
+50-dimensional GloVe vectors drawn as colour strips (red high, blue low). Related words share patterns; no single dimension has a clear meaning. *(Figures: J. Alammar, "The Illustrated Word2vec".)*
+
+## Count-Based Embeddings
+
+```{python}
+sized(plot_cooccurrence_svd(), 1450, 580)
+```
+
+## Re-Weighting the Counts
+
+$$\text{PPMI}(w, c) = \max\Big(0,\; \log\frac{P(w, c)}{P(w)\,P(c)}\Big)$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** compare how often word $w$ and context word $c$ actually appear together, $P(w, c)$, with how often they would if they were unrelated, $P(w)P(c)$. A large ratio means a meaningful association; ratios below 1 are set to zero. It is the same idea as idf: discount pairs that are common only because both words are common (*the*, *and*).
+
+**What it means for the model:** the re-weighted matrix is then compressed with SVD (as in PCA, Lecture 6) into a few hundred dimensions. GloVe (Pennington et al., 2014) learns vectors whose dot products match the logarithm of the co-occurrence counts.
+:::
+
+## Prediction-Based: Learning From the Next Word
+
+![](img/CNN_RNN_Embeddings_116.png){fig-align="center" height="500"}
+
+A neural language model (Bengio et al., 2003) looks up a vector for each input word, then predicts the next word. The lookup table, learned along the way, is the embedding.
+
+## Building Training Data by Sliding a Window
+
+![](img/CNN_RNN_Embeddings_120.png){fig-align="center" height="440"}
+
+Slide a window over running text: every position yields a training example. No human labelling is needed.
+
+## CBOW and Skip-Gram
+
+![](img/CNN_RNN_Embeddings_122.png){fig-align="center" height="440"}
+
+**CBOW** predicts the middle word from its neighbours. **Skip-gram** predicts each neighbour from the middle word (shown here, window of 2 on each side). Both are word2vec models (Mikolov et al., 2013).
+
+## Negative Sampling
+
+![](img/CNN_RNN_Embeddings_124.png){fig-align="center" height="320"}
+
+Predicting the right word out of a 100,000-word vocabulary is expensive. Instead, turn it into yes/no questions: is *thou* a real neighbour of *not*? (yes) Is *aaron*? Is *taco*? (no: random **negative samples**).
+
+## Training Step by Step
+
+![](img/CNN_RNN_Embeddings_125.png){fig-align="center" height="310"}
+
+![](img/CNN_RNN_Embeddings_128.png){fig-align="center" height="365"}
+
+## The Skip-Gram Objective
+
+$$\log \sigma(\mathbf{c}_{o}\cdot\mathbf{e}_{i}) + \sum_{k=1}^{K} \log \sigma(-\mathbf{c}_{k}\cdot\mathbf{e}_{i})$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+**What the equation does:** there are two matrices: an **embedding** $\mathbf{e}$ for each word as input, and a **context** vector $\mathbf{c}$ for each word as neighbour. For a real (input $i$, neighbour $o$) pair, push their dot product up so $\sigma$ is close to 1; for $K$ random words, push it down. The error ($1 - \sigma$ or $0 - \sigma$) is backpropagated into both vectors.
+
+**What it means for the model:** words that share neighbours are pushed towards the same context vectors, so they end up with similar embeddings. After training, the context matrix is usually thrown away.
+:::
+
+## Our Own Embeddings
+
+```{python}
+sized(plot_embedding_map(sg), 1200, 620)
+```
+
+Skip-gram with negative sampling, written in numpy, trained for a few seconds on 6,000 generated sentences such as *"the cyclist drinks juice after rowing"* and *"the nurse prescribes insulin to the patient"*.
+
+## Nearest Neighbours
+
+```{python}
+#| output: asis
+from core_logic.nlp_engine import nearest
+md_table(["Word", "Three nearest words (cosine similarity)"],
+         [(w, ", ".join(f"{n} ({s:.2f})" for n, s in nearest(sg, w, 3))) for w in ["runner", "doctor", "rice", "water", "insulin", "cycling"]])
+```
+
+- On real text (billions of words), the space also captures relations as directions: $\mathbf{v}_{\text{king}} - \mathbf{v}_{\text{man}} + \mathbf{v}_{\text{woman}} \approx \mathbf{v}_{\text{queen}}$ (Mikolov et al., 2013).
+
+## Practical Choices
+
+- **Window size:** small windows (2–5) give embeddings where similar words are *interchangeable* (*water* ≈ *juice*); large windows (10+) give embeddings where words are *related by topic* (*water* ≈ *drink*, *thirsty*).
+- **Dimensions:** 100–300 is typical. **Negative samples:** 5–20 for small corpora, 2–5 for large ones. Very frequent words are sub-sampled.
+- **fastText** builds word vectors from character pieces, so it can embed misspelled and unseen words.
+- Usually you start from **pre-trained** vectors and, if needed, continue training on your own text.
+
+## Embeddings Beyond Words
+
+Anything that appears in **sequences or co-occurrence** can be embedded the same way:
+
+- **Medical codes:** Med2Vec learns vectors for diagnosis and procedure codes from patient visits (Choi et al., 2016); cui2vec embeds 108,000 medical concepts from claims, notes and articles (Beam et al., 2020).
+- **Players:** (batter|pitcher)2vec learns player vectors from at-bat outcomes (Alcorn, 2018).
+- **Products, songs, locations, genes**: wherever "you are known by the company you keep" holds.
+
+## What Embeddings Are, and Are Not
+
+- The meaning is in the **geometry**: distances, angles and directions between vectors. A single vector, or a single dimension, means nothing on its own.
+- Embeddings are a **representation** learned for a training objective (predicting neighbours), not hand-crafted features.
+- Classic embeddings give **one vector per word**: *bank* (river) and *bank* (money), *cold* (temperature) and *cold* (illness) share one point. **Contextual** embeddings from transformers give a different vector for each use (Day 13).
+- Evaluate them on word-similarity benchmarks (WordSim-353, SimLex-999) and, more importantly, on the task you actually care about.
+
+## Embeddings Absorb Bias
+
+- Embeddings learn whatever associations are in their training text, including social biases.
+- Caliskan, Bryson and Narayanan (2017) replicated the classic Implicit Association Test with GloVe vectors: European-American names were closer to pleasant words, African-American names to unpleasant ones; male names were closer to maths and science, female names to the arts.
+- Bolukbasi et al. (2016): *man* : *computer programmer* :: *woman* : *homemaker*.
+- In clinical use, biased representations can feed into biased decisions (see the ethics lecture). Measure associations before deploying, and remember that "debiasing" only removes the biases you test for.
+
+# Wrap-Up
+
+## Key Takeaways
+
+1. **IR pipeline:** tokenise, normalise, and build an **inverted index**. Every choice (stop words, stemming, case) trades recall against precision, and must be applied identically to documents and queries.
+2. **Vector space model:** documents and queries are vectors of **tf-idf** weights; rank by **cosine similarity**; evaluate with precision and recall at $k$.
+3. Sparse term vectors cannot see synonyms or meaning.
+4. **NLP tasks** range from classification and NER to retrieval and summarisation; tf-idf with a linear model is a strong first baseline.
+5. **Word embeddings** are short, dense vectors learned from co-occurrence (count-based: PPMI + SVD, GloVe; prediction-based: word2vec with negative sampling). Similar words end up close together, and biases come along for free.
+
+## Check Your Understanding
+
+1. A term appears in every document of the collection. What is its idf, and why does that make sense?
+2. Why does a query for *heart attack* fail to retrieve a note that only says *myocardial infarction* in the vector space model? How could embeddings help?
+3. In skip-gram with negative sampling, what are the "negative samples", and why are they needed?
+4. Why do classic word embeddings struggle with the word *bank*?
+
+::: {.notes}
+1. idf = log(N/N) = 0, so its tf-idf weight is 0: a term that occurs everywhere cannot distinguish one document from another.
+2. The two phrases share no terms, so their vectors are orthogonal (cosine 0). In an embedding space, heart attack and myocardial infarction appear in similar contexts and get similar vectors, so similarity can be computed on meaning (e.g. averaging word vectors, or dense retrieval with sentence embeddings).
+3. Randomly drawn words treated as "not a neighbour" examples. Without them, the training data only contains positive pairs and the trivial solution (all vectors identical, all dot products large) would be optimal; they also avoid an expensive softmax over the whole vocabulary.
+4. They assign one vector per word type, so different senses (river bank, money bank) are averaged into one point. Contextual embeddings from transformers compute a vector per occurrence, depending on the surrounding words.
+:::

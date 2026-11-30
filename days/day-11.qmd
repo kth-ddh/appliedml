@@ -45,11 +45,15 @@ editor: visual
 
 ## Observe
 
-🖥️ [Lecture 11 - CNNs, RNNs, LSTMs and Word Embeddings](/slides/cnn_rnn_embeddings.html)
+🖥️ [Lecture 11 - RNNs, LSTMs, Time Series, Network Design and Gradient Descent Optimization](/slides/rnn_lstm.html)
 
 ## Experience
 
+🎛️ [Demo app](/demo-app.html) workspace *🔁 RNNs & Time Series*: gradients through time, LSTM forecasting against baselines, heart rate from power, and optimisers.
+
 ## Experiment
+
+📓 [Day 11 exercises: RNNs, LSTMs and optimisers](/notebooks/day11_rnn_lstm.ipynb) (download, or open from the `notebooks/` folder of the course repository; see the [demo app page](/demo-app.html) for setup)
 
 ::: {style="font-size: 0.875em;"}
 Back to [course schedule](/ "Course schedule") ⏎

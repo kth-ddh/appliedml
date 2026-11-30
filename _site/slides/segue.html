@@ -6,24 +6,27 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.9.37">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Author">
   <title>Applied Machine Learning and Data Mining – Presentation Title</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -32,7 +35,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0427d8d92a431aa6a6430e53ec02a470.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-1ddb21c2f84686f497aff9e1fdc170fd.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -137,7 +140,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Author 
+Author
 </div>
 </div>
 </div>
@@ -163,431 +166,7 @@ Author
 <section id="today" class="title-slide slide level1 center">
 <h1>Today</h1>
 <p>Recap - GD</p>
-<p>Double Descent</p>
-<p>ANN Design</p>
-<p>Gradient Descent Optimizations</p>
 <p>Information Retrieval and Vector Space Model</p>
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="double-descent" class="title-slide slide level1 center">
-<h1>Double Descent</h1>
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_0.png" class="r-stretch"></section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="whats-going-on" class="title-slide slide level1 center">
-<h1>What’s going on?</h1>
-<p>Bias-Variance tradeoff is an incomplete picture</p>
-<p>Double Descent is a phenomenon which provides a training regime beyond this tradeoff, for <em>some </em> models</p>
-<p>First described in 1989, not seriously documented as a phenomenon until 2019</p>
-<p>Does <strong>NOT </strong> contradict bias-variance tradeoff</p>
-<p>Interpolation&nbsp;is a type of&nbsp;estimation, a method of constructing (finding) new&nbsp;data points&nbsp;based on the range of a&nbsp;discrete set&nbsp;of known data points</p>
-<p>In modeling, interpolation perfectly fits the training data, but after the interpolation point, also generalizes reducing test error</p>
-<p>Core intuition: occurs when number of parameters &gt; number of data points (loosely)</p>
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="linear-equations" class="title-slide slide level1 center">
-<h1>Linear Equations</h1>
-<p>Lets take a look at high school algebra</p>
-<p>number of parameters &lt; number of equations. No solutions. Underparameterized</p>
-<p>number of parameters = number of equations. One solution. Analytical solution.</p>
-<p>number of parameters &gt; number of equations. Many solutions. Overparameterized</p>
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="interpolation" class="title-slide slide level1 center">
-<h1>Interpolation</h1>
-<p>10 = 2x</p>
-<p>Exactly one solution</p>
-<p>X = 5</p>
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="underparameterization" class="title-slide slide level1 center">
-<h1>Underparameterization</h1>
-<ul>
-<li class="fragment">Suppose you have a linear system of equations:
-<ul>
-<li class="fragment">10 = 2x</li>
-<li class="fragment">10 = 5x</li>
-</ul></li>
-<li class="fragment">Obviously, no x can solve both.</li>
-<li class="fragment">You could ask: what value of x would mostly likely capture the “signal” that will generalize well and ignore all the noise?</li>
-<li class="fragment">Use OLS, calculate residual sum of squares</li>
-<li class="fragment">Remember: all these x’s are non-solutions, but can get pretty close</li>
-<li class="fragment">OLS chooses the solution that minimizes RSS</li>
-</ul>
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_1.png" class="r-stretch"></section>
-<section class="slide level2">
-
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_2.png" class="r-stretch"></section></section>
-<section>
-<section id="overparameterization" class="title-slide slide level1 center">
-<h1>Overparameterization</h1>
-<p>10 = 2x + 4y</p>
-<p>Infinitely many solutions</p>
-<p>All of them converge to RSS = 0, so you can’t use that as a guide for picking a solution</p>
-<p>Add L2 norm, minimize</p>
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_3.png" class="r-stretch"></section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="what-does-this-have-to-do-with-double-descent" class="title-slide slide level1 center">
-<h1>What does this have to do with double descent?</h1>
-<p>Regularization improved generalization</p>
-<p>Typically, regularization defines a new metric to be minimized that includes&nbsp; <em>both</em> &nbsp;the error term (RSS) and a term that regularizes the parameter space.</p>
-<p>A new set of values that no longer solve the equation, but minimize the ridge terms</p>
-<p>In the overparameterized regime, you have the freedom to explore the parameter space away from RSS = 0.</p>
-<p>More importantly, you have the freedom to explore in a direction that generalizes better, in this case closer to the origin</p>
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_4.png" class="r-stretch"></section>
-<section class="slide level2">
-
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_5.png" class="r-stretch"></section></section>
-<section>
-<section id="some-examples" class="title-slide slide level1 center">
-<h1>Some examples</h1>
-<p>Data sampled from a cubic curve that has been occasionally corrupted with noise</p>
-<p>Underfitted</p>
-</section>
-<section class="slide level2">
-
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_6.png" class="r-stretch"></section></section>
-<section>
-<section id="more-complex" class="title-slide slide level1 center">
-<h1>More complex</h1>
-<p>Typical bias-variance traded off model</p>
-</section>
-<section class="slide level2">
-
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_7.png" class="r-stretch"></section></section>
-<section>
-<section id="interpolation-threshold" class="title-slide slide level1 center">
-<h1>Interpolation Threshold</h1>
-<p>A complex model, one where our number of features is equal to the number of dimensions.</p>
-<p>The model passes through each and every point in the training set, is our interpolation threshold.</p>
-<p>At this stage we’re overfitting, which leads to the high test error shown in the plot.</p>
-<p>Typically, we would stop increasing the complexity here and revert to a more simple model that achieves a good tradeoff between bias and variance.</p>
-</section>
-<section class="slide level2">
-
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_8.png" class="r-stretch"></section></section>
-<section>
-<section id="increase-the-complexity" class="title-slide slide level1 center">
-<h1>Increase the complexity</h1>
-<p>More complicated models can achieve smoother interpolations.</p>
-<p>After the interpolation threshold, models <em>can</em> fit the spaces <em>between </em> points better</p>
-<p>Put another way, the average of all models beyond the interpolation threshold generalizes better</p>
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="core-intuition-if-it-still-didnt-make-sense-you-are-not-alone" class="title-slide slide level1 center">
-<h1>Core intuition: If it still didn’t make sense, you are not alone</h1>
-<p>At the interpolation threshold, there can often be a&nbsp; <em>single</em> &nbsp;choice of model that works, and there is no reason to believe that said model will be good.</p>
-<p>In the limit of infinitely large models, there will be a vast number of interpolating models, and we can pick the best amongst them.</p>
-<p>The interpolating functions you find using very large models can be better behaved&nbsp;between&nbsp;the points you are interpolating, and thus can match the ground truth better if you structure your large model in a way to build in an inductive bias towards the correct type of solution</p>
-<p>By building models with many more parameters than data points, deep neural networks are often operating in this interpolating regime.</p>
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="more-reading" class="title-slide slide level1 center">
-<h1>More Reading</h1>
-<p><a href="https://arxiv.org/abs/1812.11118">https://arxiv.org/abs/1812.11118</a></p>
-<p><a href="https://www.cs.ubc.ca/~jf/courses/303.S2020/Handouts/spline_energy.pdf">https://www.cs.ubc.ca/~jf/courses/303.S2020/Handouts/spline_energy.pdf</a></p>
-<p><a href="https://arxiv.org/abs/1912.02292">https://arxiv.org/abs/1912.02292</a></p>
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="design" class="title-slide slide level1 center">
-<h1>Design</h1>
-
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="design---input" class="title-slide slide level1 center">
-<h1>Design - Input</h1>
-
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="output" class="title-slide slide level1 center">
-<h1>Output</h1>
-<p>Number of predictions you want to make</p>
-<p>Regression: can be one value (housing/stock price), multivariate regression one neuron per predicted value (e.g. bounding box should be 4, one for each co-ordinate)</p>
-<p>Binary classification: one output neuron per positive class (inactive neuron indicates negative class)</p>
-<p>Multiclass: one neuron per class, use softmax on the output layer to ensure probabilities add up to 1 (e.g object classification)</p>
-</section>
-<section class="slide level2">
-
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_9.jpg" class="r-stretch"></section></section>
-<section>
-<section id="hidden-layers" class="title-slide slide level1 center">
-<h1>Hidden Layers</h1>
-<p>1-5, 1-10 layers will do. Fully connected layers will quickly explode</p>
-<p>Try to re-use, finetune, or strip layers of pre-trained models: YOLO, Resnet, Posenet etc.</p>
-<p>Better to add more layers than more neurons (deep &gt; broad)</p>
-<p>Overfit then regularize (<a href="http://karpathy.github.io/2019/04/25/recipe/">http://karpathy.github.io/2019/04/25/recipe/</a>)</p>
-<p>Remember L1 and L2 from the first labs, and lasso regression from the regression lecture? Can be used to regularize.</p>
-<p>Another good way is dropout.</p>
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="dropout-early-stopping" class="title-slide slide level1 center">
-<h1>Dropout + Early Stopping</h1>
-<p>Loss Function</p>
-<p>Dropout is also a form of regularization</p>
-<p>If you start with a small number of layers and neurons, your model will not generalize</p>
-<p>Start with a large number of layers + neurons, and use dropout and early stopping to optimize</p>
-<p>Dropout randomly turns off neurons to determine if they are needed -&gt; monitor error for this. Keras and pytorch do this automatically</p>
-<p>Early stopping is similar to cross-fold validation, use a validation set and stop training when error on validation set starts to increase</p>
-<p>MSE</p>
-<p>MAE</p>
-<p>Huber Loss (if there are a lot of outliers – simple k-means will tell you)</p>
-<p>Cross-Entropy for classification</p>
-</section>
-<section class="slide level2">
-
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_10.jpg" class="r-stretch"></section></section>
-<section>
-<section id="batch-size" class="title-slide slide level1 center">
-<h1>Batch Size</h1>
-<p>Refers to the size of the training set to work through before updating internal parameters – such as the weights</p>
-<p>No consensus here, despite appearances</p>
-<p>Small size generalize better</p>
-<p>Large sizes can compute faster – take advantage of parallelization to process more of the training set at a time</p>
-<p>If you don’t have a large training set, use small batches and a large number of epochs, and use early stopping. Most likely you will be done with training in a few tries</p>
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="normalize" class="title-slide slide level1 center">
-<h1>Normalize</h1>
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_11.png" class="r-stretch"><p>Ensure all input features are on the same scale, e.g salary and age.</p>
-<p>Normalize inputs to weights – BatchNorm will normalize all weights to the same scale on all layers</p>
-<p>Remember the shape of the loss curve, normalization will ensure it is convex, essentially a smooth bowl and not like the alps. GD/SGD/SGD with momentum will ensure faster convergence if you have normalized</p>
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="learning-rate" class="title-slide slide level1 center">
-<h1>Learning Rate</h1>
-<p>Pick a very small value (10^-6) and slowly multiply by a constant</p>
-<p>Measure your model performance vs log of the learning</p>
-<p>Use SGD with momentum – 0.9 for momentum value, move closer to one for large sets</p>
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_12.png" class="r-stretch"></section>
-<section class="slide level2">
-
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_13.jpg" class="r-stretch"></section></section>
-<section>
-<section id="activation" class="title-slide slide level1 center">
-<h1>Activation</h1>
-<p>(from lowest→highest performing): logistic → tanh → ReLU → Leaky ReLU → ELU → SELU.</p>
-<p>to combat neural network overfitting: ReLU</p>
-<p>reduce latency at runtime: leaky ReLU</p>
-<p>for massive training sets: PReLU</p>
-<p>for fast inference times: leaky ReLU</p>
-<p>if your network doesn’t self-normalize: ELU</p>
-<p>for an overall robust activation function: SELU</p>
-<p>Output layer: (regression) tanh for -1 to +1 range, logistic for 0 to 1</p>
-<p>Output layer: (classification) sigmoid for binary, softmax for multiclass</p>
-</section>
-<section class="slide level2">
-
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_14.jpg" class="r-stretch"></section></section>
-<section>
-<section id="weight-initialization" class="title-slide slide level1 center">
-<h1>Weight Initialization</h1>
-<p>When using ReLU or leaky RELU, use&nbsp; <em><a href="https://arxiv.org/pdf/1502.01852.pdf">He initialization</a></em></p>
-<p>When using SELU or ELU, use&nbsp; <em><a href="http://yann.lecun.com/exdb/publis/pdf/lecun-98b.pdf">LeCun initialization</a></em></p>
-<p>When using softmax, logistic, or tanh, use&nbsp; <em><a href="http://proceedings.mlr.press/v9/glorot10a/glorot10a.pdf">Glorot initialization</a></em></p>
-<p>Most initialization methods come in uniform and normal distribution flavors.</p>
-<p>BatchNorm simply learns the optimal means and scales of each layer’s inputs. It does so by zero-centering and normalizing its input vectors, then scaling and shifting them. It also acts like a regularizer which means we don’t need dropout or L2 reg.</p>
-<p>Using BatchNorm lets us use larger learning rates (which result in faster convergence) and lead to huge improvements in most neural networks by reducing the vanishing gradients problem. The only downside is that it slightly increases training times because of the extra computations required at each layer.</p>
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="optimizers" class="title-slide slide level1 center">
-<h1>Optimizers</h1>
-
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="gradient-descent-optimization" class="title-slide slide level1 center">
-<h1>Gradient Descent Optimization</h1>
-
-</section>
-<section class="slide level2">
-
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_15.png" class="r-stretch"></section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="gd-is-awesome-so-why-do-we-need-to-improve-it" class="title-slide slide level1 center">
-<h1>GD is awesome, so why do we need to improve it?</h1>
-<p>Computationally expensive, for very large datasets</p>
-<p>Single update step for one pass over the training set</p>
-<p>The larger the training set, the slower GD updates the weights and the longer it may take until it converges to the global cost minimum (assuming cost function is convex)</p>
-<p>If you batch them, it is even more expensive, since you may update the weights for the same example(s) multiple times</p>
-<p>So we need to optimize</p>
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="stochastic-iterative-or-on-line-gd" class="title-slide slide level1 center">
-<h1>Stochastic (iterative or on-line) GD</h1>
-<ul>
-<li class="fragment">SGD computes the gradient for just one training example or a “mini-batch” per iteration.</li>
-<li class="fragment">randomly shuffle samples in the training set
-<ul>
-<li class="fragment">for one or more epochs, or until approx. cost minimum is reached
-<ul>
-<li class="fragment">for training sample&nbsp; <em>i</em>
-<ul>
-<li class="fragment">compute gradients and perform weight updates</li>
-</ul></li>
-</ul></li>
-</ul></li>
-<li class="fragment">for one or more epochs, or until approx. cost minimum is reached
-<ul>
-<li class="fragment">randomly shuffle samples in the training set
-<ul>
-<li class="fragment">for training sample&nbsp; <em>i</em>
-<ul>
-<li class="fragment">compute gradients and perform weight updates</li>
-</ul></li>
-</ul></li>
-</ul></li>
-<li class="fragment">for iterations&nbsp; <em>t</em> , or until approx. cost minimum is reached:
-<ul>
-<li class="fragment">draw random sample from the training set
-<ul>
-<li class="fragment">compute gradients and perform weight updates</li>
-</ul></li>
-</ul></li>
-</ul>
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="mini-batch-gd" class="title-slide slide level1 center">
-<h1>Mini-batch GD</h1>
-<p>Instead of all training samples (vanilla or batched GD), and instead of <strong>one </strong> training sample (SGD), in MB-GD we update the model based on smaller groups of training samples</p>
-<p>We compute the gradient from&nbsp;1&lt;k&lt;n&nbsp;training samples (a common mini-batch size is&nbsp;k=50).</p>
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="momentum" class="title-slide slide level1 center">
-<h1>Momentum</h1>
-<p>Momentum is an exponential moving average of past gradients parameterized by&nbsp;β&nbsp;(commonly equal to 0.9)</p>
-<p>Essentially you add a fraction of the update vector of the past time step to the current vector</p>
-<p>The momentum term increases for dimensions whose gradients point in the same directions and reduces updates for dimensions whose gradients change directions</p>
-<p>Reduces oscillations in complex spaces</p>
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_16.png" class="r-stretch"></section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="nesterov-accelerated-gradient" class="title-slide slide level1 center">
-<h1>Nesterov Accelerated Gradient</h1>
-<p>Momentum is like a ball rolling down the hill, blindly following the slope</p>
-<p>While Momentum first computes the current gradient (small blue vector) and then takes a big jump in the direction of the updated accumulated gradient (big blue vector), NAG first makes a big jump in the direction of the previous accumulated gradient (brown vector), measures the gradient and then makes a correction (red vector), which results in the complete NAG update (green vector). This anticipatory update prevents us from going too fast and results in increased responsiveness,</p>
-
-<img data-src="img/Segue_DD_Design_IR_GDOptimization_17.png" class="r-stretch"></section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="adagrad" class="title-slide slide level1 center">
-<h1>Adagrad</h1>
-<p>Adaptive Learning Rate</p>
-<p>Performs smaller updates (i.e. low learning rates) for parameters associated with frequently occurring features, and larger updates (i.e. high learning rates) for parameters associated with infrequent features.</p>
-<p>Works very well for datasets with sparse features</p>
-<p>Eliminates the need to manually tune the learning rate</p>
-<p>Adagrad accumulates squared gradients (knowledge of previous gradients to adapt learning rate), and learning rate tends to become very small, to the extent that it cannot acquire new knowledge</p>
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="rmsprop" class="title-slide slide level1 center">
-<h1>RMSProp</h1>
-<p>RMSprop divides the learning rate by an exponentially decaying average of squared gradients</p>
-<p>Effectively limiting the window of past updates that are relevant to the current update</p>
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="adam" class="title-slide slide level1 center">
-<h1>Adam</h1>
-<ul>
-<li class="fragment">Combination of
-<ul>
-<li class="fragment"><strong>Adaptive Gradient Algorithm</strong> &nbsp;(AdaGrad) that maintains a per-parameter learning rate that improves performance on problems with sparse gradients (e.g. natural language and computer vision problems).</li>
-<li class="fragment"><strong>Root Mean Square Propagation</strong> &nbsp;(RMSProp) that also maintains per-parameter learning rates that&nbsp;are adapted based on the average of recent magnitudes of the gradients for the weight (e.g. how quickly it is changing). This means the algorithm does well on online and non-stationary problems (e.g. noisy).</li>
-</ul></li>
-</ul>
-</section>
-<section class="slide level2">
-
-</section></section>
-<section>
-<section id="more-reading-1" class="title-slide slide level1 center">
-<h1>More Reading</h1>
-<p><a href="https://www.ruder.io/optimizing-gradient-descent/">https://www.ruder.io/optimizing-gradient-descent/</a></p>
-<p>Hinton’s Lecture on optimization: <a href="https://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf">https://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf</a></p>
-<p>Momentum: <a href="https://jlmelville.github.io/mize/nesterov.html">https://jlmelville.github.io/mize/nesterov.html</a></p>
 </section>
 <section class="slide level2">
 
@@ -1396,7 +975,7 @@ Author
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -1651,7 +1230,8 @@ Author
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1660,8 +1240,69 @@ Author
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1675,6 +1316,7 @@ Author
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;

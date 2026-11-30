@@ -24,7 +24,11 @@ editor: visual
 
 ## Experience
 
+🎛️ [Demo app](/demo-app.html) workspace *🤝 Fairness & Bias*: introduce measurement bias and label bias, and watch the error rates per group; try reweighing and group thresholds.
+
 ## Experiment
+
+📓 [Day 2 exercises: fairness in a clinical risk model](/notebooks/day02_fairness.ipynb) (download, or open from the `notebooks/` folder of the course repository; see the [demo app page](/demo-app.html) for setup)
 
 ::: {style="font-size: 0.875em;"}
 Back to [course schedule](/ "Course schedule") ⏎

@@ -53,6 +53,8 @@ editor: visual
 
 ## Experiment
 
+📓 [Day 5 exercises: bias and variance](/notebooks/day05_bias_variance.ipynb) (download, or open from the `notebooks/` folder of the course repository; see the [demo app page](/demo-app.html) for setup)
+
 💻 [Lab 2 notebook: EDA of diabetes patient records](/notebooks/lab_2.ipynb) (download and open in Jupyter)
 
 ::: {style="font-size: 0.875em;"}

@@ -58,6 +58,10 @@ editor: visual
 
 ## Experiment
 
+📓 [Day 6 exercises: unsupervised learning and anomaly detection](/notebooks/day06_unsupervised.ipynb) (download, or open from the `notebooks/` folder of the course repository; see the [demo app page](/demo-app.html) for setup)
+
+📓 [Day 6 exercises: decision trees and ensembles](/notebooks/day06_ensembles.ipynb) (download, or open from the `notebooks/` folder of the course repository; see the [demo app page](/demo-app.html) for setup)
+
 ::: {style="font-size: 0.875em;"}
 Back to [course schedule](/ "Course schedule") ⏎
 :::

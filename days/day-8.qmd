@@ -49,7 +49,11 @@ editor: visual
 
 ## Experience
 
+🎛️ [Demo app](/demo-app.html) workspace *🧠 Neural Networks*: train a small network on circles, moons or XOR; change the hidden units, activation and learning rate.
+
 ## Experiment
+
+📓 [Day 8 exercises: neural networks and gradient descent](/notebooks/day08_neural_networks.ipynb) (download, or open from the `notebooks/` folder of the course repository; see the [demo app page](/demo-app.html) for setup)
 
 ::: {style="font-size: 0.875em;"}
 Back to [course schedule](/ "Course schedule") ⏎

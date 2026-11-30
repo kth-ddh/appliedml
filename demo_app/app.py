@@ -83,6 +83,32 @@ from core_logic.model_evaluation_engine import (
     plot_calibration,
 )
 from sklearn.metrics import average_precision_score
+from core_logic.fairness_engine import (
+    make_fairness_data, split as fair_split, features as fair_features, train_model as train_fair_model,
+    reweighing_weights, group_metrics, fairness_gaps, equal_opportunity_thresholds, plot_group_metrics,
+    plot_score_distributions, plot_group_roc, plot_calibration_by_group, plot_threshold_tradeoff,
+    label_bias_audit, plot_label_bias,
+)
+from core_logic.neural_network_engine import (
+    plot_trained_mlp, plot_activation_functions, plot_gradient_descent_1d, plot_gradient_descent_2d,
+)
+from core_logic.mlops_engine import simulate_drift, plot_drift, plot_psi
+from core_logic.cnn_engine import (
+    double_descent_curve, plot_double_descent, plot_convolution_step, plot_two_feature_maps, plot_filters_on_photo,
+    plot_translation_equivariance, plot_max_pooling, plot_transposed_convolution, plot_checkerboard, plot_upsampling_methods,
+)
+from core_logic.sequence_engine import (
+    plot_gradient_through_time, forecast_experiment, plot_forecast_comparison, plot_recursive_forecast,
+    heart_rate_experiment, plot_heart_rate, plot_lstm_states, plot_optimiser_paths, plot_lr_schedules,
+)
+from core_logic.nlp_engine import (
+    QUERY as NLP_QUERY, DOCS as NLP_DOCS, CAT_OF as NLP_CAT_OF, plot_retrieval, plot_tfidf_matrix, plot_vector_space,
+    train_skipgram, plot_embedding_map, nearest,
+)
+from core_logic.transformer_engine import (
+    plot_attention_steps, plot_pronoun_attention, plot_scaling_by_sqrt_d, plot_temperature, plot_positional_encoding,
+    plot_rope, plot_bpe, bpe_tokenize, train_bpe, BPE_CORPUS, plot_parameter_breakdown,
+)
 
 # Set page configuration with a premium look
 st.set_page_config(
@@ -136,6 +162,7 @@ mode = st.sidebar.selectbox(
     [
         # Foundations, then in the order of the lectures
         "📊 Train / Val / Test Splits",                       # Day 3: lab 1
+        "🤝 Fairness & Bias",                                  # Day 2: ethics
         "🤖 K-Nearest Neighbors (KNN)",                        # Day 3: lab 1
         "📈 Regression & Regularization (L1/L2)",              # Day 4: supervised learning
         "📊 Logistic Regression",                              # Day 4
@@ -146,6 +173,12 @@ mode = st.sidebar.selectbox(
         "🔄 K-Fold Cross-Validation",                          # Day 7: model evaluation
         "🎯 Precision & Recall Explorer",                      # Day 7
         "📈 ROC-AUC Curves",                                   # Day 7
+        "🧠 Neural Networks",                                  # Day 8: architectures
+        "📡 Model Monitoring & Drift",                         # Day 9: MLOps
+        "🔲 CNNs & Double Descent",                            # Day 10
+        "🔁 RNNs & Time Series",                               # Day 11
+        "📚 Retrieval & Embeddings",                           # Day 12
+        "🤖 Attention & Transformers",                         # Day 13
     ]
 )
 
@@ -872,6 +905,260 @@ elif mode == "🔍 Exploratory Data Analysis":
             st.plotly_chart(plot_anscombe(), use_container_width=True)
             st.markdown("Four datasets with the same mean, variance, correlation and regression line, "
                         "and four completely different stories.")
+
+# ==========================================
+# WORKSPACE: FAIRNESS & BIAS (Day 2)
+# ==========================================
+elif mode == "🤝 Fairness & Bias":
+    st.header("🤝 Fairness & Bias in a Clinical Risk Model")
+    st.markdown("""
+    A logistic regression predicts which patients have a condition, from two risk factors. Patients belong to
+    **group A** or **group B**. Use the sidebar to introduce the sources of unfairness from the ethics lecture and
+    watch the **error rates per group**. All data are simulated.
+    """)
+    st.sidebar.header("Data")
+    f_frac = st.sidebar.slider("Share of patients in group B", 0.05, 0.5, 0.25, 0.05)
+    f_base = st.sidebar.slider("Group B is sicker (extra log-odds)", 0.0, 1.5, 0.0, 0.1,
+                               help="Different base rates between groups.")
+    f_meas = st.sidebar.slider("Measurement bias in group B", 0.0, 2.0, 0.0, 0.1,
+                               help="The second risk factor is recorded too low for group B, so they look healthier.")
+    f_label = st.sidebar.slider("Label bias: share of group B's cases never diagnosed", 0.0, 0.6, 0.0, 0.05)
+    st.sidebar.header("Model")
+    f_use_group = st.sidebar.checkbox("Give the model the group as a feature", False)
+    f_mitig = st.sidebar.selectbox("Mitigation", ["None", "Reweighing (pre-processing)",
+                                                  "Equal true positive rates (post-processing)"])
+    f_thr = st.sidebar.slider("Decision threshold", 0.05, 0.95, 0.30, 0.05)
+
+    @st.cache_data(show_spinner="Training the model...")
+    def _fair(frac, base, meas, label, use_group, mitig, thr):
+        df = make_fairness_data(frac_b=frac, base_rate_gap=base, measurement_bias=meas, label_bias=label)
+        tr, te = fair_split(df)
+        w = reweighing_weights(tr) if mitig.startswith("Reweighing") else None
+        p = train_fair_model(tr, use_group=use_group, sample_weight=w).predict_proba(fair_features(te, use_group))[:, 1]
+        thresholds = thr
+        if mitig.startswith("Equal"):
+            target = group_metrics(te["y"], p, te["group"], thr).loc["A", "TPR"]
+            thresholds = equal_opportunity_thresholds(te["y"], p, te["group"], target)
+        return te, p, thresholds
+
+    te_f, p_f, thr_f = _fair(f_frac, f_base, f_meas, f_label, f_use_group, f_mitig, f_thr)
+    m_rec = group_metrics(te_f["y"], p_f, te_f["group"], thr_f)
+    m_true = group_metrics(te_f["y_true"], p_f, te_f["group"], thr_f)
+
+    t1, t2, t3, t4, t5 = st.tabs(["Error rates", "Scores & ROC", "Calibration", "Thresholds", "Label bias"])
+    with t1:
+        st.plotly_chart(plot_group_metrics(m_true, "Error rates by group, checked against the true condition"),
+                        use_container_width=True)
+        c1, c2 = st.columns(2)
+        with c1:
+            st.markdown("**Gaps between groups (B − A), true condition**")
+            st.dataframe(fairness_gaps(m_true).round(3).rename("gap"))
+        with c2:
+            st.markdown("**Thresholds in use**")
+            st.write({g: round(v, 3) for g, v in (thr_f.items() if isinstance(thr_f, dict) else {"A": thr_f, "B": thr_f}.items())})
+            if f_label > 0:
+                st.markdown("**Same metrics against the recorded labels** (what an audit would see)")
+                st.dataframe(m_rec[["base_rate", "TPR", "FPR", "PPV"]].round(3))
+        st.markdown("<div class='info-card'><b>Try this</b>: add measurement bias and watch group B's true positive rate "
+                    "fall. Then try the two mitigations, and giving the model the group. Which gaps close, and which open?</div>",
+                    unsafe_allow_html=True)
+    with t2:
+        st.plotly_chart(plot_score_distributions(te_f["y_true"], p_f, te_f["group"]), use_container_width=True)
+        st.plotly_chart(plot_group_roc(te_f["y_true"], p_f, te_f["group"]), use_container_width=True)
+    with t3:
+        st.plotly_chart(plot_calibration_by_group(te_f["y_true"], p_f, te_f["group"]), use_container_width=True)
+        st.markdown("When base rates differ, a model that is calibrated for both groups **cannot** also have equal false "
+                    "positive and false negative rates (unless it is perfect). Fairness criteria conflict; choosing one is a value judgement.")
+    with t4:
+        st.plotly_chart(plot_threshold_tradeoff(te_f["y_true"], p_f, te_f["group"],
+                                                thr_f if isinstance(thr_f, dict) else {"A": thr_f, "B": thr_f}),
+                        use_container_width=True)
+    with t5:
+        @st.cache_data(show_spinner="Training models with increasing label bias...")
+        def _lb():
+            return label_bias_audit()
+        st.plotly_chart(plot_label_bias(_lb()), use_container_width=True)
+        st.markdown("If group B's illness is under-recorded, a model trained and **audited on the recorded labels** looks "
+                    "fair and calibrated, while it systematically under-estimates group B's real risk (Obermeyer et al., 2019).")
+
+# ==========================================
+# WORKSPACE: NEURAL NETWORKS (Day 8)
+# ==========================================
+elif mode == "🧠 Neural Networks":
+    st.header("🧠 Neural Networks & Gradient Descent")
+    st.markdown("Train a small multilayer perceptron (written in numpy) and see what its hidden units buy you.")
+    st.sidebar.header("Network")
+    nn_data = st.sidebar.selectbox("Dataset", ["circles", "moons", "xor"])
+    nn_layers = st.sidebar.selectbox("Hidden layers", [0, 1, 2], index=1)
+    nn_units = st.sidebar.slider("Units per hidden layer", 1, 32, 8)
+    nn_act = st.sidebar.selectbox("Activation", ["tanh", "relu", "sigmoid"])
+    nn_lr = st.sidebar.select_slider("Learning rate", [0.01, 0.05, 0.1, 0.5, 1.0, 3.0], value=0.5)
+    nn_epochs = st.sidebar.slider("Epochs", 50, 2000, 500, 50)
+
+    @st.cache_data(show_spinner="Training...")
+    def _mlp(data, layers, units, act, lr, epochs):
+        return plot_trained_mlp(data, hidden=tuple([units] * layers), activation=act, lr=lr, epochs=epochs)
+
+    t1, t2, t3 = st.tabs(["Train a network", "Activation functions", "Gradient descent"])
+    with t1:
+        st.plotly_chart(_mlp(nn_data, nn_layers, nn_units, nn_act, nn_lr, nn_epochs), use_container_width=True)
+        st.markdown("<div class='info-card'><b>Try this</b>: with 0 hidden layers the network is logistic regression. "
+                    "Add one hidden layer and increase the units until the circles are separated. Then set a learning rate of 3: "
+                    "what happens to the loss? Switch to sigmoid units in two layers and compare how fast the loss falls.</div>",
+                    unsafe_allow_html=True)
+    with t2:
+        st.plotly_chart(plot_activation_functions(), use_container_width=True)
+    with t3:
+        st.plotly_chart(plot_gradient_descent_1d(), use_container_width=True)
+        st.plotly_chart(plot_gradient_descent_2d(), use_container_width=True)
+
+# ==========================================
+# WORKSPACE: MONITORING & DRIFT (Day 9)
+# ==========================================
+elif mode == "📡 Model Monitoring & Drift":
+    st.header("📡 Monitoring a Deployed Model")
+    st.markdown("""
+    A clinical risk model is trained once and then left in use for three years while the patient population changes.
+    Choose how the world changes and watch discrimination, calibration and an input-drift alarm.
+    """)
+    st.sidebar.header("How the population changes")
+    d_age = st.sidebar.slider("Patients get older by (years, over 3 years)", 0.0, 15.0, 8.0, 1.0)
+    d_prev = st.sidebar.slider("Outcome becomes more common (log-odds)", 0.0, 1.5, 0.7, 0.1)
+    d_cstr = st.sidebar.slider("Concept shift: predictor loses its meaning (strength)", 0.0, 1.0, 0.8, 0.1)
+    d_cmon = st.sidebar.slider("Concept shift starts in month", 0, 35, 18)
+
+    @st.cache_data(show_spinner="Simulating three years of patients...")
+    def _drift(age, prev, cstr, cmon):
+        return simulate_drift(age_shift=age, prevalence_shift=prev, concept_month=cmon, concept_strength=cstr)
+
+    dd = _drift(d_age, d_prev, d_cstr, d_cmon)
+    st.plotly_chart(plot_drift(dd), use_container_width=True)
+    st.plotly_chart(plot_psi(dd), use_container_width=True)
+    st.markdown("<div class='info-card'><b>Try this</b>: set the age shift to 0 and keep the concept shift. The drift alarm "
+                "on age stays quiet while performance degrades: input monitoring cannot see a change in P(y | x). "
+                "You also need outcome data, even if it arrives late.</div>", unsafe_allow_html=True)
+
+# ==========================================
+# WORKSPACE: CNNs & DOUBLE DESCENT (Day 10)
+# ==========================================
+elif mode == "🔲 CNNs & Double Descent":
+    st.header("🔲 Convolution, Pooling, Deconvolution & Double Descent")
+    t1, t2, t3, t4 = st.tabs(["Double descent", "Convolution", "Filters on a photo", "Pooling & upsampling"])
+    with t1:
+        c1, c2 = st.columns(2)
+        dd_n = c1.slider("Training points n", 10, 40, 20, 5)
+        dd_noise = c2.slider("Label noise", 0.0, 1.0, 0.5, 0.1)
+
+        @st.cache_data(show_spinner="Fitting models of every size...")
+        def _dd(n, noise):
+            return double_descent_curve(n_train=n, noise=noise, seeds=40)
+        st.plotly_chart(plot_double_descent(_dd(dd_n, dd_noise)), use_container_width=True)
+        st.markdown("The test error peaks where the number of parameters equals the number of training points. "
+                    "Set the noise to 0: does the peak survive?")
+    with t2:
+        c1, c2 = st.columns(2)
+        cv_r = c1.slider("Window row", 0, 3, 0)
+        cv_c = c2.slider("Window column", 0, 3, 0)
+        st.plotly_chart(plot_convolution_step((cv_r, cv_c)), use_container_width=True)
+        st.plotly_chart(plot_two_feature_maps(), use_container_width=True)
+    with t3:
+        st.plotly_chart(plot_filters_on_photo(), use_container_width=True)
+        st.plotly_chart(plot_translation_equivariance(st.slider("Shift the digit by (pixels)", 1, 4, 2)), use_container_width=True)
+    with t4:
+        st.plotly_chart(plot_max_pooling(), use_container_width=True)
+        st.plotly_chart(plot_transposed_convolution(), use_container_width=True)
+        st.plotly_chart(plot_checkerboard(), use_container_width=True)
+        st.plotly_chart(plot_upsampling_methods(st.select_slider("Upsampling factor", [2, 4, 8], value=4)), use_container_width=True)
+
+# ==========================================
+# WORKSPACE: RNNs, LSTMs & TIME SERIES (Day 11)
+# ==========================================
+elif mode == "🔁 RNNs & Time Series":
+    st.header("🔁 Recurrent Networks, Time Series & Optimisers")
+    t1, t2, t3, t4 = st.tabs(["Gradients through time", "Forecasting", "Heart rate (seq-to-seq)", "Optimisers"])
+    with t1:
+        st.plotly_chart(plot_gradient_through_time(steps=st.slider("Steps back in time", 10, 100, 50, 10)), use_container_width=True)
+    with t2:
+        c1, c2, c3 = st.columns(3)
+        fc_look = c1.slider("Lookback (days)", 7, 56, 28, 7)
+        fc_hidden = c2.slider("LSTM units", 4, 32, 16, 4)
+        fc_epochs = c3.slider("Epochs", 10, 80, 40, 10)
+
+        @st.cache_data(show_spinner="Training the LSTM (a few seconds)...")
+        def _fc(look, hidden, epochs):
+            return forecast_experiment(lookback=look, hidden=hidden, epochs=epochs)
+        fc = _fc(fc_look, fc_hidden, fc_epochs)
+        st.plotly_chart(plot_forecast_comparison(fc), use_container_width=True)
+        st.plotly_chart(plot_recursive_forecast(fc), use_container_width=True)
+        st.markdown("<div class='info-card'><b>Always compare with baselines</b>: on this mostly linear series a linear "
+                    "autoregression is hard to beat. Does any LSTM setting change that?</div>", unsafe_allow_html=True)
+    with t3:
+        c1, c2 = st.columns(2)
+        hr_hidden = c1.slider("LSTM units ", 4, 32, 16, 4)
+        hr_epochs = c2.slider("Epochs ", 10, 80, 60, 10)
+
+        @st.cache_data(show_spinner="Training the LSTM on interval sessions (about 10 seconds)...")
+        def _hr(hidden, epochs):
+            return heart_rate_experiment(hidden=hidden, epochs=epochs)
+        hr = _hr(hr_hidden, hr_epochs)
+        st.plotly_chart(plot_heart_rate(hr, k=st.slider("Test session", 0, 11, 0)), use_container_width=True)
+        st.plotly_chart(plot_lstm_states(hr), use_container_width=True)
+    with t4:
+        st.plotly_chart(plot_optimiser_paths(steps=st.slider("Steps", 20, 200, 80, 20)), use_container_width=True)
+        st.plotly_chart(plot_lr_schedules(), use_container_width=True)
+
+# ==========================================
+# WORKSPACE: RETRIEVAL & EMBEDDINGS (Day 12)
+# ==========================================
+elif mode == "📚 Retrieval & Embeddings":
+    st.header("📚 Information Retrieval & Word Embeddings")
+    t1, t2, t3 = st.tabs(["Search", "tf-idf", "Word embeddings"])
+    with t1:
+        q = st.text_input("Query", NLP_QUERY)
+        st.plotly_chart(plot_retrieval(q), use_container_width=True)
+        st.markdown("The collection: " + " ".join(f"**D{i + 1}** {d}" for i, d in enumerate(NLP_DOCS)))
+    with t2:
+        st.plotly_chart(plot_tfidf_matrix(st.slider("Terms shown", 8, 30, 18)), use_container_width=True)
+        st.plotly_chart(plot_vector_space(), use_container_width=True)
+    with t3:
+        c1, c2, c3 = st.columns(3)
+        sg_win = c1.slider("Context window", 1, 6, 2)
+        sg_dim = c2.select_slider("Dimensions", [2, 4, 8, 16, 32], value=16)
+        sg_ep = c3.slider("Epochs ", 1, 8, 4)
+
+        @st.cache_data(show_spinner="Training skip-gram (a few seconds)...")
+        def _sg(win, dim, ep):
+            return train_skipgram(window=win, dim=dim, epochs=ep)
+        sg = _sg(sg_win, sg_dim, sg_ep)
+        st.plotly_chart(plot_embedding_map(sg), use_container_width=True)
+        word = st.selectbox("Nearest neighbours of", sorted(w for w in sg["vocab"] if w in NLP_CAT_OF))
+        st.table({"word": [n for n, _ in nearest(sg, word, 5)], "cosine": [round(s, 3) for _, s in nearest(sg, word, 5)]})
+
+# ==========================================
+# WORKSPACE: ATTENTION & TRANSFORMERS (Day 13)
+# ==========================================
+elif mode == "🤖 Attention & Transformers":
+    st.header("🤖 Attention & Transformers")
+    t1, t2, t3, t4 = st.tabs(["Attention", "Next-token sampling", "Positions", "Tokenisation"])
+    with t1:
+        st.plotly_chart(plot_attention_steps(seed=st.slider("Random weights (seed)", 0, 20, 3)), use_container_width=True)
+        st.plotly_chart(plot_pronoun_attention(), use_container_width=True)
+        st.plotly_chart(plot_scaling_by_sqrt_d(), use_container_width=True)
+    with t2:
+        temp = st.slider("Temperature", 0.1, 3.0, 1.0, 0.1)
+        st.plotly_chart(plot_temperature(Ts=(temp,)), use_container_width=True)
+    with t3:
+        c1, c2 = st.columns(2)
+        pe_T = c1.slider("Positions", 16, 128, 64, 16)
+        pe_d = c2.select_slider("Dimensions", [16, 32, 64, 128], value=64)
+        st.plotly_chart(plot_positional_encoding(pe_T, pe_d), use_container_width=True)
+        st.plotly_chart(plot_rope(theta=st.slider("RoPE angle per position", 0.1, 1.0, 0.45, 0.05)), use_container_width=True)
+    with t4:
+        n_merges = st.slider("Number of BPE merges", 0, 60, 40)
+        st.plotly_chart(plot_bpe(n_merges), use_container_width=True)
+        word = st.text_input("Tokenise a word", "cardiorunner")
+        st.write(" | ".join(t.replace("_", "") for t in bpe_tokenize(word.lower(), train_bpe(BPE_CORPUS, n_merges)) if t != "_"))
+        st.plotly_chart(plot_parameter_breakdown(), use_container_width=True)
 
 st.sidebar.markdown("""
 <div style='text-align: center; color: gray; font-size: 0.8em;'>

@@ -271,15 +271,17 @@ sized(plot_dendrogram_with_cut(make_cluster_data("blobs", 60, seed=1), "ward", 5
 
 ## What Does "Closest Clusters" Mean?
 
+::: {style="font-size: 0.72em;"}
 | Linkage | Distance between clusters $A$ and $B$ | Behaviour |
 |:--|:--|:--|
 | **Single** | $\min_{a \in A,\, b \in B} d(a, b)$, the closest pair | follows chains; finds odd shapes, sensitive to noise |
 | **Complete** | $\max_{a \in A,\, b \in B} d(a, b)$, the farthest pair | compact clusters of similar diameter |
 | **Average** | mean of $d(a,b)$ over all pairs | a compromise |
 | **Ward** | increase in within-cluster sum of squares after merging | round clusters, like k-means |
+:::
 
 ```{python}
-sized(plot_linkage_comparison(), 1450, 400)
+sized(plot_linkage_comparison(), 1450, 330)
 ```
 
 ## Interpreting Hierarchical Clustering
@@ -353,6 +355,7 @@ sized(plot_k_distance(X_dbscan, k=5), 1100, 520)
 
 For two points $\mathbf{x}$ and $\mathbf{y}$ with $n$ features:
 
+::: {style="font-size: 0.78em;"}
 | Measure | Formula | Notes |
 |:--|:--|:--|
 | **Euclidean** | $\sqrt{\sum_{i}(x_i - y_i)^2}$ | straight-line distance; the default for k-means |
@@ -360,6 +363,7 @@ For two points $\mathbf{x}$ and $\mathbf{y}$ with $n$ features:
 | **Minkowski** | $\left(\sum_{i}\lvert x_i - y_i\rvert^p\right)^{1/p}$ | $p = 1$ is Manhattan, $p = 2$ is Euclidean, $p \to \infty$ is the largest single difference |
 | **Cosine similarity** | $\dfrac{\mathbf{x}\cdot\mathbf{y}}{\lVert\mathbf{x}\rVert\,\lVert\mathbf{y}\rVert} = \cos\theta$ | compares **direction**, ignoring length; common for text and embeddings |
 | **Jaccard similarity** | $\dfrac{\lvert A \cap B\rvert}{\lvert A \cup B\rvert}$ | for **sets**: shared items divided by all items |
+:::
 
 ## Manhattan vs Euclidean
 
@@ -467,6 +471,7 @@ sized(plot_outlier_types(), 1450, 470)
 
 ## Approaches
 
+::: {style="font-size: 0.72em;"}
 | Approach | Assumption about normal data | Example methods |
 |:--|:--|:--|
 | **Statistical** | follows a known distribution | z-scores, Mahalanobis distance, Gaussian mixtures |
@@ -475,6 +480,7 @@ sized(plot_outlier_types(), 1450, 470)
 | **Isolation-based** | anomalies are few and different, so easy to separate | Isolation Forest |
 | **Boundary-based** | normal data fits inside a learned boundary | One-Class SVM |
 | **Reconstruction-based** | a compressed representation explains normal data well | PCA, autoencoders |
+:::
 
 With some labelled anomalies the task becomes **supervised classification with extreme class imbalance**. With only normal examples it is **semi-supervised (novelty) detection**.
 
@@ -506,7 +512,7 @@ $$\text{score}(\mathbf{x}) = d\big(\mathbf{x},\ \mathbf{x}_{(k)}\big), \quad \te
 ```{python}
 sized(plot_point_scores(X_anom, y_anom, anom_names,
                         {"k-NN distance, k = 1": lambda X: score_knn(X, 1),
-                         "k-NN distance, k = 5": lambda X: score_knn(X, 5)}), 1350, 520)
+                         "k-NN distance, k = 5": lambda X: score_knn(X, 5)}), 1350, 470)
 ```
 
 With $k = 1$ the two **P** points vouch for each other and look normal. With $k = 5$ they stand out. But **L** is still missed: by absolute distance it looks like a normal member of the sparse cluster A.
@@ -535,7 +541,7 @@ sized(plot_point_scores(X_anom, y_anom, anom_names,
 ## Isolation Forest
 
 ```{python}
-sized(plot_isolation_paths(), 1350, 520)
+sized(plot_isolation_paths(), 1350, 400)
 ```
 
 $$s(\mathbf{x}) = 2^{-\,\mathbb{E}[h(\mathbf{x})] / c(n)}$$
@@ -555,6 +561,7 @@ The colour shows the score each method would give to **any** point in the plane.
 
 ## Choosing a Detector
 
+::: {style="font-size: 0.72em;"}
 | Method | Strengths | Weaknesses |
 |:--|:--|:--|
 | **Mahalanobis / z-score** | simple, fast, interpretable | assumes one Gaussian-like cloud |
@@ -563,6 +570,7 @@ The colour shows the score each method would give to **any** point in the plane.
 | **Isolation Forest** | fast, scales to many features and large $n$ | weaker on purely local anomalies |
 | **One-Class SVM** | flexible boundary | sensitive to the kernel and $\nu$; slow on large data |
 | **Reconstruction (PCA, autoencoder)** | works on images, signals and other high-dimensional data | needs mostly normal training data |
+:::
 
 ## Anomalies by Reconstruction Error
 

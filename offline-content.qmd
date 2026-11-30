@@ -2,13 +2,13 @@
 title: "Offline Slides"
 ---
 
-Follow these steps to get your own copy of the course content.
+Follow these steps to get your own copy of the course content. Steps 1, 2 and 3 have to be done only once.
 
 1.  Install quarto by following the instructions on this [webpage](https://quarto.org/docs/get-started/). Note that quarto is installed outside your virtual environment.
 2.  Clone this repository from github using the following command (this assumes you have git installed and configured, or have signed into your github account through github desktop):
 
 ``` bash
-git clone https://github.com/appliedml/course.git
+git clone https://github.com/kth-ddh/appliedml.git
 ```
 
 3.  From within the cloned directory, open a terminal and install the conda environment using the following command:
@@ -23,14 +23,14 @@ conda env create -f environment.yml
 conda activate appliedmlcourse
 ```
 
-5.  To view the slides (the entire website to be precise), run the following command in a terminal:
+5.  To view the slides (the entire website to be precise), run the following command in a terminal. `Ctrl + C` to stop it:
 
 ``` bash
 quarto preview --cache-refresh
 ```
 
-6.  To run the interactive demos, run the following commands in a new terminal (from within the cloned directory):
+6.  To render the slides fully, and view it as a static files without a running process:
 
 ``` bash
-conda activate appliedmlcourse && streamlit run demo_app/app.py
+quarto render --cache-refresh
 ```

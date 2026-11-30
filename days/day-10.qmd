@@ -48,13 +48,15 @@ editor: visual
 
 ## Observe
 
-🖥️ [Lecture 10 - CNNs, RNNs, LSTMs and Word Embeddings](/slides/cnn_rnn_embeddings.html)
-
-🖥️ [Lecture 10 - Segue: Double Descent](/slides/segue.html)
+🖥️ [Lecture 10 - Convolutional Neural Networks: double descent, convolution, pooling and deconvolution](/slides/cnn.html)
 
 ## Experience
 
+🎛️ [Demo app](/demo-app.html) workspace *🔲 CNNs & Double Descent*: double descent, convolution step by step, filters on a photo, pooling and upsampling.
+
 ## Experiment
+
+📓 [Day 10 exercises: double descent and convolution](/notebooks/day10_cnn.ipynb) (download, or open from the `notebooks/` folder of the course repository; see the [demo app page](/demo-app.html) for setup)
 
 ::: {style="font-size: 0.875em;"}
 Back to [course schedule](/ "Course schedule") ⏎

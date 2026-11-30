@@ -1,0 +1,9 @@
+tags.mlflow.runName,params.model,params.C,params.n_estimators,params.max_depth,metrics.cv_auc,metrics.cv_auc_std
+logistic_regression-C0.1,logistic_regression,0.1,,,0.995287738666847,0.004137000382428285
+logistic_regression-C1.0,logistic_regression,1.0,,,0.9944544476003697,0.005648151253753087
+logistic_regression-C0.01,logistic_regression,0.01,,,0.9917688115687204,0.004756411409607548
+random_forest-n_estimators300-max_depth3,random_forest,,300,3,0.9871398863866911,0.011142391773402479
+random_forest-n_estimators100-max_depth3,random_forest,,100,3,0.9862086771037623,0.012115234426787377
+random_forest-n_estimators300-max_depthNone,random_forest,,300,None,0.985253375712901,0.017257431792731117
+random_forest-n_estimators100-max_depthNone,random_forest,,100,None,0.9844287141295283,0.017891777168249613
+logistic_regression-C10.0,logistic_regression,10.0,,,0.9843887367282071,0.012433991557863577
