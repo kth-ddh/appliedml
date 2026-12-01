@@ -1,5 +1,6 @@
 ---
-title: "Setup your dev environment"
+title: "Setting up your workbench"
+subtitle: "Computer Lab 1"
 author: "Jayanth Raghothama"
 format: 
   revealjs:
@@ -11,21 +12,6 @@ format:
     incremental: false
     theme: [white]
 ---
-
-# CM1001/CM2007/CM2011
-
-Computer Lab 1
-
-# Agenda
-
-- 10:15-11:00
-  - Setting up python and virtual environments
-- 11.00-11.15
-  - Break
-- 11:15-12:00
-  - Introduction to common ML libraries (lab1.ipynb)
-  - Optional task (see end of lab1.ipynb)
-  - Assignment submission structure (last 10 minutes)
 
 # Working with python environments
 
@@ -58,7 +44,9 @@ Source: [activestate](https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.acti
 ## Options
 
 - Conda:
-  - Pro: Easy to set up and use; allows multiple python versions. Comes with a nice user interface Anaconda. Venv:
+  - Pro: Easy to set up and use; allows multiple python versions. Comes with a nice user interface Anaconda.
+  - Con: Bloated, disk space
+- Venv:
   - Pro: Easy to set up and use; built-in;
   - Pro: Handles more than python, so good to learn
   - Con: Limited in python version

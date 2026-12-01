@@ -48,7 +48,7 @@ If you cloned the repository, run `git pull` before each lab to get the latest w
 Choose a workspace from the menu in the app's sidebar. The workspaces are listed in the order of the lectures.
 
 | Workspace | What you can explore | Day |
-|----------------------|---------------------------------|:----------------:|
+|----------------------|--------------------------------|:----------------:|
 | 📊 Train / Val / Test Splits | What each subset is for, choosing $k$ on the validation set, and how much one random split varies | [3](days/day-3.qmd), [7](days/day-7.qmd) |
 | 🤝 Fairness & Bias | Error rates per patient group, measurement bias, label bias, reweighing and group thresholds | [2](days/day-2.qmd) |
 | 🤖 K-Nearest Neighbors | How $k$ shapes the decision boundary | [3](days/day-3.qmd) |

@@ -475,6 +475,7 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a>
   <ul class="collapse">
+  <li><a href="#setting-up-your-environment" id="toc-setting-up-your-environment" class="nav-link" data-scroll-target="#setting-up-your-environment">Setting up your environment</a></li>
   <li><a href="#foundations" id="toc-foundations" class="nav-link" data-scroll-target="#foundations">Foundations</a></li>
   <li><a href="#applications-in-clinical-medicine" id="toc-applications-in-clinical-medicine" class="nav-link" data-scroll-target="#applications-in-clinical-medicine">Applications in clinical medicine</a></li>
   <li><a href="#applications-in-sports-and-physiology" id="toc-applications-in-sports-and-physiology" class="nav-link" data-scroll-target="#applications-in-sports-and-physiology">Applications in sports and physiology</a></li>
@@ -511,28 +512,53 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="prepare" class="level2">
 <h2 class="anchored" data-anchor-id="prepare">Prepare</h2>
-<p>📖 Read the following:</p>
+<section id="setting-up-your-environment" class="level3">
+<h3 class="anchored" data-anchor-id="setting-up-your-environment">Setting up your environment</h3>
+<p><strong>Python and an environment manager</strong> (pick one route; the course uses conda. UV is the modern option and should work just as well, and probably faster.)</p>
+<ul>
+<li><a href="https://github.com/conda-forge/miniforge">Miniforge</a>: a small conda installer that uses the community conda-forge channel, the same channel as the course’s <code>environment.yml</code>. Recommended. (<a href="https://www.anaconda.com/download">Anaconda Distribution</a> also works: larger, with a graphical navigator.)</li>
+<li><a href="https://docs.conda.io/projects/conda/en/latest/user-guide/getting-started.html">Getting started with conda</a> and <a href="https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html">Managing environments</a>: creating, activating, exporting and sharing environments, including from an <code>environment.yml</code> file.</li>
+<li>Without conda: <a href="https://www.python.org/downloads/">python.org downloads</a>, then <a href="https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/">Installing packages using pip and virtual environments</a> and the <a href="https://docs.python.org/3/library/venv.html"><code>venv</code> documentation</a>.</li>
+<li>On Windows, the <a href="https://learn.microsoft.com/en-us/windows/wsl/install">Windows Subsystem for Linux</a> gives you a Linux terminal, which makes many tools behave as they do on macOS and Linux.</li>
+</ul>
+<p><strong>An editor and notebooks</strong></p>
+<ul>
+<li><a href="https://code.visualstudio.com/docs/python/python-tutorial">Getting started with Python in VS Code</a>, then <a href="https://code.visualstudio.com/docs/python/environments">Python environments in VS Code</a> (how to point VS Code at your conda environment) and <a href="https://code.visualstudio.com/docs/datascience/jupyter-notebooks">Jupyter notebooks in VS Code</a>.</li>
+<li>Or run notebooks in the browser: <a href="https://docs.jupyter.org/en/latest/install.html">installing Jupyter</a> and <a href="https://jupyterlab.readthedocs.io/en/stable/getting_started/installation.html">JupyterLab</a>.</li>
+</ul>
+<p><strong>The terminal and version control</strong></p>
+<ul>
+<li><a href="https://swcarpentry.github.io/shell-novice/">The Unix Shell</a> and <a href="https://swcarpentry.github.io/git-novice/">Version Control with Git</a> (Software Carpentry): short, hands-on beginner lessons.</li>
+<li><a href="https://docs.github.com/en/get-started/git-basics/set-up-git">Set up Git</a> (GitHub Docs), or <a href="https://desktop.github.com/download/">GitHub Desktop</a> if you prefer a graphical client; <a href="https://git-scm.com/book/en/v2">Pro Git</a> is the free reference book.</li>
+<li><a href="https://missing.csail.mit.edu/">The Missing Semester of Your CS Education</a> (MIT): the shell, editors, version control and debugging, the tools most people usually assume you already know.</li>
+</ul>
+<p><strong>The course environment</strong></p>
+<ul>
+<li>Clone the <a href="https://github.com/kth-ddh/appliedml/">course repository</a>, then create the environment with <code>conda env create -f environment.yml</code> and activate it with <code>conda activate appliedmlcourse</code>. The <a href="../demo-app.html">demo app page</a> and <a href="../offline-content.html">offline slides</a> walks through these steps and how to check that everything works.</li>
+</ul>
+<p>📖 Then read the following:</p>
+</section>
 <section id="foundations" class="level3">
 <h3 class="anchored" data-anchor-id="foundations">Foundations</h3>
 <ol type="1">
-<li><p>G. Wilson et al.&nbsp;(2014). “<a href="https://doi.org/10.1371/journal.pbio.1001745">Best Practices for Scientific Computing</a>.” <em>PLoS Biology</em>, 12(1), e1001745. <em>Version control, automation, testing and documentation: the habits that make code trustworthy.</em></p></li>
-<li><p>G. Wilson et al.&nbsp;(2017). “<a href="https://doi.org/10.1371/journal.pcbi.1005510">Good enough practices in scientific computing</a>.” <em>PLoS Computational Biology</em>, 13(6), e1005510. <em>A shorter, more pragmatic follow-up: the minimum every project should do.</em></p></li>
-<li><p>G. K. Sandve, A. Nekrutenko, J. Taylor and E. Hovig (2013). “<a href="https://doi.org/10.1371/journal.pcbi.1003285">Ten Simple Rules for Reproducible Computational Research</a>.” <em>PLoS Computational Biology</em>, 9(10), e1003285. <em>Record every step, version everything, and avoid manual data manipulation.</em></p></li>
-<li><p>J. F. Pimentel, L. Murta, V. Braganholo and J. Freire (2019). “<a href="https://doi.org/10.1109/MSR.2019.00077">A Large-Scale Study About Quality and Reproducibility of Jupyter Notebooks</a>.” <em>2019 IEEE/ACM 16th International Conference on Mining Software Repositories (MSR)</em>, pp.&nbsp;507–517. <em>Analysed over a million notebooks on GitHub and found that few re-run with the same results. Read it before you trust a notebook.</em></p></li>
+<li><p>G. Wilson et al.&nbsp;(2014). “<a href="https://doi.org/10.1371/journal.pbio.1001745">Best Practices for Scientific Computing</a>.” <em>PLoS Biology</em>, 12(1), e1001745.</p></li>
+<li><p>G. Wilson et al.&nbsp;(2017). “<a href="https://doi.org/10.1371/journal.pcbi.1005510">Good enough practices in scientific computing</a>.” <em>PLoS Computational Biology</em>, 13(6), e1005510.</p></li>
+<li><p>G. K. Sandve, A. Nekrutenko, J. Taylor and E. Hovig (2013). “<a href="https://doi.org/10.1371/journal.pcbi.1003285">Ten Simple Rules for Reproducible Computational Research</a>.” <em>PLoS Computational Biology</em>, 9(10), e1003285.</p></li>
+<li><p>J. F. Pimentel, L. Murta, V. Braganholo and J. Freire (2019). “<a href="https://doi.org/10.1109/MSR.2019.00077">A Large-Scale Study About Quality and Reproducibility of Jupyter Notebooks</a>.” <em>2019 IEEE/ACM 16th International Conference on Mining Software Repositories (MSR)</em>, pp.&nbsp;507–517.</p></li>
 </ol>
 </section>
 <section id="applications-in-clinical-medicine" class="level3">
 <h3 class="anchored" data-anchor-id="applications-in-clinical-medicine">Applications in clinical medicine</h3>
 <ol start="5" type="1">
-<li><p>M. B. A. McDermott et al.&nbsp;(2021). “<a href="https://doi.org/10.1126/scitranslmed.abb1655">Reproducibility in machine learning for health research: Still a ways to go</a>.” <em>Science Translational Medicine</em>, 13(586), eabb1655. <em>Compares reproducibility in machine learning for health with other ML fields, and finds that health lags behind on sharing code and data.</em></p></li>
-<li><p>M. Roberts et al.&nbsp;(2021). “<a href="https://doi.org/10.1038/s42256-021-00307-0">Common pitfalls and recommendations for using machine learning to detect and prognosticate for COVID-19 using chest radiographs and CT scans</a>.” <em>Nature Machine Intelligence</em>, 3(3), 199–217. <em>A review of hundreds of COVID-19 models that concludes almost none were fit for clinical use, often because of undocumented data and methods.</em></p></li>
+<li><p>M. B. A. McDermott et al.&nbsp;(2021). “<a href="https://doi.org/10.1126/scitranslmed.abb1655">Reproducibility in machine learning for health research: Still a ways to go</a>.” <em>Science Translational Medicine</em>, 13(586), eabb1655.</p></li>
+<li><p>M. Roberts et al.&nbsp;(2021). “<a href="https://doi.org/10.1038/s42256-021-00307-0">Common pitfalls and recommendations for using machine learning to detect and prognosticate for COVID-19 using chest radiographs and CT scans</a>.” <em>Nature Machine Intelligence</em>, 3(3), 199–217.</p></li>
 </ol>
 </section>
 <section id="applications-in-sports-and-physiology" class="level3">
 <h3 class="anchored" data-anchor-id="applications-in-sports-and-physiology">Applications in sports and physiology</h3>
 <ol start="7" type="1">
-<li><p>A. L. Goldberger et al.&nbsp;(2000). “<a href="https://doi.org/10.1161/01.CIR.101.23.e215">PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiologic Signals</a>.” <em>Circulation</em>, 101(23), e215–e220. <em>The open repository behind much physiological machine-learning research: a model for sharing data together with the tools to read it.</em></p></li>
-<li><p>A. R. Caldwell et al.&nbsp;(2020). “<a href="https://doi.org/10.1007/s40279-019-01227-1">Moving Sport and Exercise Science Forward: A Call for the Adoption of More Transparent Research Practices</a>.” <em>Sports Medicine</em>, 50(3), 449–459. <em>Pre-registration, open data and open code in sport science: why they matter and how to start.</em></p></li>
+<li><p>A. L. Goldberger et al.&nbsp;(2000). “<a href="https://doi.org/10.1161/01.CIR.101.23.e215">PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiologic Signals</a>.” <em>Circulation</em>, 101(23), e215–e220.</p></li>
+<li><p>A. R. Caldwell et al.&nbsp;(2020). “<a href="https://doi.org/10.1007/s40279-019-01227-1">Moving Sport and Exercise Science Forward: A Call for the Adoption of More Transparent Research Practices</a>.” <em>Sports Medicine</em>, 50(3), 449–459.</p></li>
 </ol>
 </section>
 </section>

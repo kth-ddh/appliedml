@@ -12,36 +12,27 @@ editor: visual
 
 1.  Chapters 3 (Linear Regression), 4 (Classification), 6 (Linear Model Selection and Regularization), 8 (Tree-Based Methods) and 9 (Support Vector Machines) of [An Introduction to Statistical Learning](https://www.statlearning.com/).
 
-2.  A. E. Hoerl and R. W. Kennard (1970). "[Ridge Regression: Biased Estimation for Nonorthogonal Problems](https://doi.org/10.1080/00401706.1970.10488634)." *Technometrics*, 12(1), 55–67.
-    *The original L2 penalty: accept a little bias to make coefficients far more stable.*
+2.  A. E. Hoerl and R. W. Kennard (1970). "[Ridge Regression: Biased Estimation for Nonorthogonal Problems](https://doi.org/10.1080/00401706.1970.10488634)." *Technometrics*, 12(1), 55–67. *The original L2 penalty: accept a little bias to make coefficients far more stable.*
 
-3.  R. Tibshirani (1996). "[Regression Shrinkage and Selection via the Lasso](https://doi.org/10.1111/j.2517-6161.1996.tb02080.x)." *Journal of the Royal Statistical Society: Series B*, 58(1), 267–288.
-    *Introduces the L1 penalty, which shrinks coefficients and sets some exactly to zero.*
+3.  R. Tibshirani (1996). "[Regression Shrinkage and Selection via the Lasso](https://doi.org/10.1111/j.2517-6161.1996.tb02080.x)." *Journal of the Royal Statistical Society: Series B*, 58(1), 267–288. *Introduces the L1 penalty, which shrinks coefficients and sets some exactly to zero.*
 
-4.  H. Zou and T. Hastie (2005). "[Regularization and Variable Selection via the Elastic Net](https://doi.org/10.1111/j.1467-9868.2005.00503.x)." *Journal of the Royal Statistical Society: Series B*, 67(2), 301–320.
-    *Combines ridge and lasso to handle groups of correlated features.*
+4.  H. Zou and T. Hastie (2005). "[Regularization and Variable Selection via the Elastic Net](https://doi.org/10.1111/j.1467-9868.2005.00503.x)." *Journal of the Royal Statistical Society: Series B*, 67(2), 301–320. *Combines ridge and lasso to handle groups of correlated features.*
 
-5.  J. R. Quinlan (1986). "[Induction of Decision Trees](https://doi.org/10.1007/BF00116251)." *Machine Learning*, 1(1), 81–106.
-    *The ID3 algorithm: growing a tree by repeatedly choosing the split with the largest information gain.*
+5.  J. R. Quinlan (1986). "[Induction of Decision Trees](https://doi.org/10.1007/BF00116251)." *Machine Learning*, 1(1), 81–106. *The ID3 algorithm: growing a tree by repeatedly choosing the split with the largest information gain.*
 
-6.  C. Cortes and V. Vapnik (1995). "[Support-Vector Networks](https://doi.org/10.1007/BF00994018)." *Machine Learning*, 20(3), 273–297.
-    *The soft-margin SVM and the kernel trick.*
+6.  C. Cortes and V. Vapnik (1995). "[Support-Vector Networks](https://doi.org/10.1007/BF00994018)." *Machine Learning*, 20(3), 273–297. *The soft-margin SVM and the kernel trick.*
 
 ### Applications in clinical medicine
 
-7.  P. W. F. Wilson et al. (1998). "[Prediction of Coronary Heart Disease Using Risk Factor Categories](https://doi.org/10.1161/01.CIR.97.18.1837)." *Circulation*, 97(18), 1837–1847.
-    *The Framingham risk score: a regression model that has shaped clinical practice for decades.*
+7.  P. W. F. Wilson et al. (1998). "[Prediction of Coronary Heart Disease Using Risk Factor Categories](https://doi.org/10.1161/01.CIR.97.18.1837)." *Circulation*, 97(18), 1837–1847. *The Framingham risk score: a regression model that has shaped clinical practice for decades.*
 
-8.  E. Christodoulou et al. (2019). "[A systematic review shows no performance benefit of machine learning over logistic regression for clinical prediction models](https://doi.org/10.1016/j.jclinepi.2019.02.004)." *Journal of Clinical Epidemiology*, 110, 12–22.
-    *When studies compare fairly, plain logistic regression often matches more complex models on clinical data.*
+8.  E. Christodoulou et al. (2019). "[A systematic review shows no performance benefit of machine learning over logistic regression for clinical prediction models](https://doi.org/10.1016/j.jclinepi.2019.02.004)." *Journal of Clinical Epidemiology*, 110, 12–22. *When studies compare fairly, plain logistic regression often matches more complex models on clinical data.*
 
 ### Applications in sports and physiology
 
-9.  H. Tanaka, K. D. Monahan and D. R. Seals (2001). "[Age-predicted maximal heart rate revisited](https://doi.org/10.1016/S0735-1097(00)01054-8)." *Journal of the American College of Cardiology*, 37(1), 153–156.
-    *A meta-analysis that replaced "220 − age" with a better-fitting regression line, HRmax = 208 − 0.7 × age.*
+9.  H. Tanaka, K. D. Monahan and D. R. Seals (2001). "[Age-predicted maximal heart rate revisited](https://doi.org/10.1016/S0735-1097(00)01054-8)." *Journal of the American College of Cardiology*, 37(1), 153–156. *A meta-analysis that replaced "220 − age" with a better-fitting regression line, HRmax = 208 − 0.7 × age.*
 
-10. A. Rossi et al. (2018). "[Effective injury forecasting in soccer with GPS training data and machine learning](https://doi.org/10.1371/journal.pone.0201264)." *PLOS ONE*, 13(7), e0201264.
-    *Uses decision trees on GPS training-load data to forecast player injuries, with interpretable rules coaches can act on.*
+10. A. Rossi et al. (2018). "[Effective injury forecasting in soccer with GPS training data and machine learning](https://doi.org/10.1371/journal.pone.0201264)." *PLOS ONE*, 13(7), e0201264. *Uses decision trees on GPS training-load data to forecast player injuries, with interpretable rules coaches can act on.*
 
 ## Observe
 

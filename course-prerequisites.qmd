@@ -14,7 +14,7 @@ The course is designed to be accessible to most students. We begin with the assu
 
 - Linear Algebra
 
-- Mathematical Foundations of Computing:
+- [Mathematical Foundations of Computing](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/introduction-finite-automata-regular-expressions/):
 
   - Finite Automata
 
@@ -23,6 +23,8 @@ The course is designed to be accessible to most students. We begin with the assu
   - Convex Optimization
 
 ## Programming
+
+See the preparatory material for [day 3](days/day-3.html) for a detailed breakdown of the following.
 
 - The ability to code in idiomatic [Python](https://jakevdp.github.io/PythonDataScienceHandbook/), and a familiarity with the following libraries:
 

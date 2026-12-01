@@ -33,7 +33,7 @@
     "href": "course-prerequisites.html#programming",
     "title": "Prerequisites",
     "section": "Programming",
-    "text": "Programming\n\nThe ability to code in idiomatic Python, and a familiarity with the following libraries:\n\nPandas\nNumpy\nPlotly\n\nA basic development environment, preferably using an IDE (PyCharm/VSCode)\nThe ability to work with virtual environments, preferably using Conda or Venv\nKnowledge of, and experience in working with git\nSQL knowledge will help, but is not required\n\nIf you want to be able to view this website and slides offline, you will need Quarto and Streamlit, apart from Python.",
+    "text": "Programming\nSee the preparatory material for day 3 for a detailed breakdown of the following.\n\nThe ability to code in idiomatic Python, and a familiarity with the following libraries:\n\nPandas\nNumpy\nPlotly\n\nA basic development environment, preferably using an IDE (PyCharm/VSCode)\nThe ability to work with virtual environments, preferably using Conda or Venv\nKnowledge of, and experience in working with git\nSQL knowledge will help, but is not required\n\nIf you want to be able to view this website and slides offline, you will need Quarto and Streamlit, apart from Python.",
     "crumbs": [
       "Course information",
       "Prerequisites"
@@ -181,7 +181,7 @@
     "href": "computing-access.html",
     "title": "Computing access",
     "section": "",
-    "text": "The assignments and labs are designed for you to be able to complete on your personal machines. If you need access to more computing resources, please try one of the following options:\n\nGoogle Colab\nKTH Cloud\n\nPlease note that troubleshooting access or other issues for either of these resources is not supported by the course. KTH Cloud is a fairly robust resource with dedicated, in-house support and is the preferred option.\nGoogle Colab is a free resource that is more likely to have issues, but it can be used if you don’t have access to KTH Cloud. If you choose to use Google Colab, please make sure to save your work frequently and keep local copies of your files as well.",
+    "text": "The assignments and labs are designed for you to be able to complete on your personal machines. If you need access to more computing resources, please try one of the following options:\n\nGoogle Colab\nKTH Cloud\n\nPlease note that troubleshooting access or other issues for either of these resources is not supported by the course. KTH Cloud is a fairly robust resource with dedicated, in-house support and is the preferred option.\nGoogle Colab is a free resource that is more likely to have issues, but it can be used if you don’t have access to KTH Cloud.\nIrrespective of the choice of non-local compute, it is your responsibility to save your work frequently and keep local copies of your files as well.",
     "crumbs": [
       "Computing",
       "Access"
@@ -1146,56 +1146,56 @@
   {
     "objectID": "slides/lab1.html#why",
     "href": "slides/lab1.html#why",
-    "title": "Setup your dev environment",
+    "title": "Setting up your workbench",
     "section": "Why?",
     "text": "Why?\n\nRisk of not starting with proper environment management: imminent & unavoidable factory reset\nSource: activestate"
   },
   {
     "objectID": "slides/lab1.html#what-is-a-virtual-environment",
     "href": "slides/lab1.html#what-is-a-virtual-environment",
-    "title": "Setup your dev environment",
+    "title": "Setting up your workbench",
     "section": "What is a virtual environment?",
     "text": "What is a virtual environment?\n“A Python virtual environment consists of two essential components: the Python interpreter that the virtual environment runs on and a folder containing third-party libraries installed in the virtual environment. These virtual environments are isolated from the other virtual environments, which means any changes on dependencies installed in a virtual environment don’t affect the dependencies of the other virtual environments or the system-wide libraries. Thus, we can create multiple virtual environments with different Python versions, plus different libraries or the same libraries in different versions.”\nSource: dataquest"
   },
   {
     "objectID": "slides/lab1.html#options",
     "href": "slides/lab1.html#options",
-    "title": "Setup your dev environment",
+    "title": "Setting up your workbench",
     "section": "Options",
-    "text": "Options\n\nConda:\n\nPro: Easy to set up and use; allows multiple python versions. Comes with a nice user interface Anaconda. Venv:\nPro: Easy to set up and use; built-in;\nPro: Handles more than python, so good to learn\nCon: Limited in python version\n\nPyenv + Virtualenv (or virtualenvwrapper)\n\nPro: allows multiple python versions;\nCon: Less easy to install;"
+    "text": "Options\n\nConda:\n\nPro: Easy to set up and use; allows multiple python versions. Comes with a nice user interface Anaconda.\nCon: Bloated, disk space\n\nVenv:\n\nPro: Easy to set up and use; built-in;\nPro: Handles more than python, so good to learn\nCon: Limited in python version\n\nPyenv + Virtualenv (or virtualenvwrapper)\n\nPro: allows multiple python versions;\nCon: Less easy to install;"
   },
   {
     "objectID": "slides/lab1.html#install-and-test-conda",
     "href": "slides/lab1.html#install-and-test-conda",
-    "title": "Setup your dev environment",
+    "title": "Setting up your workbench",
     "section": "Install and Test Conda",
     "text": "Install and Test Conda\nWindows:\nwinget install -e --id Anaconda.Anaconda3\nUbuntu (replace wget link with latest version):\napt update && apt upgrade -y\napt install curl wget -y\ncd /tmp\nwget https://repo.anaconda.com/archive/Anaconda3-2024.10-1-Linux-x86_64.sh\nsha256sum Anaconda3-2024.10-1-Linux-x86_64.sh\nbash Anaconda3-2024.10-1-Linux-x86_64.sh\nsource ~/.bashrc\nMacos:\nbrew install --cask anaconda\nTest:\nconda info"
   },
   {
     "objectID": "slides/lab1.html#install-vscode",
     "href": "slides/lab1.html#install-vscode",
-    "title": "Setup your dev environment",
+    "title": "Setting up your workbench",
     "section": "Install VSCode",
     "text": "Install VSCode\nWindows:\nwinget install -e --id Microsoft.VisualStudioCode\nUbuntu:\nDownload VSCode\nsudo dpkg -i ~/path/to/code_1.XXX.deb\nMacos:\nbrew install --cask visual-studio-code"
   },
   {
     "objectID": "slides/lab1.html#vscode-extensions-and-demo",
     "href": "slides/lab1.html#vscode-extensions-and-demo",
-    "title": "Setup your dev environment",
+    "title": "Setting up your workbench",
     "section": "VSCode Extensions and Demo",
     "text": "VSCode Extensions and Demo"
   },
   {
     "objectID": "slides/lab1.html#hello-world",
     "href": "slides/lab1.html#hello-world",
-    "title": "Setup your dev environment",
+    "title": "Setting up your workbench",
     "section": "Hello World!",
     "text": "Hello World!\n\nCreate a folder and a jupyter notebook: any filename with .ipynb extension\nCreate a virtual environment with:\n\nconda create –name environmentname\n\nActivate virtual environment:\n\nconda activate environmentname\n\nChoose the environment as the Python interpreter in VSCode\nRun a simple hello world:\n\nprint(\"Hello, World!\")\n\nDeactivate the virtual environment\n\nconda deactivate"
   },
   {
     "objectID": "slides/lab1.html#advanced-test",
     "href": "slides/lab1.html#advanced-test",
-    "title": "Setup your dev environment",
+    "title": "Setting up your workbench",
     "section": "Advanced Test",
     "text": "Advanced Test\n\nNavigate to computing/offline_slides\nComplete the steps in a NEW folder"
   },
@@ -1293,7 +1293,7 @@
   {
     "objectID": "slides/lab1.html#git",
     "href": "slides/lab1.html#git",
-    "title": "Setup your dev environment",
+    "title": "Setting up your workbench",
     "section": "Git",
     "text": "Git"
   },
@@ -1810,7 +1810,7 @@
     "href": "days/day-0.html",
     "title": "Programmers will always begin their index at 0",
     "section": "",
-    "text": "📖 Read the course information\n📖 Read the prerequisites and ensure you have completed those\n📖 Ensure there are no discrepancies with the schedule\n📖 Go through the assignments on Canvas\n\nBack to course schedule ⏎",
+    "text": "📖 Read the course information\n📖 Read the prerequisites and ensure you have completed those\n📖 Ensure there are no discrepancies with the schedule on this website as compared to the official schedule on TimeEdit\n📖 Go through the assignments on Canvas\n\nBack to course schedule ⏎",
     "crumbs": [
       "Daily Materials",
       "Day 0"
@@ -1821,7 +1821,7 @@
     "href": "days/day-0.html#prepare",
     "title": "Programmers will always begin their index at 0",
     "section": "",
-    "text": "📖 Read the course information\n📖 Read the prerequisites and ensure you have completed those\n📖 Ensure there are no discrepancies with the schedule\n📖 Go through the assignments on Canvas\n\nBack to course schedule ⏎",
+    "text": "📖 Read the course information\n📖 Read the prerequisites and ensure you have completed those\n📖 Ensure there are no discrepancies with the schedule on this website as compared to the official schedule on TimeEdit\n📖 Go through the assignments on Canvas\n\nBack to course schedule ⏎",
     "crumbs": [
       "Daily Materials",
       "Day 0"
@@ -1832,7 +1832,7 @@
     "href": "days/day-3.html",
     "title": "Setting Up Your Workbench",
     "section": "",
-    "text": "📖 Read the following:\n\n\n\nG. Wilson et al. (2014). “Best Practices for Scientific Computing.” PLoS Biology, 12(1), e1001745. Version control, automation, testing and documentation: the habits that make code trustworthy.\nG. Wilson et al. (2017). “Good enough practices in scientific computing.” PLoS Computational Biology, 13(6), e1005510. A shorter, more pragmatic follow-up: the minimum every project should do.\nG. K. Sandve, A. Nekrutenko, J. Taylor and E. Hovig (2013). “Ten Simple Rules for Reproducible Computational Research.” PLoS Computational Biology, 9(10), e1003285. Record every step, version everything, and avoid manual data manipulation.\nJ. F. Pimentel, L. Murta, V. Braganholo and J. Freire (2019). “A Large-Scale Study About Quality and Reproducibility of Jupyter Notebooks.” 2019 IEEE/ACM 16th International Conference on Mining Software Repositories (MSR), pp. 507–517. Analysed over a million notebooks on GitHub and found that few re-run with the same results. Read it before you trust a notebook.\n\n\n\n\n\nM. B. A. McDermott et al. (2021). “Reproducibility in machine learning for health research: Still a ways to go.” Science Translational Medicine, 13(586), eabb1655. Compares reproducibility in machine learning for health with other ML fields, and finds that health lags behind on sharing code and data.\nM. Roberts et al. (2021). “Common pitfalls and recommendations for using machine learning to detect and prognosticate for COVID-19 using chest radiographs and CT scans.” Nature Machine Intelligence, 3(3), 199–217. A review of hundreds of COVID-19 models that concludes almost none were fit for clinical use, often because of undocumented data and methods.\n\n\n\n\n\nA. L. Goldberger et al. (2000). “PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiologic Signals.” Circulation, 101(23), e215–e220. The open repository behind much physiological machine-learning research: a model for sharing data together with the tools to read it.\nA. R. Caldwell et al. (2020). “Moving Sport and Exercise Science Forward: A Call for the Adoption of More Transparent Research Practices.” Sports Medicine, 50(3), 449–459. Pre-registration, open data and open code in sport science: why they matter and how to start.",
+    "text": "Python and an environment manager (pick one route; the course uses conda. UV is the modern option and should work just as well, and probably faster.)\n\nMiniforge: a small conda installer that uses the community conda-forge channel, the same channel as the course’s environment.yml. Recommended. (Anaconda Distribution also works: larger, with a graphical navigator.)\nGetting started with conda and Managing environments: creating, activating, exporting and sharing environments, including from an environment.yml file.\nWithout conda: python.org downloads, then Installing packages using pip and virtual environments and the venv documentation.\nOn Windows, the Windows Subsystem for Linux gives you a Linux terminal, which makes many tools behave as they do on macOS and Linux.\n\nAn editor and notebooks\n\nGetting started with Python in VS Code, then Python environments in VS Code (how to point VS Code at your conda environment) and Jupyter notebooks in VS Code.\nOr run notebooks in the browser: installing Jupyter and JupyterLab.\n\nThe terminal and version control\n\nThe Unix Shell and Version Control with Git (Software Carpentry): short, hands-on beginner lessons.\nSet up Git (GitHub Docs), or GitHub Desktop if you prefer a graphical client; Pro Git is the free reference book.\nThe Missing Semester of Your CS Education (MIT): the shell, editors, version control and debugging, the tools most people usually assume you already know.\n\nThe course environment\n\nClone the course repository, then create the environment with conda env create -f environment.yml and activate it with conda activate appliedmlcourse. The demo app page and offline slides walks through these steps and how to check that everything works.\n\n📖 Then read the following:\n\n\n\n\nG. Wilson et al. (2014). “Best Practices for Scientific Computing.” PLoS Biology, 12(1), e1001745.\nG. Wilson et al. (2017). “Good enough practices in scientific computing.” PLoS Computational Biology, 13(6), e1005510.\nG. K. Sandve, A. Nekrutenko, J. Taylor and E. Hovig (2013). “Ten Simple Rules for Reproducible Computational Research.” PLoS Computational Biology, 9(10), e1003285.\nJ. F. Pimentel, L. Murta, V. Braganholo and J. Freire (2019). “A Large-Scale Study About Quality and Reproducibility of Jupyter Notebooks.” 2019 IEEE/ACM 16th International Conference on Mining Software Repositories (MSR), pp. 507–517.\n\n\n\n\n\nM. B. A. McDermott et al. (2021). “Reproducibility in machine learning for health research: Still a ways to go.” Science Translational Medicine, 13(586), eabb1655.\nM. Roberts et al. (2021). “Common pitfalls and recommendations for using machine learning to detect and prognosticate for COVID-19 using chest radiographs and CT scans.” Nature Machine Intelligence, 3(3), 199–217.\n\n\n\n\n\nA. L. Goldberger et al. (2000). “PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiologic Signals.” Circulation, 101(23), e215–e220.\nA. R. Caldwell et al. (2020). “Moving Sport and Exercise Science Forward: A Call for the Adoption of More Transparent Research Practices.” Sports Medicine, 50(3), 449–459.",
     "crumbs": [
       "Daily Materials",
       "Day 3"
@@ -1843,7 +1843,7 @@
     "href": "days/day-3.html#prepare",
     "title": "Setting Up Your Workbench",
     "section": "",
-    "text": "📖 Read the following:\n\n\n\nG. Wilson et al. (2014). “Best Practices for Scientific Computing.” PLoS Biology, 12(1), e1001745. Version control, automation, testing and documentation: the habits that make code trustworthy.\nG. Wilson et al. (2017). “Good enough practices in scientific computing.” PLoS Computational Biology, 13(6), e1005510. A shorter, more pragmatic follow-up: the minimum every project should do.\nG. K. Sandve, A. Nekrutenko, J. Taylor and E. Hovig (2013). “Ten Simple Rules for Reproducible Computational Research.” PLoS Computational Biology, 9(10), e1003285. Record every step, version everything, and avoid manual data manipulation.\nJ. F. Pimentel, L. Murta, V. Braganholo and J. Freire (2019). “A Large-Scale Study About Quality and Reproducibility of Jupyter Notebooks.” 2019 IEEE/ACM 16th International Conference on Mining Software Repositories (MSR), pp. 507–517. Analysed over a million notebooks on GitHub and found that few re-run with the same results. Read it before you trust a notebook.\n\n\n\n\n\nM. B. A. McDermott et al. (2021). “Reproducibility in machine learning for health research: Still a ways to go.” Science Translational Medicine, 13(586), eabb1655. Compares reproducibility in machine learning for health with other ML fields, and finds that health lags behind on sharing code and data.\nM. Roberts et al. (2021). “Common pitfalls and recommendations for using machine learning to detect and prognosticate for COVID-19 using chest radiographs and CT scans.” Nature Machine Intelligence, 3(3), 199–217. A review of hundreds of COVID-19 models that concludes almost none were fit for clinical use, often because of undocumented data and methods.\n\n\n\n\n\nA. L. Goldberger et al. (2000). “PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiologic Signals.” Circulation, 101(23), e215–e220. The open repository behind much physiological machine-learning research: a model for sharing data together with the tools to read it.\nA. R. Caldwell et al. (2020). “Moving Sport and Exercise Science Forward: A Call for the Adoption of More Transparent Research Practices.” Sports Medicine, 50(3), 449–459. Pre-registration, open data and open code in sport science: why they matter and how to start.",
+    "text": "Python and an environment manager (pick one route; the course uses conda. UV is the modern option and should work just as well, and probably faster.)\n\nMiniforge: a small conda installer that uses the community conda-forge channel, the same channel as the course’s environment.yml. Recommended. (Anaconda Distribution also works: larger, with a graphical navigator.)\nGetting started with conda and Managing environments: creating, activating, exporting and sharing environments, including from an environment.yml file.\nWithout conda: python.org downloads, then Installing packages using pip and virtual environments and the venv documentation.\nOn Windows, the Windows Subsystem for Linux gives you a Linux terminal, which makes many tools behave as they do on macOS and Linux.\n\nAn editor and notebooks\n\nGetting started with Python in VS Code, then Python environments in VS Code (how to point VS Code at your conda environment) and Jupyter notebooks in VS Code.\nOr run notebooks in the browser: installing Jupyter and JupyterLab.\n\nThe terminal and version control\n\nThe Unix Shell and Version Control with Git (Software Carpentry): short, hands-on beginner lessons.\nSet up Git (GitHub Docs), or GitHub Desktop if you prefer a graphical client; Pro Git is the free reference book.\nThe Missing Semester of Your CS Education (MIT): the shell, editors, version control and debugging, the tools most people usually assume you already know.\n\nThe course environment\n\nClone the course repository, then create the environment with conda env create -f environment.yml and activate it with conda activate appliedmlcourse. The demo app page and offline slides walks through these steps and how to check that everything works.\n\n📖 Then read the following:\n\n\n\n\nG. Wilson et al. (2014). “Best Practices for Scientific Computing.” PLoS Biology, 12(1), e1001745.\nG. Wilson et al. (2017). “Good enough practices in scientific computing.” PLoS Computational Biology, 13(6), e1005510.\nG. K. Sandve, A. Nekrutenko, J. Taylor and E. Hovig (2013). “Ten Simple Rules for Reproducible Computational Research.” PLoS Computational Biology, 9(10), e1003285.\nJ. F. Pimentel, L. Murta, V. Braganholo and J. Freire (2019). “A Large-Scale Study About Quality and Reproducibility of Jupyter Notebooks.” 2019 IEEE/ACM 16th International Conference on Mining Software Repositories (MSR), pp. 507–517.\n\n\n\n\n\nM. B. A. McDermott et al. (2021). “Reproducibility in machine learning for health research: Still a ways to go.” Science Translational Medicine, 13(586), eabb1655.\nM. Roberts et al. (2021). “Common pitfalls and recommendations for using machine learning to detect and prognosticate for COVID-19 using chest radiographs and CT scans.” Nature Machine Intelligence, 3(3), 199–217.\n\n\n\n\n\nA. L. Goldberger et al. (2000). “PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiologic Signals.” Circulation, 101(23), e215–e220.\nA. R. Caldwell et al. (2020). “Moving Sport and Exercise Science Forward: A Call for the Adoption of More Transparent Research Practices.” Sports Medicine, 50(3), 449–459.",
     "crumbs": [
       "Daily Materials",
       "Day 3"
