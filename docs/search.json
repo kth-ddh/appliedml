@@ -2616,7 +2616,7 @@
     "href": "course-prerequisites.html#programming",
     "title": "Prerequisites",
     "section": "Programming",
-    "text": "Programming\nSee the preparatory material for day 3 for a detailed breakdown of the following.\n\nThe ability to code in idiomatic Python, and a familiarity with the following libraries:\n\nPandas\nNumpy\nPlotly\n\nA basic development environment, preferably using an IDE (PyCharm/VSCode)\nThe ability to work with virtual environments, preferably using Conda or Venv\nKnowledge of, and experience in working with git\nSQL knowledge will help, but is not required\n\nIf you want to be able to view this website and slides offline, you will need Quarto and Streamlit, apart from Python.",
+    "text": "Programming\nSee the preparatory material for day 3 for a detailed breakdown of the following.\n\nThe ability to code in idiomatic Python, and a familiarity with the following libraries:\n\nPandas\nNumpy\nPlotly\nPytorch\n\nA basic development environment, preferably using an IDE (PyCharm/VSCode)\nThe ability to work with virtual environments, preferably using Conda or Venv\nKnowledge of, and experience in working with git\nSQL knowledge will help, but is not required\n\nIf you want to be able to view this website and slides offline, you will need Quarto and Streamlit, apart from Python.",
     "crumbs": [
       "Course information",
       "Prerequisites"
@@ -5459,5 +5459,16 @@
     "title": "Transformers and Large Language Models",
     "section": "Further Reading and Interactive Tools",
     "text": "Further Reading and Interactive Tools\n\nJ. Alammar, The Illustrated Transformer\n3Blue1Brown, Neural networks, chapters 5–6: GPT and attention\nB. Bycroft, LLM Visualization: a 3-D walk through GPT\nTransformer Explainer: GPT-2 running in the browser\nL. Voita, NLP Course for You: language modelling and attention\nA. Karpathy, nanoGPT: a GPT in a few hundred lines of PyTorch"
+  },
+  {
+    "objectID": "course-prerequisites.html#textbooks",
+    "href": "course-prerequisites.html#textbooks",
+    "title": "Prerequisites",
+    "section": "Textbooks",
+    "text": "Textbooks\nFor detailed explanations beyond the preparatory material:\nhttps://www.cs.cornell.edu/jeh/book.pdf\nhttps://arxiv.org/pdf/2301.04856\nhttp://www.mmds.org/",
+    "crumbs": [
+      "Course information",
+      "Prerequisites"
+    ]
   }
 ]

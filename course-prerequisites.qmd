@@ -28,11 +28,13 @@ See the preparatory material for [day 3](days/day-3.html) for a detailed breakdo
 
 - The ability to code in idiomatic [Python](https://jakevdp.github.io/PythonDataScienceHandbook/), and a familiarity with the following libraries:
 
-  - Pandas
+  - [Pandas](https://bitbucket.org/hrojas/learn-pandas/src/master/)
 
-  - Numpy
+  - [Numpy](https://numpy.org/devdocs/user/quickstart.html)
 
   - Plotly
+
+  - [Pytorch](https://docs.pytorch.org/tutorials/)
 
 - A basic development environment, preferably using an IDE (PyCharm/VSCode)
 
@@ -43,3 +45,13 @@ See the preparatory material for [day 3](days/day-3.html) for a detailed breakdo
 - SQL knowledge will help, but is not required
 
 If you want to be able to view this website and slides offline, you will need Quarto and Streamlit, apart from Python.
+
+## Textbooks
+
+For detailed explanations beyond the preparatory material:
+
+<https://www.cs.cornell.edu/jeh/book.pdf>
+
+<https://arxiv.org/pdf/2301.04856>
+
+<http://www.mmds.org/>
