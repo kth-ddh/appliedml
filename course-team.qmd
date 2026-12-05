@@ -19,5 +19,5 @@ title: "Teaching team"
 | Name               | Office hours      | Location                         |
 |--------------------|-------------------|----------------------------------|
 | Ulrika Eriksson    | Tuesdays 10 - 11  | 7th Floor Corridor, Flemingsberg |
-| Andrew Dwi Permana |                   |                                  |
+| Andrew Dwi Permana | Thursday 13 - 14  | 7th Floor Corridor, Flemingsberg |
 | Fangnan Xu         | Wednesday 10 - 11 | 7th Floor, Near the makerspaces  |
