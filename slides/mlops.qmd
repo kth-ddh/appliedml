@@ -1,6 +1,6 @@
 ---
 title: "MLOps with MLflow"
-subtitle: "Tracking experiments, datasets and models, from notebook to production"
+subtitle: "Tracking experiments, datasets and models: from notebook to production"
 author: "Jayanth Raghothama"
 format:
   revealjs:
@@ -43,12 +43,12 @@ def sized(fig, width=1200, height=560):
 
 ## Today
 
-1. **Why MLOps:** what goes wrong between a good notebook and a model people can rely on.
-2. **Reproducibility foundations:** versioning code, data, environments and randomness.
-3. **MLflow tracking:** logging runs, parameters, metrics and artifacts; comparing and searching experiments.
-4. **Tracking datasets:** knowing exactly which data trained which model.
-5. **Models and the registry:** saving, versioning, loading and serving models.
-6. **Monitoring:** dataset shift, drift detection and when to retrain.
+1.  **Why MLOps:** what goes wrong between a good notebook and a model people can rely on.
+2.  **Reproducibility foundations:** versioning code, data, environments and randomness.
+3.  **MLflow tracking:** logging runs, parameters, metrics and artifacts; comparing and searching experiments.
+4.  **Tracking datasets:** knowing exactly which data trained which model.
+5.  **Models and the registry:** saving, versioning, loading and serving models.
+6.  **Monitoring:** dataset shift, drift detection and when to retrain.
 
 All code on these slides was run with **MLflow 3.1** and scikit-learn 1.6; the outputs shown are real.
 
@@ -82,7 +82,7 @@ sized(plot_lifecycle(), 1200, 620)
 
 ::: {style="font-size: 0.72em;"}
 | What | Why it matters | How |
-|---|---|---|
+|------------------------|------------------------|------------------------|
 | **Code** | the model is a function of the code | git; commit before every experiment you want to keep |
 | **Data** | same code + different data = different model | immutable raw data, hashes, MLflow datasets, DVC |
 | **Environment** | library versions change defaults and results | `environment.yml` / `requirements.txt` with pinned versions |
@@ -93,9 +93,9 @@ sized(plot_lifecycle(), 1200, 620)
 
 ## A Project Layout That Scales
 
-:::: {.columns}
+::::: columns
 ::: {.column width="45%"}
-```text
+``` text
 diabetes-risk/
 ├── data/
 │   ├── raw/           # never edited by hand
@@ -112,12 +112,13 @@ diabetes-risk/
 └── README.md
 ```
 :::
+
 ::: {.column width="55%"}
 - **Raw data is read-only.** Every cleaning step is code, so it can be re-run (Lecture 5).
 - **Notebooks to explore, scripts to produce.** Anything that creates a model you might keep goes into `src/` and is run from the command line.
 - **Configuration outside the code:**
 
-```yaml
+``` yaml
 # configs/train.yaml
 data: data/processed/diabetes_v3.csv
 target: outcome
@@ -128,11 +129,11 @@ model:
   C: 0.1
 ```
 :::
-::::
+:::::
 
 ## Seeds and Environments
 
-```python
+``` python
 import random, numpy as np
 
 SEED = 42
@@ -142,7 +143,7 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, strati
 model = RandomForestClassifier(n_estimators=300, random_state=SEED)
 ```
 
-```bash
+``` bash
 conda env export --from-history > environment.yml     # what you asked for
 pip freeze > requirements.txt                          # exact installed versions
 ```
@@ -156,7 +157,7 @@ pip freeze > requirements.txt                          # exact installed version
 
 ::: {style="font-size: 0.8em;"}
 | Component | What it does |
-|---|---|
+|------------------------------------|------------------------------------|
 | **Tracking** | records every run: parameters, metrics, tags, artifacts, input datasets, source code version |
 | **Tracking UI** | browse, filter, sort and compare runs; plot metrics side by side |
 | **Models** | a standard format to save a model with its environment, signature and an input example |
@@ -170,7 +171,7 @@ Open source, framework-agnostic (scikit-learn, PyTorch, XGBoost, Keras, …), an
 
 ::: {style="font-size: 0.75em;"}
 | Term | Meaning | Example |
-|---|---|---|
+|------------------------|------------------------|------------------------|
 | **Experiment** | a named group of related runs | `breast-cancer-diagnosis` |
 | **Run** | one execution of your training code | `logreg-baseline`, run id `d1afd553…` |
 | **Parameter** | an input you chose (logged once) | `C = 1.0`, `max_depth = 3` |
@@ -182,12 +183,12 @@ Open source, framework-agnostic (scikit-learn, PyTorch, XGBoost, Keras, …), an
 
 ## Getting Started
 
-```bash
+``` bash
 conda env update -f environment.yml      # the course environment includes mlflow; or: pip install mlflow
 mlflow server --backend-store-uri sqlite:///mlflow.db --port 5000    # tracking server + UI
 ```
 
-```python
+``` python
 import mlflow
 
 mlflow.set_tracking_uri("http://127.0.0.1:5000")      # or "sqlite:///mlflow.db" without a server
@@ -200,7 +201,7 @@ mlflow.set_experiment("breast-cancer-diagnosis")       # created on first use
 
 ## Your First Tracked Run
 
-```python
+``` python
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
@@ -224,14 +225,15 @@ with mlflow.start_run(run_name="logreg-baseline") as run:
 
 ## What Gets Stored
 
-:::: {.columns}
+::::: columns
 ::: {.column width="42%"}
 ![The logged artifact `confusion_matrix.png`](img/mlops_confusion_matrix.png){height="420"}
 :::
+
 ::: {.column width="58%"}
 The logged model is a folder:
 
-```text
+``` text
 model/
 ├── MLmodel                    # flavours, signature, versions
 ├── model.pkl                  # the fitted pipeline
@@ -243,11 +245,11 @@ model/
 
 Plus, for every run: the parameters, metrics, tags, start and end time, user, the source script and, if run inside a git repository, the **commit hash** (tag `mlflow.source.git.commit`).
 :::
-::::
+:::::
 
 ## Comparing Many Runs
 
-```python
+``` python
 from sklearn.model_selection import cross_val_score, StratifiedKFold
 cv = StratifiedKFold(5, shuffle=True, random_state=0)
 
@@ -265,13 +267,13 @@ with mlflow.start_run(run_name="model-sweep"):                       # parent ru
 
 ## Searching Runs From Code
 
-```python
+``` python
 runs = mlflow.search_runs(experiment_names=["breast-cancer-diagnosis"],
                           filter_string="params.model != ''", order_by=["metrics.cv_auc DESC"])
 runs[["tags.mlflow.runName", "params.model", "metrics.cv_auc", "metrics.cv_auc_std"]].head(4)
 ```
 
-```text
+``` text
                      tags.mlflow.runName         params.model  metrics.cv_auc  metrics.cv_auc_std
                 logistic_regression-C0.1  logistic_regression        0.995288            0.004137
                 logistic_regression-C1.0  logistic_regression        0.994454            0.005648
@@ -291,9 +293,9 @@ The differences between the top runs are smaller than their standard deviations:
 
 ## Logging Metrics Over Time
 
-:::: {.columns}
+::::: columns
 ::: {.column width="48%"}
-```python
+``` python
 from sklearn.linear_model import SGDClassifier
 
 with mlflow.start_run(run_name="sgd-epochs"):
@@ -311,23 +313,24 @@ with mlflow.start_run(run_name="sgd-epochs"):
 
 Read the history back with `MlflowClient().get_metric_history(run_id, "test_acc")`.
 :::
+
 ::: {.column width="52%"}
 ```{python}
 sized(plot_metric_history(), 800, 560)
 ```
 :::
-::::
+:::::
 
 ## Autologging
 
-```python
+``` python
 mlflow.sklearn.autolog()                     # also: mlflow.pytorch, mlflow.xgboost, mlflow.keras ...
 
 with mlflow.start_run(run_name="rf-autolog"):
     RandomForestClassifier(n_estimators=100, max_depth=5, random_state=0).fit(X_train, y_train)
 ```
 
-```text
+``` text
 params (19):  bootstrap, ccp_alpha, class_weight, criterion, max_depth, max_features, ...
 metrics:      training_accuracy_score 0.993, training_f1_score 0.993, training_log_loss 0.049,
               training_roc_auc 1.000, ...
@@ -351,7 +354,7 @@ artifacts:    training_confusion_matrix.png, training_roc_curve.png, training_pr
 
 ## Which Data Trained This Model?
 
-```python
+``` python
 train_ds = mlflow.data.from_pandas(train_df, source="sklearn.datasets.load_breast_cancer",
                                    name="wdbc-train", targets="target")
 test_ds = mlflow.data.from_pandas(test_df, source="sklearn.datasets.load_breast_cancer",
@@ -364,7 +367,7 @@ with mlflow.start_run(run_name="logreg-baseline"):
 print(train_ds.name, train_ds.digest, train_ds.profile)
 ```
 
-```text
+``` text
 wdbc-train 81e5769c {'num_rows': 426, 'num_elements': 13206}
 ```
 
@@ -376,7 +379,7 @@ wdbc-train 81e5769c {'num_rows': 426, 'num_elements': 13206}
 - **Never overwrite**: save each new extract as a new file (`diabetes_2026-02-01.csv`) or a new folder, and keep raw data read-only.
 - **Record a hash** of every file you train on:
 
-```python
+``` python
 import hashlib
 def file_sha256(path):
     h = hashlib.sha256()
@@ -394,7 +397,7 @@ mlflow.log_artifact("data/processed/feature_list.txt")      # small files can be
 
 ## Validate the Data Before Training
 
-```python
+``` python
 def check_data(df):
     expected = {"age", "bmi", "glucose", "blood_pressure", "outcome"}
     assert expected <= set(df.columns), f"missing columns: {expected - set(df.columns)}"
@@ -416,7 +419,7 @@ with mlflow.start_run():
 
 ## Loading a Logged Model
 
-```python
+``` python
 info = mlflow.sklearn.log_model(model, name="model", input_example=X_train.head(3))
 print(info.model_uri)                   # models:/m-72e3f944...
 
@@ -432,7 +435,7 @@ sk_model.predict_proba(X_test.head(5))
 
 ## The Model Registry
 
-```python
+``` python
 from mlflow import MlflowClient
 
 mv = mlflow.register_model(info.model_uri, "breast-cancer-classifier")     # creates version 1, 2, ...
@@ -443,7 +446,7 @@ model = mlflow.pyfunc.load_model("models:/breast-cancer-classifier@champion")
 model.predict(X_test.head(5))
 ```
 
-```text
+``` text
 Successfully registered model 'breast-cancer-classifier'.
 Created version '1' of model 'breast-cancer-classifier'.
 array([1, 0, 1, 1, 0])
@@ -454,17 +457,17 @@ array([1, 0, 1, 1, 0])
 
 ## Serving a Model
 
-```bash
+``` bash
 export MLFLOW_TRACKING_URI=sqlite:///mlflow.db
 mlflow models serve -m "models:/breast-cancer-classifier@champion" --port 5001 --env-manager local
 ```
 
-```bash
+``` bash
 curl -X POST http://127.0.0.1:5001/invocations -H "Content-Type: application/json" \
      -d '{"dataframe_split": {"columns": ["mean radius", "mean texture", "..."], "data": [[17.99, 10.38, "..."]]}}'
 ```
 
-```text
+``` text
 {"predictions": [0, 1, 0]}
 ```
 
@@ -476,7 +479,7 @@ curl -X POST http://127.0.0.1:5001/invocations -H "Content-Type: application/jso
 
 ::: {style="font-size: 0.75em;"}
 | Section | Questions to answer |
-|---|---|
+|------------------------------------|------------------------------------|
 | **Intended use** | Who uses it, for what decision? What is out of scope? |
 | **Training data** | Source, dates, inclusion criteria, prevalence, known gaps (dataset name and digest) |
 | **Evaluation** | Metrics with confidence intervals, on which data, at which threshold; calibration |
@@ -492,7 +495,7 @@ A model card (Mitchell et al., 2019) can be written as markdown and logged as an
 ## Dataset Shift
 
 | Kind | What changes | Example |
-|---|---|---|
+|------------------------|------------------------|------------------------|
 | **Covariate shift** | the inputs $P(X)$ | an older patient population; a new wearable with a different sensor |
 | **Prior (label) shift** | the outcome rate $P(Y)$ | a flu season; a different league or competition level |
 | **Concept shift** | the relationship $P(Y \mid X)$ | a new lab assay or treatment guideline; a rule change in a sport |
@@ -518,6 +521,7 @@ $$\text{PSI} = \sum_{b} (a_b - e_b)\,\ln\frac{a_b}{e_b}$$
 
 ::: {.callout-tip appearance="simple" icon="false"}
 ## In plain words
+
 **What the equation does:** split a feature into bins using the training data. $e_b$ is the fraction of training data in bin $b$, $a_b$ the fraction of this month's data. Each bin adds a penalty that grows when the two fractions differ, in either direction.
 
 **What it means for the model:** outcomes (and so accuracy) often arrive weeks or months late, but inputs are available immediately. Monitoring input distributions gives an **early warning**; it says the population has changed, not that the model is wrong, so it triggers an investigation, not an automatic retrain.
@@ -550,7 +554,7 @@ $$\text{PSI} = \sum_{b} (a_b - e_b)\,\ln\frac{a_b}{e_b}$$
 
 ::: {style="font-size: 0.8em;"}
 | Pitfall | Fix |
-|---|---|
+|------------------------------------|------------------------------------|
 | Choosing the model by the logged **test** score | Select by cross-validation; touch the test set once |
 | Runs left open after a crash (`start_run` without `with`) | Always use `with mlflow.start_run():` |
 | Every run named `run_1`, nothing tagged | Name runs by their settings; tag data version and stage |
@@ -564,32 +568,32 @@ $$\text{PSI} = \sum_{b} (a_b - e_b)\,\ln\frac{a_b}{e_b}$$
 
 ## Key Takeaways
 
-1. The model is a small part of an ML system; **reproducibility and traceability** are what make it trustworthy.
-2. Version **code, data, environment, configuration, seeds and models**. Keep raw data read-only and every transformation in code.
-3. **MLflow tracking** records parameters, metrics, artifacts, datasets and the code version for every run; `search_runs` and the UI make experiments comparable.
-4. Log **datasets** with digests and validate data before training, so you always know which data produced which model.
-5. The **model registry** gives versioned models with aliases; applications load `@champion`. Document models with **model cards**.
-6. After deployment, **monitor** inputs, outputs and outcomes: shift degrades models quietly, and calibration often breaks first.
+1.  The model is a small part of an ML system; **reproducibility and traceability** are what make it trustworthy.
+2.  Version **code, data, environment, configuration, seeds and models**. Keep raw data read-only and every transformation in code.
+3.  **MLflow tracking** records parameters, metrics, artifacts, datasets and the code version for every run; `search_runs` and the UI make experiments comparable.
+4.  Log **datasets** with digests and validate data before training, so you always know which data produced which model.
+5.  The **model registry** gives versioned models with aliases; applications load `@champion`. Document models with **model cards**.
+6.  After deployment, **monitor** inputs, outputs and outcomes: shift degrades models quietly, and calibration often breaks first.
 
 ## Lab 4: Track Your Lab 2 Model
 
-1. Update the course environment (`conda env update -f environment.yml`, which now includes MLflow) and start a server with a SQLite backend.
-2. Log the cleaned diabetes data from Lab 2 as training and test **datasets**, and log a data-check summary.
-3. Track at least **six runs**: a baseline (most-frequent class), logistic regression with three values of $C$, and two random forests. Select by 5-fold cross-validated AUC, using nested runs.
-4. Use `search_runs` to find the best run, then evaluate it **once** on the test set and log the test AUC, a calibration plot and a confusion matrix.
-5. Register the model, give it the alias `champion`, load it by alias in a fresh Python session, and predict for five patients.
-6. Write a short model card and log it as an artifact.
+1.  Update the course environment (`conda env update -f environment.yml`, which now includes MLflow) and start a server with a SQLite backend.
+2.  Log the cleaned diabetes data from Lab 2 as training and test **datasets**, and log a data-check summary.
+3.  Track at least **six runs**: a baseline (most-frequent class), logistic regression with three values of $C$, and two random forests. Select by 5-fold cross-validated AUC, using nested runs.
+4.  Use `search_runs` to find the best run, then evaluate it **once** on the test set and log the test AUC, a calibration plot and a confusion matrix.
+5.  Register the model, give it the alias `champion`, load it by alias in a fresh Python session, and predict for five patients.
+6.  Write a short model card and log it as an artifact.
 
 ## Check Your Understanding
 
-1. Two runs have identical parameters and code but different test AUCs. Name three things MLflow can tell you that might explain the difference.
-2. Why should an application load `models:/diabetes-risk@champion` rather than a `.pkl` file?
-3. `mlflow.sklearn.autolog()` reports a training AUC of 1.00 for a random forest. What would you log in addition?
-4. A deployed model's input PSI for patient age jumps to 0.35, but no outcomes have arrived yet. What do you do?
+1.  Two runs have identical parameters and code but different test AUCs. Name three things MLflow can tell you that might explain the difference.
+2.  Why should an application load `models:/diabetes-risk@champion` rather than a `.pkl` file?
+3.  `mlflow.sklearn.autolog()` reports a training AUC of 1.00 for a random forest. What would you log in addition?
+4.  A deployed model's input PSI for patient age jumps to 0.35, but no outcomes have arrived yet. What do you do?
 
-::: {.notes}
-1. Different dataset digests (different data), different git commits or package versions (logged requirements), different random seeds (if logged as parameters), different run times/users.
-2. The alias decouples the application from the file: promoting, rolling back or retraining only moves the alias; the registry keeps versions, lineage to the run, metrics and data; file paths break and give no history.
-3. Cross-validated or held-out validation metrics, and the final test metrics; ideally calibration and subgroup performance. Training metrics of a forest are close to perfect by construction.
-4. Investigate: check whether the population or data pipeline changed (new site, unit change, bug); review recent predictions and alert rates; plan a re-evaluation as outcomes arrive; do not retrain automatically on unverified data.
+::: notes
+1.  Different dataset digests (different data), different git commits or package versions (logged requirements), different random seeds (if logged as parameters), different run times/users.
+2.  The alias decouples the application from the file: promoting, rolling back or retraining only moves the alias; the registry keeps versions, lineage to the run, metrics and data; file paths break and give no history.
+3.  Cross-validated or held-out validation metrics, and the final test metrics; ideally calibration and subgroup performance. Training metrics of a forest are close to perfect by construction.
+4.  Investigate: check whether the population or data pipeline changed (new site, unit change, bug); review recent predictions and alert rates; plan a re-evaluation as outcomes arrive; do not retrain automatically on unverified data.
 :::

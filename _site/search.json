@@ -192,7 +192,7 @@
     "href": "course-organization.html",
     "title": "Course Information",
     "section": "",
-    "text": "Click here to get a copy of the Kurs PM.",
+    "text": "The Kurs PM can be found on Canvas.",
     "crumbs": [
       "Course information",
       "Organization"
@@ -313,7 +313,7 @@
     "href": "course-organization.html#labs",
     "title": "Course Information",
     "section": "Labs",
-    "text": "Labs\nIn labs, you will get support to setup your development environment, and get started with your first data mining and modeling task. The labs are meant to provide practical support. For CM1001, labs will include one assessed submission. You are expected to apply the concepts discussed in lecture to various data analysis scenarios, with a focus on the computation.",
+    "text": "Labs\nIn labs, you will get support to setup your development environment, and get started with your first data mining and modeling task. The labs are meant to provide practical support. You are expected to apply the concepts discussed in lecture to various data analysis scenarios, with a focus on the computation.",
     "crumbs": [
       "Course information",
       "Organization"
@@ -335,7 +335,7 @@
     "href": "course-organization.html#tips-for-success",
     "title": "Course Information",
     "section": "Tips for success",
-    "text": "Tips for success\nYour success on this course depends on the effort you put into it. The course has been structured such that the responsibility of learning is on you. Your TAs and I will help you by providing you with material and answering questions, but to get the most out of this course, it is essential to:\n\nRead all the preparatory material before every lecture.\nAsk questions. If anything at all is unclear, ask.\nDo the playground and exercises. Even though these are not graded or formally assessed, they will help you gain a deeper understanding of how models and mining work far better than just the assignments alone. It’s not enough to just mechanically plow through the exercises, ask yourself how these exercises relate to earlier material.\nDon’t procrastinate. The material is layered, and built on top of each other. Every week builds on the previous one, and if something is unclear in Week 2, the subsequent weeks will become more confusing.",
+    "text": "Tips for success\nYour success on this course depends on the effort you put into it. The course has been structured such that the responsibility of learning is on you. Your TAs and the course responsible will help you by providing you with material and answering questions, but to get the most out of this course, it is essential to:\n\nRead all the preparatory material before every lecture.\nAsk questions. If anything at all is unclear, ask.\nDo the playground and exercises. Even though these are not graded or formally assessed, they will help you gain a deeper understanding of how models and mining work far better than just the assignments alone. It’s not enough to just mechanically plow through the exercises, ask yourself how these exercises relate to earlier material.\nDon’t procrastinate. The material is layered, and built on top of each other. Every week builds on the previous one, and if something is unclear in Week 2, the subsequent weeks will become more confusing.",
     "crumbs": [
       "Course information",
       "Organization"
@@ -357,7 +357,7 @@
     "href": "course-organization.html#course-policies",
     "title": "Course Information",
     "section": "Course policies",
-    "text": "Course policies\n\nAcademic integrity\nIt is your responsibility to understand and follow KTH policies regarding academic integrity, including doing one’s own work, following proper citation of sources, and adhering to guidance around group work projects.\n\n\nAI Policy\nNo use of AI is allowed in the course. A huge volume of code is available on the web to solve any number of problems. You may make use of any online resources (e.g. StackOverflow) but you must explicitly cite any code you directly use. Any generated or recycled code (or writing) that is discovered and is not explicitly cited will be treated as plagiarism.",
+    "text": "Course policies\n\nAcademic integrity\nIt is your responsibility to understand and follow KTH policies regarding academic integrity, including doing one’s own work, following proper citation of sources, and adhering to guidance around group work projects.\n\n\nAI Policy\nNo use of AI is allowed in the course. Despite the widespread use of models of programming, this policy is meant to ensure your learning outcomes are met, and to ensure you understand the concepts. A huge volume of code is available on the web to solve any number of problems. You may make use of any online resources (e.g. StackOverflow) but you must explicitly cite any code you directly use. Any generated or recycled code or writing that is discovered and is not explicitly cited will be treated as plagiarism.",
     "crumbs": [
       "Course information",
       "Organization"
@@ -1540,7 +1540,7 @@
     "href": "course-team.html#office-hours",
     "title": "Teaching team",
     "section": "Office Hours",
-    "text": "Office Hours\n\n\n\nName\nOffice hours\nLocation\n\n\n\n\nUlrika Eriksson\n\n\n\n\nAndrew Dwi Permana\n\n\n\n\nFangnan Xu",
+    "text": "Office Hours\n\n\n\n\n\n\n\n\nName\nOffice hours\nLocation\n\n\n\n\nUlrika Eriksson\nTuesdays 10 - 11\n7th Floor Corridor, Flemingsberg\n\n\nAndrew Dwi Permana\n\n\n\n\nFangnan Xu\nWednesday 10 - 11\n7th Floor, Near the makerspaces",
     "crumbs": [
       "Course information",
       "Teaching team"
@@ -1558,7 +1558,7 @@
     "href": "slides/ethics.html#a-thought-experiment",
     "title": "Pandora’s Box",
     "section": "A Thought Experiment",
-    "text": "A Thought Experiment\n\n\n\n\n\n\nMany people would throw the switch, but not push the person. The outcomes are identical, yet benefit and harm do not weigh equally."
+    "text": "A Thought Experiment\n\n\n\n\n\n\nMany people would pull the lever, but not push the person. The outcomes are identical, yet how a harm comes about matters to us. Machine-learning systems make such trade-offs implicitly, at scale, in every threshold and loss function."
   },
   {
     "objectID": "slides/ethics.html#what-is-ethics",
@@ -1887,7 +1887,7 @@
     "href": "days/day-2.html",
     "title": "Ethics",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence\n\n\n\n\nL. Floridi and J. Cowls (2019). “A Unified Framework of Five Principles for AI in Society.” Harvard Data Science Review, 1(1). The framework the lecture is built on: beneficence, non-maleficence, autonomy, justice and explicability.\nA. Jobin, M. Ienca and E. Vayena (2019). “The global landscape of AI ethics guidelines.” Nature Machine Intelligence, 1(9), 389–399. A review of 84 ethics guidelines: where they agree, and where they leave the hard questions open.\n\n\n\n\n\nA. J. Vickers and E. B. Elkin (2006). “Decision Curve Analysis: A Novel Method for Evaluating Prediction Models.” Medical Decision Making, 26(6), 565–574. Net benefit: whether acting on a model is better than treating everyone or no one.\n\n\n\n\n\nS. G. Finlayson et al. (2021). “The Clinician and Dataset Shift in Artificial Intelligence.” New England Journal of Medicine, 385(3), 283–286. How changes in patients, equipment and practice quietly break deployed clinical models.\nR. Shokri, M. Stronati, C. Song and V. Shmatikov (2017). “Membership Inference Attacks Against Machine Learning Models.” 2017 IEEE Symposium on Security and Privacy (SP), pp. 3–18. A trained model can reveal who was in its training data.\nC. Dwork and A. Roth (2014). “The Algorithmic Foundations of Differential Privacy.” Foundations and Trends in Theoretical Computer Science, 9(3–4), 211–487. The standard introduction to differential privacy; chapters 1–3 cover the definition and the Laplace mechanism.\n\n\n\n\n\nK. Goddard, A. Roudsari and J. C. Wyatt (2012). “Automation bias: a systematic review of frequency, effect mediators, and mitigators.” Journal of the American Medical Informatics Association, 19(1), 121–127. Why a human in the loop is not automatically a safeguard, and what helps.\n\n\n\n\n\nZ. Obermeyer, B. Powers, C. Vogeli and S. Mullainathan (2019). “Dissecting racial bias in an algorithm used to manage the health of populations.” Science, 366(6464), 447–453. Label bias in practice: using health-care cost as a proxy for need.\nJ. Buolamwini and T. Gebru (2018). “Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification.” Proceedings of the 1st Conference on Fairness, Accountability and Transparency, PMLR 81, 77–91. Measuring error rates per subgroup exposed what overall accuracy hid.\nM. W. Sjoding, R. P. Dickson, T. J. Iwashyna, S. E. Gay and T. S. Valley (2020). “Racial Bias in Pulse Oximetry Measurement.” New England Journal of Medicine, 383(25), 2477–2478. Measurement bias in a device that clinical models take as input.\nJ. Kleinberg, S. Mullainathan and M. Raghavan (2017). “Inherent Trade-Offs in the Fair Determination of Risk Scores.” 8th Innovations in Theoretical Computer Science Conference (ITCS 2017). Why calibration and equal error rates cannot both hold when base rates differ.\n\n\n\n\n\nC. Rudin (2019). “Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead.” Nature Machine Intelligence, 1(5), 206–215. The case for models that are interpretable by design.\nS. Wachter, B. Mittelstadt and C. Russell (2018). “Counterfactual Explanations Without Opening the Black Box: Automated Decisions and the GDPR.” Harvard Journal of Law & Technology, 31(2), 841–887. “What would have to change for a different decision?” as an explanation and a route to recourse.\nT. Gebru et al. (2021). “Datasheets for datasets.” Communications of the ACM, 64(12), 86–92. Documenting why and how a dataset was made, and what it should and should not be used for.\nRegulation (EU) 2024/1689 (the EU AI Act). Official Journal of the European Union, 2024. The risk-based rules for AI in the EU, including requirements for high-risk systems such as medical devices.\n\n\n\n\n\nK. Karkazis and J. R. Fishman (2017). “Tracking U.S. Professional Athletes: The Ethics of Biometric Technologies.” The American Journal of Bioethics, 17(1), 45–60. Privacy, consent and power when teams collect athletes’ physiological data.",
     "crumbs": [
       "Daily Materials",
       "Day 2"
@@ -1898,7 +1898,7 @@
     "href": "days/day-2.html#prepare",
     "title": "Ethics",
     "section": "",
-    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence",
+    "text": "📖 Read the following:\n\nEmily M. Bender, Timnit Gebru, Angelina McMillan-Major, and Margaret Mitchell. 2021. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’21). Association for Computing Machinery, New York, NY, USA, 610–623.\nGebru, T., & Torres, Émile P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday, 29(4).\nZuboff, Shoshana, “Caveat Usor: Surveillance Capitalism as Epistemic Inequality,” in Kevin Werbach ed., After the Digital Tornado, Cambridge University Press, Cambridge: 2020., Available at SSRN: https://ssrn.com/abstract=3809169\nZuboff, Shoshana, Big Other: Surveillance Capitalism and the Prospects of an Information Civilization (April 4, 2015). Journal of Information Technology (2015) 30, 75–89. doi:10.1057/jit.2015.5, Available at SSRN: https://ssrn.com/abstract=2594754\nUNESCO Ethics of Artificial Intelligence\n\n\n\n\nL. Floridi and J. Cowls (2019). “A Unified Framework of Five Principles for AI in Society.” Harvard Data Science Review, 1(1). The framework the lecture is built on: beneficence, non-maleficence, autonomy, justice and explicability.\nA. Jobin, M. Ienca and E. Vayena (2019). “The global landscape of AI ethics guidelines.” Nature Machine Intelligence, 1(9), 389–399. A review of 84 ethics guidelines: where they agree, and where they leave the hard questions open.\n\n\n\n\n\nA. J. Vickers and E. B. Elkin (2006). “Decision Curve Analysis: A Novel Method for Evaluating Prediction Models.” Medical Decision Making, 26(6), 565–574. Net benefit: whether acting on a model is better than treating everyone or no one.\n\n\n\n\n\nS. G. Finlayson et al. (2021). “The Clinician and Dataset Shift in Artificial Intelligence.” New England Journal of Medicine, 385(3), 283–286. How changes in patients, equipment and practice quietly break deployed clinical models.\nR. Shokri, M. Stronati, C. Song and V. Shmatikov (2017). “Membership Inference Attacks Against Machine Learning Models.” 2017 IEEE Symposium on Security and Privacy (SP), pp. 3–18. A trained model can reveal who was in its training data.\nC. Dwork and A. Roth (2014). “The Algorithmic Foundations of Differential Privacy.” Foundations and Trends in Theoretical Computer Science, 9(3–4), 211–487. The standard introduction to differential privacy; chapters 1–3 cover the definition and the Laplace mechanism.\n\n\n\n\n\nK. Goddard, A. Roudsari and J. C. Wyatt (2012). “Automation bias: a systematic review of frequency, effect mediators, and mitigators.” Journal of the American Medical Informatics Association, 19(1), 121–127. Why a human in the loop is not automatically a safeguard, and what helps.\n\n\n\n\n\nZ. Obermeyer, B. Powers, C. Vogeli and S. Mullainathan (2019). “Dissecting racial bias in an algorithm used to manage the health of populations.” Science, 366(6464), 447–453. Label bias in practice: using health-care cost as a proxy for need.\nJ. Buolamwini and T. Gebru (2018). “Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification.” Proceedings of the 1st Conference on Fairness, Accountability and Transparency, PMLR 81, 77–91. Measuring error rates per subgroup exposed what overall accuracy hid.\nM. W. Sjoding, R. P. Dickson, T. J. Iwashyna, S. E. Gay and T. S. Valley (2020). “Racial Bias in Pulse Oximetry Measurement.” New England Journal of Medicine, 383(25), 2477–2478. Measurement bias in a device that clinical models take as input.\nJ. Kleinberg, S. Mullainathan and M. Raghavan (2017). “Inherent Trade-Offs in the Fair Determination of Risk Scores.” 8th Innovations in Theoretical Computer Science Conference (ITCS 2017). Why calibration and equal error rates cannot both hold when base rates differ.\n\n\n\n\n\nC. Rudin (2019). “Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead.” Nature Machine Intelligence, 1(5), 206–215. The case for models that are interpretable by design.\nS. Wachter, B. Mittelstadt and C. Russell (2018). “Counterfactual Explanations Without Opening the Black Box: Automated Decisions and the GDPR.” Harvard Journal of Law & Technology, 31(2), 841–887. “What would have to change for a different decision?” as an explanation and a route to recourse.\nT. Gebru et al. (2021). “Datasheets for datasets.” Communications of the ACM, 64(12), 86–92. Documenting why and how a dataset was made, and what it should and should not be used for.\nRegulation (EU) 2024/1689 (the EU AI Act). Official Journal of the European Union, 2024. The risk-based rules for AI in the EU, including requirements for high-risk systems such as medical devices.\n\n\n\n\n\nK. Karkazis and J. R. Fishman (2017). “Tracking U.S. Professional Athletes: The Ethics of Biometric Technologies.” The American Journal of Bioethics, 17(1), 45–60. Privacy, consent and power when teams collect athletes’ physiological data.",
     "crumbs": [
       "Daily Materials",
       "Day 2"
@@ -3345,14 +3345,14 @@
     "href": "slides/unsupervised.html#weakness-starting-centres",
     "title": "Unsupervised Learning",
     "section": "Weakness: Starting Centres",
-    "text": "Weakness: Starting Centres\n\n\n                                                \n\n\nFix: run k-means many times from different starts and keep the lowest inertia (n_init in scikit-learn), and use k-means++, which spreads the starting centres out."
+    "text": "Weakness: Starting Centres\n\n\n                            \n                                            \n\n\nFix: run k-means many times from different starts and keep the lowest inertia (n_init in scikit-learn), and use k-means++, which spreads the starting centres out."
   },
   {
     "objectID": "slides/unsupervised.html#weakness-outliers",
     "href": "slides/unsupervised.html#weakness-outliers",
     "title": "Unsupervised Learning",
     "section": "Weakness: Outliers",
-    "text": "Weakness: Outliers\n\n\n                                                \n\n\nThe squared distance in \\(J\\) lets one extreme point pull a centre towards it. k-medoids, which uses actual data points as centres, is more robust."
+    "text": "Weakness: Outliers\n\n\n                            \n                                            \n\n\nThe squared distance in \\(J\\) lets one extreme point pull a centre towards it. k-medoids, which uses actual data points as centres, is more robust."
   },
   {
     "objectID": "slides/unsupervised.html#weakness-cluster-shape",
@@ -3380,14 +3380,14 @@
     "href": "slides/unsupervised.html#choosing-k-elbow-and-silhouette",
     "title": "Unsupervised Learning",
     "section": "Choosing k: Elbow and Silhouette",
-    "text": "Choosing k: Elbow and Silhouette\n\n\n                                                \n\n\n\nElbow: inertia always falls as \\(k\\) grows. Look for the point where adding clusters stops helping much.\nSilhouette: pick the \\(k\\) with the highest mean score.\nNeither is a law. Use them alongside what the clusters mean."
+    "text": "Choosing k: Elbow and Silhouette\n\n\n                            \n                                            \n\n\n\nElbow: inertia always falls as \\(k\\) grows. Look for the point where adding clusters stops helping much.\nSilhouette: pick the \\(k\\) with the highest mean score.\nNeither is a law. Use them alongside what the clusters mean."
   },
   {
     "objectID": "slides/unsupervised.html#silhouette-analysis",
     "href": "slides/unsupervised.html#silhouette-analysis",
     "title": "Unsupervised Learning",
     "section": "Silhouette Analysis",
-    "text": "Silhouette Analysis\n\n\n                                                \n\n\nEach bar is one point. Wide, even clusters with few negative values indicate a good clustering. If labels are available for some data, external measures such as the adjusted Rand index compare clusters with known groups."
+    "text": "Silhouette Analysis\n\n\n                            \n                                            \n\n\nEach bar is one point. Wide, even clusters with few negative values indicate a good clustering. If labels are available for some data, external measures such as the adjusted Rand index compare clusters with known groups."
   },
   {
     "objectID": "slides/unsupervised.html#agglomerative-clustering",
@@ -3401,7 +3401,7 @@
     "href": "slides/unsupervised.html#the-algorithm-and-the-dendrogram",
     "title": "Unsupervised Learning",
     "section": "The Algorithm and the Dendrogram",
-    "text": "The Algorithm and the Dendrogram\n\n\n                                                \n\n\n\nThe dendrogram records every merge. The height of a join is the distance between the two clusters merged.\nIt gives not one clustering but a whole family: cut the tree at any height to get a number of clusters."
+    "text": "The Algorithm and the Dendrogram\n\n\n                            \n                                            \n\n\n\nThe dendrogram records every merge. The height of a join is the distance between the two clusters merged.\nIt gives not one clustering but a whole family: cut the tree at any height to get a number of clusters."
   },
   {
     "objectID": "slides/unsupervised.html#what-does-closest-clusters-mean",
@@ -3443,7 +3443,7 @@
     "href": "slides/unsupervised.html#choosing-eps-the-k-distance-graph",
     "title": "Unsupervised Learning",
     "section": "Choosing eps: The k-distance Graph",
-    "text": "Choosing eps: The k-distance Graph\n\n\n                                                \n\n\n\nSet \\(k\\) = MinPts. A common starting point is MinPts ≈ 2 × the number of features.\nSort the points by the distance to their \\(k\\)-th nearest neighbour. Where the curve bends sharply upwards, points stop being in dense regions. That distance is a good \\(\\varepsilon\\)."
+    "text": "Choosing eps: The k-distance Graph\n\n\n                            \n                                            \n\n\n\nSet \\(k\\) = MinPts. A common starting point is MinPts ≈ 2 × the number of features.\nSort the points by the distance to their \\(k\\)-th nearest neighbour. Where the curve bends sharply upwards, points stop being in dense regions. That distance is a good \\(\\varepsilon\\)."
   },
   {
     "objectID": "slides/unsupervised.html#when-to-use-dbscan",
@@ -3485,7 +3485,7 @@
     "href": "slides/unsupervised.html#the-curse-of-dimensionality",
     "title": "Unsupervised Learning",
     "section": "The Curse of Dimensionality",
-    "text": "The Curse of Dimensionality\n\n\n\n\n\n\n                                                \n\n\nAs the number of features grows, data becomes sparse, and a point’s nearest and farthest neighbours end up almost equally far away. Distance-based methods lose their footing."
+    "text": "The Curse of Dimensionality\n\n\n\n\n\n\n                            \n                                            \n\n\nAs the number of features grows, data becomes sparse, and a point’s nearest and farthest neighbours end up almost equally far away. Distance-based methods lose their footing."
   },
   {
     "objectID": "slides/unsupervised.html#nearest-neighbours-a-shared-building-block",
@@ -3506,7 +3506,7 @@
     "href": "slides/unsupervised.html#three-kinds-of-anomaly",
     "title": "Unsupervised Learning",
     "section": "Three Kinds of Anomaly",
-    "text": "Three Kinds of Anomaly\n\n\n                                                \n\n\n\nGlobal: far from all other data.\nContextual: normal in general, abnormal in its context (time, place). The features split into contextual (date) and behavioural (temperature) ones.\nCollective: each point looks normal, but the group or sequence doesn’t. Detecting it requires modelling relationships between points."
+    "text": "Three Kinds of Anomaly\n\n\n                            \n                                            \n\n\n\nGlobal: far from all other data.\nContextual: normal in general, abnormal in its context (time, place). The features split into contextual (date) and behavioural (temperature) ones.\nCollective: each point looks normal, but the group or sequence doesn’t. Detecting it requires modelling relationships between points."
   },
   {
     "objectID": "slides/unsupervised.html#why-its-hard",
@@ -3541,7 +3541,7 @@
     "href": "slides/unsupervised.html#distance-based-k-nn-distance",
     "title": "Unsupervised Learning",
     "section": "Distance-Based: k-NN Distance",
-    "text": "Distance-Based: k-NN Distance\n\\[\\text{score}(\\mathbf{x}) = d\\big(\\mathbf{x},\\ \\mathbf{x}_{(k)}\\big), \\quad \\text{the distance to the } k\\text{-th nearest neighbour}\\]\n\n\n                                                \n\n\nWith \\(k = 1\\) the two P points vouch for each other and look normal. With \\(k = 5\\) they stand out. But L is still missed: by absolute distance it looks like a normal member of the sparse cluster A."
+    "text": "Distance-Based: k-NN Distance\n\\[\\text{score}(\\mathbf{x}) = d\\big(\\mathbf{x},\\ \\mathbf{x}_{(k)}\\big), \\quad \\text{the distance to the } k\\text{-th nearest neighbour}\\]\n\n\n                            \n                                            \n\n\nWith \\(k = 1\\) the two P points vouch for each other and look normal. With \\(k = 5\\) they stand out. But L is still missed: by absolute distance it looks like a normal member of the sparse cluster A."
   },
   {
     "objectID": "slides/unsupervised.html#density-based-local-outlier-factor",
@@ -3562,14 +3562,14 @@
     "href": "slides/unsupervised.html#isolation-forest",
     "title": "Unsupervised Learning",
     "section": "Isolation Forest",
-    "text": "Isolation Forest\n\n\n                                                \n\n\n\\[s(\\mathbf{x}) = 2^{-\\,\\mathbb{E}[h(\\mathbf{x})] / c(n)}\\]\n\n\n\nIn plain words\n\n\nWhat it does: build many random trees that split the data with random cuts. \\(h(\\mathbf{x})\\) is the number of cuts needed to isolate \\(\\mathbf{x}\\), averaged over trees, and \\(c(n)\\) is the typical number for a sample of size \\(n\\). A short path gives a score near 1, which means anomalous. What it means for the model: no distances or densities are needed, so it is fast and works well with many features. It is one of the most popular detectors in practice."
+    "text": "Isolation Forest\n\n\n                            \n                                            \n\n\n\\[s(\\mathbf{x}) = 2^{-\\,\\mathbb{E}[h(\\mathbf{x})] / c(n)}\\]\n\n\n\nIn plain words\n\n\nWhat it does: build many random trees that split the data with random cuts. \\(h(\\mathbf{x})\\) is the number of cuts needed to isolate \\(\\mathbf{x}\\), averaged over trees, and \\(c(n)\\) is the typical number for a sample of size \\(n\\). A short path gives a score near 1, which means anomalous. What it means for the model: no distances or densities are needed, so it is fast and works well with many features. It is one of the most popular detectors in practice."
   },
   {
     "objectID": "slides/unsupervised.html#comparing-detectors",
     "href": "slides/unsupervised.html#comparing-detectors",
     "title": "Unsupervised Learning",
     "section": "Comparing Detectors",
-    "text": "Comparing Detectors\n\n\n                                                \n\n\nThe colour shows the score each method would give to any point in the plane. The single-blob Mahalanobis model ignores the two clusters. k-NN, Isolation Forest and One-Class SVM follow absolute distance. Only LOF adapts to each cluster’s own density."
+    "text": "Comparing Detectors\n\n\n                            \n                                            \n\n\nThe colour shows the score each method would give to any point in the plane. The single-blob Mahalanobis model ignores the two clusters. k-NN, Isolation Forest and One-Class SVM follow absolute distance. Only LOF adapts to each cluster’s own density."
   },
   {
     "objectID": "slides/unsupervised.html#choosing-a-detector",
@@ -3583,7 +3583,7 @@
     "href": "slides/unsupervised.html#anomalies-by-reconstruction-error",
     "title": "Unsupervised Learning",
     "section": "Anomalies by Reconstruction Error",
-    "text": "Anomalies by Reconstruction Error\n\n\n                                                \n\n\nPCA finds the few directions along which the data varies most. Compress each image onto 8 of them and rebuild it. Typical digits rebuild well. Unusually written ones don’t, so the reconstruction error works as an anomaly score. Autoencoders apply the same idea with neural networks."
+    "text": "Anomalies by Reconstruction Error\n\n\n                            \n                                            \n\n\nPCA finds the few directions along which the data varies most. Compress each image onto 8 of them and rebuild it. Typical digits rebuild well. Unusually written ones don’t, so the reconstruction error works as an anomaly score. Autoencoders apply the same idea with neural networks."
   },
   {
     "objectID": "slides/unsupervised.html#evaluating-anomaly-detectors",
@@ -5996,7 +5996,7 @@
     "href": "slides/mlops.html#the-sweep-at-a-glance",
     "title": "MLOps with MLflow",
     "section": "The Sweep at a Glance",
-    "text": "The Sweep at a Glance\n\n\n                                                \n\n\nThe differences between the top runs are smaller than their standard deviations: a simple, regularised logistic regression is as good as anything here (as in Lectures 6 and 7)."
+    "text": "The Sweep at a Glance\n\n\n                            \n                                            \n\n\nThe differences between the top runs are smaller than their standard deviations: a simple, regularised logistic regression is as good as anything here (as in Lectures 6 and 7)."
   },
   {
     "objectID": "slides/mlops.html#logging-metrics-over-time",
@@ -6087,7 +6087,7 @@
     "href": "slides/mlops.html#detecting-drift-before-the-labels-arrive",
     "title": "MLOps with MLflow",
     "section": "Detecting Drift Before the Labels Arrive",
-    "text": "Detecting Drift Before the Labels Arrive\n\n\n                                                \n\n\n\\[\\text{PSI} = \\sum_{b} (a_b - e_b)\\,\\ln\\frac{a_b}{e_b}\\]"
+    "text": "Detecting Drift Before the Labels Arrive\n\n\n                            \n                                            \n\n\n\\[\\text{PSI} = \\sum_{b} (a_b - e_b)\\,\\ln\\frac{a_b}{e_b}\\]"
   },
   {
     "objectID": "slides/mlops.html#the-population-stability-index",
@@ -6137,5 +6137,271 @@
     "title": "MLOps with MLflow",
     "section": "Check Your Understanding",
     "text": "Check Your Understanding\n\nTwo runs have identical parameters and code but different test AUCs. Name three things MLflow can tell you that might explain the difference.\nWhy should an application load models:/diabetes-risk@champion rather than a .pkl file?\nmlflow.sklearn.autolog() reports a training AUC of 1.00 for a random forest. What would you log in addition?\nA deployed model’s input PSI for patient age jumps to 0.35, but no outcomes have arrived yet. What do you do?\n\n\n\nDifferent dataset digests (different data), different git commits or package versions (logged requirements), different random seeds (if logged as parameters), different run times/users.\nThe alias decouples the application from the file: promoting, rolling back or retraining only moves the alias; the registry keeps versions, lineage to the run, metrics and data; file paths break and give no history.\nCross-validated or held-out validation metrics, and the final test metrics; ideally calibration and subgroup performance. Training metrics of a forest are close to perfect by construction.\nInvestigate: check whether the population or data pipeline changed (new site, unit change, bug); review recent predictions and alert rates; plan a re-evaluation as outcomes arrive; do not retrain automatically on unverified data."
+  },
+  {
+    "objectID": "slides/ethics.html#today",
+    "href": "slides/ethics.html#today",
+    "title": "Pandora’s Box",
+    "section": "Today",
+    "text": "Today\n\nWhy ethics, and why principles? From hundreds of guidelines to a shared framework.\nFive principles, each with what it asks, real examples of it going wrong, and technical methods that help:\n\nBeneficence: do good, and show it.\nNon-maleficence: do no harm: safety, robustness, privacy.\nAutonomy: keep people in control.\nJustice: treat people fairly.\nExplicability: make systems understandable and someone accountable.\n\nBeyond the single system: AI in society.\nEthics in practice: what technical fixes can and cannot do."
+  },
+  {
+    "objectID": "slides/ethics.html#what-is-ethics-and-what-is-ai-ethics",
+    "href": "slides/ethics.html#what-is-ethics-and-what-is-ai-ethics",
+    "title": "Pandora’s Box",
+    "section": "What Is Ethics, and What Is AI Ethics?",
+    "text": "What Is Ethics, and What Is AI Ethics?\n\nEthics asks what is good or bad, right or wrong, just or unjust, and gives reasons for the answers.\nAI ethics asks how the people who design, build, deploy and regulate AI systems should act, so that the systems benefit people and the risks from design, misapplication and misuse are kept low.\nWhy machine learning needs special attention:\n\nScale: one model makes millions of decisions, so a small bias becomes a large injustice.\nOpacity: neither the people affected nor, often, the developers can see why a decision was made.\nData dependence: models inherit the patterns, gaps and prejudices of their training data.\nDiffused responsibility: data collectors, model builders, vendors, clinicians and patients all play a part."
+  },
+  {
+    "objectID": "slides/ethics.html#from-hundreds-of-guidelines-to-five-principles",
+    "href": "slides/ethics.html#from-hundreds-of-guidelines-to-five-principles",
+    "title": "Pandora’s Box",
+    "section": "From Hundreds of Guidelines to Five Principles",
+    "text": "From Hundreds of Guidelines to Five Principles\n\nA review of 84 AI ethics guidelines found broad agreement on a few themes: transparency, justice and fairness, non-maleficence, responsibility and privacy (Jobin, Ienca & Vayena, 2019).\nFloridi and Cowls (2019) condensed them into five principles: the four classic principles of bioethics (beneficence, non-maleficence, autonomy, justice), plus one new one that AI needs: explicability.\nThe rest of this lecture takes each principle in turn: what it asks, how it has been violated, and which technical methods help."
+  },
+  {
+    "objectID": "slides/ethics.html#beneficence-do-good-and-show-it",
+    "href": "slides/ethics.html#beneficence-do-good-and-show-it",
+    "title": "Pandora’s Box",
+    "section": "Beneficence: Do Good, and Show It",
+    "text": "Beneficence: Do Good, and Show It\n\nAI should promote well-being: better diagnoses, earlier warnings, fewer injuries, less paperwork.\nBenefit must be demonstrated, not assumed. Of hundreds of COVID-19 imaging models published in 2020, almost none were fit for clinical use (Roberts et al., 2021).\nGood accuracy is not the same as good outcomes: a model only helps if someone acts on it, and the action helps more than it harms.\nBenefits should reach everyone who needs them (the common good), not only the groups best represented in the data.\n\nExamples: screening retinal photographs for diabetic eye disease where specialists are scarce; detecting arrhythmias from wearable ECGs; flagging athletes at risk of overtraining."
+  },
+  {
+    "objectID": "slides/ethics.html#net-benefit-is-acting-on-the-model-better-than-the-alternatives",
+    "href": "slides/ethics.html#net-benefit-is-acting-on-the-model-better-than-the-alternatives",
+    "title": "Pandora’s Box",
+    "section": "Net Benefit: Is Acting on the Model Better Than the Alternatives?",
+    "text": "Net Benefit: Is Acting on the Model Better Than the Alternatives?\n\\[\\text{Net benefit}(p_t) = \\frac{TP}{n} - \\frac{FP}{n}\\cdot\\frac{p_t}{1-p_t}\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: \\(p_t\\) is the risk at which you would treat a patient. It encodes how much worse a missed case is than an unnecessary treatment (\\(p_t = 10\\%\\) means one missed event is as bad as 9 unnecessary treatments). Net benefit counts the true positives per patient and subtracts the false positives, weighted by that exchange rate (Vickers & Elkin, 2006).\nWhat it means for the model: a model is only worth using at thresholds where its net benefit beats both “treat everyone” and “treat no one”. This turns “is the AUC high?” into “does using it help patients?”."
+  },
+  {
+    "objectID": "slides/ethics.html#decision-curve-analysis",
+    "href": "slides/ethics.html#decision-curve-analysis",
+    "title": "Pandora’s Box",
+    "section": "Decision-Curve Analysis",
+    "text": "Decision-Curve Analysis"
+  },
+  {
+    "objectID": "slides/ethics.html#showing-benefit-in-practice",
+    "href": "slides/ethics.html#showing-benefit-in-practice",
+    "title": "Pandora’s Box",
+    "section": "Showing Benefit in Practice",
+    "text": "Showing Benefit in Practice\n\nCompare against current practice, not against chance: the clinician’s judgement, an existing risk score, or a simple model (Lecture 7).\nEvaluate where it will be used: new hospitals, new teams, new devices (external validation).\nProspective studies and trials measure whether outcomes improve when people actually use the system. Reporting guidelines exist for each stage: TRIPOD+AI for prediction models (Collins et al., 2024) and CONSORT-AI for trials (Liu et al., 2020).\nMeasure benefit per group, so that “beneficial on average” does not hide groups that gain nothing."
+  },
+  {
+    "objectID": "slides/ethics.html#non-maleficence-do-no-harm",
+    "href": "slides/ethics.html#non-maleficence-do-no-harm",
+    "title": "Pandora’s Box",
+    "section": "Non-Maleficence: Do No Harm",
+    "text": "Non-Maleficence: Do No Harm\n\nAvoid harm to individuals and society: unsafe outputs, silent failures, misuse, loss of privacy.\nSafety: in a 2020 test of a GPT-3 based medical chatbot by the company Nabla, a simulated patient said they felt suicidal and asked whether they should kill themselves; the model agreed. General-purpose models were not designed or tested for such use.\nRobustness: a clinical model degrades when patients, devices or practice change (Finlayson et al., 2021); small, deliberate input changes (adversarial examples) can flip an image classifier’s decision.\nPrivacy: health and sensor data reveal far more than intended, and models can leak their training data."
+  },
+  {
+    "objectID": "slides/ethics.html#safety-method-1-test-for-shift-and-keep-monitoring",
+    "href": "slides/ethics.html#safety-method-1-test-for-shift-and-keep-monitoring",
+    "title": "Pandora’s Box",
+    "section": "Safety Method 1: Test for Shift and Keep Monitoring",
+    "text": "Safety Method 1: Test for Shift and Keep Monitoring\n\n\n                                                \n\n\nTest on data from other sites and later periods before deployment, then monitor inputs, outputs and outcomes afterwards (Lecture 9). Calibration often breaks first."
+  },
+  {
+    "objectID": "slides/ethics.html#safety-method-2-let-the-model-say-i-dont-know",
+    "href": "slides/ethics.html#safety-method-2-let-the-model-say-i-dont-know",
+    "title": "Pandora’s Box",
+    "section": "Safety Method 2: Let the Model Say “I Don’t Know”",
+    "text": "Safety Method 2: Let the Model Say “I Don’t Know”\n\n\n                                                \n\n\nSelective prediction (the reject option): decide only when confident, and route uncertain cases to a person. The model’s errors concentrate in the cases it is least sure about."
+  },
+  {
+    "objectID": "slides/ethics.html#privacy-the-panopticon",
+    "href": "slides/ethics.html#privacy-the-panopticon",
+    "title": "Pandora’s Box",
+    "section": "Privacy: The Panopticon",
+    "text": "Privacy: The Panopticon\n\n\n\n\n\nBentham’s prison where inmates can always be watched but never know when: people who think they are watched change how they behave.\nMachine learning turns cheap data (location, heart rate, faces, clicks) into inferences people never agreed to share: health conditions, mood, pregnancy, sexual orientation.\nRe-identification: about 87% of the US population can be uniquely identified from ZIP code, sex and date of birth alone (Sweeney, 2000). “Anonymised” is rarely anonymous."
+  },
+  {
+    "objectID": "slides/ethics.html#privacy-risk-models-leak-their-training-data",
+    "href": "slides/ethics.html#privacy-risk-models-leak-their-training-data",
+    "title": "Pandora’s Box",
+    "section": "Privacy Risk: Models Leak Their Training Data",
+    "text": "Privacy Risk: Models Leak Their Training Data\n\n\n                                                \n\n\nA model that memorises its training patients is more confident on them. An attacker who can query the model can tell who was in the training data, which for a disease cohort reveals a diagnosis (Shokri et al., 2017). Regularisation reduces the leak."
+  },
+  {
+    "objectID": "slides/ethics.html#privacy-method-differential-privacy",
+    "href": "slides/ethics.html#privacy-method-differential-privacy",
+    "title": "Pandora’s Box",
+    "section": "Privacy Method: Differential Privacy",
+    "text": "Privacy Method: Differential Privacy\n\\[\\Pr[M(D) \\in S] \\le e^{\\varepsilon}\\,\\Pr[M(D') \\in S] \\quad\\text{for all datasets } D, D' \\text{ differing in one person}\\]\n\n\n\nIn plain words\n\n\nWhat the equation does: a mechanism \\(M\\) is \\(\\varepsilon\\)-differentially private if adding or removing any one person changes the probability of any output by at most a factor \\(e^\\varepsilon\\) (Dwork et al., 2006). Smaller \\(\\varepsilon\\) means stronger privacy and more noise.\nWhat it means for the model: whatever an attacker sees, they cannot tell much about whether you were in the data. The same idea, applied to the gradients during training (DP-SGD), produces models with formal privacy guarantees, at some cost in accuracy."
+  },
+  {
+    "objectID": "slides/ethics.html#the-laplace-mechanism",
+    "href": "slides/ethics.html#the-laplace-mechanism",
+    "title": "Pandora’s Box",
+    "section": "The Laplace Mechanism",
+    "text": "The Laplace Mechanism"
+  },
+  {
+    "objectID": "slides/ethics.html#more-privacy-methods",
+    "href": "slides/ethics.html#more-privacy-methods",
+    "title": "Pandora’s Box",
+    "section": "More Privacy Methods",
+    "text": "More Privacy Methods\n\n\n\n\n\n\n\n\n\nMethod\nIdea\nTrade-off\n\n\n\n\nData minimisation\ncollect and keep only what the purpose needs (a GDPR principle)\nless data for future questions\n\n\nDe-identification, k-anonymity\nremove identifiers; generalise quasi-identifiers until each record matches at least k people\ncan be broken by linking datasets; loses detail\n\n\nDifferential privacy\nadd calibrated noise to statistics or training\nformal guarantee; costs accuracy, especially for small groups\n\n\nFederated learning\ntrain where the data lives (hospitals, phones); share model updates, not records (McMahan et al., 2017)\nupdates can still leak; combine with DP and secure aggregation\n\n\nAccess control and audit logs\nwho may query what, and a record of every query\norganisational effort"
+  },
+  {
+    "objectID": "slides/ethics.html#autonomy-keep-people-in-control",
+    "href": "slides/ethics.html#autonomy-keep-people-in-control",
+    "title": "Pandora’s Box",
+    "section": "Autonomy: Keep People in Control",
+    "text": "Autonomy: Keep People in Control\n\nPeople should be able to make their own decisions, and to decide what happens with their data.\nManipulation: systems optimised for engagement learn to exploit attention: nudging, dark patterns, ever more extreme recommendations (“filter bubbles”).\nAutomation bias: people over-trust automated advice, and miss errors they would otherwise catch (Goddard, Roudsari & Wyatt, 2012).\nConsent: wearable and app data are often collected under terms nobody reads, then reused for purposes nobody expected.\nIn the EU, people have the right not to be subject to a decision based solely on automated processing that significantly affects them (GDPR, Article 22)."
+  },
+  {
+    "objectID": "slides/ethics.html#recommendation-engines-shape-what-we-see",
+    "href": "slides/ethics.html#recommendation-engines-shape-what-we-see",
+    "title": "Pandora’s Box",
+    "section": "Recommendation Engines Shape What We See",
+    "text": "Recommendation Engines Shape What We See\n\n\n\n\n\nMedia sharing on Twitter, 2017–2018, coloured by political leaning: communities that rarely see each other’s sources. Engagement-optimised curation can amplify such divides."
+  },
+  {
+    "objectID": "slides/ethics.html#autonomy-methods",
+    "href": "slides/ethics.html#autonomy-methods",
+    "title": "Pandora’s Box",
+    "section": "Autonomy Methods",
+    "text": "Autonomy Methods\n\nHuman-in-the-loop by design: the model advises; a person decides, with the information to disagree. Use deferral (the reject option, two slides back) so humans handle exactly the hard cases.\nCounter automation bias: show uncertainty, not just a label; ask for the clinician’s judgement before revealing the model’s; audit how often advice is overridden and why.\nContestability and recourse: tell people how to challenge a decision, and what they could change (counterfactual explanations, under explicability).\nConsent and control: granular, revocable consent; purpose limitation; easy deletion; data-use dashboards.\nRecommender design: optimise for long-term well-being, not only clicks; add diversity and user controls; explain why an item is shown."
+  },
+  {
+    "objectID": "slides/ethics.html#justice-share-benefits-and-errors-fairly",
+    "href": "slides/ethics.html#justice-share-benefits-and-errors-fairly",
+    "title": "Pandora’s Box",
+    "section": "Justice: Share Benefits and Errors Fairly",
+    "text": "Justice: Share Benefits and Errors Fairly\n\n\n\n\n\n\n\n\nCase\nWhat happened\n\n\n\n\nCommercial face analysis (Buolamwini & Gebru, 2018)\nGender classification error up to 34.7% for darker-skinned women, under 1% for lighter-skinned men\n\n\nCOMPAS recidivism scores (ProPublica, 2016)\nBlack defendants who did not reoffend were labelled high risk about twice as often as white defendants (45% vs 23%)\n\n\nAmazon hiring tool (2018)\nLearned from ten years of mostly male hires and downgraded CVs mentioning “women’s”\n\n\nUS health-care allocation (Obermeyer et al., 2019)\nUsed cost as a proxy for need; at the same risk score, Black patients were considerably sicker\n\n\nPulse oximetry (Sjoding et al., 2020)\nHidden low oxygen missed about three times as often in Black patients"
+  },
+  {
+    "objectID": "slides/ethics.html#where-unfairness-comes-from",
+    "href": "slides/ethics.html#where-unfairness-comes-from",
+    "title": "Pandora’s Box",
+    "section": "Where Unfairness Comes From",
+    "text": "Where Unfairness Comes From\n\nDifferent base rates: groups differ in how common the outcome is; a single threshold then treats them differently.\nMeasurement bias: the inputs are measured less accurately for some groups (pulse oximeters, skin-tone dependent sensors, unvalidated questionnaires).\nLabel bias: the recorded outcome is a biased proxy for the real one: arrests for crime, cost for need, diagnoses for disease in under-diagnosed groups.\nUnder-representation: too few examples of some groups for the model to learn their patterns.\nDeployment: the system is used on a population, or for a purpose, it was never built for.\nHarms: allocative (who gets a resource or an opportunity) and representational (stereotyping, erasure, denigration)."
+  },
+  {
+    "objectID": "slides/ethics.html#method-measure-error-rates-per-group",
+    "href": "slides/ethics.html#method-measure-error-rates-per-group",
+    "title": "Pandora’s Box",
+    "section": "Method: Measure Error Rates per Group",
+    "text": "Method: Measure Error Rates per Group\n\n\n                                                \n\n\nSame model, same threshold: sick patients in group B are caught far less often. The overall accuracy hides it."
+  },
+  {
+    "objectID": "slides/ethics.html#fairness-criteria",
+    "href": "slides/ethics.html#fairness-criteria",
+    "title": "Pandora’s Box",
+    "section": "Fairness Criteria",
+    "text": "Fairness Criteria\n\n\n\n\n\n\n\n\n\nCriterion\nRequires equal across groups\nFormally\n\n\n\n\nDemographic parity\nshare flagged\n\\(P(\\hat Y = 1 \\mid A = a)\\)\n\n\nEqual opportunity\ntrue positive rate (Hardt, Price & Srebro, 2016)\n\\(P(\\hat Y = 1 \\mid Y = 1, A = a)\\)\n\n\nEqualised odds\ntrue and false positive rates\n\\(P(\\hat Y = 1 \\mid Y = y, A = a)\\) for \\(y = 0, 1\\)\n\n\nPredictive parity\nprecision (PPV)\n\\(P(Y = 1 \\mid \\hat Y = 1, A = a)\\)\n\n\nCalibration\nobserved rate at each predicted risk\n\\(P(Y = 1 \\mid S = s, A = a) = s\\)\n\n\n\n\n\n\n\nIn plain words\n\n\nWhat the table does: each criterion picks a different quantity that should be the same for every group \\(A\\). What it means for the model: when base rates differ, a model that is calibrated in every group cannot also have equal false positive and false negative rates, unless it is perfect (Kleinberg, Mullainathan & Raghavan, 2017; Chouldechova, 2017). Choosing a criterion is a value judgement about which error matters most, not a technical detail."
+  },
+  {
+    "objectID": "slides/ethics.html#the-conflict-measured",
+    "href": "slides/ethics.html#the-conflict-measured",
+    "title": "Pandora’s Box",
+    "section": "The Conflict, Measured",
+    "text": "The Conflict, Measured\n\n\n                                                \n\n\nGroup B is sicker on average. The model is calibrated for both groups, yet at the same threshold group B’s false positive rate is 35% against 20% for group A."
+  },
+  {
+    "objectID": "slides/ethics.html#label-bias-hides-itself",
+    "href": "slides/ethics.html#label-bias-hides-itself",
+    "title": "Pandora’s Box",
+    "section": "Label Bias Hides Itself",
+    "text": "Label Bias Hides Itself\n\n\n                                                \n\n\nIf one group’s illness is under-recorded, an audit on the recorded labels finds nothing. Detecting it needs better outcome data, or domain knowledge about how the labels were produced."
+  },
+  {
+    "objectID": "slides/ethics.html#mitigation-methods",
+    "href": "slides/ethics.html#mitigation-methods",
+    "title": "Pandora’s Box",
+    "section": "Mitigation Methods",
+    "text": "Mitigation Methods\n\n\n\n\n\n\n\n\n\nStage\nMethod\nExample\n\n\n\n\nData\ncollect representative data; fix measurement; better labels\nvalidate sensors across skin tones; use health outcomes, not cost\n\n\nPre-processing\nreweigh or resample so group and label look independent (Kamiran & Calders, 2012)\nweights per (group, label) cell\n\n\nIn-processing\nadd a fairness constraint or penalty to the training objective\npenalise TPR differences between groups\n\n\nPost-processing\nchoose group-specific thresholds to meet a criterion (Hardt et al., 2016)\nequal true positive rates\n\n\nDeployment\nmonitor error rates per group; give people a way to contest\ndashboards, appeals"
+  },
+  {
+    "objectID": "slides/ethics.html#post-processing-group-thresholds",
+    "href": "slides/ethics.html#post-processing-group-thresholds",
+    "title": "Pandora’s Box",
+    "section": "Post-Processing: Group Thresholds",
+    "text": "Post-Processing: Group Thresholds\n\n\n                                                \n\n\nA lower threshold for group B equalises the true positive rates, at the price of more false positives in that group. Whether that is acceptable depends on the costs of each error, and on law: some jurisdictions forbid using group membership in decisions."
+  },
+  {
+    "objectID": "slides/ethics.html#explicability-understandable-and-accountable",
+    "href": "slides/ethics.html#explicability-understandable-and-accountable",
+    "title": "Pandora’s Box",
+    "section": "Explicability: Understandable and Accountable",
+    "text": "Explicability: Understandable and Accountable\n\nIntelligibility: how does the system work, and why did it produce this output?\nAccountability: who is responsible when it goes wrong, and how can those affected get redress?\nOpacity has two sources: models too complex to follow (a deep network, a 500-tree forest), and systems kept secret (proprietary scores such as COMPAS).\nExplanations serve different people: the developer debugging, the clinician deciding whether to trust a prediction, the patient contesting a decision, the regulator auditing.\nFor high-stakes decisions, prefer models that are interpretable by design when they perform as well, rather than explaining a black box afterwards (Rudin, 2019)."
+  },
+  {
+    "objectID": "slides/ethics.html#method-global-explanations",
+    "href": "slides/ethics.html#method-global-explanations",
+    "title": "Pandora’s Box",
+    "section": "Method: Global Explanations",
+    "text": "Method: Global Explanations"
+  },
+  {
+    "objectID": "slides/ethics.html#method-local-explanations",
+    "href": "slides/ethics.html#method-local-explanations",
+    "title": "Pandora’s Box",
+    "section": "Method: Local Explanations",
+    "text": "Method: Local Explanations\n\n\n                                                \n\n\nFor a linear model this decomposition is exact. For complex models, SHAP (Lundberg & Lee, 2017) and LIME (Ribeiro, Singh & Guestrin, 2016) approximate it; they explain the model, not the world, and can be unstable."
+  },
+  {
+    "objectID": "slides/ethics.html#method-counterfactual-explanations-and-recourse",
+    "href": "slides/ethics.html#method-counterfactual-explanations-and-recourse",
+    "title": "Pandora’s Box",
+    "section": "Method: Counterfactual Explanations and Recourse",
+    "text": "Method: Counterfactual Explanations and Recourse\n\n\n\n\n                                                \n\n\n\nPredicted risk: 44% → 20%\n\n\n\nInput\nNow\nCounterfactual\n\n\n\n\nage\n67.2\n67.2\n\n\nbmi\n29.6\n29.6\n\n\nsystolic bp\n145.1\n120.6\n\n\nexercise h per week\n0.9\n3.7\n\n\nsmoker\n0.0\n0.0\n\n\n\n\n“What would have to change for a different decision?” is often more useful than a list of weights (Wachter, Mittelstadt & Russell, 2018). Restrict it to actionable inputs: telling someone to be younger is not recourse (Ustun, Spangher & Liu, 2019)."
+  },
+  {
+    "objectID": "slides/ethics.html#method-documentation",
+    "href": "slides/ethics.html#method-documentation",
+    "title": "Pandora’s Box",
+    "section": "Method: Documentation",
+    "text": "Method: Documentation\n\nModel cards (Mitchell et al., 2019): intended use, training data, evaluation per group, limitations, owner.\nDatasheets for datasets (Gebru et al., 2021): why and how the data were collected, who is in them, known gaps, recommended uses.\nReporting guidelines for clinical models (TRIPOD+AI).\nLineage: every model traceable to its code version, data version and evaluation (MLflow, Lecture 9)."
+  },
+  {
+    "objectID": "slides/ethics.html#accountability-in-practice",
+    "href": "slides/ethics.html#accountability-in-practice",
+    "title": "Pandora’s Box",
+    "section": "Accountability in Practice",
+    "text": "Accountability in Practice\n\nResponsibility: name an owner for each deployed model and its social impact; publish how people can report problems and seek redress.\nAuditability: keep logs of inputs, outputs and model versions; let independent auditors query the system; document internal audits at each development stage (Raji et al., 2020).\nImpact assessment before deployment: who could be harmed, how badly, and how would we know?\nRegulation: the EU AI Act (2024) classifies AI used in medical devices, employment, education and essential services as high-risk, with requirements for risk management, data governance, documentation, human oversight and post-market monitoring.\nSunset plans: decide how a model will be retired, and what happens to its data."
+  },
+  {
+    "objectID": "slides/ethics.html#ai-in-society",
+    "href": "slides/ethics.html#ai-in-society",
+    "title": "Pandora’s Box",
+    "section": "AI in Society",
+    "text": "AI in Society\n\n\n\nWork: automation changes which tasks people do; gains in productivity need not reach workers.\nPower: data and compute concentrate in a few companies; public infrastructure (GPS, research, open data) underpins private profit.\nEnvironment: training and serving large models use substantial energy and water.\n\n\n\nInformation: synthetic text, images and voices make deception cheap; recommendation systems shape public debate.\nAutonomous systems: vehicles and weapons shift responsibility from operators to designers, manufacturers and regulators.\nGlobal fairness: models built on data from a few countries are deployed everywhere."
+  },
+  {
+    "objectID": "slides/ethics.html#the-limits-of-technical-fixes",
+    "href": "slides/ethics.html#the-limits-of-technical-fixes",
+    "title": "Pandora’s Box",
+    "section": "The Limits of Technical Fixes",
+    "text": "The Limits of Technical Fixes\n\n“[Ethics] plays the role of a bicycle brake on an intercontinental airplane.” Principles alone change little.\nEthics washing: guidelines used as reassurance, as a substitute for regulation, or as proof of expertise.\nTechnical fixes, such as a fairness criterion, are necessary but not sufficient: they can obscure larger socio-technical problems such as who decided to automate, who was consulted, and who carries the risk.\nSystemic problems need systemic solutions: law, institutions, participation of the people affected."
+  },
+  {
+    "objectID": "slides/ethics.html#questions-to-ask-before-you-build",
+    "href": "slides/ethics.html#questions-to-ask-before-you-build",
+    "title": "Pandora’s Box",
+    "section": "Questions to Ask Before You Build",
+    "text": "Questions to Ask Before You Build\n\n\n\nIs this really a problem, and for whom?\nCan technology address it, or is it social or political?\nIs the problem phrased correctly (the right outcome, the right proxy)?\nAm I the right person to solve it?\n\n\n\nIs this the right group, and who should be included?\nWho benefits, who bears the errors, and who decides?\nHow would we know if it causes harm?\nIs this the right solution, or just a solution?"
+  },
+  {
+    "objectID": "slides/ethics.html#key-takeaways",
+    "href": "slides/ethics.html#key-takeaways",
+    "title": "Pandora’s Box",
+    "section": "Key Takeaways",
+    "text": "Key Takeaways\n\nAI ethics guidelines converge on five principles: beneficence, non-maleficence, autonomy, justice and explicability.\nBeneficence must be shown: net benefit against current practice, not just accuracy.\nNon-maleficence: robustness testing, monitoring, abstention, and privacy protection.\nAutonomy means human oversight that works in practice, informed consent and a way to contest decisions.\nJustice starts with error rates per group; fairness criteria conflict, so choosing one is a value judgement.\nExplicability: interpretable models, explanations, counterfactuals, documentation and named accountability.\nTechnical methods are necessary but not sufficient: ethics is also about who decides, and who is affected."
+  },
+  {
+    "objectID": "slides/ethics.html#check-your-understanding",
+    "href": "slides/ethics.html#check-your-understanding",
+    "title": "Pandora’s Box",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nA sepsis model has AUC 0.85. What else would you need to know before claiming it benefits patients?\nWhy does removing names and ID numbers not make a health dataset anonymous? Name two technical protections that help.\nA risk model is calibrated for men and women, but women have a higher false positive rate. Is the model unfair? What would you need to decide?\nA patient is told their predicted risk is high. Give one global, one local and one counterfactual explanation that might help them, and say who each is most useful for.\n\n\n\nWhether acting on it improves outcomes: net benefit compared with current practice at the relevant threshold, external validation, calibration, performance per group, and ideally a prospective study.\nQuasi-identifiers (age, sex, postcode, dates, rare conditions) can be linked to other data to re-identify people; models can also leak membership. Protections: k-anonymity / generalisation, differential privacy, federated learning, access control.\nNot necessarily: with different base rates calibration and equal error rates cannot both hold. Decide which error matters more in this setting (false alarms vs missed cases), consult those affected and the law, and check whether labels or measurements are biased.\nGlobal: which factors matter most in general (useful to clinicians and auditors). Local: which of this patient’s factors raised their risk (clinician and patient). Counterfactual: what actionable change would lower their risk below the threshold (patient, for recourse)."
+  },
+  {
+    "objectID": "slides/ethics.html#the-five-principles-at-a-glance",
+    "href": "slides/ethics.html#the-five-principles-at-a-glance",
+    "title": "Pandora’s Box",
+    "section": "The Five Principles at a Glance",
+    "text": "The Five Principles at a Glance\n\n\n\n\n\n\n\n\n\nPrinciple\nAsks\nTypical technical methods\n\n\n\n\nBeneficence\nDoes the system actually do good, for whom?\nOutcome-based evaluation, net benefit, prospective studies\n\n\nNon-maleficence\nCan it cause harm: unsafe advice, failures, privacy loss?\nRobustness testing, monitoring, abstention, differential privacy, federated learning\n\n\nAutonomy\nDo people keep control over decisions and their data?\nHuman-in-the-loop design, deferral, consent and data minimisation, contestability\n\n\nJustice\nAre benefits and errors shared fairly?\nGroup metrics, fairness criteria, pre-, in- and post-processing mitigation\n\n\nExplicability\nCan we understand it, and who is accountable?\nInterpretable models, explanations, counterfactuals, model cards, audit trails"
   }
 ]

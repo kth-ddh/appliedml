@@ -68,7 +68,7 @@ X_anom, y_anom, anom_names = make_anomaly_data()
 ## Where It's Used
 
 | Area | Example |
-|:--|:--|
+|:-----------------------------------|:-----------------------------------|
 | Medicine | patient subgroups (phenotypes) with different outcomes; unusual lab results or ECG segments |
 | Sport and physiology | player roles from tracking data; sensor faults or abnormal heart-rate responses in wearables |
 | Business | customer segmentation; fraud detection |
@@ -81,18 +81,19 @@ X_anom, y_anom, anom_names = make_anomaly_data()
 
 ## Patterns in Data Have a Long History
 
-::: {.columns}
+::::: columns
 ::: {.column width="50%"}
 ![](img/UnsupervisedLearning_1.png){height="400"}
 
 **London, 1854.** John Snow mapped cholera deaths. They clustered around one water pump on Broad Street.
 :::
+
 ::: {.column width="50%"}
 ![](img/UnsupervisedLearning_2.jpg){height="400"}
 
 **World War II.** Bullet holes on *returning* bombers clustered on the wings and fuselage. Abraham Wald argued that armour belonged where there were **no** holes, because planes hit there didn't return. The data you see shapes the patterns you find.
 :::
-:::
+:::::
 
 # Clustering
 
@@ -109,22 +110,23 @@ X_anom, y_anom, anom_names = make_anomaly_data()
 
 ## Similarity Is Hard to Define
 
-::: {.columns}
+::::: columns
 ::: {.column width="45%"}
 ![](img/UnsupervisedLearning_3.png){height="560"}
 :::
+
 ::: {.column width="55%"}
 - We "know it when we see it", but an algorithm needs a **number**.
 - Are these two similar? By hair, yes. By species, no.
 - Every clustering algorithm depends on a choice of **distance or similarity measure** (covered later) and on which **features** you give it.
 - Change the features or the distance and you change the clusters.
 :::
-:::
+:::::
 
 ## Families of Clustering Algorithms
 
 | Family | Idea | Examples |
-|:--|:--|:--|
+|:-----------------------|:-----------------------|:-----------------------|
 | **Centroid-based** | each cluster is represented by a centre | k-means, k-medoids |
 | **Hierarchical** | build a tree of nested clusters | agglomerative (bottom-up), divisive (top-down) |
 | **Density-based** | clusters are dense regions separated by sparse ones | DBSCAN, HDBSCAN, OPTICS |
@@ -145,6 +147,7 @@ $$J = \sum_{j=1}^{k} \sum_{\mathbf{x}_i \in C_j} \big\|\mathbf{x}_i - \boldsymbo
 
 ::: {.callout-tip appearance="simple" icon="false"}
 ## In plain words
+
 **What the equation does:** for every point, measure the squared Euclidean distance to the centre $\boldsymbol\mu_j$ of the cluster $C_j$ it belongs to, and add these up over all points. This total is called the **inertia** or within-cluster sum of squares.
 
 **What it means for the model:** k-means looks for the centres and assignments that make $J$ as small as possible: tight, compact clusters. Finding the true minimum is computationally hard, so k-means uses a quick iterative method that finds a *good* solution, not necessarily the best one.
@@ -152,13 +155,14 @@ $$J = \sum_{j=1}^{k} \sum_{\mathbf{x}_i \in C_j} \big\|\mathbf{x}_i - \boldsymbo
 
 ## The Algorithm
 
-1. Pick $k$ starting centres (for example, $k$ random data points).
-2. **Assign:** give each point to its nearest centre.
-3. **Update:** move each centre to the mean of the points assigned to it.
-4. Repeat steps 2–3 until the assignments stop changing.
+1.  Pick $k$ starting centres (for example, $k$ random data points).
+2.  **Assign:** give each point to its nearest centre.
+3.  **Update:** move each centre to the mean of the points assigned to it.
+4.  Repeat steps 2–3 until the assignments stop changing.
 
 ::: {.callout-tip appearance="simple" icon="false"}
 ## In plain words
+
 Each step can only lower $J$: assigning to the nearest centre can't increase any distance, and the mean is the point closest (in squared distance) to a group of points. So the algorithm always converges, usually in a few iterations, but possibly to a **local** minimum.
 :::
 
@@ -171,7 +175,7 @@ sized(plot_kmeans_steps(X_blobs, steps, show=[0, 1, 2, 3, 4, len(steps) - 1], co
 
 ## Strengths and Weaknesses
 
-::: {.columns}
+::::: columns
 ::: {.column width="50%"}
 **Strengths**
 
@@ -179,6 +183,7 @@ sized(plot_kmeans_steps(X_blobs, steps, show=[0, 1, 2, 3, 4, len(steps) - 1], co
 - Fast: $O(t\,k\,n)$ for $n$ points, $k$ clusters and $t$ iterations. Since $k$ and $t$ are usually small, it is roughly linear in $n$.
 - The most widely used clustering algorithm.
 :::
+
 ::: {.column width="50%"}
 **Weaknesses**
 
@@ -188,7 +193,7 @@ sized(plot_kmeans_steps(X_blobs, steps, show=[0, 1, 2, 3, 4, len(steps) - 1], co
 - Sensitive to **outliers**.
 - Assumes roughly **round, similar-sized** clusters.
 :::
-:::
+:::::
 
 ## Weakness: Starting Centres
 
@@ -229,6 +234,7 @@ $a(i)$: average distance from point $i$ to the other points in its own cluster. 
 
 ::: {.callout-tip appearance="simple" icon="false"}
 ## In plain words
+
 **What the equation does:** compare how close a point is to its own cluster ($a$) with how close it is to the next-best cluster ($b$). The result runs from −1 to +1. Near +1, the point sits well inside its cluster. Near 0, it is on a border. Negative, it is probably in the wrong cluster.
 
 **What it means for the model:** averaging $s(i)$ over all points gives one score for the whole clustering. Unlike inertia, it doesn't automatically improve as $k$ grows, so it can be used to compare different values of $k$.
@@ -273,7 +279,7 @@ sized(plot_dendrogram_with_cut(make_cluster_data("blobs", 60, seed=1), "ward", 5
 
 ::: {style="font-size: 0.72em;"}
 | Linkage | Distance between clusters $A$ and $B$ | Behaviour |
-|:--|:--|:--|
+|:-----------------------|:-----------------------|:-----------------------|
 | **Single** | $\min_{a \in A,\, b \in B} d(a, b)$, the closest pair | follows chains; finds odd shapes, sensitive to noise |
 | **Complete** | $\max_{a \in A,\, b \in B} d(a, b)$, the farthest pair | compact clusters of similar diameter |
 | **Average** | mean of $d(a,b)$ over all pairs | a compromise |
@@ -314,10 +320,10 @@ sized(plot_dbscan(X_dbscan, eps=0.25, min_samples=5), 1100, 640)
 
 ## How It Works
 
-1. Pick an unvisited point and look at its $\varepsilon$-neighbourhood.
-2. If it is a **core point**, start a new cluster. Add every point in its neighbourhood, and keep expanding through any of them that are core points too.
-3. If it is not a core point, mark it as noise for now. It may later turn out to be a border point of some cluster.
-4. Repeat until every point has been visited.
+1.  Pick an unvisited point and look at its $\varepsilon$-neighbourhood.
+2.  If it is a **core point**, start a new cluster. Add every point in its neighbourhood, and keep expanding through any of them that are core points too.
+3.  If it is not a core point, mark it as noise for now. It may later turn out to be a border point of some cluster.
+4.  Repeat until every point has been visited.
 
 The number of clusters is **discovered**, not chosen, and noise points are left out, which makes DBSCAN a simple anomaly detector too.
 
@@ -332,7 +338,7 @@ sized(plot_k_distance(X_dbscan, k=5), 1100, 520)
 
 ## When to Use DBSCAN
 
-::: {.columns}
+::::: columns
 ::: {.column width="50%"}
 **Good for**
 
@@ -340,6 +346,7 @@ sized(plot_k_distance(X_dbscan, k=5), 1100, 520)
 - Data with **noise and outliers**, which it labels instead of forcing into clusters.
 - When you **don't know** how many clusters there are.
 :::
+
 ::: {.column width="50%"}
 **Not good for**
 
@@ -347,7 +354,7 @@ sized(plot_k_distance(X_dbscan, k=5), 1100, 520)
 - **High-dimensional** data, where distances become less informative.
 - When you need very stable results: small changes in $\varepsilon$ or MinPts can change the clustering a lot.
 :::
-:::
+:::::
 
 # Distance and Similarity
 
@@ -357,7 +364,7 @@ For two points $\mathbf{x}$ and $\mathbf{y}$ with $n$ features:
 
 ::: {style="font-size: 0.78em;"}
 | Measure | Formula | Notes |
-|:--|:--|:--|
+|:-----------------------|:-----------------------|:-----------------------|
 | **Euclidean** | $\sqrt{\sum_{i}(x_i - y_i)^2}$ | straight-line distance; the default for k-means |
 | **Manhattan** | $\sum_{i}\lvert x_i - y_i\rvert$ | distance along a grid of streets; less affected by one large difference |
 | **Minkowski** | $\left(\sum_{i}\lvert x_i - y_i\rvert^p\right)^{1/p}$ | $p = 1$ is Manhattan, $p = 2$ is Euclidean, $p \to \infty$ is the largest single difference |
@@ -367,40 +374,43 @@ For two points $\mathbf{x}$ and $\mathbf{y}$ with $n$ features:
 
 ## Manhattan vs Euclidean
 
-::: {.columns}
+::::: columns
 ::: {.column width="45%"}
 ![](img/UnsupervisedLearning_25.png){height="480"}
 
 On a city grid, the red, blue and yellow routes all have the **same Manhattan distance**. The Euclidean distance is the diagonal "as the crow flies".
 :::
+
 ::: {.column width="55%"}
 ```{python}
 sized(plot_minkowski_unit_balls(), 760, 560)
 ```
 :::
-:::
+:::::
 
 ## Cosine and Jaccard
 
-::: {.columns}
+::::: columns
 ::: {.column width="50%"}
 ![](img/UnsupervisedLearning_24.png){height="380"}
 
 **Cosine:** the angle $\theta$ between two vectors. Two documents using the same words in the same proportions point the same way, even if one is much longer.
 :::
+
 ::: {.column width="50%"}
 ![](img/UnsupervisedLearning_28.png){height="380"}
 
 **Jaccard (intersection over union):** the overlap of two sets relative to everything in either, for example shared symptoms between patients or shared items in shopping baskets.
 :::
-:::
+:::::
 
 ## Many Measures for Many Data Types
 
-::: {.columns}
+::::: columns
 ::: {.column width="45%"}
 ![](img/UnsupervisedLearning_29.png){height="600"}
 :::
+
 ::: {.column width="55%"}
 - Strings: **Levenshtein** (edits needed) or **Hamming** (differing positions).
 - Distributions: **Jensen–Shannon**, **chi-square**.
@@ -409,14 +419,15 @@ sized(plot_minkowski_unit_balls(), 760, 560)
 - Or **define your own**, based on what "similar" means in your domain.
 - Whatever you choose, **scale your features**: a feature measured in thousands will dominate one measured in fractions.
 :::
-:::
+:::::
 
 ## The Curse of Dimensionality
 
-::: {.columns}
+::::: columns
 ::: {.column width="50%"}
 ![](img/UnsupervisedLearning_31.png){height="560"}
 :::
+
 ::: {.column width="50%"}
 ```{python}
 sized(plot_distance_concentration(), 720, 480)
@@ -424,21 +435,22 @@ sized(plot_distance_concentration(), 720, 480)
 
 As the number of features grows, data becomes sparse, and a point's nearest and farthest neighbours end up almost equally far away. Distance-based methods lose their footing.
 :::
-:::
+:::::
 
 ## Nearest Neighbours: a Shared Building Block
 
-::: {.columns}
+::::: columns
 ::: {.column width="50%"}
 ![](img/UnsupervisedLearning_30.png){height="560"}
 :::
+
 ::: {.column width="50%"}
 - The **k-nearest-neighbour** classifier is supervised (see the supervised-learning lecture), but the **neighbour search** behind it is used across unsupervised learning:
   - DBSCAN's core points and k-distance graph
   - k-NN and LOF anomaly scores (next section)
 - Same caveats everywhere: the choice of $k$, the distance measure, feature scaling, and the curse of dimensionality.
 :::
-:::
+:::::
 
 # Anomaly Detection
 
@@ -473,7 +485,7 @@ sized(plot_outlier_types(), 1450, 470)
 
 ::: {style="font-size: 0.72em;"}
 | Approach | Assumption about normal data | Example methods |
-|:--|:--|:--|
+|:-----------------------|:-----------------------|:-----------------------|
 | **Statistical** | follows a known distribution | z-scores, Mahalanobis distance, Gaussian mixtures |
 | **Distance-based** | normal points have close neighbours | k-NN distance |
 | **Density-based** | normal points sit in regions as dense as their neighbours' | Local Outlier Factor (LOF), DBSCAN noise |
@@ -500,6 +512,7 @@ $$D_M(\mathbf{x}) = \sqrt{(\mathbf{x} - \boldsymbol{\mu})^{\top}\,\boldsymbol{\S
 
 ::: {.callout-tip appearance="simple" icon="false"}
 ## In plain words
+
 **What the equation does:** measure how far $\mathbf{x}$ is from the centre $\boldsymbol\mu$ of the data, counting distance in units of the data's own spread and correlation (the covariance $\boldsymbol\Sigma$). In one dimension it is just the z-score: how many standard deviations from the mean.
 
 **What it means for the model:** the model of "normal" is a single elliptical blob. That works when normal data really is one Gaussian-like cloud, and fails when normal data has several clusters, as ours does. Use **robust** estimates of $\boldsymbol\mu$ and $\boldsymbol\Sigma$, otherwise the outliers distort the very statistics used to find them.
@@ -525,6 +538,7 @@ $N_k(\mathbf{x})$: the $k$ nearest neighbours of $\mathbf{x}$. $\text{lrd}_k$: t
 
 ::: {.callout-tip appearance="simple" icon="false"}
 ## In plain words
+
 **What the equation does:** estimate how densely packed the points around $\mathbf{x}$ are, do the same for each of its neighbours, and take the average ratio. About 1 means $\mathbf{x}$ is as crowded as its neighbours. Much larger than 1 means $\mathbf{x}$ sits in a much emptier spot than its neighbours do.
 
 **What it means for the model:** "normal" is judged **locally**, relative to each point's own neighbourhood. A point can be close to others in absolute terms and still be anomalous for its region. That is exactly the case of **L**.
@@ -548,6 +562,7 @@ $$s(\mathbf{x}) = 2^{-\,\mathbb{E}[h(\mathbf{x})] / c(n)}$$
 
 ::: {.callout-tip appearance="simple" icon="false"}
 ## In plain words
+
 **What it does:** build many random trees that split the data with random cuts. $h(\mathbf{x})$ is the number of cuts needed to isolate $\mathbf{x}$, averaged over trees, and $c(n)$ is the typical number for a sample of size $n$. A short path gives a score near 1, which means anomalous. **What it means for the model:** no distances or densities are needed, so it is fast and works well with many features. It is one of the most popular detectors in practice.
 :::
 
@@ -563,7 +578,7 @@ The colour shows the score each method would give to **any** point in the plane.
 
 ::: {style="font-size: 0.72em;"}
 | Method | Strengths | Weaknesses |
-|:--|:--|:--|
+|:-----------------------|:-----------------------|:-----------------------|
 | **Mahalanobis / z-score** | simple, fast, interpretable | assumes one Gaussian-like cloud |
 | **k-NN distance** | no distributional assumption; gives a degree of outlierness; handles several clusters | $O(n^2)$ neighbour search; sensitive to $k$; fails with varying density |
 | **LOF** | handles clusters of different density | $O(n^2)$; must choose $k$; scores are hard to compare across datasets |
@@ -593,20 +608,20 @@ sized(plot_pca_reconstruction_anomalies(), 1450, 560)
 
 ## Key Takeaways
 
-1. Unsupervised learning finds **structure without labels**: groups and anomalies.
-2. **k-means** is fast and simple but needs $k$, depends on its start, dislikes outliers and assumes round clusters. **Hierarchical** clustering gives a whole tree of clusterings. **DBSCAN** finds arbitrary shapes and labels noise.
-3. Every method rests on a **distance or similarity measure**. Choose it, and scale your features, deliberately. Distances degrade in high dimensions.
-4. **Anomaly detectors** encode different ideas of normal: a single distribution, close neighbours, local density, easy isolation, or good reconstruction. Match the method to the kind of anomaly you expect.
-5. Clusters and anomaly flags are **hypotheses**. Validate them with domain knowledge.
+1.  Unsupervised learning finds **structure without labels**: groups and anomalies.
+2.  **k-means** is fast and simple but needs $k$, depends on its start, dislikes outliers and assumes round clusters. **Hierarchical** clustering gives a whole tree of clusterings. **DBSCAN** finds arbitrary shapes and labels noise.
+3.  Every method rests on a **distance or similarity measure**. Choose it, and scale your features, deliberately. Distances degrade in high dimensions.
+4.  **Anomaly detectors** encode different ideas of normal: a single distribution, close neighbours, local density, easy isolation, or good reconstruction. Match the method to the kind of anomaly you expect.
+5.  Clusters and anomaly flags are **hypotheses**. Validate them with domain knowledge.
 
 ## Check Your Understanding
 
-1. Why can k-means converge to different answers on the same data, and what are two ways to reduce the problem?
-2. Your data has two clusters of very different density. Why might DBSCAN struggle, and which method might work better?
-3. In our anomaly example, why did k-NN distance miss point L while LOF caught it?
+1.  Why can k-means converge to different answers on the same data, and what are two ways to reduce the problem?
+2.  Your data has two clusters of very different density. Why might DBSCAN struggle, and which method might work better?
+3.  In our anomaly example, why did k-NN distance miss point L while LOF caught it?
 
-::: {.notes}
-1. Lloyd's algorithm only finds a local minimum of the inertia; the start determines which. Use many restarts (n_init) and k-means++ initialization.
-2. A single eps cannot be dense enough for the dense cluster and loose enough for the sparse one. HDBSCAN (or OPTICS) handles varying density.
-3. k-NN distance is absolute: L's distance to its neighbours is similar to normal spacing in the sparse cluster A. LOF compares L's density with its neighbours' (in dense cluster D), where L is far emptier.
+::: notes
+1.  Lloyd's algorithm only finds a local minimum of the inertia; the start determines which. Use many restarts (n_init) and k-means++ initialization.
+2.  A single eps cannot be dense enough for the dense cluster and loose enough for the sparse one. HDBSCAN (or OPTICS) handles varying density.
+3.  k-NN distance is absolute: L's distance to its neighbours is similar to normal spacing in the sparse cluster A. LOF compares L's density with its neighbours' (in dense cluster D), where L is far emptier.
 :::

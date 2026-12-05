@@ -2,7 +2,7 @@
 title: "Course Information"
 ---
 
-Click here to get a copy of the Kurs PM.
+The Kurs PM can be found on Canvas.
 
 ## Course Organization
 
@@ -76,7 +76,7 @@ Parts of some lectures will be dedicated to experiencing and playing with models
 
 ## Labs
 
-In labs, you will get support to setup your development environment, and get started with your first data mining and modeling task. The labs are meant to provide practical support. For CM1001, labs will include one assessed submission. You are expected to apply the concepts discussed in lecture to various data analysis scenarios, with a focus on the computation.
+In labs, you will get support to setup your development environment, and get started with your first data mining and modeling task. The labs are meant to provide practical support. You are expected to apply the concepts discussed in lecture to various data analysis scenarios, with a focus on the computation.
 
 ## Project
 
@@ -84,7 +84,7 @@ The purpose of the project is to apply what you've learned throughout the semest
 
 ## Tips for success
 
-Your success on this course depends on the effort you put into it. The course has been structured such that the responsibility of learning is on you. Your TAs and I will help you by providing you with material and answering questions, but to get the most out of this course, it is essential to:
+Your success on this course depends on the effort you put into it. The course has been structured such that the responsibility of learning is on you. Your TAs and the course responsible will help you by providing you with material and answering questions, but to get the most out of this course, it is essential to:
 
 1.  Read all the preparatory material before every lecture.
 2.  Ask questions. If anything at all is unclear, ask.
@@ -113,4 +113,4 @@ It is your responsibility to understand and follow KTH policies regarding [acade
 
 ### AI Policy
 
-No use of AI is allowed in the course. A huge volume of code is available on the web to solve any number of problems. You may make use of any online resources (e.g. StackOverflow) but you must explicitly cite any code you directly use. Any generated or recycled code (or writing) that is discovered and is not explicitly cited will be treated as plagiarism.
+No use of AI is allowed in the course. Despite the widespread use of models of programming, this policy is meant to ensure your learning outcomes are met, and to ensure you understand the concepts. A huge volume of code is available on the web to solve any number of problems. You may make use of any online resources (e.g. StackOverflow) but you must explicitly cite any code you directly use. Any generated or recycled code or writing that is discovered and is not explicitly cited will be treated as plagiarism.

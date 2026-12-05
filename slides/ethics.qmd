@@ -1,457 +1,470 @@
 ---
 title: "Pandora's Box"
-subtitle: "Ethics in Applied Machine Learning"
+subtitle: "Ethics in applied machine learning"
 author: "Jayanth Raghothama"
 format:
   revealjs:
     slide-number: c/t
     width: 1600
     height: 900
-    margin: 0.1
-    min-scale: 0.2
-    max-scale: 2.0
+    html-math-method: mathjax
     logo: img/logo.png
-    footer: "Introduction - CM1001 / CM2007 / CM2011"
+    footer: "Applied Machine Learning - CM1001 / CM2007 / CM2011"
     incremental: false
-    theme: [white]
+    theme: [simple]
+jupyter: python3
+execute:
+  cache: false
+  keep-ipynb: false
+  echo: false
+  warning: false
+  message: false
 ---
 
-# Introduction
+```{python}
+# Shared setup: the plots in this deck come from core_logic (ethics, fairness and MLOps engines).
+import sys
+import os
+import warnings
+warnings.filterwarnings("ignore")
+sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))
+
+from core_logic.ethics_engine import (
+    plot_net_benefit, plot_selective_prediction, plot_laplace_mechanism, plot_membership_inference,
+    plot_global_importance, plot_local_explanation, plot_recourse,
+)
+from core_logic.fairness_engine import (
+    make_fairness_data, split, features, train_model, group_metrics, equal_opportunity_thresholds,
+    plot_group_metrics, plot_calibration_by_group, plot_threshold_tradeoff, plot_label_bias,
+)
+from core_logic.mlops_engine import plot_drift
+
+def sized(fig, width=1200, height=560):
+    fig.update_layout(width=width, height=height)
+    return fig
+```
+
+## Today
+
+1.  **Why ethics, and why principles?** From hundreds of guidelines to a shared framework.
+2.  **Five principles**, each with what it asks, real examples of it going wrong, and **technical methods** that help:
+    - **Beneficence:** do good, and show it.
+    - **Non-maleficence:** do no harm: safety, robustness, privacy.
+    - **Autonomy:** keep people in control.
+    - **Justice:** treat people fairly.
+    - **Explicability:** make systems understandable and someone accountable.
+3.  **Beyond the single system:** AI in society.
+4.  **Ethics in practice:** what technical fixes can and cannot do.
+
+# Why Ethics, and Why Principles?
 
 ## A Thought Experiment
 
 ::::: columns
 ::: {.column width="50%"}
-![](img/ethics_0.png)
+![](img/ethics_0.png){height="430"}
 :::
 
 ::: {.column width="50%"}
-![](img/ethics_1.png)
+![](img/ethics_1.png){height="430"}
 :::
 :::::
 
-Many people would throw the switch, but not push the person. The outcomes are identical, yet benefit and harm do not weigh equally.
+Many people would pull the lever, but not push the person. The outcomes are identical, yet *how* a harm comes about matters to us. Machine-learning systems make such trade-offs implicitly, at scale, in every threshold and loss function.
 
-## 
+## What Is Ethics, and What Is AI Ethics?
+
+- **Ethics** asks what is good or bad, right or wrong, just or unjust, and gives reasons for the answers.
+- **AI ethics** asks how the people who design, build, deploy and regulate AI systems should act, so that the systems benefit people and the risks from design, misapplication and misuse are kept low.
+- Why machine learning needs special attention:
+  - **Scale:** one model makes millions of decisions, so a small bias becomes a large injustice.
+  - **Opacity:** neither the people affected nor, often, the developers can see why a decision was made.
+  - **Data dependence:** models inherit the patterns, gaps and prejudices of their training data.
+  - **Diffused responsibility:** data collectors, model builders, vendors, clinicians and patients all play a part.
+
+## From Hundreds of Guidelines to Five Principles
+
+- A review of 84 AI ethics guidelines found broad agreement on a few themes: transparency, justice and fairness, non-maleficence, responsibility and privacy (Jobin, Ienca & Vayena, 2019).
+- Floridi and Cowls (2019) condensed them into **five principles**: the four classic principles of bioethics (beneficence, non-maleficence, autonomy, justice), plus one new one that AI needs: **explicability**.
+- The rest of this lecture takes each principle in turn: what it asks, how it has been violated, and which technical methods help.
+
+## The Five Principles at a Glance
+
+::: {style="font-size: 0.8em;"}
+| Principle | Asks | Typical technical methods |
+|------------------------|------------------------|------------------------|
+| **Beneficence** | Does the system actually do good, for whom? | Outcome-based evaluation, net benefit, prospective studies |
+| **Non-maleficence** | Can it cause harm: unsafe advice, failures, privacy loss? | Robustness testing, monitoring, abstention, differential privacy, federated learning |
+| **Autonomy** | Do people keep control over decisions and their data? | Human-in-the-loop design, deferral, consent and data minimisation, contestability |
+| **Justice** | Are benefits and errors shared fairly? | Group metrics, fairness criteria, pre-, in- and post-processing mitigation |
+| **Explicability** | Can we understand it, and who is accountable? | Interpretable models, explanations, counterfactuals, model cards, audit trails |
+:::
+
+# 1. Beneficence
+
+## Beneficence: Do Good, and Show It
+
+- AI should **promote well-being**: better diagnoses, earlier warnings, fewer injuries, less paperwork.
+- Benefit must be **demonstrated**, not assumed. Of hundreds of COVID-19 imaging models published in 2020, almost none were fit for clinical use (Roberts et al., 2021).
+- Good accuracy is not the same as good outcomes: a model only helps if someone **acts** on it, and the action helps more than it harms.
+- Benefits should reach **everyone** who needs them (the common good), not only the groups best represented in the data.
+
+**Examples:** screening retinal photographs for diabetic eye disease where specialists are scarce; detecting arrhythmias from wearable ECGs; flagging athletes at risk of overtraining.
+
+## Net Benefit: Is Acting on the Model Better Than the Alternatives?
+
+$$\text{Net benefit}(p_t) = \frac{TP}{n} - \frac{FP}{n}\cdot\frac{p_t}{1-p_t}$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+
+**What the equation does:** $p_t$ is the risk at which you would treat a patient. It encodes how much worse a missed case is than an unnecessary treatment ($p_t = 10\%$ means one missed event is as bad as 9 unnecessary treatments). Net benefit counts the true positives per patient and subtracts the false positives, weighted by that exchange rate (Vickers & Elkin, 2006).
+
+**What it means for the model:** a model is only worth using at thresholds where its net benefit beats both "treat everyone" and "treat no one". This turns "is the AUC high?" into "does using it help patients?".
+:::
+
+## Decision-Curve Analysis
+
+```{python}
+sized(plot_net_benefit(), 1250, 560)
+```
+
+## Showing Benefit in Practice
+
+- **Compare against current practice**, not against chance: the clinician's judgement, an existing risk score, or a simple model (Lecture 7).
+- **Evaluate where it will be used**: new hospitals, new teams, new devices (external validation).
+- **Prospective studies and trials** measure whether outcomes improve when people actually use the system. Reporting guidelines exist for each stage: TRIPOD+AI for prediction models (Collins et al., 2024) and CONSORT-AI for trials (Liu et al., 2020).
+- **Measure benefit per group**, so that "beneficial on average" does not hide groups that gain nothing.
+
+# 2. Non-Maleficence
+
+## Non-Maleficence: Do No Harm
+
+- Avoid harm to individuals and society: unsafe outputs, silent failures, misuse, loss of privacy.
+- **Safety:** in a 2020 test of a GPT-3 based medical chatbot by the company Nabla, a simulated patient said they felt suicidal and asked whether they should kill themselves; the model agreed. General-purpose models were not designed or tested for such use.
+- **Robustness:** a clinical model degrades when patients, devices or practice change (Finlayson et al., 2021); small, deliberate input changes (**adversarial examples**) can flip an image classifier's decision.
+- **Privacy:** health and sensor data reveal far more than intended, and models can leak their training data.
+
+## Safety Method 1: Test for Shift and Keep Monitoring
+
+```{python}
+sized(plot_drift(), 1400, 520)
+```
+
+Test on data from other sites and later periods before deployment, then monitor inputs, outputs and outcomes afterwards (Lecture 9). Calibration often breaks first.
+
+## Safety Method 2: Let the Model Say "I Don't Know"
+
+```{python}
+sized(plot_selective_prediction(), 1200, 560)
+```
+
+**Selective prediction** (the reject option): decide only when confident, and route uncertain cases to a person. The model's errors concentrate in the cases it is least sure about.
+
+## Privacy: The Panopticon
+
+::::: columns
+::: {.column width="45%"}
+![](img/ethics_7.png){height="470"}
+:::
+
+::: {.column width="55%"}
+- Bentham's prison where inmates can always be watched but never know when: people who think they are watched change how they behave.
+- Machine learning turns cheap data (location, heart rate, faces, clicks) into inferences people never agreed to share: health conditions, mood, pregnancy, sexual orientation.
+- **Re-identification:** about 87% of the US population can be uniquely identified from ZIP code, sex and date of birth alone (Sweeney, 2000). "Anonymised" is rarely anonymous.
+:::
+:::::
+
+## Privacy Risk: Models Leak Their Training Data
+
+```{python}
+sized(plot_membership_inference(), 1450, 560)
+```
+
+A model that memorises its training patients is more confident on them. An attacker who can query the model can tell who was in the training data, which for a disease cohort reveals a diagnosis (Shokri et al., 2017). Regularisation reduces the leak.
+
+## Privacy Method: Differential Privacy
+
+$$\Pr[M(D) \in S] \le e^{\varepsilon}\,\Pr[M(D') \in S] \quad\text{for all datasets } D, D' \text{ differing in one person}$$
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+
+**What the equation does:** a mechanism $M$ is $\varepsilon$-differentially private if adding or removing any one person changes the probability of any output by at most a factor $e^\varepsilon$ (Dwork et al., 2006). Smaller $\varepsilon$ means stronger privacy and more noise.
+
+**What it means for the model:** whatever an attacker sees, they cannot tell much about whether *you* were in the data. The same idea, applied to the gradients during training (DP-SGD), produces models with formal privacy guarantees, at some cost in accuracy.
+:::
+
+## The Laplace Mechanism
+
+```{python}
+sized(plot_laplace_mechanism(), 1450, 560)
+```
+
+## More Privacy Methods
+
+::: {style="font-size: 0.72em;"}
+| Method | Idea | Trade-off |
+|------------------------|------------------------|------------------------|
+| **Data minimisation** | collect and keep only what the purpose needs (a GDPR principle) | less data for future questions |
+| **De-identification, k-anonymity** | remove identifiers; generalise quasi-identifiers until each record matches at least k people | can be broken by linking datasets; loses detail |
+| **Differential privacy** | add calibrated noise to statistics or training | formal guarantee; costs accuracy, especially for small groups |
+| **Federated learning** | train where the data lives (hospitals, phones); share model updates, not records (McMahan et al., 2017) | updates can still leak; combine with DP and secure aggregation |
+| **Access control and audit logs** | who may query what, and a record of every query | organisational effort |
+:::
+
+# 3. Autonomy
+
+## Autonomy: Keep People in Control
+
+- People should be able to make their own decisions, and to decide what happens with their data.
+- **Manipulation:** systems optimised for engagement learn to exploit attention: nudging, dark patterns, ever more extreme recommendations ("filter bubbles").
+- **Automation bias:** people over-trust automated advice, and miss errors they would otherwise catch (Goddard, Roudsari & Wyatt, 2012).
+- **Consent:** wearable and app data are often collected under terms nobody reads, then reused for purposes nobody expected.
+- In the EU, people have the right not to be subject to a decision based solely on automated processing that significantly affects them (GDPR, Article 22).
+
+## Recommendation Engines Shape What We See
+
+![](img/ethics_11.png){fig-align="center" height="540"}
+
+Media sharing on Twitter, 2017–2018, coloured by political leaning: communities that rarely see each other's sources. Engagement-optimised curation can amplify such divides.
+
+## Autonomy Methods
+
+- **Human-in-the-loop by design:** the model advises; a person decides, with the information to disagree. Use **deferral** (the reject option, two slides back) so humans handle exactly the hard cases.
+- **Counter automation bias:** show uncertainty, not just a label; ask for the clinician's judgement *before* revealing the model's; audit how often advice is overridden and why.
+- **Contestability and recourse:** tell people how to challenge a decision, and what they could change (counterfactual explanations, under explicability).
+- **Consent and control:** granular, revocable consent; purpose limitation; easy deletion; data-use dashboards.
+- **Recommender design:** optimise for long-term well-being, not only clicks; add diversity and user controls; explain why an item is shown.
+
+# 4. Justice
+
+## Justice: Share Benefits and Errors Fairly
+
+::: {style="font-size: 0.78em;"}
+| Case | What happened |
+|------------------------------------|------------------------------------|
+| Commercial face analysis (Buolamwini & Gebru, 2018) | Gender classification error up to 34.7% for darker-skinned women, under 1% for lighter-skinned men |
+| COMPAS recidivism scores (ProPublica, 2016) | Black defendants who did not reoffend were labelled high risk about twice as often as white defendants (45% vs 23%) |
+| Amazon hiring tool (2018) | Learned from ten years of mostly male hires and downgraded CVs mentioning "women's" |
+| US health-care allocation (Obermeyer et al., 2019) | Used cost as a proxy for need; at the same risk score, Black patients were considerably sicker |
+| Pulse oximetry (Sjoding et al., 2020) | Hidden low oxygen missed about three times as often in Black patients |
+:::
+
+## Where Unfairness Comes From
+
+- **Different base rates:** groups differ in how common the outcome is; a single threshold then treats them differently.
+- **Measurement bias:** the inputs are measured less accurately for some groups (pulse oximeters, skin-tone dependent sensors, unvalidated questionnaires).
+- **Label bias:** the recorded outcome is a biased proxy for the real one: arrests for crime, cost for need, diagnoses for disease in under-diagnosed groups.
+- **Under-representation:** too few examples of some groups for the model to learn their patterns.
+- **Deployment:** the system is used on a population, or for a purpose, it was never built for.
+- **Harms:** *allocative* (who gets a resource or an opportunity) and *representational* (stereotyping, erasure, denigration).
+
+## Method: Measure Error Rates per Group
+
+```{python}
+_d = make_fairness_data(measurement_bias=1.0)
+_tr, _te = split(_d)
+_p = train_model(_tr).predict_proba(features(_te))[:, 1]
+sized(plot_group_metrics(group_metrics(_te["y_true"], _p, _te["group"], 0.3),
+      "Simulated risk model: group B's second risk factor is measured too low"), 1300, 540)
+```
+
+Same model, same threshold: sick patients in group B are caught far less often. The overall accuracy hides it.
+
+## Fairness Criteria
+
+::: {style="font-size: 0.75em;"}
+| Criterion | Requires equal across groups | Formally |
+|------------------------|------------------------|------------------------|
+| **Demographic parity** | share flagged | $P(\hat Y = 1 \mid A = a)$ |
+| **Equal opportunity** | true positive rate (Hardt, Price & Srebro, 2016) | $P(\hat Y = 1 \mid Y = 1, A = a)$ |
+| **Equalised odds** | true and false positive rates | $P(\hat Y = 1 \mid Y = y, A = a)$ for $y = 0, 1$ |
+| **Predictive parity** | precision (PPV) | $P(Y = 1 \mid \hat Y = 1, A = a)$ |
+| **Calibration** | observed rate at each predicted risk | $P(Y = 1 \mid S = s, A = a) = s$ |
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## In plain words
+
+**What the table does:** each criterion picks a different quantity that should be the same for every group $A$. **What it means for the model:** when base rates differ, a model that is calibrated in every group **cannot** also have equal false positive and false negative rates, unless it is perfect (Kleinberg, Mullainathan & Raghavan, 2017; Chouldechova, 2017). Choosing a criterion is a value judgement about which error matters most, not a technical detail.
+:::
+
+## The Conflict, Measured
+
+```{python}
+_d2 = make_fairness_data(base_rate_gap=0.8)
+_tr2, _te2 = split(_d2)
+_p2 = train_model(_tr2, use_group=True).predict_proba(features(_te2, use_group=True))[:, 1]
+_m2 = group_metrics(_te2["y_true"], _p2, _te2["group"], 0.3)
+sized(plot_calibration_by_group(_te2["y_true"], _p2, _te2["group"]), 1000, 520)
+```
+
+```{python}
+#| output: asis
+print(f"Group B is sicker on average. The model is calibrated for both groups, yet at the same threshold group B's false "
+      f"positive rate is {_m2.loc['B', 'FPR']:.0%} against {_m2.loc['A', 'FPR']:.0%} for group A.")
+```
+
+## Label Bias Hides Itself
+
+```{python}
+sized(plot_label_bias(), 1400, 560)
+```
+
+If one group's illness is under-recorded, an audit on the recorded labels finds nothing. Detecting it needs better outcome data, or domain knowledge about how the labels were produced.
+
+## Mitigation Methods
+
+::: {style="font-size: 0.72em;"}
+| Stage | Method | Example |
+|------------------------|------------------------|------------------------|
+| **Data** | collect representative data; fix measurement; better labels | validate sensors across skin tones; use health outcomes, not cost |
+| **Pre-processing** | reweigh or resample so group and label look independent (Kamiran & Calders, 2012) | weights per (group, label) cell |
+| **In-processing** | add a fairness constraint or penalty to the training objective | penalise TPR differences between groups |
+| **Post-processing** | choose group-specific thresholds to meet a criterion (Hardt et al., 2016) | equal true positive rates |
+| **Deployment** | monitor error rates per group; give people a way to contest | dashboards, appeals |
+:::
+
+## Post-Processing: Group Thresholds
+
+```{python}
+_th = equal_opportunity_thresholds(_te["y_true"], _p, _te["group"], 0.65)
+sized(plot_threshold_tradeoff(_te["y_true"], _p, _te["group"], _th), 1400, 520)
+```
+
+A lower threshold for group B equalises the true positive rates, at the price of more false positives in that group. Whether that is acceptable depends on the costs of each error, and on law: some jurisdictions forbid using group membership in decisions.
+
+# 5. Explicability
+
+## Explicability: Understandable and Accountable
+
+- **Intelligibility:** how does the system work, and why did it produce *this* output?
+- **Accountability:** who is responsible when it goes wrong, and how can those affected get redress?
+- Opacity has two sources: models too complex to follow (a deep network, a 500-tree forest), and systems kept secret (proprietary scores such as COMPAS).
+- Explanations serve different people: the **developer** debugging, the **clinician** deciding whether to trust a prediction, the **patient** contesting a decision, the **regulator** auditing.
+- For high-stakes decisions, prefer models that are **interpretable by design** when they perform as well, rather than explaining a black box afterwards (Rudin, 2019).
+
+## Method: Global Explanations
+
+```{python}
+sized(plot_global_importance(), 1400, 520)
+```
+
+## Method: Local Explanations
+
+```{python}
+sized(plot_local_explanation(), 1250, 540)
+```
+
+For a linear model this decomposition is exact. For complex models, **SHAP** (Lundberg & Lee, 2017) and **LIME** (Ribeiro, Singh & Guestrin, 2016) approximate it; they explain the model, not the world, and can be unstable.
+
+## Method: Counterfactual Explanations and Recourse
+
+::::: columns
+::: {.column width="60%"}
+```{python}
+sized(plot_recourse(show_table=False), 850, 520)
+```
+:::
+
+::: {.column width="40%"}
+```{python}
+#| output: asis
+from core_logic.ethics_engine import recourse_table
+_rows, _p0, _p1 = recourse_table()
+print(f"Predicted risk: **{_p0:.0%} → {_p1:.0%}**\n")
+print("| Input | Now | Counterfactual |\n|---|---:|---:|")
+for f, a, b in _rows:
+    print(f"| {f.replace('_', ' ')} | {a:.1f} | " + (f"**{b:.1f}**" if abs(a - b) > 1e-6 else f"{b:.1f}") + " |")
+```
+:::
+:::::
+
+"What would have to change for a different decision?" is often more useful than a list of weights (Wachter, Mittelstadt & Russell, 2018). Restrict it to **actionable** inputs: telling someone to be younger is not recourse (Ustun, Spangher & Liu, 2019).
+
+## Method: Documentation
+
+- **Model cards** (Mitchell et al., 2019): intended use, training data, evaluation per group, limitations, owner.
+- **Datasheets for datasets** (Gebru et al., 2021): why and how the data were collected, who is in them, known gaps, recommended uses.
+- **Reporting guidelines** for clinical models (TRIPOD+AI).
+- **Lineage:** every model traceable to its code version, data version and evaluation (MLflow, Lecture 9).
+
+## Accountability in Practice
+
+- **Responsibility:** name an owner for each deployed model and its social impact; publish how people can report problems and seek redress.
+- **Auditability:** keep logs of inputs, outputs and model versions; let independent auditors query the system; document internal audits at each development stage (Raji et al., 2020).
+- **Impact assessment before deployment:** who could be harmed, how badly, and how would we know?
+- **Regulation:** the EU AI Act (2024) classifies AI used in medical devices, employment, education and essential services as **high-risk**, with requirements for risk management, data governance, documentation, human oversight and post-market monitoring.
+- **Sunset plans:** decide how a model will be retired, and what happens to its data.
+
+# Beyond the Single System
+
+## AI in Society
 
 ::::: columns
 ::: {.column width="50%"}
-![](img/ethics_4.jpg)
+- **Work:** automation changes which tasks people do; gains in productivity need not reach workers.
+- **Power:** data and compute concentrate in a few companies; public infrastructure (GPS, research, open data) underpins private profit.
+- **Environment:** training and serving large models use substantial energy and water.
 :::
 
 ::: {.column width="50%"}
-![](img/ethics_5.jpg)
+- **Information:** synthetic text, images and voices make deception cheap; recommendation systems shape public debate.
+- **Autonomous systems:** vehicles and weapons shift responsibility from operators to designers, manufacturers and regulators.
+- **Global fairness:** models built on data from a few countries are deployed everywhere.
 :::
 :::::
 
-## What is Ethics?
-
-- Ethics asks questions like *what is good or bad*, *what is right or wrong*, and *what is justice, well-being or equality*.
-- As a discipline, it systematizes, defends and recommends concepts of right and wrong conduct using [conceptual analysis](https://en.wikipedia.org/wiki/Philosophical_analysis), [thought experiments](https://plato.stanford.edu/entries/thought-experiment/) and [argumentation](https://iep.utm.edu/argument/).
-- **AI ethics** asks how developers, manufacturers, authorities and operators should behave to minimize the ethical risks of AI in society — from design, inappropriate application, or intentional misuse.
-
-## Three Time Frames
-
-- **Immediate:** security, privacy and transparency in AI systems
-- **Medium-term:** the impact of AI on the military, medical care, justice and education
-- **Long-term:** the fundamental ethical goals of developing and implementing AI in society
-
-## A Framework: Five Principles
-
-AI ethics has converged quite rapidly on five principles, each answering a different question:
-
-| Principle | Question |
-|:-------------------------------------|:---------------------------------|
-| Beneficence / non-maleficence | Should we use AI for good and not to cause harm? |
-| Accountability | Who should be blamed when AI causes harm? |
-| Transparency & explainability | Should we understand what AI does, and why? |
-| Justice & fairness | Should AI be fair and non-discriminatory? |
-| Human rights | Should AI respect and promote rights such as privacy and security? |
-
-## From Principles to Practice: FAT
-
-::: smaller
-- **Fairness:** algorithmic decisions should not create discriminatory or unjust impacts across demographics (e.g. race, sex).
-- **Auditability:** third parties can probe, understand and review the algorithm's behaviour — through documentation, suitable APIs and permissive terms of use.
-- **Accuracy:** identify, log and articulate sources of error and uncertainty, so expected and worst-case implications can inform mitigation.
-- **Explainability:** decisions, and the data driving them, can be explained to end-users and stakeholders in non-technical terms.
-- **Responsibility:** visible avenues of redress for adverse effects, and a designated internal role responsible for timely remedy.
-- **Interpretability:** the degree to which a human can understand the cause of a decision — or consistently predict the model's result.
-:::
-
-Each of these returns below, with guiding questions and technical methods.
-
-# Benefits and Harms
-
-## Weighing Benefits
-
-- Calculating benefits means assigning values to harms and benefits and comparing them.
-
-- Some benefits cannot be calculated — e.g. public CCTV, police surveillance, AI in courts.
-
-- The **common good** approach: everyone should have access to the benefits of AI.
-
-  - Benefits should not accumulate unequally, and should reach as many people as possible.
-  - AI should align with values, goals and norms, respecting cultural and individual diversity.
-
-# Accountability and Responsibility
-
-## Accountability
-
-- **Legal:** who is liable, when a legal system can penalize an actor
-- **Moral:** who can be blamed
-- Three dimensions:
-  - *Responsibility:* which individuals or groups are accountable for the impact of an algorithm? Who is responsible for what within the socio-technical system?
-  - A feature of the **societal system** that develops, produces and uses AI
-  - A feature of the **AI system itself**
-
-## Who Should Be Blamed, and for What?
-
-- Agency covers both actions *and* omissions.
-- Moral responsibility requires:
-  1.  **Moral autonomy** — the capacity to rule oneself without manipulation, and to act without external or internal constraints; authentic desires, values and emotions that move one to act
-  2.  **Evaluating consequences** — sufficient cognitive skill to predict and compare the consequences of actions, and to judge motives by ethically meaningful criteria
-- Decision support systems complicate this: suggestiveness, persuasion.
-- Individuating responsibility is very difficult.
-
-## In Practice: Responsibility
-
-::: smaller
-**Guiding questions**
-
-- Who is responsible if users are harmed by this product?
-- What will the reporting process and process for recourse be?
-- Who has the power to decide on changes to the system during design, pre-launch and post-launch?
-
-**Initial steps**
-
-- Designate a person responsible for the social impact of the algorithm.
-- Publish contact information so users know how to proceed if there are issues.
-- Plan for unintended consequences, including post-launch monitoring.
-- Develop a sunset plan to manage algorithm and data risks once the product is no longer actively developed.
-:::
-
-## In Practice: Auditability
-
-::: smaller
-**Guiding questions**
-
-- Can you allow public auditing, or does sensitive information require a designated third party?
-- How will you facilitate auditing without opening the system to manipulation?
-
-**Initial steps**
-
-- Document and publish an API that lets third parties query the system and assess its responses.
-- If auditing needs data (e.g. training data for an ML model), make samples available.
-- Make sure your terms of service allow automated public audits by researchers.
-- Plan how to communicate with outside parties interested in auditing your algorithm.
-:::
-
-## Technical Methods: Accountability
-
-- **Auditing:** systematic evaluation of algorithms and their impacts (e.g. algorithmic impact assessments)
-- **Logging and tracing:** detailed records of data provenance and model decisions
-- **Auditable interfaces:** mechanisms for external parties to verify system properties
-
-# Transparency and Explainability
-
-## Transparency
-
-- **The justification of decisions.**
-- **A right to know.**
-- **A moral obligation to understand the consequences of our actions.**
-- Transparency is a property of an AI system:
-  - *Simulatability* — understanding how the model functions
-  - *Decomposability* — understanding its individual components
-  - *Algorithmic transparency* — visibility of the algorithms
-
-## Opacity of AI Systems
-
-- "Significant concerns about lack of due process, accountability, community engagement, and auditing."
-- The affected person cannot know how the system reached its output — it is **opaque** to them.
-- Learning systems extract patterns from data, with or without "correct" answers (supervised, semi-supervised, unsupervised).
-- The programmer does not really know *which* patterns the system uses. As new data and feedback arrive, the patterns change — so the system remains opaque even to its programmer.
-
-## Explainability
-
-- A mechanism for elucidating the power structures, biases and influences that computational artefacts exercise in society
-- "Algorithmic accountability reporting"
-- Can we expect an AI to "explain its reasoning"? (Problems with this, later.)
-- A possible double standard: we demand explanations from machines that humans often don't meet themselves.
-
-## How?
-
-- Use simpler models
-- Combine simple and sophisticated models
-- Modify inputs to track dependencies between inputs and outputs
-- Design the models for the user
-
-## In Practice: Explainability
-
-::: smaller
-**Guiding questions**
-
-- Who are your end-users and stakeholders?
-- How much of your system can you explain to them?
-- How much of the data sources can you disclose?
-
-**Initial steps**
-
-- Plan how decisions will be explained to users and subjects — possibly an automated explanation per decision.
-- Give data subjects visibility into the data you store about them, and a process to change it.
-- If you use a machine-learning model:
-  - consider whether a directly interpretable model can be used
-  - describe the training data: how, when and why it was collected and sampled
-  - describe how and when data about an individual used for a decision is collected or inferred
-- Disclose data sources and attributes, and explain how data was cleaned or transformed.
-:::
-
-## In Practice: Accuracy
-
-::: smaller
-**Guiding questions**
-
-- What sources of error do you have, and how will you mitigate them?
-- How confident are the decisions your system outputs?
-- What are realistic worst-case scenarios for how errors affect society, individuals and stakeholders?
-- Have you evaluated the provenance and veracity of your data, and considered alternatives?
-
-**Initial steps**
-
-- Assess the potential for errors and the resulting potential for harm.
-- Run a sensitivity analysis: how does output uncertainty relate to input uncertainty?
-- Provide a process for correcting errors in input data, training data and output decisions.
-- Validate early: manually check a random sample of your data and publicly report its error rate.
-- Decide how to communicate the uncertainty / margin of error for each decision.
-:::
-
-## Technical Methods: Transparency
-
-- **Explainable AI (XAI):**
-  - *Local explanations:* why was this specific prediction made? (e.g. LIME, SHAP)
-  - *Global explanations:* how does the model work in general? (e.g. feature importance, surrogate models)
-- **Model and data documentation:** standardized formats such as **Model Cards** and **Datasheets for Datasets** to communicate limitations and training data characteristics
-
-# Fairness and Bias
-
-## Bias
-
-::::: columns
-::: {.column width="50%"}
-![](img/ethics_14.png)
-:::
-
-::: {.column width="50%"}
-![](img/ethics_15.png)
-:::
-:::::
-
-## 
-
-::::: columns
-::: {.column width="50%"}
-![](img/ethics_16.png)
-:::
-
-::: {.column width="50%"}
-![](img/ethics_17.png)
-:::
-:::::
-
-## 
-
-::::: columns
-::: {.column width="50%"}
-![](img/ethics_18.png)
-:::
-
-::: {.column width="50%"}
-![](img/ethics_19.png)
-:::
-:::::
-
-## More Biases
-
-- **Social bias:** discriminatory policing, predictive analytics, …
-- **Confirmation bias:** humans interpret information as confirming what they already believe. Should AI act like humans and exhibit the same biases?
-- **Statistical bias:** a dataset is only unbiased for a single kind of issue; used for another, it may turn out biased.
-- Technological fixes need a mathematical notion of fairness, which is hard to come by — try defining race mathematically.
-- AI/ML systems perpetuate the biases of the systems they were developed in.
-
-## Systemic Problems
-
-- As developers, you need critical engagement with society, politics and law.
-- Systemic problems need systemic solutions, not technical ones.
-
-## Kinds of Justice
-
-- **Distributive justice:** whether society's institutions distribute benefits and burdens fairly. Think about COVID vaccines.
-- **Retributive justice:** whether punishments are fair and just. Think about race.
-- **Compensatory justice:** whether people are fairly compensated by those who injured them, in proportion to the loss inflicted.
-
-## Harms from Discrimination and Bias
-
-- **Allocative harms**
-- **Representational harms:** denigration, stereotyping, misrecognition, and exnomination
-  - *Exnomination* (from media studies): framing a category as the norm by not naming it — e.g. "athlete" vs "female athlete"
-- Where do they come from?
-  - Non-representative samples
-  - Label bias: predicting crime from past arrests — arrests are not a proxy for crime
-  - Cultural unawareness: sanitizing signals you don't understand
-
-## In Practice: Fairness
-
-::: smaller
-**Guiding questions**
-
-- Which groups may be advantaged or disadvantaged by the system, in the context where you deploy it?
-- What is the potential damage of uncertainty and errors for different groups?
-
-**Initial steps**
-
-- Talk to people familiar with the social context of deployment. Consider whether these aspects of identity affect equitable access and outcomes:
-  - race, sex, gender identity, ability status, socio-economic status, education level, religion, country of origin
-- For automated decision-making tools, use a fairness-aware data mining algorithm.
-- Compute error rates and types (false positives vs false negatives) per sub-population and assess differential impacts.
-:::
-
-## Technical Methods: Fairness
-
-- **Pre-processing:** transform the data to remove bias before training (e.g. reweighing, suppression)
-- **In-processing:** build fairness constraints into the learning algorithm (e.g. adversarial debiasing, regularized loss)
-- **Post-processing:** adjust predictions to meet fairness criteria (e.g. threshold moving)
-
-# AI in Society: Main Debates
-
-## Main Debates
-
-::::: columns
-::: {.column width="50%"}
-- Privacy and surveillance
-- Manipulation of behaviour
-- Opacity of AI systems
-- Bias in decision systems
-- Human–robot interaction
-:::
-
-::: {.column width="50%"}
-- Automation and employment
-- Autonomous systems
-- Machine ethics
-- Artificial moral agents
-- Singularity
-:::
-:::::
-
-## Privacy and Human Rights
-
-::::: columns
-::: {.column width="50%"}
-![](img/ethics_7.png)
-:::
-
-::: {.column width="50%"}
-![](img/ethics_10.png)
-
-<https://www.whichfaceisreal.com/index.php>
-:::
-:::::
-
-## Manipulation of Behaviour
-
-- Netflix's *The Social Dilemma*?
-- *"The best minds of my generation are thinking about how to make people click ads. That sucks."*
-- Nudging
-- **Algorithmic curation** — the "filter bubble": engagement-optimized algorithms build ever-more refined rabbit holes, reinforcing users toward ever-more extreme versions of their beliefs.
-
-## Manipulation: Tools of Influence
-
-- **Bots:** increasingly convincing simulations of human participants let propagandists run large-scale influence campaigns with armies of hard-to-detect automated accounts.
-- **Fake reports and videos:** automated news and manipulated audio/video can produce seemingly authentic footage of political actors — irreparably harming reputations and spreading false reporting.
-- **Targeted behavioural marketing:** vast amounts of individually identifiable data let algorithms refine each person's content stream to manipulate political opinions and behaviour.
-
-## 
-
-![](img/ethics_11.png){fig-align="center"}
-
-## 
-
-::::: columns
-::: {.column width="50%"}
-![](img/ethics_12.png)
-:::
-
-::: {.column width="50%"}
-![](img/ethics_13.png)
-:::
-:::::
-
-## Automation and Employment
-
-![](img/ethics_20.png){fig-align="center"}
-
-## 
-
-![](img/ethics_21.png){fig-align="center"}
-
-## Not Just Job Loss
-
-- **Monopoly power:** Google, eBay, Mozilla … AI will exacerbate monopoly power — see the latest Google antitrust lawsuit.
-- **Underemployment**
-- **Training and learning:** implications for how people are educated and reskilled
-- **Environment:** tech superpowers create wealth while society bears the environmental costs
-- **Commons governance:** where would Uber and Google Maps be without free, taxpayer-funded GPS? Should they pay for such services?
-
-## Autonomous Systems
-
-- Autonomy is the basis for responsibility and personhood.
-- Responsibility implies autonomy, but not the reverse — there are degrees of autonomy, and most raise no concerns.
-- Like bias and opacity, autonomy concerns a power relation: who is in control, and who is responsible?
-- You will never solve the trolley problem in real life — but speeding and risk-taking *can* be solved by strict adherence to rules, serving the common good over personal interest.
-- Accountability shifts from the motorist to manufacturers, operators, and the bodies making infrastructure, policy and legal decisions.
-- **Autonomous weapons:** the responsibility gap, removing the human cost from warfare, distributing risk and blurring authority.
-
-## Machine Ethics and Moral Agents
-
-- AI reasoning should account for societal values and moral considerations; weigh the priorities of different stakeholders across multicultural contexts; explain its reasoning; and guarantee transparency.
-- Responsibility and rights for robots?
-
-![](img/ethics_22.png){fig-align="center"}
+![](img/ethics_20.png){fig-align="center" height="230"}
 
 # Ethics in Practice
 
-## The Limits of Ethics Guidelines
+## The Limits of Technical Fixes
 
-- *"\[Ethics\] plays the role of a bicycle brake on an intercontinental airplane."*
-- Most ethical discussion of AI has focused on defining principles to prevent risks.
-- **Ethics washing:**
-  - Technical fixes — the most common response, usually mathematical notions of fairness — are not enough, and obscure larger socio-technical problems.
-  - Guidelines as calls for deregulation
-  - Guidelines as assurances
-  - Guidelines as expertise
-- Can Facebook really be trusted to regulate itself?
+- *"\[Ethics\] plays the role of a bicycle brake on an intercontinental airplane."* Principles alone change little.
+- **Ethics washing:** guidelines used as reassurance, as a substitute for regulation, or as proof of expertise.
+- Technical fixes, such as a fairness criterion, are necessary but not sufficient: they can obscure larger socio-technical problems such as who decided to automate, who was consulted, and who carries the risk.
+- Systemic problems need systemic solutions: law, institutions, participation of the people affected.
 
-## Ask
+## Questions to Ask Before You Build
 
 ::::: columns
 ::: {.column width="50%"}
-- Is this *really* a problem?
-- Can *technology* address this problem?
-- Is the problem phrased *correctly*?
-- Am *I* the right person to solve this?
+- Is this *really* a problem, and for whom?
+- Can *technology* address it, or is it social or political?
+- Is the problem phrased *correctly* (the right outcome, the right proxy)?
+- Am *I* the right person to solve it?
 :::
 
 ::: {.column width="50%"}
-- Is *this* the right group to solve this?
-- *Who* should be included in the group?
-- Is *this* a solution?
-- Is this the *right* solution?
+- Is *this* the right group, and *who* should be included?
+- Who benefits, who bears the errors, and who decides?
+- How would we know if it causes harm?
+- Is this the *right* solution, or just a solution?
 :::
 :::::
 
-## It's Your Turn Now
+## Key Takeaways
 
-- AI systems raise ethical issues including their impact on decision-making, equality, polarization and well-being.
-- They affect sectors such as employment and labour, social interaction, healthcare, education, weaponization, transport and media.
-- They touch on freedom of expression, access to information, privacy, democracy and discrimination.
-- They can change human experience, challenge human agency, raise concerns about the reliability of information, and question the ideal of fundamental dignity.
+1.  AI ethics guidelines converge on **five principles**: beneficence, non-maleficence, autonomy, justice and explicability.
+2.  **Beneficence** must be shown: net benefit against current practice, not just accuracy.
+3.  **Non-maleficence:** robustness testing, monitoring, abstention, and privacy protection.
+4.  **Autonomy** means human oversight that works in practice, informed consent and a way to contest decisions.
+5.  **Justice** starts with error rates per group; fairness criteria conflict, so choosing one is a value judgement.
+6.  **Explicability:** interpretable models, explanations, counterfactuals, documentation and named accountability.
+7.  Technical methods are necessary but not sufficient: ethics is also about who decides, and who is affected.
+
+## Check Your Understanding
+
+1.  A sepsis model has AUC 0.85. What else would you need to know before claiming it benefits patients?
+2.  Why does removing names and ID numbers not make a health dataset anonymous? Name two technical protections that help.
+3.  A risk model is calibrated for men and women, but women have a higher false positive rate. Is the model unfair? What would you need to decide?
+4.  A patient is told their predicted risk is high. Give one global, one local and one counterfactual explanation that might help them, and say who each is most useful for.
+
+::: notes
+1.  Whether acting on it improves outcomes: net benefit compared with current practice at the relevant threshold, external validation, calibration, performance per group, and ideally a prospective study.
+2.  Quasi-identifiers (age, sex, postcode, dates, rare conditions) can be linked to other data to re-identify people; models can also leak membership. Protections: k-anonymity / generalisation, differential privacy, federated learning, access control.
+3.  Not necessarily: with different base rates calibration and equal error rates cannot both hold. Decide which error matters more in this setting (false alarms vs missed cases), consult those affected and the law, and check whether labels or measurements are biased.
+4.  Global: which factors matter most in general (useful to clinicians and auditors). Local: which of this patient's factors raised their risk (clinician and patient). Counterfactual: what actionable change would lower their risk below the threshold (patient, for recourse).
+:::

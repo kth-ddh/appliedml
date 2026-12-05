@@ -258,7 +258,7 @@ sized(plot_universal_approximation(), 1450, 520)
 
 ![](img/ArchitecturesforDeepLearning_2026_46.png){fig-align="center" height="520"}
 
-MNIST: 28 × 28 grey-scale handwritten digits, so 784 inputs, two hidden layers of 16 units and 10 outputs. That is `{python} f"{count_parameters([784, 16, 16, 10]):,}"` weights and biases. *(Images on the next slides: 3Blue1Brown, "Neural networks" series.)*
+MNIST: 28 × 28 grey-scale handwritten digits, so 784 inputs, two hidden layers of 16 units and 10 outputs. That is 13,002 weights and biases. *(Images on the next slides: 3Blue1Brown, "Neural networks" series.)*
 
 ## Our Version: 8 × 8 Digits
 

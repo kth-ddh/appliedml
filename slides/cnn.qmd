@@ -239,10 +239,10 @@ $$O = \Big\lfloor \frac{W - K + 2P}{S} \Big\rfloor + 1$$
 
 | Input $W$ | Kernel $K$ | Padding $P$ | Stride $S$ | Output $O$ |
 |:---:|:---:|:---:|:---:|:---:|
-| 6 | 3 | 0 | 1 | `{python} conv_output_size(6, 3)` |
-| 28 | 3 | 1 | 1 | `{python} conv_output_size(28, 3, 1)` |
-| 28 | 3 | 1 | 2 | `{python} conv_output_size(28, 3, 1, 2)` |
-| 224 | 7 | 3 | 2 | `{python} conv_output_size(224, 7, 3, 2)` |
+| 6 | 3 | 0 | 1 | 4 |
+| 28 | 3 | 1 | 1 | 28 |
+| 28 | 3 | 1 | 2 | 14 |
+| 224 | 7 | 3 | 2 | 112 |
 
 ## Channels
 

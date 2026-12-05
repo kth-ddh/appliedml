@@ -18,6 +18,68 @@ editor: visual
 
 5.  [UNESCO Ethics of Artificial Intelligence](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics)
 
+### The five principles
+
+6.  L. Floridi and J. Cowls (2019). "[A Unified Framework of Five Principles for AI in Society](https://doi.org/10.1162/99608f92.8cd550d1)." *Harvard Data Science Review*, 1(1).
+    *The framework the lecture is built on: beneficence, non-maleficence, autonomy, justice and explicability.*
+
+7.  A. Jobin, M. Ienca and E. Vayena (2019). "[The global landscape of AI ethics guidelines](https://doi.org/10.1038/s42256-019-0088-2)." *Nature Machine Intelligence*, 1(9), 389–399.
+    *A review of 84 ethics guidelines: where they agree, and where they leave the hard questions open.*
+
+### Beneficence: showing that a model does good
+
+8.  A. J. Vickers and E. B. Elkin (2006). "[Decision Curve Analysis: A Novel Method for Evaluating Prediction Models](https://doi.org/10.1177/0272989X06295361)." *Medical Decision Making*, 26(6), 565–574.
+    *Net benefit: whether acting on a model is better than treating everyone or no one.*
+
+### Non-maleficence: safety, robustness and privacy
+
+9.  S. G. Finlayson et al. (2021). "[The Clinician and Dataset Shift in Artificial Intelligence](https://doi.org/10.1056/NEJMc2104626)." *New England Journal of Medicine*, 385(3), 283–286.
+    *How changes in patients, equipment and practice quietly break deployed clinical models.*
+
+10. R. Shokri, M. Stronati, C. Song and V. Shmatikov (2017). "[Membership Inference Attacks Against Machine Learning Models](https://doi.org/10.1109/SP.2017.41)." *2017 IEEE Symposium on Security and Privacy (SP)*, pp. 3–18.
+    *A trained model can reveal who was in its training data.*
+
+11. C. Dwork and A. Roth (2014). "[The Algorithmic Foundations of Differential Privacy](https://doi.org/10.1561/0400000042)." *Foundations and Trends in Theoretical Computer Science*, 9(3–4), 211–487.
+    *The standard introduction to differential privacy; chapters 1–3 cover the definition and the Laplace mechanism.*
+
+### Autonomy: human oversight
+
+12. K. Goddard, A. Roudsari and J. C. Wyatt (2012). "[Automation bias: a systematic review of frequency, effect mediators, and mitigators](https://doi.org/10.1136/amiajnl-2011-000089)." *Journal of the American Medical Informatics Association*, 19(1), 121–127.
+    *Why a human in the loop is not automatically a safeguard, and what helps.*
+
+### Justice: fairness and bias
+
+13. Z. Obermeyer, B. Powers, C. Vogeli and S. Mullainathan (2019). "[Dissecting racial bias in an algorithm used to manage the health of populations](https://doi.org/10.1126/science.aax2342)." *Science*, 366(6464), 447–453.
+    *Label bias in practice: using health-care cost as a proxy for need.*
+
+14. J. Buolamwini and T. Gebru (2018). "[Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification](https://proceedings.mlr.press/v81/buolamwini18a.html)." *Proceedings of the 1st Conference on Fairness, Accountability and Transparency*, PMLR 81, 77–91.
+    *Measuring error rates per subgroup exposed what overall accuracy hid.*
+
+15. M. W. Sjoding, R. P. Dickson, T. J. Iwashyna, S. E. Gay and T. S. Valley (2020). "[Racial Bias in Pulse Oximetry Measurement](https://doi.org/10.1056/NEJMc2029240)." *New England Journal of Medicine*, 383(25), 2477–2478.
+    *Measurement bias in a device that clinical models take as input.*
+
+16. J. Kleinberg, S. Mullainathan and M. Raghavan (2017). "[Inherent Trade-Offs in the Fair Determination of Risk Scores](https://doi.org/10.4230/LIPIcs.ITCS.2017.43)." *8th Innovations in Theoretical Computer Science Conference (ITCS 2017)*.
+    *Why calibration and equal error rates cannot both hold when base rates differ.*
+
+### Explicability: interpretability, explanations and documentation
+
+17. C. Rudin (2019). "[Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead](https://doi.org/10.1038/s42256-019-0048-x)." *Nature Machine Intelligence*, 1(5), 206–215.
+    *The case for models that are interpretable by design.*
+
+18. S. Wachter, B. Mittelstadt and C. Russell (2018). "[Counterfactual Explanations Without Opening the Black Box: Automated Decisions and the GDPR](https://doi.org/10.2139/ssrn.3063289)." *Harvard Journal of Law & Technology*, 31(2), 841–887.
+    *"What would have to change for a different decision?" as an explanation and a route to recourse.*
+
+19. T. Gebru et al. (2021). "[Datasheets for datasets](https://doi.org/10.1145/3458723)." *Communications of the ACM*, 64(12), 86–92.
+    *Documenting why and how a dataset was made, and what it should and should not be used for.*
+
+20. [Regulation (EU) 2024/1689 (the EU AI Act)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj). *Official Journal of the European Union*, 2024.
+    *The risk-based rules for AI in the EU, including requirements for high-risk systems such as medical devices.*
+
+### Applications in sports and physiology
+
+21. K. Karkazis and J. R. Fishman (2017). "[Tracking U.S. Professional Athletes: The Ethics of Biometric Technologies](https://doi.org/10.1080/15265161.2016.1251633)." *The American Journal of Bioethics*, 17(1), 45–60.
+    *Privacy, consent and power when teams collect athletes' physiological data.*
+
 ## Observe
 
 🖥️ [Lecture 2 - AI and Data Ethics](/slides/ethics.html)
