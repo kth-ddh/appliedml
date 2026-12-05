@@ -1,8 +1,10 @@
 /.quarto/
 **/*.quarto_ipynb
 instructions.md
-
 # MLflow files created by notebooks/day09_mlops.ipynb
 notebooks/mlflow.db
 notebooks/mlruns/
 notebooks/mlartifacts/
+
+# Claude Code local project files
+.claude/
